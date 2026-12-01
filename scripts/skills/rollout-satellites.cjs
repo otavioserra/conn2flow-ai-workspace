@@ -44,18 +44,20 @@ function parseArgs(args) {
   while (args.length) {
     const flag = args.shift();
     if (values.has(flag) || flags.has(flag)) throw new Error('Duplicate option: ' + flag);
-    if (['--dry-run', '--apply', '--help'].includes(flag)) flags.add(flag);
+    if (['--dry-run', '--apply', '--local', '--help'].includes(flag)) flags.add(flag);
     else if (['--repos', '--skills', '--report'].includes(flag) && args.length && !args[0].startsWith('--')) {
       values.set(flag, args.shift());
     } else throw new Error('Invalid option or missing value: ' + flag);
   }
-  if (flags.has('--dry-run') && flags.has('--apply')) throw new Error('Choose --dry-run or --apply');
+  if (['--dry-run', '--apply', '--local'].filter(flag => flags.has(flag)).length > 1) {
+    throw new Error('Choose --dry-run, --apply or --local');
+  }
   const skillNames = fs.readdirSync(catalog).filter(name => fs.existsSync(path.join(catalog, name, 'SKILL.md'))).sort();
   const repos = values.has('--repos') ? values.get('--repos').split(',') : satellites;
   const skills = values.has('--skills') ? values.get('--skills').split(',') : skillNames;
   if (repos.some(repo => !satellites.includes(repo))) throw new Error('Unknown satellite in --repos');
   if (skills.some(skill => !skillNames.includes(skill))) throw new Error('Unknown skill in --skills');
-  return { apply: flags.has('--apply'), help: flags.has('--help'), repos: [...new Set(repos)],
+  return { apply: flags.has('--apply'), local: flags.has('--local'), help: flags.has('--help'), repos: [...new Set(repos)],
     skills: [...new Set(skills)].sort(), report: values.get('--report') };
 }
 
@@ -221,7 +223,37 @@ function discardGenerated(worktree, selected, aliases) {
   for (const file of untracked) fs.unlinkSync(path.join(worktree, file));
 }
 
-function rollout(repo, selected, apply, entry) {
+function updateLocal(repo, selected, entry) {
+  if (git(repo, 'status', '--porcelain=v1', '-z').length) {
+    Object.assign(entry, { status: 'SKIPPED_DIRTY', cleaned: true });
+    return;
+  }
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-rollout-local-'));
+  const report = path.join(scratch, 'sync.json');
+  try {
+    const preflight = sync(repo, report, selected, false);
+    if (!preflight.alvos) throw new Error('No installed skill kits');
+    for (const { relative } of readCustomizations(repo)) {
+      if (insideSelection(relative, selected, preflight.aliases)) {
+        throw new Error('Local rollout requires review of the customization: ' + relative);
+      }
+    }
+    if (git(repo, 'status', '--porcelain=v1', '-z').length) throw new Error('Checkout changed during preflight');
+    const audit = sync(repo, report, selected, true);
+    if (!audit.alvos || audit.skills_locais_alteradas.length || audit.divergentes.some(item =>
+      selected.includes(item.skill.split('/')[0])) || audit.legacy_skills.some(item => selected.includes(item.newName))) {
+      throw new Error('Selected skills failed canonical audit');
+    }
+    Object.assign(entry, { status: 'LOCAL_UPDATED', kits: audit.alvos,
+      files: audit.escritos, base: git(repo, 'rev-parse', 'HEAD').toString().trim() });
+  } finally {
+    fs.rmSync(report, { force: true });
+    fs.rmdirSync(scratch);
+    entry.cleaned = true;
+  }
+}
+
+function rollout(repo, selected, { apply, local }, entry) {
   if (!fs.existsSync(path.join(repo, '.git'))) throw new Error('Satellite checkout missing: ' + repo);
   const resolved = path.resolve(git(repo, 'rev-parse', '--show-toplevel').toString().trim());
   if (resolved !== path.resolve(repo)) throw new Error('Unexpected repository root: ' + resolved);
@@ -229,6 +261,8 @@ function rollout(repo, selected, apply, entry) {
     Object.assign(entry, { status: 'SKIPPED_NO_ORIGIN', cleaned: true });
     return;
   }
+
+  if (local) return updateLocal(repo, selected, entry);
 
   git(repo, 'fetch', 'origin');
   const base = git(repo, 'rev-parse', 'refs/remotes/origin/main').toString().trim();
@@ -308,16 +342,16 @@ function rollout(repo, selected, apply, entry) {
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    console.log('Usage: node scripts/skills/rollout-satellites.cjs [--dry-run | --apply] [--repos a,b] [--skills a,b] [--report file.json]');
+    console.log('Usage: node scripts/skills/rollout-satellites.cjs [--dry-run | --apply | --local] [--repos a,b] [--skills a,b] [--report file.json]');
     return;
   }
-  const report = { mode: options.apply ? 'apply' : 'dry-run', skills: options.skills, satellites: [] };
+  const report = { mode: options.local ? 'local' : options.apply ? 'apply' : 'dry-run', skills: options.skills, satellites: [] };
   for (const name of options.repos) {
     const repo = path.join(path.dirname(matrix), name);
     const entry = { repo: name, root: repo, cleaned: false };
     report.satellites.push(entry);
     try {
-      rollout(repo, options.skills, options.apply, entry);
+      rollout(repo, options.skills, options, entry);
     } catch (error) {
       Object.assign(entry, { status: 'FAILED', error: error.message });
       process.exitCode = 1;

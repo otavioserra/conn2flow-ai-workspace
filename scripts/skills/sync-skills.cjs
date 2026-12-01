@@ -189,7 +189,7 @@ for (const alvo of alvos) {
     const destination = path.join(alvo.skills, newName);
     safeSkillPath(alvo.skills, source);
     safeSkillPath(alvo.skills, destination);
-    if (fs.existsSync(destination)) throw new Error(`Skills antiga e nova coexistem; inspecione antes de migrar: ${source}`);
+    if (fs.existsSync(destination) && (!selecionadas.length || selecionadas.includes(newName))) throw new Error(`Skills antiga e nova coexistem; inspecione antes de migrar: ${source}`);
     legacySkills.push({ onde: alvo.onde, oldName, newName });
     if (apply && selecionadas.includes(newName)) migrations.push({ source, destination });
   }

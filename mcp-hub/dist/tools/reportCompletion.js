@@ -56,9 +56,12 @@ function resolveTask(args, workspaceRoot) {
     if (!fs.existsSync(tasksDir)) {
         throw new Error(`Task directory not found: ${tasksDir}`);
     }
+    const archiveDir = path.join(tasksDir, 'archive');
     if (args.req_id) {
         assertIdentifier('req_id', args.req_id, /^REQ-\d+$/);
-        const taskFile = path.join(tasksDir, `${args.req_id}.json`);
+        const activeTaskFile = path.join(tasksDir, `${args.req_id}.json`);
+        const taskFile = fs.existsSync(activeTaskFile)
+            ? activeTaskFile : path.join(archiveDir, path.basename(activeTaskFile));
         if (!fs.existsSync(taskFile)) {
             throw new Error(`Task record not found for ${args.req_id}`);
         }
@@ -69,13 +72,17 @@ function resolveTask(args, workspaceRoot) {
         return { file: taskFile, record };
     }
     assertIdentifier('task_id', args.task_id, /^task-\d+-[a-z0-9]+$/);
-    for (const name of fs.readdirSync(tasksDir)) {
-        if (!/^REQ-\d+\.json$/.test(name))
+    for (const directory of [tasksDir, archiveDir]) {
+        if (!fs.existsSync(directory))
             continue;
-        const taskFile = path.join(tasksDir, name);
-        const record = readTaskFile(taskFile);
-        if (record.taskId === args.task_id) {
-            return { file: taskFile, record };
+        for (const name of fs.readdirSync(directory)) {
+            if (!/^REQ-\d+\.json$/.test(name))
+                continue;
+            const taskFile = path.join(directory, name);
+            const record = readTaskFile(taskFile);
+            if (record.taskId === args.task_id) {
+                return { file: taskFile, record };
+            }
         }
     }
     throw new Error(`Task record not found for ${args.task_id}`);

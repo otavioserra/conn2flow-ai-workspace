@@ -14,7 +14,7 @@ summary_medium: "Polimento pós-homologação visual da aba MDD Hub, catálogo d
 
 # BATCH-095 — v1.2.1, MDD agnóstico (Fase 1) e 1ª rodada do Optimizer
 
-[REQ-093](../../human-requests/req-093.md) · [ARCH-019](../../backlog/ARCH-019-framework-agnostic-mdd-universal-installer.md) · Categoria B · Topologia dupla · Autonomia supervisionada.
+[REQ-093](../../human-requests/archive/req-093.md) · [ARCH-019](../../backlog/ARCH-019-framework-agnostic-mdd-universal-installer.md) · Categoria B · Topologia dupla · Autonomia supervisionada.
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`, base local `9ad498b`. Sem deploy, sem satélites, sem stage, commit ou push.
 

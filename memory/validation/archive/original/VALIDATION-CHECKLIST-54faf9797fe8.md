@@ -8,7 +8,7 @@ Este documento concentra os checklists de aceitação e os registros de testes e
 - [x] FB-008 aceito e aplicado em PT-BR e EN. EVAL-PASS 16/16, sync e índice PASS, OVER 0.
 - [x] Gate Python exato do CI. 211 testes, 96,32% de cobertura.
 - [x] Rollout conferido em origin/main, variantes do Core preservadas e zero worktrees temporárias.
-- [x] Janela de dez ativos restabelecida. Evidências no [BATCH-097](../../../implementation/batch-097.md) e no [FEAT-017](../../../reports/REP-017-batch097-marketplace-and-rollout.md).
+- [x] Janela de dez ativos restabelecida. Evidências no [BATCH-097](../../../implementation/archive/batch-097.md) e no [FEAT-017](../../../reports/REP-017-batch097-marketplace-and-rollout.md).
 - [ ] Revisão técnica e homologação visual humana.
 
 ## BATCH-096 — REQ-094 (2026-11-24)

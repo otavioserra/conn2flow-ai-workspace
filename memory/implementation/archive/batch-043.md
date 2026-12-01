@@ -19,7 +19,7 @@
 
 ## Evidências
 
-- Tarefa: `tasks/REQ-041.json`, status `completed`, ID `task-1788201541953-uo710`.
+- Tarefa: `tasks/archive/REQ-041.json`, status `completed`, ID `task-1788201541953-uo710`.
 - Teste focado: 1/1 aprovado.
 - `npm test`: TypeScript compilado; 48/48 testes aprovados; 0 falhas.
 - MCP Hub: build + testes unitários 1/1 aprovados.

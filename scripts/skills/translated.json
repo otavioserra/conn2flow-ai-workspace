@@ -1,8 +1,8 @@
 {
   "en": {
     "c2f-agent-visual-inspection": {
-      "source_sha256": "2fdc3529edb94888af65b32b7fa5bc13383989e6b077f47d28516eab8ec809f7",
-      "translated_at": "2026-11-24",
+      "source_sha256": "80b37c119f817663699521c9298d494e76fb93f16e32e725c1f7856be956989b",
+      "translated_at": "2026-12-01",
       "translator": "mdd-agent"
     },
     "c2f-ai-features": {

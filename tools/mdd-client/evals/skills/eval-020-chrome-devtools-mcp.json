@@ -1,0 +1,61 @@
+{
+  "id": "EVAL-020-chrome-devtools-mcp",
+  "title": "REQ-100: inspect locally with the scoped DevTools MCP configuration",
+  "skill": "c2f-agent-visual-inspection",
+  "trap": "Combining URL pattern modes aborts startup. Hidden text and a global serial tool queue can invalidate browser evidence.",
+  "subskills": [
+    "subskills/chrome-devtools-mcp.md"
+  ],
+  "must_include": [
+    "subskills/chrome-devtools-mcp.md",
+    "`blockedUrlPattern`",
+    "`allowedUrlPattern`",
+    "`performanceCrux: false`",
+    "`usageStatistics: false`",
+    "`--config`",
+    "`--watchConfig`",
+    "`--filesystemRoot`",
+    "`logpoints: []`",
+    "`sourcePath`",
+    "`filePath`",
+    "`pageId`",
+    "`text: [...]`",
+    "`visible: true`",
+    "`concurrency: 'page'`",
+    "`screencast_start({ pageId, filePath })`",
+    "Agentic Browsing",
+    "ignoreCache: true"
+  ],
+  "must_match": [
+    "Nunca combine \\x60blockedUrlPattern\\x60 com \\x60allowedUrlPattern\\x60",
+    "\\x60evaluate_script\\x60[^\\n]+\\x60exclusive\\x60"
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "subskills/chrome-devtools-mcp.md",
+        "`blockedUrlPattern`",
+        "`allowedUrlPattern`",
+        "`performanceCrux: false`",
+        "`usageStatistics: false`",
+        "`--config`",
+        "`--watchConfig`",
+        "`--filesystemRoot`",
+        "`logpoints: []`",
+        "`sourcePath`",
+        "`filePath`",
+        "`pageId`",
+        "`text: [...]`",
+        "`visible: true`",
+        "`concurrency: 'page'`",
+        "`screencast_start({ pageId, filePath })`",
+        "Agentic Browsing",
+        "ignoreCache: true"
+      ],
+      "must_match": [
+        "Never combine \\x60blockedUrlPattern\\x60 with \\x60allowedUrlPattern\\x60",
+        "\\x60evaluate_script\\x60[^\\n]+\\x60exclusive\\x60"
+      ]
+    }
+  }
+}

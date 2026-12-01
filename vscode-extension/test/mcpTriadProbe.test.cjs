@@ -6,8 +6,8 @@ const path = require('node:path');
 const workspaceRoot = path.resolve(__dirname, '..', '..');
 
 test('probe E2E da triade valida despacho, recibos e governanca multi-repositorio', () => {
-  const taskPath = path.join(workspaceRoot, 'tasks', 'REQ-041.json');
-  assert.ok(fs.existsSync(taskPath), 'tasks/REQ-041.json deve existir');
+  const taskPath = path.join(workspaceRoot, 'tasks', 'archive', 'REQ-041.json');
+  assert.ok(fs.existsSync(taskPath), 'tasks/archive/REQ-041.json deve existir');
 
   const task = JSON.parse(fs.readFileSync(taskPath, 'utf8'));
   assert.equal(task.status, 'completed');

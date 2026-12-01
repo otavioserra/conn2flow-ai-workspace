@@ -95,7 +95,7 @@ Você é o Executor SDD do Conn2Flow. Implemente a requisição ativa aprovada [
 | `sdd/04-memory-engineering-execution.md` | alterado |
 | `completions/BATCH-046-executor-receipt.json` | novo (recibo) |
 | `completions/BATCH-046-receipt.json` | novo (recibo canônico) |
-| `tasks/REQ-044.json` | alterado pelo Hub (status `completed`) |
+| `tasks/archive/REQ-044.json` | alterado pelo Hub (status `completed`) |
 
 ## Fora de escopo
 

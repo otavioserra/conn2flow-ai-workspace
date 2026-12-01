@@ -752,7 +752,7 @@ Archived on 2026-09-28 as part of BATCH-061 (SDD Ecosystem Pruning).
 
 ### 1. Checklist de Aceite Técnico
 
-- [x] Tarefa despachada pelo Arquiteto via ferramenta MCP `dispatch_task` (`conn2flow-hub`) registrando `tasks/REQ-041.json`.
+- [x] Tarefa despachada pelo Arquiteto via ferramenta MCP `dispatch_task` (`conn2flow-hub`) registrando `tasks/archive/REQ-041.json`.
 - [x] Arquivo probe `vscode-extension/test/mcpTriadProbe.test.cjs` criado pelo Executor e aprovado em `npm test` (48/48 testes).
 - [x] Recibo de conclusão emitido pelo Executor via ferramenta MCP `report_completion` (`completions/BATCH-043-receipt.json`).
 - [x] Relatório de auditoria independente `sdd/validation/review-043.md` gerado pelo Revisor Técnico com parecer `APPROVED`.
@@ -764,7 +764,7 @@ Archived on 2026-09-28 as part of BATCH-061 (SDD Ecosystem Pruning).
 #### Teste 1: despacho MCP
 
 * **Status**: PASS.
-* **Evidência**: handshake JSON-RPC/stdio com `conn2flow-hub`, listagem das tools e chamada `dispatch_task`; `tasks/REQ-041.json` registra `repo=conn2flow-ai-workspace`, `mode=supervised` e `status=dispatched`.
+* **Evidência**: handshake JSON-RPC/stdio com `conn2flow-hub`, listagem das tools e chamada `dispatch_task`; `tasks/archive/REQ-041.json` registra `repo=conn2flow-ai-workspace`, `mode=supervised` e `status=dispatched`.
 
 #### Teste 2: probe e regressão
 
@@ -797,7 +797,7 @@ Archived on 2026-09-28 as part of BATCH-061 (SDD Ecosystem Pruning).
 * **Status**: PASS técnico / aguardando nova auditoria independente.
 * **Contrato MCP**: `report_completion` persiste `taskId`, `reqId` e `role`, mantém recibo específico
   por papel e sincroniza o recibo canônico.
-* **Transição**: `tasks/REQ-041.json` passou de `dispatched` para `completed`; `completedAt` coincide
+* **Transição**: `tasks/archive/REQ-041.json` passou de `dispatched` para `completed`; `completedAt` coincide
   com o timestamp do recibo estruturado.
 * **Ciclo real**: `task-1788201541953-uo710` → `rec_1788201579729`, papel `executor`, status `success`.
 * **Testes**: MCP Hub 1/1; regressão preliminar 47/47; probe final 1/1; suíte canônica 48/48.

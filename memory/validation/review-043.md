@@ -32,7 +32,7 @@ Consequências observáveis:
 
 `vscode-extension/test/mcpTriadProbe.test.cjs` verifica que `completions/` é um diretório gravável,
 mas não abre `completions/BATCH-043-receipt.json` nem valida `batchId`, `status`, timestamp ou vínculo
-com `tasks/REQ-041.json`. O teste continuaria verde se o recibo estivesse ausente, com status
+com `tasks/archive/REQ-041.json`. O teste continuaria verde se o recibo estivesse ausente, com status
 `failed` ou pertencesse a outro despacho. Assim, o teste automatizado não falsifica uma quebra no
 trecho `report_completion` do ciclo E2E que dá nome ao lote.
 
@@ -62,7 +62,7 @@ estruturado no contrato MCP.
 | `npm test` em `vscode-extension/` | **PASS — TypeScript + 48/48, 0 falhas** |
 | Handshake JSON-RPC/stdio e `tools/list` no `conn2flow-hub` | **PASS — 3 tools expostas** |
 | `c2f_run_command(ai:sync --verbose)` via MCP | **PASS — exitCode 0; 36/36 nos 5 kits do Core** |
-| Conferência de `tasks/REQ-041.json` | **PASS parcial — tarefa existe, mas segue `dispatched`** |
+| Conferência de `tasks/archive/REQ-041.json` | **PASS parcial — tarefa existe, mas segue `dispatched`** |
 | Conferência de `completions/BATCH-043-receipt.json` | **PASS parcial — `success`, sem vínculo estruturado** |
 
 CSRF, SQL, variáveis de interface, version bump e CSS/Tailwind são **não aplicáveis** ao slice, que
@@ -105,7 +105,7 @@ Nenhum finding bloqueante ou menor permanece no escopo corretivo da CR-001.
 |---|---|
 | **F1 — correlação estruturada** | **RESOLVIDO**: `report_completion` expõe e persiste `taskId`, `reqId` e `role`; o runtime compilado publicou os campos no schema de `tools/list` e rejeita `task_id` divergente da REQ. |
 | **F2 — recibos e probe** | **RESOLVIDO**: recibos `executor` e `reviewer` são separados; o probe abre `BATCH-043-executor-receipt.json` e valida batch, tarefa, REQ, papel, status e ordem temporal. |
-| **F3 — estado terminal** | **RESOLVIDO**: `tasks/REQ-041.json` está `completed`; `completedAt` coincide com o timestamp do recibo executor e permanece estável após o recibo reviewer. |
+| **F3 — estado terminal** | **RESOLVIDO**: `tasks/archive/REQ-041.json` está `completed`; `completedAt` coincide com o timestamp do recibo executor e permanece estável após o recibo reviewer. |
 
 ### 6.3 Evidências independentes
 

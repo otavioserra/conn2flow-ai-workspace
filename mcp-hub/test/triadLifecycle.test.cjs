@@ -71,3 +71,31 @@ test('correlaciona recibos por papel e transiciona a tarefa', async t => {
     /does not match/
   );
 });
+
+test('localiza tarefas arquivadas por requisição e por ID de tarefa', async t => {
+  const workspaceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-mcp-archive-'));
+  t.after(() => fs.rmSync(workspaceRoot, { recursive: true, force: true }));
+
+  const task = await dispatchTask({
+    repo: 'conn2flow-ai-workspace',
+    req_id: 'REQ-041',
+    prompt: 'Probe do histórico',
+    mode: 'supervised'
+  }, workspaceRoot);
+  const completion = { batch_id: 'BATCH-043', status: 'success', logs: 'PASS' };
+  await reportCompletion({ ...completion, req_id: task.reqId, role: 'executor' }, workspaceRoot);
+
+  const tasks = path.join(workspaceRoot, 'tasks');
+  const archive = path.join(tasks, 'archive');
+  fs.mkdirSync(archive);
+  const archivedTask = path.join(archive, 'REQ-041.json');
+  fs.renameSync(path.join(tasks, 'REQ-041.json'), archivedTask);
+  const original = fs.readFileSync(archivedTask, 'utf8');
+
+  for (const identifier of [{ req_id: task.reqId }, { task_id: task.taskId }]) {
+    const receipt = await reportCompletion({ ...completion, ...identifier, role: 'reviewer' }, workspaceRoot);
+    assert.equal(receipt.taskId, task.taskId);
+    assert.equal(receipt.reqId, task.reqId);
+    assert.equal(fs.readFileSync(archivedTask, 'utf8'), original);
+  }
+});

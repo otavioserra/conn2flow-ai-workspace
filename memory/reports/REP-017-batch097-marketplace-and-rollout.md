@@ -13,7 +13,7 @@ summary_medium: "Registra como a publicação seletiva tratou caminhos ignorados
 
 ## Contexto da rodada
 
-REQ-095 / [BATCH-097](../implementation/batch-097.md), matriz conn2flow-ai-workspace e sete satélites com origin. Categoria B.
+REQ-095 / [BATCH-097](../implementation/archive/batch-097.md), matriz conn2flow-ai-workspace e sete satélites com origin. Categoria B.
 
 ## Dificuldades e atritos
 

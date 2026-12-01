@@ -2,6 +2,20 @@
 
 Este documento concentra os checklists de aceitação e os registros de testes empíricos de validação dos lotes ativos (Regra dos 10: lotes pendentes de homologação permanecem aqui).
 
+## BATCH-102 — REQ-100 (2026-12-01)
+
+- [x] FB-009 triado como ACCEPT e índice da inbox atualizado.
+- [x] Configuração MCP 1.14.0 validada por handshake e listagem de 33 ferramentas.
+- [x] Subskill PT-BR/EN, SHA-256, 19 alvos sem divergência, 48 skills e OVER: 0.
+- [x] EVAL-020 e EVAL-PASS 20/20. Documentação pública sem links quebrados.
+- [x] DEC-136, FEAT-015 e probe da tríade conferidos.
+- [x] Rollout local em cinco checkouts elegíveis, com exclusões registradas no lote e zero worktrees temporárias.
+- [x] Pytest 223/223 com 96,22% de cobertura. MCP Hub 8/8 e probe de arquivo 1/1.
+- [x] Arquivamento, 60 índices regenerados, zero links órfãos e `healthy: true`.
+- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
+
+Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) · [REP-019](../reports/REP-019-batch102-chrome-devtools-and-dec136.md).
+
 ## BATCH-101 — REQ-099 (2026-11-27)
 
 - [x] Três skills atualizadas em PT-BR e EN com o checklist de ativação de idiomas.
@@ -31,15 +45,6 @@ Lote `HOMOLOGATED` em 2026-11-27. [BATCH-101](../implementation/batch-101.md).
 - [ ] Revisão pelo Macro-Arquiteto e homologação visual humana.
 
 [BATCH-098](../implementation/batch-098.md) e [FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md).
-
-## BATCH-097 — REQ-095 (2026-11-24)
-
-- [x] Overview em inglês, subtítulos PT-BR/EN, keywords e changelogs atualizados. VSIX 1.2.3 íntegro, com 169/169 testes, e inventário fechado com 1.2.3 e 1.1.7 antes do BATCH-098.
-- [x] FB-008 aceito e aplicado em PT-BR e EN. EVAL-PASS 16/16, sync e índice PASS, OVER 0.
-- [x] Gate Python exato do CI. 211 testes, 96,32% de cobertura.
-- [x] Rollout conferido em origin/main, variantes do Core preservadas e zero worktrees temporárias.
-- [x] Janela de dez ativos restabelecida. Evidências no [BATCH-097](../implementation/batch-097.md) e no [FEAT-017](../reports/REP-017-batch097-marketplace-and-rollout.md).
-- [ ] Revisão técnica e homologação visual humana.
 
 ## BATCH-081 / REQ-079 — entrega integrada em 2026-11-05
 
@@ -122,6 +127,8 @@ Evidências: [lote](../implementation/batch-077.md), [JUnit](../../completions/B
 Evidências preservadas em [batch-076.md](../implementation/archive/batch-076.md), [REV-076](../human-reviews/rev-076.md), [resumo](../../completions/BATCH-076-test-summary.json). VSIX1.1.3 permanece como evidência histórica; avaliação consolidada pode usar o1.1.4 da REQ-075.
 
 ## Validações Arquivadas
+
+- [validation-097.md](archive/validation-097.md) (BATCH-097, homologado em 2026-11-24)
 
 - [validation-096.md](archive/validation-096.md) (BATCH-096, homologado em 2026-11-24)
 

@@ -129,17 +129,10 @@ In human acceptance/Lab environments where the agent has log and HTTP reading cr
 
 ## Active Inspection with Chrome DevTools MCP
 
-Use `chrome-devtools` when validation requires interaction on a live page. Preserve `c2f page:inspect` as an automated alternative when MCP is not available. Runtime serves SQL HTML/CSS: sync by the official pipeline before inspecting; development mode does not waive database synchronization.
-
-- In the `conn2flow-ai-workspace` matrix, run `scripts/mcp/launch-devtools-chrome.ps1 -Headless` (default) or `-Visible`. The profile is `%TEMP%\conn2flow-chrome-sandbox`, separated from personal Chrome. To use this instance, add `--browser-url=http://127.0.0.1:9222` to the MCP arguments; the canonical configuration without this argument starts another browser itself. Use Node LTS compatible with the package installed (1.10.1 requires Node 20.19+ or 22.12+).
-- Select the page with `list_pages`/`select_page` and use `navigate_page` only in the local test URL. The session created by `c2f auth:cookie` is not automatically transferred to MCP: authenticate sandbox by test flow or inject jar by CDP/Playwright in the isolated context, preserving `HttpOnly`, domain and path. Never copy personal browser cookies or print them on evidence.
-- Get `take_snapshot` before `click`, `fill` or `press_key`; it represents the accessibility tree and provides UIDs, not the full HTML DOM. Reset snapshot after dynamic changes and wait for expected status with `wait_for`.
-- Collect `take_screenshot` before/after interaction and on desktop/mobile viewsports with `resize_page`. Check alignment, overflow, readability and control status. Isolated snapshot does not prove the visual layout.
-- To measure real DOM, use `evaluate_script` read-only: `getBoundingClientRect()`, `getComputedStyle()` and `getAnimations()`, returning serializable values. Register selector, node existence, dimensions, display, opacity and overflow. If the session uses `--no-javascript-evaluation`, these measurements are unavailable; register the limitation and use screenshot/snapshot or CLI available.
-- In modals, validate opening, overlay, focus, scroll and button/scape closing, including unduplicated reopening. In previews, check load and iframe dimensions; respect cross-origin and do not try to bypass CSP. In editors Quill, check `.ql-container`, `.ql-toolbar` and synchronization of the hidden input after editing in the test environment.
-- Inspect console/network as `c2f-javascript-ajax`; register URL, viewport, action, expected/observed result and catch paths on the checklist. Mask tokens/cookies and close only the created PID sandbox without closing personal sessions.
-
-See the schema of the tools displayed by the installed version, including `pageId` when required. Reference: [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md).
+Use `chrome-devtools` only in the test environment and specify `pageId` with page tools.
+Run the official sync pipeline before inspecting HTML/CSS served from the database.
+Follow the [subskill](subskills/chrome-devtools-mcp.md) for browser isolation, URL restrictions, filesystem access, and telemetry.
+Use `c2f page:inspect` when MCP is unavailable. Record evidence in the checklist.
 
 ---
 

@@ -15,7 +15,7 @@ summary_medium: "Fase 2 do ARCH-019. CLI e extensão VS Code 1.2.4 consultam e a
 
 # BATCH-098 — REQ-096
 
-[Requisição](../human-requests/req-096.md) · [BATCH-097](batch-097.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-098--req-096-2026-11-24) · [FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md)
+[Requisição](../human-requests/req-096.md) · [BATCH-097](archive/batch-097.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-098--req-096-2026-11-24) · [FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md)
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. Execução deste lote restrita à matriz e a fixtures temporárias.
 

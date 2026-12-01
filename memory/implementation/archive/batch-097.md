@@ -15,7 +15,7 @@ summary_medium: "Overview do Marketplace, gate EVAL-016, sincronização seletiv
 
 # BATCH-097 — REQ-095
 
-[Requisição](../human-requests/req-095.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-097--req-095-2026-11-24) · [FEAT-017](../reports/REP-017-batch097-marketplace-and-rollout.md)
+[Requisição](../../human-requests/req-095.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-097--req-095-2026-11-24) · [FEAT-017](../../reports/REP-017-batch097-marketplace-and-rollout.md)
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. A REQ-095 autoriza worktrees isoladas porque as árvores principais dos satélites podem conter alterações concorrentes.
 
@@ -60,6 +60,6 @@ O Core manteve cinco variantes via mdd sync --customize. Core e Lumix respeitara
 
 ## Saúde e handoff
 
-MDD saudável com 10 requisições, 10 lotes, 10 relatórios e 10 seções de validação. Arquivados REQ-088, REQ-089, BATCH-092 e REP-004, com links reancorados. A seção homologada BATCH-093 foi movida para [o histórico](../validation/archive/validation-093.md), com o checklist integral preservado. O arquivador sinalizou links históricos órfãos na auditoria global. SHA-256 de 04-memory-engineering-execution.md preservado em 686e049542f8a8cd3c6465fa75a173228290b74387cc34f8ed437f19cee438da. Matriz sem stage, commit ou push. FEAT-015 fora do stage. Nenhum deploy executado.
+MDD saudável com 10 requisições, 10 lotes, 10 relatórios e 10 seções de validação. Arquivados REQ-088, REQ-089, BATCH-092 e REP-004, com links reancorados. A seção homologada BATCH-093 foi movida para [o histórico](../../validation/archive/validation-093.md), com o checklist integral preservado. O arquivador sinalizou links históricos órfãos na auditoria global. SHA-256 de 04-memory-engineering-execution.md preservado em 686e049542f8a8cd3c6465fa75a173228290b74387cc34f8ed437f19cee438da. Matriz sem stage, commit ou push. FEAT-015 fora do stage. Nenhum deploy executado.
 
 > Macro-Arquiteto, revise a REQ-095 / BATCH-097 na matriz conn2flow-ai-workspace, raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Confira este lote, o checklist, o REP-017 e o VSIX 1.2.3. Topologia dupla, autonomia supervisionada, Categoria B. A homologação humana e a consolidação da matriz seguem para revisão.

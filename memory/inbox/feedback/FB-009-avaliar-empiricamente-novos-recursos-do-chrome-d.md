@@ -1,8 +1,8 @@
 ---
 id: "FB-009"
 title: "FB-009 — Avaliar empiricamente novos recursos do chrome-devtools-mcp v1.11-v1.13 (config allowedUrlPattern/--watchConfig, set_logpoints, script local, paralelo, lighthouse_audit inline)"
-status: "READY"
-verdict: "PENDING"
+status: "TRIAGED"
+verdict: "ACCEPT"
 date: "2026-12-01"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
@@ -18,6 +18,9 @@ recurrence: "1"
 evidence: "https://developer.chrome.com/blog/new-in-devtools-december-2026 | .gemini/mcp_config.json:9-16 (usa chrome-devtools-mcp@latest) | .gemini/skills/c2f-agent-visual-inspection/SKILL.md:130-142 (ancorada em v1.10.1, regra anti-producao apenas textual)"
 summary_short: "Avaliar empiricamente novos recursos do chrome-devtools-mcp v1.11-v1.13 (config allowedUrlPattern/--watchConfig, set_logpoints, script local"
 github_issue: ""
+triage_reason: "Validado empiricamente em chrome-devtools-mcp 1.14.0 no Windows; aprovado pelo operador humano com ajustes de seguranca (blockedUrlPattern, --filesystemRoot, performanceCrux:false, ^1.14.0 e extracao para subskill)."
+triage_reviewer: "curator"
+triage_date: "2026-12-01"
 ---
 
 # FB-009 — Avaliar empiricamente novos recursos do chrome-devtools-mcp v1.11-v1.13 (config allowedUrlPattern/--watchConfig, set_logpoints, script local
