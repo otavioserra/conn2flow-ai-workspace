@@ -1,8 +1,8 @@
 # CURRENT ACTIVE REQUEST
 
-* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-100.md](req-100.md) / `BATCH-102`)
-* **Status**: `IDLE` — pronto para abertura da próxima requisição
-* **Lote Relacionado**: `BATCH-102` ([batch-102.md](../implementation/batch-102.md), `HOMOLOGATED` em 2026-12-01; relatório [REP-019](../reports/REP-019-batch102-chrome-devtools-and-dec136.md))
+* **Ponteiro Ativo**: [req-101.md](req-101.md) (`REQ-101` / `BATCH-103`)
+* **Status**: `OPEN` — aguardando execução pelo `c2f-persona-executor`
+* **Lote Relacionado**: `BATCH-103` (`memory/implementation/batch-103.md`)
 * **Topologia de Agentes**: `dupla`
 * **Nível de Autonomia**: `supervisionado`
 * **Data de Entrada**: 2026-12-01
@@ -43,8 +43,8 @@
 
 ---
 
-## Objetivo operacional — REQ-100 / BATCH-102
+## Objetivo operacional — REQ-101 / BATCH-103
 
-1. Triar `FB-009` (`ACCEPT`), criar `.gemini/cd4a.config.json` (`blockedUrlPattern`, `performanceCrux: false`, `noUsageStatistics: true`), atualizar `.gemini/mcp_config.json` (`chrome-devtools-mcp@^1.14.0`, `--config`, `--watchConfig`, `--filesystemRoot`) e extrair `c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md` (PT-BR + EN, `OVER: 0`) + `EVAL-020` (`20/20 EVAL-PASS`).
-2. Propagar a skill atualizada nos satélites com `origin` via `rollout-satellites.cjs` e auditar/consolidar configs `chrome-devtools` duplicadas (0 worktrees remanescentes).
-3. Executar a higiene `DEC-136` autorizada (preservando `temp/`, `temp-images/`, `completions/`, `1.1.7` e `1.2.4`), aplicar `ai:archive-memory --keep=10 --repair-links`, validar todos os gates locais (Categoria B, sem deploy) e entregar `BATCH-102` + `REP-019` em `ready-for-review`.
+1. Implementar a `FEAT-015` nas skills canônicas (`c2f-resources-system`, `c2f-project-pipeline-and-tasks`, `c2f-persona-executor`, `c2f-persona-architect` e skills pertinentes às 4 armadilhas do `BATCH-003`) em PT-BR + EN com hash pairing SHA-256 e `OVER: 0` (usando `subskills/` se necessário).
+2. Registrar a diretriz humana de Sistema de Recursos dinâmico 1..N (inclusive criando novos tipos de recurso) com exceção controlada para seeder PHP / SQL avulso apenas em último caso comprovado mediante aviso explícito e justificativa obrigatória na saída e no relatório do lote.
+3. Criar `EVAL-021` (`21/21 EVAL-PASS`), validar todos os gates locais (Categoria B, sem deploy), aplicar Regra dos 10 Ativos (`healthy: true`), propagar localmente nos satélites elegíveis (0 worktrees) e entregar `BATCH-103` + `REP-020` em `ready-for-review` (sem push).
