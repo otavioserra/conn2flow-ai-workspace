@@ -1,11 +1,11 @@
 # CURRENT ACTIVE REQUEST
 
-* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-099.md](req-099.md) / `BATCH-101`)
-* **Status**: `IDLE` — pronto para abertura da próxima requisição
-* **Lote Relacionado**: `BATCH-101` ([batch-101.md](../implementation/batch-101.md), `HOMOLOGATED` em 2026-11-27)
+* **Ponteiro Ativo**: [req-100.md](req-100.md) (`REQ-100` / `BATCH-102`)
+* **Status**: `OPEN` — aguardando execução pelo `c2f-persona-executor`
+* **Lote Relacionado**: `BATCH-102` (`memory/implementation/batch-102.md`)
 * **Topologia de Agentes**: `dupla`
 * **Nível de Autonomia**: `supervisionado`
-* **Data de Entrada**: 2026-11-27
+* **Data de Entrada**: 2026-12-01
 * **Frentes Anteriores Concluídas Aguardando Homologação Final Unificada**:
   - [req-079.md](req-079.md) / [BATCH-081](../implementation/batch-081.md): Motor de Banco de Dados MDD (`SQLite3 + FTS5` Local e Multi-Driver SQL) no `mdd-client` (`ready-for-review`).
   - [req-078.md](req-078.md) / [BATCH-080](../implementation/batch-080.md): Internacionalização das 46 skills e detecção de drift por SHA-256; [REV-080](../human-reviews/rev-080.md) `RECOMMEND-APPROVAL`.
@@ -42,8 +42,8 @@
 
 ---
 
-## Objetivo operacional — REQ-099 / BATCH-101
+## Objetivo operacional — REQ-100 / BATCH-102
 
-1. Atualizar as skills `c2f-multilingual-system`, `c2f-environment-configuration` e `c2f-persona-executor` (PT-BR + EN com hash pairing SHA-256) incorporando o checklist inviolável de ativação de novos idiomas (`LANGUAGES` no `.env`, `resources.map.php`, `language-label-<codigo>` em todos os idiomas ativos, varredura de listas hardcoded, flags `LANGUAGE_*` e validação E2E real no seletor do painel e `/admin-environment/` `#language_default`).
-2. Criar `EVAL-019` cobrindo as 3 skills (`19/19 EVAL-PASS`), validar todos os gates locais da matriz (`pytest >= 95%`, `sync-skills`, `OVER: 0`, Regra dos 10 Ativos via `ai:archive-memory` com 0 links quebrados, `mdd status` `healthy: true`).
-3. Propagar as 3 skills atualizadas para todos os satélites com `origin` via `rollout-satellites.cjs` (0 worktrees remanescentes) e entregar `BATCH-101` em `ready-for-review`.
+1. Triar `FB-009` (`ACCEPT`), criar `.gemini/cd4a.config.json` (`blockedUrlPattern`, `performanceCrux: false`, `noUsageStatistics: true`), atualizar `.gemini/mcp_config.json` (`chrome-devtools-mcp@^1.14.0`, `--config`, `--watchConfig`, `--filesystemRoot`) e extrair `c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md` (PT-BR + EN, `OVER: 0`) + `EVAL-020` (`20/20 EVAL-PASS`).
+2. Propagar a skill atualizada nos satélites com `origin` via `rollout-satellites.cjs` e auditar/consolidar configs `chrome-devtools` duplicadas (0 worktrees remanescentes).
+3. Executar a higiene `DEC-136` autorizada (preservando `temp/`, `temp-images/`, `completions/`, `1.1.7` e `1.2.4`), aplicar `ai:archive-memory --keep=10 --repair-links`, validar todos os gates locais (Categoria B, sem deploy) e entregar `BATCH-102` + `REP-019` em `ready-for-review`.
