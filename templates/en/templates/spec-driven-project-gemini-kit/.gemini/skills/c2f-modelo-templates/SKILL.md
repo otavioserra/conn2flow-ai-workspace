@@ -16,12 +16,12 @@ user-invocable: false
 See and apply the following agreements when using template functions and template processing in Conn2Flow (`gestor/bibliotecas/modelo.php`):
 
 1. **Variables Replacement (`modelo_var_troca` / `modelo_var_troca_tudo`)**:
-   - Replace first occurrence of marker array: `$modelo = modelo_var_troca($modelo, ['#nome#' => 'JoÃ£o', '#local#' => 'Conn2Flow'])`.
+   - Replace first occurrence of marker array: `$modelo = modelo_var_troca($modelo, ['#nome#' => 'João', '#local#' => 'Conn2Flow'])`.
    - Replace first single marker occurrence: `$modelo = modelo_var_troca($modelo, '#nome#', 'Maria')`.
    - Replace **all** with the following: `$modelo = modelo_var_troca_tudo($modelo, $variaveis)`.
 
 2. **Repetitive Cell Extraction and Preparation with Comment Tags**:
-   - Delimitation standard § in the model: `<!-- cel < --> CONTEÃšDO DA CÃ‰LULA <!-- cel > -->`.
+   - Delimitation standard § in the model: `<!-- cel < --> CONTEÚDO DA CÉLULA <!-- cel > -->`.
    - Extract from the cell, storage in `$cel['cel']` and exchange in the original model for a neutral marker `<!-- cel -->`:
      ```php
      $cel_nome = 'cel';
@@ -38,7 +38,7 @@ See and apply the following agreements when using template functions and templat
          $cel_aux = modelo_var_troca($cel_aux, $item);
          $modelo_processado = modelo_var_in($modelo_processado, '<!-- '.$cel_nome.' -->', $cel_aux);
      }
-     // Limpar o marcador residual ao final da iteraÃ§Ã£o
+     // Limpar o marcador residual ao final da iteração
      $modelo_processado = modelo_var_troca($modelo_processado, '<!-- '.$cel_nome.' -->', '');
      ```
 
@@ -53,6 +53,8 @@ See and apply the following agreements when using template functions and templat
 ---
 
 ## 5. Defensive Widget Mockup (`<!-- widgets#SIG < -->`)
+
+For initial data consumed by portal widget templates, follow `project_tables_config.json` and `sync_resources` in `c2f-resources-system` §5.
 
 - When a widget can return empty content (e.g. list widget without items, conditional widget), use **defensive mockup pattern** to avoid blank screens and preserve Tailwind classes in build:
 ```html

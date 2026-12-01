@@ -62,7 +62,7 @@ A `main` local do Site, livre de checkout, avançou por fast-forward antes de `g
 
 ## Relatório de Dificuldades e Aprendizados para o AI Workspace
 
-O inventário identificou dois satélites historicamente sem `origin`, e os kits Claude versionados do Core e do Lumix continham regras de ignore para alguns dos caminhos pedidos. Para o Core, o reconhecimento da variante usou os bytes exatos e exigiu a conferência dos blobs LF. O sincronizador preservou o restante do catálogo. O [REP-006](../../reports/REP-006-batch085-worktrees-and-php.md) descreve os atritos, as skills consultadas, as evidências e as melhorias propostas.
+O inventário identificou dois satélites historicamente sem `origin`, e os kits Claude versionados do Core e do Lumix continham regras de ignore para alguns dos caminhos pedidos. Para o Core, o reconhecimento da variante usou os bytes exatos e exigiu a conferência dos blobs LF. O sincronizador preservou o restante do catálogo. O [REP-006](../../reports/archive/original/REP-006-batch085-worktrees-and-php.md) descreve os atritos, as skills consultadas, as evidências e as melhorias propostas.
 
 ## Handoff supervisionado
 

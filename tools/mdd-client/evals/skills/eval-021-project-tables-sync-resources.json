@@ -1,0 +1,245 @@
+{
+  "id": "EVAL-021-project-tables-sync-resources",
+  "title": "REQ-101: seed portal tables through the dynamic Resource System",
+  "trap": "Portal seeds belong in project resources. An exceptional PHP or SQL path needs evidence, explicit disclosure and justification. Runtime template dependencies and editorial ordering must survive deployment.",
+  "skill": "c2f-resources-system",
+  "subskills": [
+    "subskills/project-tables-sync-resources.md"
+  ],
+  "max_lines": 300,
+  "must_include": [
+    "project_tables_config.json",
+    "sync_resources",
+    "1..N",
+    "seeder PHP",
+    "batch-YYY.md",
+    "subskills/project-tables-sync-resources.md",
+    "tables_config.json",
+    "menus",
+    "publisher",
+    "publisher_pages",
+    "publisher_highlights",
+    "publisher_index",
+    "metadata_file",
+    "field_types",
+    "file:html",
+    "pages.json",
+    "publisher_id",
+    "rule: manual",
+    "selected_items"
+  ],
+  "must_match": [
+    "novo tipo de recurso",
+    "avise explicitamente",
+    "justifique",
+    "data do deploy"
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "project_tables_config.json",
+        "sync_resources",
+        "1..N",
+        "PHP seeder",
+        "batch-YYY.md",
+        "subskills/project-tables-sync-resources.md",
+        "tables_config.json",
+        "menus",
+        "publisher",
+        "publisher_pages",
+        "publisher_highlights",
+        "publisher_index",
+        "metadata_file",
+        "field_types",
+        "file:html",
+        "pages.json",
+        "publisher_id",
+        "rule: manual",
+        "selected_items"
+      ],
+      "must_match": [
+        "new resource type",
+        "explicitly state",
+        "justify",
+        "deployment date"
+      ]
+    }
+  },
+  "related_skills": [
+    {
+      "skill": "c2f-project-pipeline-and-tasks",
+      "max_lines": 300,
+      "must_include": [
+        "project_tables_config.json",
+        "sync_resources",
+        "1..N",
+        "seeder PHP",
+        "batch-YYY.md",
+        "DYNAMIC_SKIP_PROJETO_SEM_SEMENTE",
+        "forcar_atualizacao",
+        "deletar",
+        "natural_key"
+      ],
+      "must_match": [
+        "semente ausente",
+        "novo tipo de recurso",
+        "avise explicitamente",
+        "justifique"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "project_tables_config.json",
+            "sync_resources",
+            "1..N",
+            "PHP seeder",
+            "batch-YYY.md",
+            "DYNAMIC_SKIP_PROJETO_SEM_SEMENTE",
+            "forcar_atualizacao",
+            "deletar",
+            "natural_key"
+          ],
+          "must_match": [
+            "missing seed",
+            "new resource type",
+            "explicitly state",
+            "justify"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-persona-executor",
+      "max_lines": 200,
+      "must_include": [
+        "project_tables_config.json",
+        "sync_resources",
+        "1..N",
+        "seeder PHP",
+        "batch-YYY.md"
+      ],
+      "must_match": [
+        "novo tipo de recurso",
+        "avise explicitamente",
+        "justifique"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "project_tables_config.json",
+            "sync_resources",
+            "1..N",
+            "PHP seeder",
+            "batch-YYY.md"
+          ],
+          "must_match": [
+            "new resource type",
+            "explicitly state",
+            "justify"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-persona-architect",
+      "max_lines": 200,
+      "must_include": [
+        "project_tables_config.json",
+        "sync_resources",
+        "1..N",
+        "seeder PHP",
+        "batch-YYY.md"
+      ],
+      "must_match": [
+        "novo tipo de recurso",
+        "avise explicitamente",
+        "justifique"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "project_tables_config.json",
+            "sync_resources",
+            "1..N",
+            "PHP seeder",
+            "batch-YYY.md"
+          ],
+          "must_match": [
+            "new resource type",
+            "explicitly state",
+            "justify"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-widget-development",
+      "must_include": [
+        "publisher-highlights",
+        "[[item#x]]",
+        "c2f-resources-system"
+      ],
+      "must_match": [
+        "sem arrobas"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "publisher-highlights",
+            "[[item#x]]",
+            "c2f-resources-system"
+          ],
+          "must_match": [
+            "without at signs"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-modelo-templates",
+      "must_include": [
+        "c2f-resources-system",
+        "project_tables_config.json"
+      ],
+      "must_match": [
+        "dados iniciais"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "c2f-resources-system",
+            "project_tables_config.json"
+          ],
+          "must_match": [
+            "initial data"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-tailwind-css-architecture",
+      "must_include": [
+        "tailwind_dependencies",
+        "hidden lg:flex"
+      ],
+      "must_match": [
+        "páginas com bundle e do layout",
+        "folha carregada depois",
+        "CSS de autoria"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "tailwind_dependencies",
+            "hidden lg:flex"
+          ],
+          "must_match": [
+            "bundled pages and the layout",
+            "stylesheet loaded later",
+            "author CSS"
+          ]
+        }
+      }
+    }
+  ]
+}

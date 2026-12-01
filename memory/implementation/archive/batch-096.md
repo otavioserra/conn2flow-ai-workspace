@@ -15,7 +15,7 @@ summary_medium: "Testes do bootstrap e da extensão VS Code 1.2.2. Arquivamento 
 
 # BATCH-096 — REQ-094
 
-[Requisição](../../human-requests/req-094.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-096--req-094-2026-11-24) · [Relatório FEAT-017](../../reports/REP-016-batch096-ci-hub-i18n-and-memory.md)
+[Requisição](../../human-requests/archive/req-094.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-096--req-094-2026-11-24) · [Relatório FEAT-017](../../reports/REP-016-batch096-ci-hub-i18n-and-memory.md)
 
 Matriz conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Base local 184b142. Categoria B, topologia dupla, autonomia supervisionada.
 

@@ -67,7 +67,7 @@
 - [x] Lote, recibo, relatório de dificuldades e índices preparados para o Macro-Arquiteto.
 - [ ] Homologação humana e commit/push seletivos da matriz.
 
-Evidências no [BATCH-085](../../../implementation/archive/batch-085.md), no [REP-006](../../../reports/REP-006-batch085-worktrees-and-php.md) e no [recibo](../../../../completions/BATCH-085-executor-receipt.json).
+Evidências no [BATCH-085](../../../implementation/archive/batch-085.md), no [REP-006](../../../reports/archive/original/REP-006-batch085-worktrees-and-php.md) e no [recibo](../../../../completions/BATCH-085-executor-receipt.json).
 
 ## BATCH-084 — REQ-082 (2026-11-21)
 

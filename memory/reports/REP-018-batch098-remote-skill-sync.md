@@ -13,7 +13,7 @@ summary_medium: "Descreve a adoção em cópias antigas, o intervalo do Hub e os
 
 ## Contexto da rodada
 
-REQ-096 / [BATCH-098](../implementation/batch-098.md), Fase 2 do ARCH-019 na matriz conn2flow-ai-workspace. Categoria B, com implementação de CLI, extensão e template opcional de CI.
+REQ-096 / [BATCH-098](../implementation/archive/batch-098.md), Fase 2 do ARCH-019 na matriz conn2flow-ai-workspace. Categoria B, com implementação de CLI, extensão e template opcional de CI.
 
 ## Dificuldades e atritos
 

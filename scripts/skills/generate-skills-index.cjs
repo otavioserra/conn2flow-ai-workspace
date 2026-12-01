@@ -1,7 +1,7 @@
 // REQ-088 / ARCH-018: deterministic catalog of the canonical skills in .gemini/skills/index.md.
 //
 //   node scripts/skills/generate-skills-index.cjs           writes the index
-//   node scripts/skills/generate-skills-index.cjs --check   exit 1 when the index is stale; writes nothing
+//   node scripts/skills/generate-skills-index.cjs --check   exit 1 on encoding errors or a stale index; writes nothing
 //   node scripts/skills/generate-skills-index.cjs --budget-report [--text]   OVER/NEAR Skill Budget report; writes nothing
 //
 // Output depends only on the files in .gemini/skills and on scripts/skills/translated.json:
@@ -24,7 +24,27 @@ const GROUPS = [
   ['governance', 'Governance and MDD workflow skills'],
 ];
 
-const text = (file) => fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
+// UTF-8 continuation bytes as decoded by ISO-8859-1 or Windows-1252.
+const continuation = '[\\u0080-\\u00bf\\u0152\\u0153\\u0160\\u0161\\u0178\\u017d\\u017e\\u0192' +
+  '\\u02c6\\u02dc\\u2013-\\u2014\\u2018-\\u201a\\u201c-\\u201e\\u2020-\\u2022\\u2026\\u2030\\u2039\\u203a\\u20ac\\u2122]';
+const mojibake = new RegExp(
+  '[\\u00c2-\\u00df]' + continuation + '|[\\u00e0-\\u00ef]' + continuation + '{2}|[\\u00f0-\\u00f4]' +
+    continuation + '{3}|\u00e2\u20ac|\u00f0\u0178|\ufffd',
+  'u',
+);
+
+function text(file) {
+  const content = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const match = mojibake.exec(content);
+  if (match) {
+    const before = content.slice(0, match.index);
+    const line = before.split('\n').length;
+    const column = before.length - before.lastIndexOf('\n');
+    const relative = path.relative(root, file).split(path.sep).join('/');
+    throw new Error('Mojibake or invalid UTF-8: ' + relative + ':' + line + ':' + column);
+  }
+  return content;
+}
 const lines = (content) => content.split('\n').length - (content.endsWith('\n') ? 1 : 0);
 const bytes = (content) => Buffer.byteLength(content, 'utf8');
 const category = (name) => (name.startsWith('c2f-persona-') ? 'persona'
@@ -68,6 +88,29 @@ const skills = fs.readdirSync(skillsDir, { withFileTypes: true })
       .map((lang) => `${lang} ${registry[lang][name].translated_at}`);
     return { name, kind, lines: count, bytes: bytes(content), budget, state, subskills, invocable: meta.invocable, translations };
   });
+
+function checkTemplateSkills() {
+  const templatesRoot = path.join(root, 'templates');
+  if (!fs.existsSync(templatesRoot)) return;
+  for (const language of fs.readdirSync(templatesRoot).sort()) {
+    const kitsDir = path.join(templatesRoot, language, 'templates');
+    if (!fs.existsSync(kitsDir)) continue;
+    const kits = fs.readdirSync(kitsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
+      .sort((a, b) => (a.name < b.name ? -1 : 1));
+    for (const kit of kits) {
+      const kitDir = path.join(kitsDir, kit.name);
+      for (const client of ['.claude', '.codex', '.cursor', '.gemini', '.github']) {
+        const dir = path.join(kitDir, client, 'skills');
+        if (!fs.existsSync(dir)) continue;
+        for (const rel of walk(dir, '.').filter((file) => file.endsWith('.md'))) {
+          text(path.join(dir, rel));
+        }
+      }
+    }
+  }
+}
+
+checkTemplateSkills();
 
 const out = [
   '# Skills Index — canonical catalog',

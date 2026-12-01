@@ -2,6 +2,20 @@
 
 Este documento concentra os checklists de aceitação e os registros de testes empíricos de validação dos lotes ativos (Regra dos 10: lotes pendentes de homologação permanecem aqui).
 
+## BATCH-103 — REQ-101 (2026-12-01)
+
+- [x] FEAT-015 aplicada às sete skills PT-BR e EN. Receita das cinco tabelas, diretriz 1..N, exceção controlada e quatro armadilhas verificadas.
+- [x] Adendo 1. Três skills canônicas e 21 cópias EN saneadas. Kits PT-BR sincronizados e varredura final com zero ocorrências em templates e docs.
+- [x] Gate de encoding ativo. Falha reproduzida antes da mudança e oito casos automatizados passaram, com registro do caminho, linha e coluna e preservação do índice em caso de erro.
+- [x] Nove pares SHA-256, sync PASS em 19 alvos, catálogo PASS com 48 skills e `OVER: 0`.
+- [x] EVAL-021 red-green. Estado anterior 20/21, estado atual 21/21 EVAL-PASS. Docs públicas sem links quebrados.
+- [x] Suíte Python com 231 PASS e 96,22% de cobertura.
+- [x] Regra dos 10 Ativos, 60 índices regenerados, zero links órfãos e `healthy: true`.
+- [x] Rollout local nos cinco satélites elegíveis, 180 cópias verificadas e zero worktrees adicionais.
+- [x] Revisão do Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
+
+Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) · [REP-020](../reports/REP-020-batch103-resource-system.md).
+
 ## BATCH-102 — REQ-100 (2026-12-01)
 
 - [x] FB-009 triado como ACCEPT e índice da inbox atualizado.
@@ -35,16 +49,6 @@ Lote `HOMOLOGATED` em 2026-11-27. [BATCH-101](../implementation/batch-101.md).
 - [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-11-26.
 
 [BATCH-100](../implementation/batch-100.md).
-
-## BATCH-098 — REQ-096 (2026-11-24)
-
-- [x] mdd sync --remote e mdd update preservam skills locais, variantes e choques. Cache raso, domínio e check-only validados.
-- [x] VS Code 1.2.4 com Auto-Sync, comando manual, 172/172 testes e pacote íntegro.
-- [x] Bootstrap com template semanal opcional, preservação de workflow existente e teste de staging seletivo.
-- [x] Gate Python final, 222 PASS e 96,21%. MDD saudável com 10 ativos por janela, índices atualizados e BATCH-098 em ready-for-review.
-- [ ] Revisão pelo Macro-Arquiteto e homologação visual humana.
-
-[BATCH-098](../implementation/batch-098.md) e [FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md).
 
 ## BATCH-081 / REQ-079 — entrega integrada em 2026-11-05
 
@@ -127,6 +131,8 @@ Evidências: [lote](../implementation/batch-077.md), [JUnit](../../completions/B
 Evidências preservadas em [batch-076.md](../implementation/archive/batch-076.md), [REV-076](../human-reviews/rev-076.md), [resumo](../../completions/BATCH-076-test-summary.json). VSIX1.1.3 permanece como evidência histórica; avaliação consolidada pode usar o1.1.4 da REQ-075.
 
 ## Validações Arquivadas
+
+- [validation-098.md](archive/validation-098.md) (BATCH-098, arquivado na REQ-101)
 
 - [validation-097.md](archive/validation-097.md) (BATCH-097, homologado em 2026-11-24)
 

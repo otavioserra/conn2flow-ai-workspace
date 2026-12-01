@@ -36,13 +36,15 @@ Este arquivo gerencia os lotes operacionais ativos e recentes do `conn2flow-ai-w
 
 ## Lote atual
 
+[REQ-101](../human-requests/req-101.md) / [BATCH-103](batch-103.md) (complete, homologado em 2026-12-01). FEAT-015, saneamento e gate UTF-8, EVAL-021 (21/21), 231 testes Python (96,22%) e rollout nos cinco satélites elegíveis. [REP-020](../reports/REP-020-batch103-resource-system.md).
+
 [REQ-100](../human-requests/req-100.md) / [BATCH-102](batch-102.md) (complete, homologado em 2026-12-01). Chrome DevTools MCP 1.14+, FB-009, subskill bilíngue + EVAL-020 (20/20), 223 testes Python (96,22%), OVER: 0, higiene DEC-136 e rollout em 5/7 satélites com origin. [Relatório FEAT-017](../reports/REP-019-batch102-chrome-devtools-and-dec136.md).
 
 [REQ-099](../human-requests/req-099.md) / [BATCH-101](batch-101.md) (complete, homologado em 2026-11-27). Checklist de ativação de idiomas, EVAL-019 com 19/19, 223 testes Python (96,22%), OVER: 0 e rollout em sete satélites.
 
 [REQ-098](../human-requests/req-098.md) / [BATCH-100](batch-100.md) (complete, homologado em 2026-11-26). Saneamento de links em `validation/archive/` e EVAL-018 (18/18).
 [REQ-097](../human-requests/req-097.md) / [BATCH-099](batch-099.md) (complete, homologado em 2026-11-26). Regra de dist/ por modo de deploy (Lab/SSH vs HTTP-only) e REQ-306 em duas skills, EVAL-017 e rollout em 7 satélites.
-[REQ-096](../human-requests/req-096.md) / [BATCH-098](batch-098.md) (ready-for-review). Sincronização remota de skills, VSIX 1.2.4 e workflow semanal opcional.
+[REQ-096](../human-requests/req-096.md) / [BATCH-098](archive/batch-098.md) (homologado e arquivado). Sincronização remota de skills, VSIX 1.2.4 e workflow semanal opcional.
 
 ## Histórico de lotes arquivados — BATCH-068 a BATCH-075
 
@@ -59,17 +61,19 @@ Este arquivo gerencia os lotes operacionais ativos e recentes do `conn2flow-ai-w
 
 ## Entrega atual
 
+[REQ-101](../human-requests/req-101.md) / [BATCH-103](batch-103.md) (complete, homologado em 2026-12-01). FEAT-015, saneamento e gate UTF-8, EVAL-021 (21/21), 231 testes Python (96,22%) e rollout nos cinco satélites elegíveis. [REP-020](../reports/REP-020-batch103-resource-system.md).
+
 [REQ-100](../human-requests/req-100.md) / [BATCH-102](batch-102.md) (complete, homologado em 2026-12-01). Chrome DevTools MCP 1.14+, FB-009, subskill bilíngue + EVAL-020 (20/20), 223 testes Python (96,22%), OVER: 0, higiene DEC-136 e rollout em 5/7 satélites com origin. [Relatório FEAT-017](../reports/REP-019-batch102-chrome-devtools-and-dec136.md).
 
 [REQ-099](../human-requests/req-099.md) / [BATCH-101](batch-101.md) (complete, homologado em 2026-11-27). Checklist de ativação de idiomas, EVAL-019 com 19/19, 223 testes Python (96,22%), OVER: 0 e rollout em sete satélites.
 
 [REQ-098](../human-requests/req-098.md) / [BATCH-100](batch-100.md) (complete, homologado em 2026-11-26). 0 links quebrados, EVAL-018 (18/18), 222 testes Python com 96,21% e OVER: 0.
 [REQ-097](../human-requests/req-097.md) / [BATCH-099](batch-099.md) (complete, homologado em 2026-11-26). Gate local PASS, 222 testes Python com 96,21%, EVAL-017 (17/17) e OVER: 0.
-[REQ-096](../human-requests/req-096.md) / [BATCH-098](batch-098.md) (ready-for-review). Gate local PASS, 222 testes Python com 96,21% e extensão 172/172. [Relatório FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md).
+[REQ-096](../human-requests/req-096.md) / [BATCH-098](archive/batch-098.md) (homologado e arquivado). Gate local PASS, 222 testes Python com 96,21% e extensão 172/172. [Relatório FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md).
 
 [REQ-095](../human-requests/req-095.md) / [BATCH-097](archive/batch-097.md) (ready-for-review). VSIX 1.2.3, EVAL-016 e rollout confirmado nos sete satélites.
 
-[REQ-094](../human-requests/req-094.md) / [BATCH-096](archive/batch-096.md) (`ready-for-review`) valida o gate Python em 96,32%, entrega a extensão VS Code 1.2.2 e restabelece a janela de dez seções do checklist. [Relatório FEAT-017](../reports/REP-016-batch096-ci-hub-i18n-and-memory.md).
+[REQ-094](../human-requests/archive/req-094.md) / [BATCH-096](archive/batch-096.md) (`ready-for-review`) valida o gate Python em 96,32%, entrega a extensão VS Code 1.2.2 e restabelece a janela de dez seções do checklist. [Relatório FEAT-017](../reports/REP-016-batch096-ci-hub-i18n-and-memory.md).
 
 ## Entregas anteriores
 

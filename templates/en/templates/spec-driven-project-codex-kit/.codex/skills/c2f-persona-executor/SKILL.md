@@ -67,6 +67,10 @@ Forbidden to Run Tailwind Full Build in Category A or deploy pipelines in Catego
 - Every text, alert message, label or error MUST be registered in the variable system (`resources/<lang>/variables.json` or `<modulo>.json`) and consumed via `gestor_variaveis()`. Hardcoded strings prohibited in controllers.
 - All static HTML/CSS of pages and components must reside in `resources/` and be synchronized via `./c2f resources:sync`. Runtime consumes SQL data, not disk data.
 
+**1..N rule.** Model structured database data in the Resource System. Use `project_tables_config.json` with `sync_resources` for existing tables or register a new resource type. The dynamic registry supports one to N tables and provides curation, change analysis, rollback and SQL generation. See `c2f-resources-system` §5.
+
+**Last-resort exception.** Use a PHP seeder or standalone SQL only when evidence shows that the Resource System cannot express the data or operation, even with a new resource type. In both the output and `batch-YYY.md`, explicitly state that the Resource System was bypassed, justify the exception with the evidence and detail the mechanism used, including the files or operations executed.
+
 #### New Language Activation (E2E Through the Actual UI)
 
 - When translating or activating a language (`es`, `de`, `fr`), check `LANGUAGES` in `.env` and flag the manual Dev/Staging/Production update in the batch report. Check `resources.map.php` and `language-label-<codigo>` for every active language. Replace hardcoded lists such as `['pt-br', 'en']` with reads from `$_GESTOR['languages']`.

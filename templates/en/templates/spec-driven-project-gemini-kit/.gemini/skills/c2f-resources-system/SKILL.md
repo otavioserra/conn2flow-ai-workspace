@@ -1,13 +1,13 @@
 ---
 name: c2f-resources-system
-description: "READ BEFORE creating or editing native resources such as pages, layouts, components, templates, variables or AI prompts. Keeps builds, bindings, cache versions and deployments consistent."
+description: "READ BEFORE creating resources, menus, a publisher, highlights, indexes, posts or initial data. Covers resource authoring, compilation and synchronization for the Core, modules and projects."
 user-invocable: false
 ---
 
 # Conn2Flow Resource System (`resources/`)
 
 # ⚡ MANDATORY TRIGGER
-- **TRIGGER**: Create, structure or change files within the `resources/<lang>/` folders of modules or projects.
+- **TRIGGER**: Create or change resources under `resources/` for modules and projects, including portal requests involving menus, a publisher, highlights, an index, posts or initial data.
 - **SKIP ONLY IF**: Editing files not managed by the resource system (e.g. scripts at the root of `scripts/`).
 - **CONSEQUENCE OF IGNORING**: Unsynchronised features for database SQL, no build on `*Data.json`, bug masking by JavaScript/CSS stale cache, and layout breaking on the published site.
 
@@ -97,38 +97,14 @@ resources/ (disco) → c2f resources:sync → *Data.json → Upsert no Banco SQL
 
 ---
 
-## 5. Dynamic Resource Extendability
+## 5. Dynamic Resource Registration — FEAT-015
 
-Custom tables can become new types of features automatically using `sync_resources: true` in `tables_config.json` or `<modulo>.json`:
+**1..N rule.** Model structured database data in the Resource System. Use `project_tables_config.json` with `sync_resources` for existing tables or register a new resource type. The dynamic registry supports one to N tables and provides curation, change analysis, rollback and SQL generation.
 
-```json
-{
-  "tabelas": {
-    "minha_tabela": {
-      "nome": "minha_tabela",
-      "config": {
-        "sync_resources": true,
-        "resources_dir": "minha_tabela",
-        "metadata_file": "minha_tabela.json",
-        "field_types": {
-          "html": "file:html",
-          "css": "file:css",
-          "conteudo": "file:md",
-          "config": "json"
-        }
-      }
-    }
-  }
-}
-```
+1. **New Core or module table.** Create the schema and declare `tabelas.<name>.config` in `tables_config.json` or `tabela.config` in the module manifest `<module>.json` with `sync_resources: true`. Configure the table keys and map the data and files.
+2. **Core module table seeded by a project.** Declare `sync_resources: true` in the project's `resources/project_tables_config.json`. Set `metadata_file` to the JSON file under `resources/<lang>/`. In `field_types`, `json` serializes structured values and `file:html` reads `resources/<lang>/<table>/<id>/<id>.html`. Follow the [recipe for the five tables and publications](subskills/project-tables-sync-resources.md).
 
-The supported `field_types` are:
-* `file:html` — Physical HTML file in `<id>/<id>.html`
-* `file:css` — Physical CSS file in `<id>/<id>.css`
-* `file:md` — Physical Markdown archive in `<id>/<id>.md`
-* `json` — Inline JSON data in the metadata
-
-The compilation generates `[PascalCase]Data.json` (e.g. `MinhaTabelaData.json`) automatically.
+**Last-resort exception.** Use a PHP seeder or standalone SQL only when evidence shows that the Resource System cannot express the data or operation, even with a new resource type. In both the output and `batch-YYY.md`, explicitly state that the Resource System was bypassed, justify the exception with the evidence and detail the mechanism used, including the files or operations executed.
 
 Author note: in the surgical route Core/database, --core-resources preserves the owner of Core seeds. Data and own resources of project require your specific synchronization; do not use this flag to transfer authorship.
 

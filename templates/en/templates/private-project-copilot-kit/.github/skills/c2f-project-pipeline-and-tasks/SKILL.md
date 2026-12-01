@@ -141,22 +141,41 @@ The tasks defined in `.vscode/tasks.json` are visual shortcuts to the native Cor
 
 ---
 
-## 🗑️ Rule #6: Cleanup of Orphan Records in Deploy (`deletar` List)
+## 🗑️ Rule #6 — Project data lifecycle
 
-The database pipeline operates in **upsert** and **does not exclude** lines that were omitted in the sources JSON mode. To remove obsolete pages, blocks or metadata in deploy, explicitly register the natural keys in the `project_tables_config.json` file:
+**1..N rule.** Model structured database data in the Resource System. Use `project_tables_config.json` with `sync_resources` for existing tables or register a new resource type. The dynamic registry supports one to N tables and provides curation, change analysis, rollback and SQL generation.
+
+- **Synchronize.** Declare `sync_resources: true` and the seed sources in `resources/project_tables_config.json`. Compilation generates `*Data.json` and the project pipeline upserts the rows. See `c2f-resources-system` §5 for paths and the portal recipe.
+- **Remove.** Omitting a seed does not authorize deletion. Add `deletar` only after human confirmation (DEC-136). The directive physically deletes rows. Use the full `natural_key` with a value for every column, or the `pk` value.
+- **Force update.** Specify the record in `forcar_atualizacao` and keep its desired version in the seed. This bypasses `project` and `user_modified` protections and resets `user_modified` when the column exists. Check the key and review preserved data before applying it.
 
 ```json
 {
   "tabelas": {
-    "paginas": {
-      "deletar": ["language", "modulo", "id"]
-    },
     "publisher_pages": {
-      "deletar": ["language", "page_id"]
+      "nome": "publisher_pages",
+      "deletar": [
+        {
+          "natural_key": {
+            "language": "pt-br",
+            "page_id": "artigo-retirado"
+          }
+        }
+      ],
+      "forcar_atualizacao": [
+        {
+          "natural_key": {
+            "language": "pt-br",
+            "page_id": "artigo-corrigido"
+          }
+        }
+      ]
     }
   }
 }
 ```
+
+**Last-resort exception.** Use a PHP seeder or standalone SQL only when evidence shows that the Resource System cannot express the data or operation, even with a new resource type. In both the output and `batch-YYY.md`, explicitly state that the Resource System was bypassed, justify the exception with the evidence and detail the mechanism used, including the files or operations executed.
 
 ### 6.1 Seed Pages (`without_permission`)
 
@@ -245,7 +264,7 @@ The SSH pipeline has no lock. Two agents publishing in the same environment gene
 
 - `insert_only` is valid for `pk` and `natural_key` strategies. When changing the strategy of a table in the contract, check that the protections exist in the new branch of `sincronizarTabela()`.
 - **Withdrawal per owner (DEC-136)**: What the owner stops delivering turns clash `retirado`, maintained until human confirmation. With withdrawal confirmed, tables without `status` undergo physical DELETE and require dump for recovery. Source incomplete generates undue withdrawals for analysis; never publish or confirm these withdrawals automatically.
-- **Compilation of project uses the seeds of project.** Table declared by seedless core in project is skipped (`DYNAMIC_SKIP_PROJETO_SEM_SEMENTE`).
+- **Missing seed.** `DYNAMIC_SKIP_PROJETO_SEM_SEMENTE` indicates a missing seed during project compilation for a table declared in the Core's global `tables_config.json`. This path preserves the existing `*Data.json`. When the project needs to supply rows, seed the table in the project through `project_tables_config.json` and `sync_resources` (Rule #6).
 - The project pipeline runs **no backup** from the tables. Before validating data rule in an environment, photograph the tables involved (a read query saved in file) and compare later.
 
 Author note: in the surgical route Core/database, --core-resources preserves the owner of Core seeds. Data and own resources of project require your specific synchronization; do not use this flag to transfer authorship.

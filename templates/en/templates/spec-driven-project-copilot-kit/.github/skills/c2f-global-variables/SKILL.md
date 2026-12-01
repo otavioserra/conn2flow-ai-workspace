@@ -49,7 +49,7 @@ Associative array populated during bootstrap (`gestor/config.php`). It contains 
 
 ---
 
-## 2. `$_CONFIG` â€» System Central Settings
+## 2. `$_CONFIG` ※ System Central Settings
 
 Array populated by `gestor/config.php` from `$_ENV` and standard values. Contains configuration Persistent §μes that do not change between requests.
 
@@ -71,7 +71,7 @@ Array populated by `gestor/config.php` from `$_ENV` and standard values. Contain
 
 ---
 
-## 4. `$_ENV` â€» Environment Variables (Dotenv)
+## 4. `$_ENV` ※ Environment Variables (Dotenv)
 
 Automatically loaded by `Dotenv` from `gestor/autenticacoes/<dominio>/.env`.
 

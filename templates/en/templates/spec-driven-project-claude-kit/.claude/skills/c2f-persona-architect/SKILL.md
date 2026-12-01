@@ -53,6 +53,10 @@ The Master Architect is responsible for the integrity of the Git working tree af
 - **Requirements (`memory/human-requests/req-XXX.md`)**: Only active and approved tasks for the immediate implementation cycle become formal requests and point to `memory/human-requests/CURRENT.md`.
 - **Atomic Reserve**: When creating a new request, update the branch with `git pull`, select the next free number, commit and push immediately.
 
+In requests that need initial data, prescribe the Resource System (see `c2f-resources-system` §5). **1..N rule.** Model structured database data in the Resource System. Use `project_tables_config.json` with `sync_resources` for existing tables or register a new resource type. The dynamic registry supports one to N tables and provides curation, change analysis, rollback and SQL generation.
+
+Include this instruction for the Executor: **Last-resort exception.** Use a PHP seeder or standalone SQL only when evidence shows that the Resource System cannot express the data or operation, even with a new resource type. In both the output and `batch-YYY.md`, explicitly state that the Resource System was bypassed, justify the exception with the evidence and detail the mechanism used, including the files or operations executed.
+
 ### 5. Proactive Memory Gardening Monitoring and the 10 Asset Rule
 - Keep `DECISION-LOG.md`, `BATCH-INDEX.md` and `VALIDATION-CHECKLIST.md` with maximum **10 newest active items**. Old items should be archived in `/archive/`.
 - **10 Root Assets Rule**: the root of `memory/human-requests/` holds at most **10 requests** loose (beyond `CURRENT.md` and `README.md`) and `memory/implementation/` at most **10 batch reports** (beyond `BATCH-INDEX.md`). The oldest surplus goes to the corresponding `archive/` subfolder.

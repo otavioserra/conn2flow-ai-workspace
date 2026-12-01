@@ -5,7 +5,7 @@ Bytes: 31501
 Original location: memory/validation/VALIDATION-CHECKLIST.md
 Original bytes retained; relative links in original use that location.
 
-[Original](<../original/VALIDATION-CHECKLIST-b3b8b81070b3.md>) · [Readable archive with rebased links](<../validation-069-088.md>)
+[Original bytes before BATCH-103 link repair](<../original/VALIDATION-CHECKLIST-b3b8b81070b3.md.txt>) (SHA-256 b4faafc37ca8ba84ddf06e02bdc4e81cbe4390d6504688e9072955e2f6ab95f2) · [Markdown with re-anchored links](<../original/VALIDATION-CHECKLIST-b3b8b81070b3.md>) · [Readable archive with rebased links](<../validation-069-088.md>)
 
 Structural extract (not a semantic summary; consult original for decisions):
 

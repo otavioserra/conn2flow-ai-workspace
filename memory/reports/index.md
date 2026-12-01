@@ -2,7 +2,6 @@
 
 | ID | Title | Executive summary | Relative link | Status |
 | --- | --- | --- | --- | --- |
-| REP-006 | Dificuldades e aprendizados do BATCH-085 para o AI Workspace | Registra bloqueios de remoto, staging de kits ignorados e hashes da variante do Core. | [source](<REP-006-batch085-worktrees-and-php.md>) | READY_FOR_ARCHITECT |
 | REP-011 | Dificuldades e aprendizados do BATCH-091 para o AI Workspace | Barramento mdd feedback + tools MCP no hub TypeScript; cópias EN fora dos kits spec-driven, concorrência no stdio do hub e reescrita de links ao arquivar memory/reports/. | [source](<REP-011-batch091-feedback-bus-learnings.md>) | READY_FOR_ARCHITECT |
 | REP-012 | Dificuldades e aprendizados do BATCH-092 para o AI Workspace | Aba MDD Hub na extensão, fila serial no hub, paridade MCP Python e ai:archive-memory no Core; o arquivador normalizava links alheios e ignorava destinos &lt;...&gt;. | [source](<REP-012-batch092-hub-control-and-core-cli.md>) | READY_FOR_ARCHITECT |
 | REP-013 | Dificuldades e aprendizados do BATCH-093 para o AI Workspace | Quarentena por recorrência, --budget-report, mdd eval e curadoria FB-001..003; no rollout, alias renomeado para pasta ignorada pelo .gitignore saía do repositório. | [source](<REP-013-batch093-anti-bloat-evals-and-global-rollout.md>) | READY_FOR_ARCHITECT |
@@ -12,6 +11,7 @@
 | REP-017 | FEAT-017 — Marketplace e rollout isolado de skills | Relato da preparação do VSIX, da customização do Core e da limpeza de worktrees no Windows. | [source](<REP-017-batch097-marketplace-and-rollout.md>) | ready-for-review |
 | REP-018 | FEAT-017 — Auto-Sync remoto de skills | Decisões e evidências de preservação das seeds, dos kits locais e do estado no Auto-Sync remoto. | [source](<REP-018-batch098-remote-skill-sync.md>) | ready-for-review |
 | REP-019 | FEAT-017 — Chrome DevTools MCP e higiene DEC-136 | Descreve a compatibilidade da configuração DevTools 1.14.0, o rollout local e a preservação de vínculos na curadoria. | [source](<REP-019-batch102-chrome-devtools-and-dec136.md>) | HOMOLOGATED |
+| REP-020 | FEAT-015: receita de dados de módulo e armadilhas de portal | Verificação do compilador, ajuste nas skills de portal e evidências de paridade e rollout local. | [source](<REP-020-batch103-resource-system.md>) | HOMOLOGATED |
 
 ## Directories
 

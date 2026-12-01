@@ -38,12 +38,12 @@ File: `gestor/resources/<lang>/variables.json`
 ```json
 {
   "minha-variavel": {
-    "valor": "Texto visÃ­vel ao usuÃ¡rio",
-    "descricao": "DescriÃ§Ã£o interna para o administrador"
+    "valor": "Texto visível ao usuário",
+    "descricao": "Descrição interna para o administrador"
   },
   "erro-permissao": {
-    "valor": "VocÃª nÃ£o tem permissÃ£o para acessar este recurso.",
-    "descricao": "Mensagem de erro de permissÃ£o"
+    "valor": "Você não tem permissão para acessar este recurso.",
+    "descricao": "Mensagem de erro de permissão"
   }
 }
 ```
@@ -58,7 +58,7 @@ File: `modulos/<modulo-id>/<modulo-id>.json`, inside `resources.<lang>.variables
       "variables": {
         "titulo-listagem": {
           "valor": "Lista de Registros",
-          "descricao": "TÃ­tulo da pÃ¡gina de listagem"
+          "descricao": "Título da página de listagem"
         }
       }
     }
@@ -72,20 +72,20 @@ File: `modulos/<modulo-id>/<modulo-id>.json`, inside `resources.<lang>.variables
 
 ### 2.1. PHP
 ```php
-// VariÃ¡vel global
+// Variável global
 $texto = gestor_variaveis(['id' => 'minha-variavel']);
 
-// VariÃ¡vel de mÃ³dulo
+// Variável de módulo
 $texto = gestor_variaveis(['modulo' => 'meu-modulo', 'id' => 'titulo-listagem']);
 ```
 
 ### 2.2. HTML / Resource Templates
 ```html
-<!-- SubstituiÃ§Ã£o direta no template engine -->
+<!-- Substituição direta no template engine -->
 <h1>@[[titulo-listagem]]@</h1>
 <p>[[descricao-pagina]]</p>
 
-<!-- Alternativa: substituiÃ§Ã£o via modelo_var_troca() no PHP que renderiza o template -->
+<!-- Alternativa: substituição via modelo_var_troca() no PHP que renderiza o template -->
 ```
 
 ### 2.3. In JavaScript (via date attributes or PHP variables injected)

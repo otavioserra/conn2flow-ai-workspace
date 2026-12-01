@@ -16,7 +16,8 @@ user-invocable: false
 1. Inject CSS, head and JavaScript by `gestor_pagina_recursos_incluir([...])`; centralize inclusion and preserve helper deduplication.
 2. Do not call again resource controllers that render widget already includes.
 3. In the frontend send `ajaxOpcao`; in the backend treat the same action in `$_GESTOR['ajax-opcao']` and avoid names reserved by generic AJAX closure.
-4. For item tokens, accept optional wrappers with `/@?\[\[item#([a-zA-Z0-9_\-]+)\]\]@?/` and replace all occurrences.
+4. In new renderers, accept optional wrappers with `/@?\[\[item#([a-zA-Z0-9_\-]+)\]\]@?/` and replace all occurrences.
+   In the existing `publisher-highlights` renderer, use `[[item#x]]` without at signs in the HTML. Seed the records read by portal widgets as described in `c2f-resources-system` §5.
 5. Keep repeat blocks, empty and controls compatible with the AI contract mode/ widget template.
 6. Validate two renderings on the same page to detect duplicate asset beyond the happy and error path AJAX.
 

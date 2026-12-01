@@ -75,6 +75,7 @@ def test_subskills_propagate_with_parent_and_are_audited(tmp_path):
         "c2f-module-crud-scaffolding": ["subskills/controller-escrita-e-historico.md", "subskills/schema-declarativo.md"],
         "c2f-payment-gateways": ["subskills/mercadopago-webhook-hmac.md", "subskills/paypal-autorizacao-e-captura.md",
                                  "subskills/testes-de-gateways.md"],
+        "c2f-resources-system": ["subskills/project-tables-sync-resources.md"],
         "c2f-shell-and-windows-traps": ["subskills/cli-e-ssh.md", "subskills/scripts-e-caminhos-msys.md",
                                         "subskills/worktrees-e-junctions.md"],
     }
@@ -136,7 +137,7 @@ def test_skills_index_is_current_and_detects_staleness(tmp_path):
     check = node(MATRIX / "scripts/skills/generate-skills-index.cjs", "--check")
     assert check.returncode == 0, check.stdout + check.stderr
     index = (MATRIX / ".gemini/skills/index.md").read_text(encoding="utf-8")
-    assert "**48 skills** — 5 persona, 34 core, 9 governance; 12 subskill file(s)" in index
+    assert "**48 skills** — 5 persona, 34 core, 9 governance; 13 subskill file(s)" in index
     assert "OVER" not in index.split("## Budget attention", 1)[1]  # REQ-093: 0 skills over budget.
     assert f"]({SUBSKILL})" in index
 
@@ -153,6 +154,49 @@ def test_skills_index_is_current_and_detects_staleness(tmp_path):
     generated = (copy / ".gemini/skills/index.md").read_bytes()
     assert node(script).returncode == 0 and (copy / ".gemini/skills/index.md").read_bytes() == generated
     assert b"\r\n" not in generated
+
+
+@pytest.mark.parametrize(
+    ("relative", "corruption"),
+    [
+        ("SKILL.md", "n\u00c3\u00a3o"),
+        ("SKILL.md", "C\u00c3\u0161pula"),
+        ("SKILL.md", "\u00c2\u00a0"),
+        ("SKILL.md", "\ufffd"),
+        ("subskills/recipe.md", "\u00e2\u20ac\u201d"),
+        ("subskills/recipe.md", "\u00f0\u0178"),
+        ("subskills/recipe.md", b"\xff"),
+        ("../../../templates/en/templates/demo/.codex/skills/c2f-demo/SKILL.md", "caf\u00c3\u00a9"),
+    ],
+)
+def test_skills_index_rejects_mojibake(tmp_path, relative, corruption):
+    scripts = tmp_path / "scripts/skills"
+    scripts.mkdir(parents=True)
+    script = scripts / "generate-skills-index.cjs"
+    shutil.copyfile(MATRIX / "scripts/skills" / script.name, script)
+    (scripts / "translated.json").write_text("{}", encoding="utf-8")
+
+    skill = tmp_path / ".gemini/skills/c2f-demo"
+    recipe = skill / "subskills/recipe.md"
+    recipe.parent.mkdir(parents=True)
+    (skill / "SKILL.md").write_text("---\nname: c2f-demo\n---\n# Células e ações — informação 😀\n", encoding="utf-8")
+    recipe.write_text("# Receita válida, © e €\n", encoding="utf-8")
+    assert node(script).returncode == 0
+    index = skill.parent / "index.md"
+    before = index.read_bytes()
+
+    invalid = (skill / relative).resolve()
+    invalid.parent.mkdir(parents=True, exist_ok=True)
+    mark = corruption if isinstance(corruption, bytes) else corruption.encode("utf-8")
+    with invalid.open("ab") as handle:
+        handle.write(mark + b"\n")
+    for args in [(), ("--check",)]:
+        result = node(script, *args)
+        assert result.returncode == 1
+        source = invalid.relative_to(tmp_path).as_posix()
+        assert f"Mojibake or invalid UTF-8: {source}:" in result.stderr
+        assert index.read_bytes() == before
+
 
 
 def test_learnings_area_is_created_and_indexed(tmp_path):

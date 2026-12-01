@@ -2,9 +2,21 @@ name: MDD Python
 
 on:
   push:
-    paths: ['tools/**', 'scripts/skills/sync-skills.cjs', '.github/workflows/mdd-python.yml']
+    paths:
+      - 'tools/**'
+      - 'scripts/skills/*.cjs'
+      - 'scripts/skills/translated.json'
+      - '.gemini/skills/**'
+      - 'templates/**/skills/**'
+      - '.github/workflows/mdd-python.yml'
   pull_request:
-    paths: ['tools/**', 'scripts/skills/sync-skills.cjs', '.github/workflows/mdd-python.yml']
+    paths:
+      - 'tools/**'
+      - 'scripts/skills/*.cjs'
+      - 'scripts/skills/translated.json'
+      - '.gemini/skills/**'
+      - 'templates/**/skills/**'
+      - '.github/workflows/mdd-python.yml'
 
 jobs:
   test:

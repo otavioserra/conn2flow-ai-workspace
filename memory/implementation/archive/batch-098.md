@@ -15,7 +15,7 @@ summary_medium: "Fase 2 do ARCH-019. CLI e extensão VS Code 1.2.4 consultam e a
 
 # BATCH-098 — REQ-096
 
-[Requisição](../human-requests/req-096.md) · [BATCH-097](archive/batch-097.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-098--req-096-2026-11-24) · [FEAT-017](../reports/REP-018-batch098-remote-skill-sync.md)
+[Requisição](../../human-requests/req-096.md) · [BATCH-097](batch-097.md) · [Checklist](../../validation/archive/validation-098.md#batch-098--req-096-2026-11-24) · [FEAT-017](../../reports/REP-018-batch098-remote-skill-sync.md)
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. Execução deste lote restrita à matriz e a fixtures temporárias.
 
@@ -40,7 +40,7 @@ Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2
 | Cache com GitHub real em projeto descartável | Semente de `f93f39ecf528e94a152a6c742e93e8d5694eabcb`. 14 disponíveis no primeiro check, 14 aplicados, zero no segundo check. A primeira consulta manteve a pasta do projeto sem criação de memória. |
 | Template opcional | PASS local em YAML, sintaxe Bash, bootstrap opt-in e staging seletivo em um Git descartável. A simulação preservou o ignore e registrou apenas arquivos destinados ao commit. |
 | Auditoria, índice de skills e eval | Sync PASS em 19 alvos, zero divergências. Índice PASS com 48 skills, EVAL-PASS 16/16. |
-| Regra dos 10 e integridade da matriz | healthy: true, 10 requisições, 10 lotes, 10 relatórios e 10 seções de validação. BATCH-093 e REP-005 arquivados com links reancorados. A seção homologada BATCH-094 foi para [o histórico](../validation/archive/validation-094.md), com original integral. MDD index regenerado. Memória 04 preservada, FEAT-015 fora do stage, matriz sem commit/push e zero deploys. |
+| Regra dos 10 e integridade da matriz | healthy: true, 10 requisições, 10 lotes, 10 relatórios e 10 seções de validação. BATCH-093 e REP-005 arquivados com links reancorados. A seção homologada BATCH-094 foi para [o histórico](../../validation/archive/validation-094.md), com original integral. MDD index regenerado. Memória 04 preservada, FEAT-015 fora do stage, matriz sem commit/push e zero deploys. |
 
 O VSIX 1.2.4 complementa os artefatos 1.2.3 e 1.1.7 preservados na REQ-095. O template foi testado localmente. A primeira execução no GitHub dependerá da publicação do cliente com os novos comandos e da permissão de criação de PR no repositório que optar pelo workflow.
 

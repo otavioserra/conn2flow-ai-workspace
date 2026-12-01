@@ -1,6 +1,6 @@
 # FEAT-015 — Receita de dados de módulo por `sync_resources` nas skills de recursos e pipeline
 
-* **Status**: `ICEBOX`
+* **Status**: `COMPLETED` — implementação entregue para revisão no [BATCH-103](../implementation/batch-103.md)
 * **Tipo**: Conhecimento / Skills
 * **Autor**: Executor (`website-conn2flow`, BATCH-003), a pedido do Engenheiro Humano
 * **Data de Criação**: 2026-11-19
@@ -31,7 +31,7 @@ As skills do site estavam iguais às do `conn2flow-ai-workspace` (46/46 com o me
    - Registrar essa diretriz nas seções correspondentes de `c2f-resources-system`, `c2f-project-pipeline-and-tasks`, `c2f-persona-executor` e `c2f-persona-architect`.
 3. **`c2f-project-pipeline-and-tasks`**: ampliar a Regra #6 para o ciclo completo do `project_tables_config.json` (sincronizar, deletar, forçar atualização) e reescrever o `DYNAMIC_SKIP_PROJETO_SEM_SEMENTE` como indicação de semente ausente.
 4. **Gatilhos de descrição**: incluir "menus", "publicador", "publisher", "destaques", "índice", "posts" e "dados iniciais" no TRIGGER de `c2f-resources-system`, para que a skill seja lida em pedidos de portal.
-5. **`c2f-architect-master`**: requisição que precise de dados iniciais deve prescrever `sync_resources`, nunca seeder.
+5. **`c2f-persona-architect`**: requisição que precise de dados iniciais deve prescrever o Sistema de Recursos e a exceção controlada descrita acima.
 6. **Armadilhas medidas no BATCH-003**, a registrar nas skills pertinentes:
    - `publisher-highlights` só substitui `[[item#x]]` sem arrobas.
    - Publicações vindas de `pages.json` recebem a data do deploy; para manter a ordem editorial, use `rule: manual` + `selected_items`.
