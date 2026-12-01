@@ -11,6 +11,7 @@
 | REP-008 | Dificuldades e aprendizados do BATCH-088 para o AI Workspace | Registra auditoria seletiva, aliases legados, EOL e validação da publicação em worktrees. | [source](<REP-008-batch088-skills-rollout.md>) | REVIEWED |
 | REP-009 | Dificuldades e aprendizados do BATCH-089 para o AI Workspace | Registra a conferência do webhook Mercado Pago fora da main, o saneamento SDD e a pressão da Regra dos 10. | [source](<REP-009-batch089-phase0-skills-and-sdd-cleanup.md>) | REVIEWED |
 | REP-010 | Dificuldades e aprendizados do BATCH-090 para o AI Workspace | Rename das personas com aliases, subskills no sync, índice de skills, memory/learnings/ e a tensão entre arquivamento byte a byte e reescrita de links. | [source](<REP-010-batch090-personas-subskills-learnings.md>) | REVIEWED |
+| REP-019 | FEAT-017 — Chrome DevTools MCP e higiene DEC-136 | Descreve a compatibilidade da configuração DevTools 1.14.0, o rollout local e a preservação de vínculos na curadoria. | [source](<REP-019-batch102-chrome-devtools-and-dec136.md>) | HOMOLOGATED |
 
 ## Directories
 

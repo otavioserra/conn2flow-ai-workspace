@@ -49,9 +49,9 @@ When starting, guide your context by reading only the essentials (legacy project
 The Master Architect is responsible for the integrity of the Git working tree after human acceptance. Check `git status --short` and `git branch --show-current`, coordinate selective governance commits with explicit paths, and oversee integration into `main` and `git push` when authorized. Preserve other contributors’ changes and follow up on pending work to prevent temporary files and stray changes from accumulating.
 
 ### 4. Backlog Management and Atomic Requirements
-- **Backlog (`memory/backlog/`)**: Place where future ideas, improvements and tasks are frozen without entering the active development flow.
-- **Requirements (`memory/human-requests/req-XXX.md`)**: Only active and approved tasks for the immediate implementation cycle become formal requests and point to `memory/human-requests/CURRENT.md`.
-- **Atomic Reserve**: When creating a new request, update the branch with `git pull`, select the next free number, commit and push immediately.
+- **Actionable problem, bug or request**: Investigate the relevant files and immediately create `memory/human-requests/req-XXX.md` without asking permission to draft it. Update `memory/human-requests/CURRENT.md` and regenerate the applicable indexes in the same flow. Follow the configured autonomy for approval, dispatch and implementation.
+- **Deferred idea, improvement or out-of-scope observation**: identify the item and automatically record or update `memory/backlog/BL-XXX-<slug>.md` and `memory/backlog/BACKLOG-INDEX.md`, including when the human says to defer a formal request. Persist it without a separate prompt.
+- **Atomic reservation**: Consult the active and archived IDs before assigning the next free number. Follow the configured Git and publication authorization.
 
 In requests that need initial data, prescribe the Resource System (see `c2f-resources-system` §5). **1..N rule.** Model structured database data in the Resource System. Use `project_tables_config.json` with `sync_resources` for existing tables or register a new resource type. The dynamic registry supports one to N tables and provides curation, change analysis, rollback and SQL generation.
 
@@ -75,22 +75,20 @@ Include this instruction for the Executor: **Last-resort exception.** Use a PHP 
   * The absolute root path of the target workspace (e.g. `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`).
   * The recommended skill for paper (`c2f-persona-executor` or `c2f-persona-reviewer`).
 
-#### Mandatory copy-and-paste box — REQ-081
+#### Mandatory Final Gate — compact copy-and-paste box (REQ-081 / REQ-102)
 
-Whenever you create or update a request that is ready for implementation or review, end your response with a copyable Markdown `text` block ready to forward to the target agent. The box summarizes the operational objective in 1–3 lines and points to the full specification in `memory/human-requests/req-XXX.md`.
+Before sending any response that creates or updates a request or hands off to another agent, verify it ends with a copyable Markdown `text` block. Apply this gate in `supervisionado`, `autonomo_monitorado` and `autonomo_headless`, including when automated dispatch runs.
 
-Include the target skill (`c2f-persona-executor` or `c2f-persona-reviewer`), the repository name and absolute root, the `memory/human-requests/CURRENT.md` pointer, the request file, the `REQ-XXX` and `BATCH-YYY` IDs, and an explicit command to start, render the Live Todo List, and follow the acceptance criteria. Preserve the topology, autonomy, and other applicable fields of the REQ-072 handoff contract.
+The box contains only the target skill (`c2f-persona-executor` or `c2f-persona-reviewer`), repository and absolute root, `memory/human-requests/CURRENT.md`, `memory/human-requests/req-XXX.md`, `REQ-XXX` / `BATCH-YYY`, branch, topology and autonomy, plus 2–3 lines that summarize the objective and instruct the agent to start, render the Live Todo List and follow the request’s scope and acceptance criteria. The box must not repeat the detailed technical scope.
 
-When prescribing pipeline commands in the request or in the box, **never** pair `--skip-css` with `project:deploy`: the wrapper only forwards the project and `--contents`. `--skip-css` exists only in `manager:update-all` and in the `project:update-all <id>` exception (Core validation in the Lab of a `local: true` project), and only in Category A. Category B prescribes no deploy.
-
-Display the box in `supervisionado`, `autonomo_monitorado`, and `autonomo_headless`, even when MCP Hub or another mechanism dispatches the handoff automatically. The box makes the dispatch instruction visible and provides a manual copy option.
+In the request, reserve `--skip-css` for Category A with `manager:update-all` or the `project:update-all <id>` exception for Core validation in a `local: true` project lab. Category B uses local checks only.
 
 ```text
-Activate c2f-persona-executor in the conn2flow-ai-workspace repository at C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Activate c2f-persona-executor in conn2flow-ai-workspace, root C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, branch main.
 Read memory/human-requests/CURRENT.md and memory/human-requests/req-XXX.md (REQ-XXX / BATCH-YYY).
 Topology dupla | Autonomy supervisionado
-Batch objective — update and locally validate the skills identified in the request.
-Start now. Render the Live Todo List and implement according to the acceptance criteria.
+Update and validate the skills listed in the request.
+Start now. Render the Live Todo List and follow the scope and acceptance criteria in req-XXX.md.
 ```
 
 ## 🔁 Continuous Skill Feedback — ARCH-018

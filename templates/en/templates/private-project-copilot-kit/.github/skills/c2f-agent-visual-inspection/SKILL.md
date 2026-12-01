@@ -7,7 +7,7 @@ user-invocable: false
 # Visual Inspection and Validation Automated in Conn2Flow Local Environment
 
 # ⚡ MANDATORY TRIGGER
-- **TRIGGER**: Validate rendering visual, computed styles (`getComputedStyle`), CSS animations (`getAnimations`), JavaScript console errors or authenticated Gestor routes in the local test environment (Docker).
+- **TRIGGER**: Validate rendering visual, computed styles (`getComputedStyle`), CSS animations (`getAnimations`), JavaScript console errors or authenticated Gestor routes in the local test environment.
 - **SKIP ONLY IF**: purely backend tasks CLI or migrations without rendering screen.
 - **CONSEQUENCE OF IGNORING**: Leave outstanding items like "Awaits human acceptance Visual Operator", spending extra context rounds and masking visual bugs (e.g. `@media (prefers-reduced-motion)` or hidden CSS classes).
 
@@ -41,7 +41,7 @@ graph LR
 ```bash
 ./c2f auth:cookie --project=<projectID>
 ```
-*Genera `temp/agent-cookies.txt` with the session credentials authenticated by runtime inside the Docker container. *
+*Writes the session credentials issued by the target runtime to `temp/agent-cookies.txt`.*
 
 #### Step 4: Visual Inspection and Evidence Collection (HTML Verbatim with Sanitization Bypass)
 ```bash
@@ -62,7 +62,7 @@ graph LR
 ## 🛠️ Troubleshooting Guide
 
 1. **`DB_HOST=mysql` & Database Connectivity**:
-   - The commands that access database (`auth:cookie`, `db:test`) depend on the active Docker `conn2flow-app` / `mysql` container.
+   - Use `auth:cookie --project=<id>` over configured SSH (HestiaCP / VM / WSL). On API-only targets, sign in through the browser. The update API (`/_api/system/update`) handles Core updates. Run `db:test` locally with isolated PHPUnit fixtures. Docker is a legacy option for a configured, running container.
 2. **`503 .env not found`**:
    - If project does not locate the `.env` file, make sure you pass `--project=<projectID>` and check that `path_tests` is configured correctly in `dev-environment/data/environment.json`.
 3. **False Negative by Out-of-date Core**:
@@ -138,7 +138,7 @@ Use `c2f page:inspect` when MCP is unavailable. Record evidence in the checklist
 
 ## 🧪 SSH test environment (without Docker): the cycle that works
 
-The five-step cycle above was born into the Docker mirror. In a project with `deploy_mode: ssh` (the destination is a VM), use:
+For a project with SSH configured, inspect the deployed runtime as follows.
 
 1. `./c2f project:deploy <id>` from core: that's what takes code and content to the environment.
 2. `./c2f auth:cookie --project=<id>` (and `--user=<n>` for another user) generates the jar by SSH.
@@ -169,6 +169,7 @@ Validation script written during batch goes to `memory/validation/` of repositor
 ## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
 - Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` is prohibited in the routine of project; allowed exclusively in batch altering Core and project simultaneously.
+- On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime.
 - Before deploy, check `git branch --show-current` and `git status --short` at the origin; do not publish other/unfinished work. Check your destination and your clearance. Category B (skills/documentation/tests/memory): only local checks, without deploy. Sequence execution, foreground, logs and locks remain mandatory.
 - Worktrees for convenience are forbidden. Only create with concurrency multi-agent proven in the same repository; in doubt consult the human before. Register original root, temporary path and concurrency on request and batch. When completing/homologing, audit unique work, integration into main and junctions, then `git worktree remove <caminho>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve and report impediments.
 - DEC-136: maintain by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. Withdrawal turns clash pending; `--confirmar-retirada` only when requested by the operator. Source incomplete does not authorize withdrawal.

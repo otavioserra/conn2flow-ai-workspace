@@ -1,6 +1,6 @@
 ---
 name: c2f-dev-scripts
-description: "READ BEFORE running dev-environment scripts or project CLI tools. Prevents incorrect working directories, missing environment variables and execution outside the Docker container."
+description: "READ BEFORE running dev-environment scripts or project CLI tools. Prevents incorrect working directories, missing environment variables and execution against the wrong target."
 user-invocable: false
 ---
 
@@ -9,7 +9,7 @@ user-invocable: false
 # ⚡ MANDATORY TRIGGER
 - **TRIGGER**: Perform automation, synchronization, resource generation, migration or testing tasks via PowerShell/Bash scripts in `dev-environment/` or `scripts/`.
 - **SKIP ONLY IF**: Manual documentation editing Markdown without running auxiliary scripts.
-- **CONSEQUENCE OF IGNORING**: Commands fail by incorrect paths, Docker permissions, or improper overwriting of environment files.
+- **CONSEQUENCE OF IGNORING**: Commands fail by incorrect paths, incorrect target selection, or improper overwriting of environment files.
 
 ---
 
@@ -36,6 +36,13 @@ ai-workspace/<idioma>/scripts/
 ---
 
 ## 2. Main Scripts Available Utilities
+
+`manager:update-all` resolves transport for files, database, CSS and asset publishing. `manager:sync-files` and `db:update` also accept `--target` and `--transport`. For standalone `css:rebuild` and `assets:publish`, check their options, which document `--project=<id>`. On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime.
+
+```bash
+./c2f manager:update-all --target=<projectID> --transport=auto
+./c2f manager:update-all --build-only
+```
 
 * `ai-workspace/<idioma>/scripts/resources/upsert-resources.php`: CLI to create, clone, edit and delete resources with support for `--type`, `--id`, `--action=copy` and `--open`.
 * `ai-workspace/<idioma>/scripts/projects/deploy-project-v2.sh`: Automated projects packaging and deploy via OAuth API.

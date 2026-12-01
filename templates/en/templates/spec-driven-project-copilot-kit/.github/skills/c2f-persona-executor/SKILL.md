@@ -41,9 +41,9 @@ Rate diff before choosing pipeline. In mixed changes, any change that changes th
 
 |Category|Amendment|Validation and synchronization|
 | --- | --- | --- |
-|A — Backend|PHP, APIs, webhooks, migrations and business rules without HTML changes, Tailwind classes, CSS or sources from compilation|Relevant tests; if you need to sync the local project, use `./c2f project:deploy <id>` and for Core isolated use the system pipeline. For the system, `./c2f manager:update-all --skip-css`.|
+|A — Backend|PHP, APIs, webhooks, migrations and business rules without HTML changes, Tailwind classes, CSS or sources from compilation|Relevant tests; if you need to sync the local project, use `./c2f project:deploy <id>` and for Core isolated use the system pipeline. For the system, `./c2f manager:update-all --target=<projectID> --skip-css`.|
 |B — Documentation and testing|Skills, unit tests and memory MDD|Only local checks/tests (`composer test`, `npm test`, `pytest`, indexing according to the artifact); no deploy running in the Lab.|
-|C — Interface and CSS|Screens, HTML templates, components, Tailwind classes, autoral CSS, sources or build configuration|Pipeline complete: `./c2f project:deploy <id>` or `./c2f manager:update-all` without `--skip-css`.|
+|C — Interface and CSS|Screens, HTML templates, components, Tailwind classes, autoral CSS, sources or build configuration|Pipeline complete: `./c2f project:deploy <id>` or `./c2f manager:update-all --target=<projectID>` without `--skip-css`.|
 
 Forbidden to Run Tailwind Full Build in Category A or deploy pipelines in Category B. `--skip-css` dispenses Tailwind and derivative CSS; does not dispense data compilation, synchronization or migrations required. The surgical route only meets Core/database changes: project own resources require your appropriate pipeline. Run one command at a time, in foreground, with logs and result verification. The flag does not authorize production, does not change destination and does not eliminate Workspace Trust or locks. The <45 seconds target needs real measurement by environment; it is not universal warranty.
 
@@ -60,7 +60,8 @@ Forbidden to Run Tailwind Full Build in Category A or deploy pipelines in Catego
 ### 2. Strict Copy Prohibition Manual for Testing
 - **NEVER** manually copy files (`cp`, `copy`, `Copy-Item`) to test folders or mirrors (`dev-environment/data/sites/`).
 - Use exclusively the official pipeline:
-  * System: `./c2f manager:update-all`
+  * System: `./c2f manager:update-all --target=<projectID>`
+  * On a Core version with REQ-314, confirm the options in `--help`. Select the configured target from `environment.json` with `--target=<projectID>` and use `--transport=auto|ssh|docker|api`. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build when target and transport are implicit (`--build-only` requests it directly). An unavailable explicit target or transport returns an error. On earlier versions, check the available syntax, such as `./c2f manager:update-all --skip-css` in Category A. Use `--build-only` to explicitly request a local build of assets, resources and Tailwind.
   * Project: `./c2f project:deploy <id>`
 
 ### 3. Canon Standard of Features and Variables
@@ -128,7 +129,7 @@ Author note: in the surgical route Core/database, --core-resources preserves the
 
 ## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- For routine project-only changes, use `./c2f project:deploy <id>`. `project:update-all` is prohibited for this routine. To sync and validate Core changes in a project Lab (`local: true`), use `./c2f project:update-all <id>` for both mixed and Core-only batches. Use `./c2f manager:update-all` for an isolated system/manager update. Add `--skip-css` to either update-all command in Category A.
+- For routine project-only changes, use `./c2f project:deploy <id>`. `project:update-all` is prohibited for this routine. To sync and validate Core changes in a project Lab (`local: true`), use `./c2f project:update-all <id>` for both mixed and Core-only batches. Use `./c2f manager:update-all --target=<projectID>` for an isolated system/manager update. Add `--skip-css` to either update-all command in Category A. Use the REQ-314 transport order and flags in §2. Request local compilation alone with `--build-only`.
 - Before deploy, check `git branch --show-current` and `git status --short` at the origin; do not publish other/unfinished work. Check your destination and your clearance. Category B (skills/documentation/tests/memory): only local checks, without deploy. Sequence execution, foreground, logs and locks remain mandatory.
 - HTTP-only deploy (`local: false`, no SSH): **never** run `c2f css:rebuild --project=<id>` or `c2f assets:publish --project=<id>` against the remote target; compile/minify locally if needed, run `./c2f project:deploy <id>` and check `installation.dist` in the API response (`REQ-306`).
 - `dist/.manifest.json`: `HTTP 404` = active fallback to `arquivo-estatico` over `gestor/` (new files served directly — **not a blocker**); `HTTP 200` = `dist/` delivery active (check the changed asset's hash/version). Details in `c2f-project-pipeline-and-tasks`.

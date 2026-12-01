@@ -10,9 +10,9 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 103 | 11167 | 200 | OK | yes | — | en 2026-12-01 |
+| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 101 | 11093 | 200 | OK | yes | — | en 2026-12-01 |
 | [`c2f-persona-curator`](c2f-persona-curator/SKILL.md) | 69 | 6127 | 200 | OK | yes | — | en 2026-11-24 |
-| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 167 | 19102 | 200 | NEAR | yes | — | en 2026-12-01 |
+| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 168 | 20076 | 200 | NEAR | yes | — | en 2026-12-01 |
 | [`c2f-persona-optimizer`](c2f-persona-optimizer/SKILL.md) | 52 | 4249 | 200 | OK | yes | — | en 2026-11-24 |
 | [`c2f-persona-reviewer`](c2f-persona-reviewer/SKILL.md) | 96 | 7524 | 200 | OK | yes | — | en 2026-11-24 |
 
@@ -20,12 +20,12 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-agent-visual-inspection`](c2f-agent-visual-inspection/SKILL.md) | 174 | 11057 | 300 | OK | no | [chrome-devtools-mcp.md](c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md) (57) | en 2026-12-01 |
+| [`c2f-agent-visual-inspection`](c2f-agent-visual-inspection/SKILL.md) | 175 | 11786 | 300 | OK | no | [chrome-devtools-mcp.md](c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md) (57) | en 2026-12-01 |
 | [`c2f-ai-features`](c2f-ai-features/SKILL.md) | 28 | 4163 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-database-operations`](c2f-database-operations/SKILL.md) | 223 | 11680 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-database-testing`](c2f-database-testing/SKILL.md) | 26 | 2397 | 300 | OK | no | — | en 2026-11-23 |
-| [`c2f-dev-scripts`](c2f-dev-scripts/SKILL.md) | 135 | 8339 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-docker-environment`](c2f-docker-environment/SKILL.md) | 51 | 1792 | 300 | OK | no | — | en 2026-11-05 |
+| [`c2f-database-operations`](c2f-database-operations/SKILL.md) | 228 | 12692 | 300 | OK | no | — | en 2026-12-01 |
+| [`c2f-database-testing`](c2f-database-testing/SKILL.md) | 26 | 2559 | 300 | OK | no | — | en 2026-12-01 |
+| [`c2f-dev-scripts`](c2f-dev-scripts/SKILL.md) | 142 | 9350 | 300 | OK | no | — | en 2026-12-01 |
+| [`c2f-docker-environment`](c2f-docker-environment/SKILL.md) | 51 | 1843 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-documentation`](c2f-documentation/SKILL.md) | 119 | 9501 | 300 | OK | yes | — | en 2026-11-24 |
 | [`c2f-documentation-governance`](c2f-documentation-governance/SKILL.md) | 77 | 4108 | 300 | OK | no | — | en 2026-11-24 |
 | [`c2f-environment-configuration`](c2f-environment-configuration/SKILL.md) | 121 | 6877 | 300 | OK | no | — | en 2026-11-27 |
@@ -45,11 +45,11 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | [`c2f-payment-gateways`](c2f-payment-gateways/SKILL.md) | 248 | 10910 | 300 | NEAR | yes | [mercadopago-webhook-hmac.md](c2f-payment-gateways/subskills/mercadopago-webhook-hmac.md) (27)<br>[paypal-autorizacao-e-captura.md](c2f-payment-gateways/subskills/paypal-autorizacao-e-captura.md) (34)<br>[testes-de-gateways.md](c2f-payment-gateways/subskills/testes-de-gateways.md) (60) | en 2026-11-24 |
 | [`c2f-plugin-architecture`](c2f-plugin-architecture/SKILL.md) | 60 | 2219 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-preview-modals-system`](c2f-preview-modals-system/SKILL.md) | 47 | 2583 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 284 | 21146 | 300 | NEAR | no | — | en 2026-12-01 |
+| [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 286 | 22208 | 300 | NEAR | no | — | en 2026-12-01 |
 | [`c2f-projects-system`](c2f-projects-system/SKILL.md) | 95 | 4381 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-resources-system`](c2f-resources-system/SKILL.md) | 132 | 10823 | 300 | OK | no | [project-tables-sync-resources.md](c2f-resources-system/subskills/project-tables-sync-resources.md) (203) | en 2026-12-01 |
 | [`c2f-shell-and-windows-traps`](c2f-shell-and-windows-traps/SKILL.md) | 202 | 16988 | 300 | OK | no | [cli-e-ssh.md](c2f-shell-and-windows-traps/subskills/cli-e-ssh.md) (92)<br>[scripts-e-caminhos-msys.md](c2f-shell-and-windows-traps/subskills/scripts-e-caminhos-msys.md) (148)<br>[worktrees-e-junctions.md](c2f-shell-and-windows-traps/subskills/worktrees-e-junctions.md) (71) | en 2026-11-24 |
-| [`c2f-system-tasks`](c2f-system-tasks/SKILL.md) | 45 | 2888 | 300 | OK | no | — | en 2026-11-05 |
+| [`c2f-system-tasks`](c2f-system-tasks/SKILL.md) | 45 | 2941 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-tailwind-css-architecture`](c2f-tailwind-css-architecture/SKILL.md) | 133 | 9026 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-tailwind-module-migration`](c2f-tailwind-module-migration/SKILL.md) | 56 | 8194 | 300 | OK | no | — | en 2026-11-24 |
 | [`c2f-variables-system`](c2f-variables-system/SKILL.md) | 106 | 3348 | 300 | OK | no | — | en 2026-12-01 |
@@ -72,6 +72,6 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 ## Budget attention
 
 - `c2f-payment-gateways`: 248/300 lines (NEAR)
-- `c2f-persona-executor`: 167/200 lines (NEAR)
-- `c2f-project-pipeline-and-tasks`: 284/300 lines (NEAR)
+- `c2f-persona-executor`: 168/200 lines (NEAR)
+- `c2f-project-pipeline-and-tasks`: 286/300 lines (NEAR)
 - `mdd-workflow`: 182/200 lines (NEAR)

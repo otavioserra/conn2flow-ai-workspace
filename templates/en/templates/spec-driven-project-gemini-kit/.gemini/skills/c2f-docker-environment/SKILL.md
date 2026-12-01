@@ -1,19 +1,19 @@
 ---
 name: c2f-docker-environment
-description: "READ BEFORE interacting with Docker containers such as conn2flow-app, mysql or redis. Prevents port conflicts, unsynchronized local data and incompatible host runtimes."
+description: "Use this legacy, optional Docker guide only for an explicitly configured Docker host with conn2flow-app running."
 user-invocable: false
 ---
 
-# Docker Conn2Flow Environment (`CONN2FLOW-DOCKER-ENVIRONMENT.md`)
+# Conn2Flow Docker Environment (Legacy / Optional)
 
 # ⚡ MANDATORY TRIGGER
-- **TRIGGER**: Up, down, restart or execute commands within the Docker containers of the development environment.
-- **SKIP ONLY IF**: Local native environments without containers or pure documentary tasks.
+- **TRIGGER**: Operate an explicitly configured legacy Docker environment after confirming that `conn2flow-app` is running.
+- **SKIP**: SSH, API-only, native and inactive Docker environments.
 - **CONSEQUENCE OF IGNORING**: Connection failures with database, incorrect runtime execution (PHP 8.2 vs 8.5) or loss of persistence in local volumes.
 
 ---
 
-See and apply the following conventions to operate in the local containerization environment:
+The Core REQ-314 default is SSH (HestiaCP / VM / WSL). For hosts without SSH or configured active Docker, use the remote API (`/_api/system/update`) when configured or build locally. The Core pipeline can operate without Docker. The recipes below apply to the legacy Docker runtime.
 
 ## 1. Container Structure
 

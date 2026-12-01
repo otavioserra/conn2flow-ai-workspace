@@ -16,7 +16,7 @@ user-invocable: false
 
 ### Build Proportionality Rule — REQ-075 / Core REQ-269
 
-- **Category A — backend without HTML/classes/CSS/sources modified build:** use `./c2f project:deploy <id>` or `./c2f manager:update-all --skip-css` when local synchronization is required. For isolated Core, use the system pipeline. Tailwind's full build is prohibited in this category.
+- **Category A — backend without HTML/classes/CSS/sources modified build:** use `./c2f project:deploy <id>` or `./c2f manager:update-all --target=<projectID> --skip-css` when local synchronization is required. For isolated Core, use the system pipeline. Tailwind's full build is prohibited in this category.
 - **Category B — documentation, skills, unit tests and MDD memory:** only local checks/tests; prohibited running deploy pipeline in the Lab.
 - **Category C — HTML screens, templates, components, Tailwind classes, CSS or configuration/sources compilation:** complete pipeline without `--skip-css`; Derived CSS needs to match published HTML. Mixed changes with CSS impact belong to C.
 
@@ -32,8 +32,10 @@ user-invocable: false
 
 ### Complete Pipeline for System (Category C / 6 steps):
 ```bash
-./c2f manager:update-all
+./c2f manager:update-all --target=<projectID> --transport=auto
 ```
+On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime. An unavailable explicit target or transport returns an error. A remote target requires authorization and `--confirmar-remoto`. The API installs a release (latest or `--tag`) or a package already on the server (`--local-artifact`). Use SSH to synchronize the working copy to the test runtime.
+
 **Sequence checked in ManagerUpdateAllCommand.php**:
 1. JavaScript authoring.
 2. Resources: compilation of resources and metadata (`c2f resources:sync`).
@@ -112,7 +114,7 @@ The tasks defined in `.vscode/tasks.json` are visual shortcuts to the native Cor
 | 🗃️ Projects - Sync Core → ID|`c2f project:sync-core <id>`|Sync the Color to the project mirror|
 | 🗃️ Projects - Update All → ID (Core changes going to a project Lab) | `c2f project:update-all <id>` | 8 steps: JS → Core → DB → Resources → Files → DB → CSS Rebuild → dist. Add `--skip-css` in Category A. |
 | 🚀 Projects - Deploy Project → ID|`c2f project:deploy <id>`|Deploy from project to target server|
-| 📦 Manager - Update All|`c2f manager:update-all`|6 steps: JS → Resources → Files → DB → CSS Rebuild → dist; Category The uses --skip-css|
+| 📦 Manager - Update All|`c2f manager:update-all --target=<projectID>`|6 steps: JS → Resources → Files → DB → CSS Rebuild → dist; Category The uses --skip-css|
 | 🎨 Tailwind - Sync Resources|`c2f resources:sync`|Build resources and generate `*Data.json`|
 | 🧪 Manager - Run Tests|`c2f test:run`|Runs automated test suite|
 | 🗄️ DB - Run Migrations|`c2f db:migrate`|Apply migrations Phinx pending|
@@ -127,10 +129,10 @@ The tasks defined in `.vscode/tasks.json` are visual shortcuts to the native Cor
 
 > [!CAUTION]
 > **Strict Prohibition of Parallel Compilation Commands**:
-> Heavy compilation commands, database or batch synchronization (`css:rebuild`, `resources:sync`, `project:update-all`, `manager:update-all`, `db:migrate`) **strictly sequentially (one at a time)** should be run in the same environment/container.
+> Heavy compilation commands, database or batch synchronization (`css:rebuild`, `resources:sync`, `project:update-all`, `manager:update-all`, `db:migrate`) **strictly sequentially (one at a time)** should be run in the same environment.
 
 **Why parallelism is destructive:**
-1. **PHP Process Lock**: Multiple simultaneous processes competing with database and I/O lock the Docker container or leave outstanding connections.
+1. **PHP Process Lock**: Multiple simultaneous processes competing with database and I/O exhaust runtime workers or leave outstanding connections.
 2. **Silent Suppression of Warnings/Notices**: Running heavy commands in background or with redirects that suppress `stderr` hides vital runtime errors.
    - ==References== The `$fontesExtras` error without parameter in the method signature remained invisible for hours in Core because the command ran in background with suppressed buffer — the `tailwind_sources` were never applied and nothing in the terminal accused warning.
 
@@ -271,7 +273,7 @@ Author note: in the surgical route Core/database, --core-resources preserves the
 
 ## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- For routine project-only changes, use `./c2f project:deploy <id>`. `project:update-all` is prohibited for this routine. To sync and validate Core changes in a project Lab (`local: true`), use `./c2f project:update-all <id>` for both mixed and Core-only batches. Use `./c2f manager:update-all` for an isolated system/manager update. Add `--skip-css` to either update-all command in Category A.
+- For routine project-only changes, use `./c2f project:deploy <id>`. `project:update-all` is prohibited for this routine. To sync and validate Core changes in a project Lab (`local: true`), use `./c2f project:update-all <id>` for both mixed and Core-only batches. Use `./c2f manager:update-all` for an isolated system/manager update. Add `--skip-css` to either update-all command in Category A. For REQ-314 targets, follow the transport selection described above.
 - Before deploy, check `git branch --show-current` and `git status --short` at the origin; do not publish other/unfinished work. Check your destination and your clearance. Category B (skills/documentation/tests/memory): only local checks, without deploy. Sequence execution, foreground, logs and locks remain mandatory.
 - Worktrees for convenience are forbidden. Only create with concurrency multi-agent proven in the same repository; in doubt consult the human before. Register original root, temporary path and concurrency on request and batch. When completing/homologing, audit unique work, integration into main and junctions, then `git worktree remove <caminho>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve and report impediments.
 - DEC-136: maintain by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. Withdrawal turns clash pending; `--confirmar-retirada` only when requested by the operator. Source incomplete does not authorize withdrawal.

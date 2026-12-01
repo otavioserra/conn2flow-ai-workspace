@@ -17,7 +17,7 @@ summary_medium: "Valida o MCP 1.14.0 no Windows e documenta suas ferramentas, es
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
 
-[Requisição](../human-requests/req-100.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-102--req-100-2026-12-01) · [REP-019](../reports/REP-019-batch102-chrome-devtools-and-dec136.md)
+[Requisição](../human-requests/req-100.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-102--req-100-2026-12-01) · [REP-019](../reports/archive/REP-019-batch102-chrome-devtools-and-dec136.md)
 
 ## Live Todo List
 

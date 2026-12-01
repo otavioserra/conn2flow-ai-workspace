@@ -15,7 +15,7 @@ summary_medium: "Zera os links relativos quebrados do arquivo de validação (ai
 
 # BATCH-100 — REQ-098
 
-[Requisição](../human-requests/req-098.md) · [BATCH-099](batch-099.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-100--req-098-2026-11-26)
+[Requisição](../human-requests/req-098.md) · [BATCH-099](archive/batch-099.md) · [Checklist](../validation/archive/validation-100.md#batch-100--req-098-2026-11-26)
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B (sem deploy no Lab, sem rollout, sem commit/push).
 

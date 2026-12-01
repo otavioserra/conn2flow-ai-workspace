@@ -1,9 +1,9 @@
 {
   "en": {
     "c2f-agent-visual-inspection": {
-      "source_sha256": "80b37c119f817663699521c9298d494e76fb93f16e32e725c1f7856be956989b",
+      "source_sha256": "555eee9123b052e172d7bae991fa3e13f22fe8a822109613d89a40e15f79e205",
       "translated_at": "2026-12-01",
-      "translator": "mdd-agent"
+      "translator": "codex"
     },
     "c2f-ai-features": {
       "source_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
@@ -11,24 +11,24 @@
       "translator": "mdd-agent"
     },
     "c2f-database-operations": {
-      "source_sha256": "19a8281dd474a249cc028d615c21ff0b71fa71fbd5b13a0248234f8986a0a568",
-      "translated_at": "2026-11-05",
-      "translator": "mdd-agent"
+      "source_sha256": "0c2b631fe1aa8a94041a352de1bf76b3a0039a5dce92ba272a8ada4564d971f0",
+      "translated_at": "2026-12-01",
+      "translator": "codex"
     },
     "c2f-database-testing": {
-      "source_sha256": "3a01ca5363d4b55c6526f40f123d53a5ebe3e0386f31073a7635f314a65b63c5",
-      "translated_at": "2026-11-23",
-      "translator": "mdd-agent"
+      "source_sha256": "1f641a61c9cab45b96153e36a4ca4c36ce36fb5d4f3dfd44a753cbd5be5ce196",
+      "translated_at": "2026-12-01",
+      "translator": "codex"
     },
     "c2f-dev-scripts": {
-      "source_sha256": "c190b3ef1c0e6a757177dfc0bb0072592052fc9a7e961a85247bd805058d4968",
-      "translated_at": "2026-11-05",
-      "translator": "mdd-agent"
+      "source_sha256": "6db5dbccf0f014a4f74cc994b00fcf0c5e1f3cbf3aaa3bc11e330ec62879d68d",
+      "translated_at": "2026-12-01",
+      "translator": "codex"
     },
     "c2f-docker-environment": {
-      "source_sha256": "3236e781ab25a2921bf26e16ad505f184512db0a59aef71253002124b626eb5c",
-      "translated_at": "2026-11-05",
-      "translator": "mdd-agent"
+      "source_sha256": "b23277e5732d12e4c8dd26c63d3bf31780bd05c13b41616d19daf683a4744e9a",
+      "translated_at": "2026-12-01",
+      "translator": "codex"
     },
     "c2f-documentation": {
       "source_sha256": "fa1fdc97e76940831ee75e84df789221d70fa78f0b592b2ac8e5416e28cf8334",
@@ -126,9 +126,9 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-architect": {
-      "source_sha256": "4de983fe656d456d55f5def526149cb6ca2bf1cfe2ea69d4507e9a15a3938eee",
+      "source_sha256": "76ee7d25727749f2449cf42027a0c569241f7b2636456fcdca62e6e0edcb149e",
       "translated_at": "2026-12-01",
-      "translator": "mdd-agent"
+      "translator": "codex"
     },
     "c2f-persona-curator": {
       "source_sha256": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
@@ -136,9 +136,9 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-executor": {
-      "source_sha256": "6acdaade9dc1ca9b9a92ff6b5dce7c73870025f8028586366b10504418c06d8a",
+      "source_sha256": "e08aeed25069cfbfd4ba0d01b1e7a81d2473cee4f40c55b20ab355985013f074",
       "translated_at": "2026-12-01",
-      "translator": "mdd-agent"
+      "translator": "codex"
     },
     "c2f-persona-optimizer": {
       "source_sha256": "c9b1821a51a122825788119fa9f279885c2cadf7e6c391eeb4b734eee7f0d9cc",
@@ -161,9 +161,9 @@
       "translator": "mdd-agent"
     },
     "c2f-project-pipeline-and-tasks": {
-      "source_sha256": "d0d23a08c6c79318d381b8be802fb30a2ffc45c0502b3757a9d3ed1d82543ad7",
+      "source_sha256": "d560241fc3a318da563b760e8cb91054a87fade132186facc779c4d7e1bde891",
       "translated_at": "2026-12-01",
-      "translator": "mdd-agent"
+      "translator": "codex"
     },
     "c2f-projects-system": {
       "source_sha256": "ea20533a3928f4d36ccfee1eb3575754ca8eef2a40a6d87a9a4cb94cc6cbd069",
@@ -181,9 +181,9 @@
       "translator": "executor"
     },
     "c2f-system-tasks": {
-      "source_sha256": "78a50476b36c9f152ec939ce81c0a6a6dbb19d1550828cfe7426fa349c36de9e",
-      "translated_at": "2026-11-05",
-      "translator": "mdd-agent"
+      "source_sha256": "fcc3c612334522f8d90dfa58b5c3c8dee6a72eaab8eb26b0d364e5ea7348e14a",
+      "translated_at": "2026-12-01",
+      "translator": "codex"
     },
     "c2f-tailwind-css-architecture": {
       "source_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff",

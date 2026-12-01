@@ -14,7 +14,7 @@ user-invocable: false
 ---
 
 1. Prefer SQLite in memory for pure functions, isolated CRUD and flow with transport/resolvers injection.
-2. When MySQL semantics are indispensable, use only the dedicated database `conn2flow_test` in the local container.
+2. When MySQL semantics matter, use the dedicated `conn2flow_test` database in the test runtime, such as a host reached via SSH (HestiaCP / VM / WSL), local PHP/MySQL, or configured legacy Docker. The remote Core update API runs updates, while `db:test` runs PHPUnit locally.
 3. Never run destructive tests against database development `conn2flow`.
 4. Create the required minimum schema, isolate fixtures and remove the database/test tables at the end.
 5. Use autorun guards to include controllers directly and inject PDO/configuration instead of relying on full bootstrap.

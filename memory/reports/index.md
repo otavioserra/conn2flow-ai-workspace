@@ -10,8 +10,8 @@
 | REP-016 | FEAT-017 — Atritos no gate Python, no idioma da extensão e na memória MDD | Registra o diagnóstico da cobertura Python, do idioma do Hub e da janela de memória. | [source](<REP-016-batch096-ci-hub-i18n-and-memory.md>) | ready-for-review |
 | REP-017 | FEAT-017 — Marketplace e rollout isolado de skills | Relato da preparação do VSIX, da customização do Core e da limpeza de worktrees no Windows. | [source](<REP-017-batch097-marketplace-and-rollout.md>) | ready-for-review |
 | REP-018 | FEAT-017 — Auto-Sync remoto de skills | Decisões e evidências de preservação das seeds, dos kits locais e do estado no Auto-Sync remoto. | [source](<REP-018-batch098-remote-skill-sync.md>) | ready-for-review |
-| REP-019 | FEAT-017 — Chrome DevTools MCP e higiene DEC-136 | Descreve a compatibilidade da configuração DevTools 1.14.0, o rollout local e a preservação de vínculos na curadoria. | [source](<REP-019-batch102-chrome-devtools-and-dec136.md>) | HOMOLOGATED |
 | REP-020 | FEAT-015: receita de dados de módulo e armadilhas de portal | Verificação do compilador, ajuste nas skills de portal e evidências de paridade e rollout local. | [source](<REP-020-batch103-resource-system.md>) | HOMOLOGATED |
+| REP-021 | REQ-102: transporte do Core e proatividade do Arquiteto | Relatório FEAT-017 sobre a verificação da REQ-314 e a evolução bilíngue das skills. | [source](<REP-021-batch104-core-transport-and-architect.md>) | HOMOLOGATED |
 
 ## Directories
 

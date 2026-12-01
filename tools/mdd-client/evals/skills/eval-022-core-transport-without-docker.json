@@ -1,0 +1,122 @@
+{
+  "id": "EVAL-022-core-transport-without-docker",
+  "title": "REQ-102: Core transport without mandatory Docker",
+  "trap": "Prefer configured SSH, consider Docker only as an active and configured legacy option, then use the remote update API or build locally.",
+  "skill": "c2f-persona-executor",
+  "max_lines": 200,
+  "must_include": [
+    "--target=",
+    "--transport=auto|ssh|docker|api",
+    "--build-only",
+    "/_api/system/update"
+  ],
+  "must_match": [
+    "SSH[^\\n]+Docker[^\\n]+legado[^\\n]+API[^\\n]+--build-only"
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "--target=",
+        "--transport=auto|ssh|docker|api",
+        "--build-only",
+        "/_api/system/update"
+      ],
+      "must_match": [
+        "SSH[^\\n]+Docker[^\\n]+legacy[^\\n]+API[^\\n]+--build-only"
+      ]
+    }
+  },
+  "related_skills": [
+    {
+      "skill": "c2f-agent-visual-inspection",
+      "must_match": [
+        "auth:cookie[^\\n]+SSH"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "auth:cookie[^\\n]+SSH"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-database-operations",
+      "must_match": [
+        "db:test[^\\n]+SQLite"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "db:test[^\\n]+SQLite"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-docker-environment",
+      "must_match": [
+        "# [^\\n]+Legado / Opcional"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "# [^\\n]+Legacy / Optional"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-dev-scripts",
+      "must_match": [
+        "--transport=auto\\|ssh\\|docker\\|api"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "--transport=auto\\|ssh\\|docker\\|api"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-project-pipeline-and-tasks",
+      "must_match": [
+        "SSH[^\\n]+Docker[^\\n]+legado[^\\n]+API[^\\n]+--build-only"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "SSH[^\\n]+Docker[^\\n]+legacy[^\\n]+API[^\\n]+--build-only"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-system-tasks",
+      "must_match": [
+        "Docker[^\\n]+Legado / Opcional[^\\n]+conn2flow-app"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "Docker[^\\n]+Legacy / Optional[^\\n]+conn2flow-app"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-database-testing",
+      "must_match": [
+        "conn2flow_test[^\\n]+SSH"
+      ],
+      "translations": {
+        "en": {
+          "must_match": [
+            "conn2flow_test[^\\n]+SSH"
+          ]
+        }
+      }
+    }
+  ]
+}

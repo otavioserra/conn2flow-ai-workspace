@@ -2,6 +2,22 @@
 
 Este documento concentra os checklists de aceitação e os registros de testes empíricos de validação dos lotes ativos (Regra dos 10: lotes pendentes de homologação permanecem aqui).
 
+## BATCH-104 — REQ-102 (2026-12-01)
+
+- [x] Transporte da REQ-314 aplicado às skills PT-BR e EN e regras espelhadas. Docker explícito, ativo e opcional. Limites do fallback e da API conferidos no código do Core.
+- [x] Proatividade para REQ e Backlog e Gate Final de caixinha enxuta aplicados ao Arquiteto em PT-BR e EN.
+- [x] Nove pares SHA-256, sync PASS em 19 alvos, zero divergências e drift.
+- [x] Índice PASS, 48 skills, `OVER: 0` e zero mojibake.
+- [x] EVAL-022/023 red-green de 21/23 para 23/23 EVAL-PASS.
+- [x] Pytest 200/200 com 95,60% de cobertura.
+- [x] Docs públicas PASS com 286 links verificados e zero quebrados.
+- [x] Regra dos 10 Ativos, zero links órfãos, 60 índices e `healthy: true`.
+- [x] Rollout seletivo em quatro satélites, 130 cópias verificadas e zero worktrees criadas. Worktree preexistente do Core preservada.
+- [x] BATCH-104, BATCH-INDEX e REP-021 atualizados para revisão supervisionada.
+- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
+
+Lote `HOMOLOGATED` em 2026-12-01. [BATCH-104](../implementation/batch-104.md) · [REP-021](../reports/REP-021-batch104-core-transport-and-architect.md).
+
 ## BATCH-103 — REQ-101 (2026-12-01)
 
 - [x] FEAT-015 aplicada às sete skills PT-BR e EN. Receita das cinco tabelas, diretriz 1..N, exceção controlada e quatro armadilhas verificadas.
@@ -28,7 +44,7 @@ Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) ·
 - [x] Arquivamento, 60 índices regenerados, zero links órfãos e `healthy: true`.
 - [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
 
-Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) · [REP-019](../reports/REP-019-batch102-chrome-devtools-and-dec136.md).
+Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) · [REP-019](../reports/archive/REP-019-batch102-chrome-devtools-and-dec136.md).
 
 ## BATCH-101 — REQ-099 (2026-11-27)
 
@@ -40,15 +56,6 @@ Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) ·
 - [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-11-27.
 
 Lote `HOMOLOGATED` em 2026-11-27. [BATCH-101](../implementation/batch-101.md).
-
-## BATCH-100 — REQ-098 (2026-11-26)
-
-- [x] 4 links de `validation-095.md` e 20 de `archive/original/` saneados; `ai:archive-memory --dry-run` exit 0.
-- [x] `EVAL-018` para `c2f-persona-executor` criado, `mdd eval` 18/18 EVAL-PASS.
-- [x] Gates: `sync-skills` PASS, índice PASS, `OVER: 0`, `pytest` 222 PASS com 96,21%, `04-memory-engineering-execution.md` intacta.
-- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-11-26.
-
-[BATCH-100](../implementation/batch-100.md).
 
 ## BATCH-081 / REQ-079 — entrega integrada em 2026-11-05
 

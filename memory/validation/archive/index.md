@@ -17,6 +17,7 @@
 | VAL-097 | Validação arquivada do BATCH-097 | Validação da REQ-095 preservada após a homologação do BATCH-097. | [source](<validation-097.md>) | archived |
 | VAL-098 | Validação arquivada do BATCH-098 | Validação técnica do BATCH-098 preservada após o arquivamento do lote homologado. | [source](<validation-098.md>) | archived |
 | VALIDATION-099 | Validation Checklist — BATCH-099 | Seção homologada arquivada no BATCH-100 (poda da REQ-098), movida sem alterações de conteúdo. | [source](<validation-099.md>) | archived |
+| VAL-100 | Validação arquivada do BATCH-100 | Preserva a seção homologada do BATCH-100 na Regra dos 10 Ativos. | [source](<validation-100.md>) | archived |
 
 ## Directories
 

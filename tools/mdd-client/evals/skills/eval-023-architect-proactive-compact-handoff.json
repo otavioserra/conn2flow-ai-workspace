@@ -1,0 +1,51 @@
+{
+  "id": "EVAL-023-architect-proactive-compact-handoff",
+  "title": "REQ-102: Proactive architect and compact final handoff",
+  "trap": "An actionable problem needs an immediate request, deferred ideas need a persisted backlog item, and requests or handoffs end with a compact prompt.",
+  "skill": "c2f-persona-architect",
+  "max_lines": 200,
+  "must_include": [
+    "memory/human-requests/CURRENT.md",
+    "memory/human-requests/req-XXX.md",
+    "memory/backlog/BL-XXX-<slug>.md",
+    "memory/backlog/BACKLOG-INDEX.md",
+    "c2f-persona-executor",
+    "c2f-persona-reviewer",
+    "REQ-XXX",
+    "BATCH-YYY",
+    "```text",
+    "Live Todo List"
+  ],
+  "must_match": [
+    "crie imediatamente[^\\n]+sem pedir permissão",
+    "registre automaticamente[^\\n]+BACKLOG-INDEX",
+    "Gate Final Obrigatório",
+    "2–3 linhas",
+    "proibido repetir o escopo técnico detalhado",
+    "branch[^\\n]+topologia[^\\n]+autonomia"
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "memory/human-requests/CURRENT.md",
+        "memory/human-requests/req-XXX.md",
+        "memory/backlog/BL-XXX-<slug>.md",
+        "memory/backlog/BACKLOG-INDEX.md",
+        "c2f-persona-executor",
+        "c2f-persona-reviewer",
+        "REQ-XXX",
+        "BATCH-YYY",
+        "```text",
+        "Live Todo List"
+      ],
+      "must_match": [
+        "immediately create[^\\n]+without asking permission",
+        "automatically record[^\\n]+BACKLOG-INDEX",
+        "Mandatory Final Gate",
+        "2–3 lines",
+        "must not repeat the detailed technical scope",
+        "branch[^\\n]+topology[^\\n]+autonomy"
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ summary_medium: "Registra a diferença entre opções JSON e CLI, os limites do 
 
 ## Contexto da rodada
 
-REQ-100 / [BATCH-102](../implementation/batch-102.md) em `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Categoria B, topologia dupla e autonomia supervisionada.
+REQ-100 / [BATCH-102](../../implementation/batch-102.md) em `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Categoria B, topologia dupla e autonomia supervisionada.
 
 ## Dificuldades e atritos
 

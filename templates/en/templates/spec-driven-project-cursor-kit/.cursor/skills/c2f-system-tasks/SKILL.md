@@ -17,7 +17,7 @@ See and use **System Automation Tasks** defined in `.vscode/tasks.json`. They en
 
 ## 1. Main System Task Groups
 
-* **📦 Docker (Container Management)**:
+* **📦 Docker (Legacy / Optional, only when configured and `conn2flow-app` is running)**:
   - `📦 Docker - Container Status`: `docker ps`
   - `📦 Docker - Apache Logs > Real Time`: `docker logs conn2flow-app --tail 50 --follow`
   - `📦 Docker - PHP Logs > Real Time`: `docker exec conn2flow-app bash -c "tail -f /var/log/php_errors.log"`

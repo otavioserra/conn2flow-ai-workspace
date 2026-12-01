@@ -15,7 +15,7 @@ summary_medium: "Overview do Marketplace, gate EVAL-016, sincronização seletiv
 
 # BATCH-097 — REQ-095
 
-[Requisição](../../human-requests/req-095.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-097--req-095-2026-11-24) · [FEAT-017](../../reports/REP-017-batch097-marketplace-and-rollout.md)
+[Requisição](../../human-requests/archive/req-095.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-097--req-095-2026-11-24) · [FEAT-017](../../reports/REP-017-batch097-marketplace-and-rollout.md)
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. A REQ-095 autoriza worktrees isoladas porque as árvores principais dos satélites podem conter alterações concorrentes.
 
