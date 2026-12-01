@@ -1,8 +1,8 @@
 # CURRENT ACTIVE REQUEST
 
-* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-101.md](req-101.md) / `BATCH-103`)
-* **Status**: `IDLE` — pronto para abertura da próxima requisição
-* **Lote Relacionado**: `BATCH-103` ([batch-103.md](../implementation/batch-103.md), `HOMOLOGATED` em 2026-12-01; relatório [REP-020](../reports/REP-020-batch103-resource-system.md))
+* **Ponteiro Ativo**: [req-102.md](req-102.md) (`REQ-102` / `BATCH-104`)
+* **Status**: `READY_FOR_EXECUTION` — aguardando execução pelo Executor Tático
+* **Lote Relacionado**: `BATCH-104` (`memory/implementation/batch-104.md`, a ser criado pelo Executor)
 * **Topologia de Agentes**: `dupla`
 * **Nível de Autonomia**: `supervisionado`
 * **Data de Entrada**: 2026-12-01
@@ -44,8 +44,8 @@
 
 ---
 
-## Objetivo operacional — REQ-101 / BATCH-103
+## Objetivo operacional — REQ-102 / BATCH-104
 
-1. Implementar a `FEAT-015` nas skills canônicas (`c2f-resources-system`, `c2f-project-pipeline-and-tasks`, `c2f-persona-executor`, `c2f-persona-architect` e skills pertinentes às 4 armadilhas do `BATCH-003`) em PT-BR + EN com hash pairing SHA-256 e `OVER: 0` (usando `subskills/` se necessário).
-2. Registrar a diretriz humana de Sistema de Recursos dinâmico 1..N (inclusive criando novos tipos de recurso) com exceção controlada para seeder PHP / SQL avulso apenas em último caso comprovado mediante aviso explícito e justificativa obrigatória na saída e no relatório do lote.
-3. Criar `EVAL-021` (`21/21 EVAL-PASS`), validar todos os gates locais (Categoria B, sem deploy), aplicar Regra dos 10 Ativos (`healthy: true`), propagar localmente nos satélites elegíveis (0 worktrees) e entregar `BATCH-103` + `REP-020` em `ready-for-review` (sem push).
+1. **Frente 1 (Remoção do Vício de Docker / Core `REQ-314`)**: atualizar `c2f-persona-executor`, `c2f-agent-visual-inspection`, `c2f-database-operations`, `c2f-docker-environment` (reposicionada como legado/opcional), `c2f-dev-scripts`, `c2f-project-pipeline-and-tasks`, `c2f-system-tasks` e regras espelhadas (`AGENTS.md`/`GEMINI.md`) em PT-BR + EN para a ordem `SSH (HestiaCP/VM/WSL) ➔ Docker (legado opcional se ativo) ➔ API Remota (/_api/system/update) ➔ --build-only` com `--target=<id>` e `--transport=auto|ssh|docker|api`.
+2. **Frente 2 (Endurecimento Comportamental do Arquiteto)**: atualizar `c2f-persona-architect` (PT-BR + EN) com proatividade imediata (criar REQ sem pedir permissão; registrar Backlog automaticamente para ideias fora de execução imediata) e Gate Final Obrigatório de caixinha copiável enxuta (metadados + resumo de 2–3 linhas, sem repetir o escopo detalhado do `req-XXX.md`).
+3. Validar `OVER: 0`, `0` mojibake, hash pairing SHA-256, `EVAL-022` + `EVAL-023` (`23/23 EVAL-PASS`), `pytest`, `validate-public-docs`, Regra dos 10 Ativos (`healthy: true`), propagação local seletiva (`--local`, 0 worktrees) e entregar `BATCH-104` + `REP-021` em `ready-for-review` (sem push).
