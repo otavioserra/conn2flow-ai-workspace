@@ -6,6 +6,8 @@ user-invocable: true
 
 # Architect Master & Chief Engineer (`c2f-persona-architect`)
 
+At entry read `.gemini/c2f-infra-state.json`: `ok` at the current version skips diagnosis; otherwise apply `c2f-infra-health-check`.
+
 # ⚡ MANDATORY TRIGGER
 - **TRIGGER**: Start any session or chat where the agent acts as **Architect Master**, **Chief Engineer** or **Architectural Leader**.
 - **APPLIES TO**: MDD governance, intake and refinement of human requirements (`memory/human-requests/`), management of the backlog (`memory/backlog/`), governance of living documentation (`README.md`, `CHANGELOG.md`, `docs/`), decision records (`DECISION-LOG.md`) and preparation of releases.
@@ -99,3 +101,10 @@ The five canonical personas are `c2f-persona-architect`, `c2f-persona-executor`,
 - **Where to record it**: raw observation in `memory/raw/active/`; verified repository learning in `memory/learnings/LRN-XXX-<slug>.md`; universal suggestion for the `c2f-*` skills via `mdd feedback submit --persona architect --skill <skill> --kind <gap|bug|bloat|proposal|learning> --severity <high|medium|low> --summary "..." --evidence "file:line, command or test" --json` (or the `conn2flow-hub` MCP tool `submit_skill_feedback`), which writes `FB-XXX` to the matrix `memory/inbox/feedback/`. Without access to the matrix disk, add `--github` (Issue labelled `skill-feedback`). The round's `REP-XXX` remains the narrative report and cites the `FB-XXX` records issued.
 - **Who decides**: `c2f-persona-curator` applies the 4-Filter Tribunal and assembles the evolution batch. You approve the request; homologation remains human.
 - **Legacy names**: `c2f-architect-master`, `c2f-executor-agent` and `c2f-reviewer-agent` are aliases migrated by `sync-skills.cjs`. In new handoffs, use only the `c2f-persona-*` names.
+
+## REQ-103 — Thematic folders and evidence
+
+Agents may freely create thematic folders under `memory/` and domain subfolders. Each new folder needs an `index.md` or `README.md` explaining its purpose and an entry in the Thematic Folder Catalog in `memory/index.md`; regenerate with `mdd index`.
+The Rule of 10 Active Files applies recursively to every canonical and thematic folder. Archive only eligible approved excess, preserving pending work: `archive/original/` stores the full original and `archive/compacted/` its summary, with deterministic link repair. Use `ai:archive-memory` v2 (Core REQ-341); confirm support in `--help`. Earlier Core versions cannot prove recursive dual retention.
+`memory/raw/active/` holds scratchpads, logs, dumps and heavy evidence; record only observations and shareable decision summaries, never private reasoning or secrets. At batch closure/acceptance, preserve conclusions in `memory/raw/archive/compacted/` and a recoverable original in `memory/raw/archive/original/` before cleaning authorized binaries/temporary files (DEC-136). Without removal authorization, preserve and report.
+`memory/validation/` contains only lightweight Markdown checklists, objective results and opinions, within ten batches. Screenshots and dumps belong in `raw/active/`. This does not authorize pruning healthy execution memory.

@@ -2,6 +2,20 @@
 
 Este documento concentra os checklists de aceitação e os registros de testes empíricos de validação dos lotes ativos (Regra dos 10: lotes pendentes de homologação permanecem aqui).
 
+## BATCH-105 — REQ-103 (2026-12-10)
+
+- [x] Skill #49 PT-BR/EN, contrato persistente e gatilhos leves nas personas.
+- [x] Governança temática, catálogo derivado em memory/index.md, retenção recursiva normativa e raw/ versus validation/ nos guias e skills PT-BR/EN.
+- [x] Doctor idempotente, preservação MCP/PATH e estado honesto; testes comportamentais de cache, reparo, degradação e preservação.
+- [x] Triagem LRN-001..003; FB-013/014 em QUARANTINE, regras privadas preservadas e cinco lacunas nos cinco kits do Site.
+- [x] Segunda rodada Optimizer: 49 skills, OVER: 0, NEAR: 0; dez extrações com receitas PT-BR/EN preservadas.
+- [x] EVAL-024/025 com contraprova anterior: 25/25 EVAL-PASS. Docs públicas PASS, 288 links.
+- [x] Suíte final 218/218, cobertura 95,91% (doctor 100%), 60 índices, retenção healthy: true e 230 arquivos selecionados conferidos no rollout. Links: zero órfãos pela procedência dos snapshots; limitação do gate físico legado registrada no lote.
+- [ ] Core REQ-341 integrado e arquivador recursivo dual exercitado; ambos os satélites seguem needs_setup exclusivamente por archive_memory_v2.
+- [ ] Revisão do Macro-Arquiteto e homologação humana.
+
+Evidências e limites: [BATCH-105](../implementation/batch-105.md) e [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md). Sem commit, push, deploy ou worktree criada.
+
 ## BATCH-104 — REQ-102 (2026-12-01)
 
 - [x] Transporte da REQ-314 aplicado às skills PT-BR e EN e regras espelhadas. Docker explícito, ativo e opcional. Limites do fallback e da API conferidos no código do Core.
@@ -30,7 +44,7 @@ Lote `HOMOLOGATED` em 2026-12-01. [BATCH-104](../implementation/batch-104.md) ·
 - [x] Rollout local nos cinco satélites elegíveis, 180 cópias verificadas e zero worktrees adicionais.
 - [x] Revisão do Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
 
-Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) · [REP-020](../reports/REP-020-batch103-resource-system.md).
+Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) · [REP-020](../reports/archive/original/REP-020-batch103-resource-system.md).
 
 ## BATCH-102 — REQ-100 (2026-12-01)
 
@@ -45,17 +59,6 @@ Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) ·
 - [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
 
 Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) · [REP-019](../reports/archive/REP-019-batch102-chrome-devtools-and-dec136.md).
-
-## BATCH-101 — REQ-099 (2026-11-27)
-
-- [x] Três skills atualizadas em PT-BR e EN com o checklist de ativação de idiomas.
-- [x] SHA-256 e sync PASS, zero drift, índice PASS e `OVER: 0`.
-- [x] EVAL-019 e EVAL-PASS 19/19. Pytest com 223 PASS e 96,22% de cobertura.
-- [x] Regra dos 10 Ativos, zero links órfãos e `mdd status` com `healthy: true`.
-- [x] Rollout confirmado em `origin/main` nos sete satélites com `origin`, com zero worktrees temporárias remanescentes.
-- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-11-27.
-
-Lote `HOMOLOGATED` em 2026-11-27. [BATCH-101](../implementation/batch-101.md).
 
 ## BATCH-081 / REQ-079 — entrega integrada em 2026-11-05
 
@@ -163,3 +166,5 @@ Evidências preservadas em [batch-076.md](../implementation/archive/batch-076.md
 - [Histórico compactado c2ec2bf167a3](<archive/compacted/VALIDATION-CHECKLIST-c2ec2bf167a3.md>)
 - [Original integral antes da poda da REQ-090](<archive/original/VALIDATION-CHECKLIST-b3b8b81070b3.md>)
 - [Original integral antes da poda da REQ-091](<archive/original/VALIDATION-CHECKLIST-4ebc09f79d5b.md>)
+
+[Archived history](<archive/compacted/VALIDATION-CHECKLIST-ac952d691577.md>)

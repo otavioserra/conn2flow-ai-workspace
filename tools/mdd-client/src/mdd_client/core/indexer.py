@@ -215,6 +215,22 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
             rows.append(f"| {_cell(meta['id'])} | {_cell(meta['title'])} | {_cell(meta['summary_short'])} | [source](<{link}>) | {_cell(meta['status'])} |")
     if children:
         rows += ["", "## Directories", "", *children]
+    if directory == repo / "memory":
+        rows += ["", "## Catálogo de Pastas Temáticas / Thematic Folder Catalog", "",
+                 "| Folder | Purpose |", "| --- | --- |"]
+        for current, dirs, names in os.walk(directory, followlinks=False):
+            dirs[:] = sorted(name for name in dirs if not name.startswith(".") and name != "archive"
+                             and not name.startswith("archive-") and not (Path(current) / name).is_symlink()
+                             and not getattr(os.path, "isjunction", lambda _: False)(Path(current) / name))
+            folder = Path(current)
+            if folder == directory:
+                continue
+            document = next((folder / name for name in ("README.md", "index.md") if name in names), None)
+            if document:
+                contained(repo, document)
+                relative = document.relative_to(directory).as_posix()
+                title = metadata(document, repo)["title"]
+                rows.append(f"| [{_cell(folder.relative_to(directory).as_posix())}](<{quote(relative, safe='/-._~')}>) | {_cell(title)} |")
     return "\n".join(rows) + "\n"
 
 

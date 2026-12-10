@@ -199,7 +199,7 @@ def test_governance_audit_ignores_crlf_only_differences(tmp_path):
     scripts.mkdir(parents=True)
     for name in ("audit-mdd-governance.cjs", "translations.cjs"):
         shutil.copyfile(MATRIX / "scripts/skills" / name, scripts / name)
-    names = [f"skill-{n:02d}" for n in range(42)] + ["start-mdd-slice", "continue-mdd-batch", "mdd-workflow",
+    names = [f"skill-{n:02d}" for n in range(43)] + ["start-mdd-slice", "continue-mdd-batch", "mdd-workflow",
              "mdd-memory-gardening", "c2f-project-pipeline-and-tasks", "c2f-resources-system"]
     names[0] = "c2f-persona-executor"
     for name in names:
@@ -214,7 +214,7 @@ def test_governance_audit_ignores_crlf_only_differences(tmp_path):
                                 capture_output=True, text=True, timeout=60, check=False)
         return json.loads(result.stdout)
 
-    assert audit()["status"] == "PASS" and audit()["copies_checked"] == 240
+    assert audit()["status"] == "PASS" and audit()["copies_checked"] == 245
     (matrix / ".claude/skills/mdd-workflow/SKILL.md").write_bytes(b"---\r\nname: mdd-workflow\r\n---\r\nother\r\n")
     assert audit()["errors"] == [f"Different copy: {matrix / '.claude/skills/mdd-workflow/SKILL.md'}"]
 

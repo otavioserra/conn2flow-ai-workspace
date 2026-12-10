@@ -25,7 +25,7 @@ def node(*args, cwd=None):
 def test_catalog_has_five_personas_and_no_legacy_names():
     skills = MATRIX / ".gemini/skills"
     names = sorted(p.parent.name for p in skills.glob("*/SKILL.md"))
-    assert len(names) == 48
+    assert len(names) == 49
     assert [n for n in names if n.startswith("c2f-persona-")] == PERSONAS
     for legacy in ALIASES:
         assert not (skills / legacy).exists()
@@ -73,8 +73,12 @@ def test_subskills_propagate_with_parent_and_are_audited(tmp_path):
         "c2f-agent-visual-inspection": ["subskills/chrome-devtools-mcp.md"],
         "c2f-javascript-ajax": ["subskills/dispatcher-php.md", "subskills/fetch-e-formdata.md", "subskills/jquery-legado.md"],
         "c2f-module-crud-scaffolding": ["subskills/controller-escrita-e-historico.md", "subskills/schema-declarativo.md"],
-        "c2f-payment-gateways": ["subskills/mercadopago-webhook-hmac.md", "subskills/paypal-autorizacao-e-captura.md",
+        "c2f-payment-gateways": ["subskills/mercadopago-webhook-hmac.md", "subskills/order-token-hmac.md",
+                                 "subskills/paypal-autorizacao-e-captura.md", "subskills/sdk-loading.md",
                                  "subskills/testes-de-gateways.md"],
+        "c2f-persona-executor": ["subskills/concurrent-main.md", "subskills/friction-report.md", "subskills/public-writing.md"],
+        "c2f-project-pipeline-and-tasks": ["subskills/api-memory-diagnosis.md", "subskills/deployment-verification.md", "subskills/tasks-cli.md"],
+        "mdd-workflow": ["subskills/request-reservation.md", "subskills/shared-tree.md"],
         "c2f-resources-system": ["subskills/project-tables-sync-resources.md"],
         "c2f-shell-and-windows-traps": ["subskills/cli-e-ssh.md", "subskills/scripts-e-caminhos-msys.md",
                                         "subskills/worktrees-e-junctions.md"],
@@ -137,7 +141,7 @@ def test_skills_index_is_current_and_detects_staleness(tmp_path):
     check = node(MATRIX / "scripts/skills/generate-skills-index.cjs", "--check")
     assert check.returncode == 0, check.stdout + check.stderr
     index = (MATRIX / ".gemini/skills/index.md").read_text(encoding="utf-8")
-    assert "**48 skills** — 5 persona, 34 core, 9 governance; 13 subskill file(s)" in index
+    assert "**49 skills** — 5 persona, 34 core, 10 governance; 23 subskill file(s)" in index
     assert "OVER" not in index.split("## Budget attention", 1)[1]  # REQ-093: 0 skills over budget.
     assert f"]({SUBSKILL})" in index
 

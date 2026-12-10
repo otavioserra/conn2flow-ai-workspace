@@ -6,6 +6,8 @@ user-invocable: true
 
 # Tactical Micro-Executor (`c2f-persona-executor`)
 
+At entry read `.gemini/c2f-infra-state.json`: `ok` at the current version skips diagnosis; otherwise apply `c2f-infra-health-check`.
+
 # ⚡ MANDATORY TRIGGER
 - **TRIGGER**: Start any session or chat where the agent acts as **Tactical Executor**, **Implementer** or **Batch Micro-Operator**.
 - **APPLIES TO**: Code implementation in modules or core, feature compilation (`c2f resources:sync`), automated testing (`c2f db:test`) and batch evidence filling in `memory/implementation/batch-YYY.md`.
@@ -85,31 +87,9 @@ Forbidden to Run Tailwind Full Build in Category A or deploy pipelines in Catego
 - When completing the batch tasks, fill out the evidence and metrics section in `memory/implementation/batch-YYY.md` and mark the criteria met in `memory/validation/VALIDATION-CHECKLIST.md`.
 - Tell the Human Engineer to have the lot submitted to the Technical Reviewer.
 
-#### Difficulties and Lessons Learned Report for the AI Workspace — REQ-081
+At every implementation closure produce the five-part REQ-081 report, including evidence and FB IDs; in the matrix also write REP-XXX. Required closure recipe: [subskills/friction-report.md](subskills/friction-report.md).
 
-At the end of every implementation, include the structured report in the Executor's final response, ready to forward to the `conn2flow-ai-workspace` Master Architect, and reference it in `memory/implementation/batch-YYY.md`. When working in `conn2flow-ai-workspace` itself or explicitly authorized to write to the main workspace, also record the report in `memory/reports/REP-XXX-<slug>.md`, following the `REP-002` pattern.
-
-1. **Round Context** — identify the project/repository, `REQ-XXX` / `BATCH-YYY`, and the type of work.
-2. **Difficulties and Friction Encountered** — describe blockers, in-depth code investigation, or rework and state the verified causes.
-3. **Skill Gaps or Outdated Guidance** — list the skills consulted and identify missing, ambiguous, outdated, or misplaced guidance.
-4. **Validated Solution / Measured Pitfalls** — state what resolved the issue in practice and the evidence or measurements that confirm the result.
-5. **Improvement Suggestions for the AI Workspace** — name the skills, templates, or rules to update and propose a concrete change.
-
-If the round had no obstacles or skill gaps, keep the report and explicitly state “No friction or skill gaps were identified in this round”.
-
----
-
-## ✍️ Text for outside reader (pages, news, README)
-
-Public page, news and README are not batch reports.
-
-- **Open up for the problem** that the reader recognizes, then tell him what changed.
-- **No internal vocabulary**: no "Lab", "lot report", "human acceptance pending", "payload", "runtime", "contract". Say "test environment," "validated," "request sent."
-- **Only what the code and the batch report hold.** Number, term and benefit are not invented. Real limit stays; remove generic caveats.
-- **No private person name, client, server or project.** Core reports cite private projects in measurements: the measurement only goes in without the name.
-- **Do not remove what the human author wrote** without saying. Reclassify, maintain whole and list in the report what was kept without conference.
-- **Repetitive content exits from a generator** with source versioned (`news/`, `site-pages/`), never manually editing the generated file. The generator has `--check`.
-- **Published address and date do not change** in a review: only title and body.
+Before writing public pages, news or README, read the audience, privacy and generator rules: [subskills/public-writing.md](subskills/public-writing.md).
 
 ## Scripts, banco_select and locks (BL-028 / MDD)
 
@@ -136,17 +116,7 @@ Author note: in the surgical route Core/database, --core-resources preserves the
 - Worktrees for convenience are forbidden. Only create with concurrency multi-agent proven in the same repository; in doubt consult the human before. Register original root, temporary path and concurrency on request and batch. When completing/homologing, audit unique work, integration into main and junctions, then `git worktree remove <caminho>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve and report impediments.
 - DEC-136: maintain by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. Withdrawal turns clash pending; `--confirmar-retirada` only when requested by the operator. Source incomplete does not authorize withdrawal.
 
-### Concurrent advance of `main` after an approved fast-forward
-
-1. Before integration and again before publishing, run `git fetch origin`. Compare the current `main` and `origin/main` SHAs with the SHAs recorded at approval and with the approved branch/worktree tip. Stop if the fetch fails or a verifiable ref is missing.
-
-2. With the refs at the approved point, run `git merge --ff-only` of the approved tip onto a clean `main`. At the pre-push check, account for the local fast-forward already performed and confirm that `origin/main` remains at the expected point.
-
-3. If either `main` advances, inspect `git log --oneline <base>..origin/main` and `git diff --stat <base> origin/main`. Make the same comparisons for local `main` if it advanced. Compare approved paths and requirements with the current tree and run the relevant checks. Ancestry and statistics alone cannot show that a later change preserved the delivery.
-
-4. Proceed only if the current `main` verifiably contains the entire delivery without conflicts, regressions, or loss of scope. If the commits are already integrated, record that result and skip a redundant merge. Use a fast-forward when possible. A divergent merge requires explicit authorization in addition to the original fast-forward approval. Preserve history and never force publication.
-
-5. If any part of the delivery is missing, the result is ambiguous, or a ref changes between the check and the operation, stop before merging or pushing. Preserve the branch/worktree intact and consult the human operator or Master Architect.
+Before an approved merge or push, fetch and verify current refs and complete delivery; stop on ambiguity or divergence. Required when main advanced: [subskills/concurrent-main.md](subskills/concurrent-main.md).
 
 ## REP-002 — diagnosis and rounds
 
@@ -165,3 +135,12 @@ The three operational personas (`c2f-persona-architect`, `c2f-persona-executor` 
 - **Core PHPUnit in a worktree without `vendor/`**: use the main tree's `vendor/bin/phpunit` with the worktree's `-c phpunit.xml`; tests that spawn a subprocess still fail on `vendor/autoload.php`. Before blaming the batch, run the same filter on the untouched `origin/main` and compare the lists; only the difference is a regression.
 - **Boundary**: do not edit a canonical `c2f-*` skill outside the batch scope. A project-specific rule becomes a local project skill, never a matrix rule.
 - **Legacy names**: `c2f-executor-agent` is an alias of `c2f-persona-executor`, migrated by `sync-skills.cjs`.
+
+## REQ-103 — Thematic folders and evidence
+
+Agents may freely create thematic folders under `memory/` and domain subfolders. Each new folder needs an `index.md` or `README.md` explaining its purpose and an entry in the Thematic Folder Catalog in `memory/index.md`; regenerate with `mdd index`.
+The Rule of 10 Active Files applies recursively to every canonical and thematic folder. Archive only eligible approved excess, preserving pending work: `archive/original/` stores the full original and `archive/compacted/` its summary, with deterministic link repair. Use `ai:archive-memory` v2 (Core REQ-341); confirm support in `--help`. Earlier Core versions cannot prove recursive dual retention.
+`memory/raw/active/` holds scratchpads, logs, dumps and heavy evidence; record only observations and shareable decision summaries, never private reasoning or secrets. At batch closure/acceptance, preserve conclusions in `memory/raw/archive/compacted/` and a recoverable original in `memory/raw/archive/original/` before cleaning authorized binaries/temporary files (DEC-136). Without removal authorization, preserve and report.
+`memory/validation/` contains only lightweight Markdown checklists, objective results and opinions, within ten batches. Screenshots and dumps belong in `raw/active/`. This does not authorize pruning healthy execution memory.
+
+At satellite batch closure audit retention and archive only authorized approved excess with link repair; preserve raw originals and a compacted conclusion trace before authorized cleanup. Automatically submit evidenced universal friction via `submit_skill_feedback` or `mdd feedback submit`; without matrix disk access add `--github`. Preserve failed submissions for retry and report the error; never claim delivery on failure.

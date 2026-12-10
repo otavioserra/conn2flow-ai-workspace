@@ -18,7 +18,7 @@ Fundação MDD aprovada pela REQ-067 / BATCH-069, 2026-10-09.
 | Área | Responsabilidade | Entrada |
 | --- | --- | --- |
 | memory/ | Governança persistente da matriz; contratos, episódios, relatórios e índices | [índice](index.md) |
-| .gemini/skills/ | Fonte canônica de 48 skills procedurais (5 personas `c2f-persona-*`, 34 core e 9 de governança; [índice](../.gemini/skills/index.md)) | [Executor](../.gemini/skills/c2f-persona-executor/SKILL.md) |
+| .gemini/skills/ | Fonte canônica de 49 skills procedurais (5 personas `c2f-persona-*`, 34 core e 10 de governança; [índice](../.gemini/skills/index.md)) | [Executor](../.gemini/skills/c2f-persona-executor/SKILL.md) |
 | .claude/, .cursor/, .codex/, .github/ | Kits espelhados pelo sincronizador oficial | [sincronizador](../scripts/skills/sync-skills.cjs) |
 | templates/pt-br/ e templates/en/ | Kits e boilerplates bilíngues para instalações; legado SDD preservado | [templates](../templates/README.md) |
 | scripts/ | Instaladores, sync-back e propagação determinística de skills | [scripts](../scripts/) |
@@ -35,3 +35,5 @@ A matriz e os sete satélites usam memory/ com os cinco documentos numerados 00�
 ## Autoridade e preservação
 
 Código, schemas e configuração vigentes prevalecem sobre memórias históricas. SPEC e decisões aprovadas governam requisitos; intake não substitui contrato normativo. O Executor materializa a fundação explicitamente aprovada, registra evidências e entrega para revisão independente. A [baseline histórica](reports/archive/original/baseline-before-mdd.md) foi preservada integralmente.
+
+- `c2f-infra-health-check`: estado persistente de infraestrutura (REQ-103).

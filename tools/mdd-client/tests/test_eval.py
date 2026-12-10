@@ -174,12 +174,23 @@ def test_budget_report_is_readonly_and_lists_over_near():
     result = subprocess.run(["node", str(MATRIX / "scripts/skills/generate-skills-index.cjs"), "--budget-report"],
                             capture_output=True, text=True, encoding="utf-8", check=True)
     report = json.loads(result.stdout)
-    assert report["status"] == "REPORT" and report["skills"] == 48
+    assert report["status"] == "REPORT" and report["skills"] == 49
     assert report["counts"]["OVER"] == len(report["over"]) and report["counts"]["NEAR"] == len(report["near"])
-    assert sum(report["counts"].values()) == 48
+    assert sum(report["counts"].values()) == 49
     assert all(item["lines"] > item["budget"] for item in report["over"])
     assert all(item["lines"] <= item["budget"] for item in report["near"])
     assert [i["ratio"] for i in report["over"]] == sorted((i["ratio"] for i in report["over"]), reverse=True)
     text = subprocess.run(["node", str(MATRIX / "scripts/skills/generate-skills-index.cjs"), "--budget-report", "--text"],
                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    assert text.startswith("Skill Budget — 48 skills:") and index.read_bytes() == before
+    assert text.startswith("Skill Budget — 49 skills:") and index.read_bytes() == before
+
+
+@pytest.mark.parametrize("name", ["eval-024-persistent-infra-health.json", "eval-025-thematic-raw-retention.json"])
+def test_req103_evals_reject_the_previous_corpus(name):
+    scenario = next(s for s in skill_eval.load_scenarios(MATRIX / skill_eval.SCENARIOS) if s.path.endswith(name))
+    original = subprocess.run(["git", "show", f"HEAD:.gemini/skills/{scenario.skill}/SKILL.md"],
+                              cwd=MATRIX, capture_output=True)
+    before = original.stdout.decode("utf-8") if original.returncode == 0 else ""
+    assert skill_eval._check(before, scenario.assertions, "before REQ-103")
+    current = skill_eval.load_corpus(MATRIX, scenario.skill, set(scenario.translations))
+    assert skill_eval.DeterministicProvider().evaluate(scenario, current) == []

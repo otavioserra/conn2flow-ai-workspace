@@ -43,7 +43,7 @@ const renamedSkills = {
   'c2f-architect-master': 'c2f-persona-architect', 'c2f-executor-agent': 'c2f-persona-executor',
   'c2f-reviewer-agent': 'c2f-persona-reviewer',
 };
-const EXPECTED_SKILLS = 48;
+const EXPECTED_SKILLS = 49;
 
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');

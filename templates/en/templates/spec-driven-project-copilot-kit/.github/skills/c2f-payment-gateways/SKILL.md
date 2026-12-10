@@ -49,33 +49,7 @@ $gateway->criarCobranca($preco);
 
 Public access to an order (e.g. confirmation page, link by email) is protected by HMAC with single salt per request.
 
-### 2.1 Token Generation
-
-```php
-// Gerar salt único por pedido
-$salt = bin2hex(random_bytes(16));
-banco_update_campo('salt', $salt);
-banco_update_executar('orders', "WHERE numero = '$numero_pedido'");
-
-// Gerar token HMAC para URL pública
-$token = hash_hmac('sha256', $numero_pedido . '|' . $salt, OPENSSL_PASSWORD);
-$url_publica = "/pedido/$numero_pedido?token=$token";
-```
-
-### 2.2 Token Validation
-
-```php
-function validar_token_pedido($numero, $token_recebido) {
-    $pedido = banco_select_registro('orders', "WHERE numero = '$numero'");
-    $token_esperado = hash_hmac('sha256', $numero . '|' . $pedido['salt'], OPENSSL_PASSWORD);
-    return hash_equals($token_esperado, $token_recebido);
-}
-```
-
-> [!IMPORTANT]
-> **salt** is the only secret stored in database. The `OPENSSL_PASSWORD` constant is the HMAC key of the environment and should NEVER be exposed to the frontend. Use `hash_equals()` for timing-safe comparison.
-
----
+Use per-order random salt, environment HMAC key and timing-safe `hash_equals()`; never expose the key. Read before implementing public order tokens: [subskills/order-token-hmac.md](subskills/order-token-hmac.md).
 
 ## 3. Proof of Posse in State Checks
 
@@ -180,33 +154,7 @@ The full procedure (route, headers, manifest, HMAC computation, `curl` request a
 
 Heavy-duty third-party SDKs (Stripe.js ~40 KB, PayPal SDK ~200 KB) **only to be loaded** when the request selects that payment method.
 
-### 6.1 Loading Under Demand
-
-```javascript
-// ✅ CORRETO — carregar SDK apenas quando necessário
-function carregarGatewaySDK(gateway) {
-    if (gateway === 'stripe' && !window.Stripe) {
-        return carregarScript('https://js.stripe.com/v3/');
-    }
-    if (gateway === 'paypal' && !window.paypal) {
-        return carregarScript(`https://www.paypal.com/sdk/js?client-id=${clientId}`);
-    }
-    return Promise.resolve();
-}
-
-// Ao selecionar método de pagamento
-seletorGateway.addEventListener('change', async (e) => {
-    await carregarGatewaySDK(e.target.value);
-    inicializarFormularioPagamento(e.target.value);
-});
-```
-
-### 6.2 Network Traffic Audit
-
-- In E2E (Playwright) tests, intercept network requests via `page.on('request')` to make sure that **not selected** gateway SDKs are not being loaded.
-- CSS classes of unselected gateway containers must receive `hidden` to avoid rendering from the iframe.
-
----
+Load only the selected gateway SDK; verify network requests and hide unselected containers. Read before SDK integration or E2E: [subskills/sdk-loading.md](subskills/sdk-loading.md).
 
 ## 7. Default Gateway (Safe Fallback)
 

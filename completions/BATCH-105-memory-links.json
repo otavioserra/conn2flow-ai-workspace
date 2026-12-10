@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checked": 1822,
+  "orphaned": 0,
+  "snapshot_links_resolved_by_source_provenance": 59,
+  "repaired_narratives": [],
+  "broken": [],
+  "legacy_core_limitation": "Core before REQ-341 scans snapshot links from their physical archive location."
+}

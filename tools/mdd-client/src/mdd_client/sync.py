@@ -10,7 +10,7 @@ from pathlib import Path
 from .storage import contained, lock, write
 
 KITS = (".gemini", ".claude", ".cursor", ".codex", ".github")
-EXPECTED_SKILLS = 48  # 5 personas + 34 core + 9 governance (REQ-088)
+EXPECTED_SKILLS = 49  # 5 personas + 34 core + 10 governance (REQ-103)
 
 
 def customize(root: Path, matrix: Path, target: str, local_sha256: str | None = None, seed_sha256: str | None = None) -> dict:

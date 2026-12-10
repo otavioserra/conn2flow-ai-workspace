@@ -19,4 +19,4 @@ summary_medium: "Histórico integral dos gates da REQ-098 e da homologação hum
 - [x] Gates: `sync-skills` PASS, índice PASS, `OVER: 0`, `pytest` 222 PASS com 96,21%, `04-memory-engineering-execution.md` intacta.
 - [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-11-26.
 
-[BATCH-100](../../implementation/batch-100.md).
+[BATCH-100](../../implementation/archive/original/batch-100.md).

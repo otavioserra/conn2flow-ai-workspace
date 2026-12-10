@@ -17,7 +17,7 @@ summary_medium: "Implementa a diretriz 1..N e a exceção controlada, registra q
 
 Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
 
-[Requisição](../human-requests/req-101.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-103--req-101-2026-12-01) · [REP-020](../reports/REP-020-batch103-resource-system.md)
+[Requisição](../human-requests/req-101.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-103--req-101-2026-12-01) · [REP-020](../reports/archive/original/REP-020-batch103-resource-system.md)
 
 ## Live Todo List
 

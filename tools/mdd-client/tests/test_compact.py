@@ -82,3 +82,48 @@ def test_healthy_memory_remains_identical(tmp_path):
     result = compact(tmp_path, True)
     assert not result["archive"] and not result["split"]
     assert before == {p: p.read_bytes() for p in tmp_path.rglob("*.md")}
+
+
+def test_approved_retention_preserves_pending_active_pointers_and_originals(tmp_path):
+    directory = populate(tmp_path, "human-requests", 12)
+    for number in range(3):
+        path = directory / f"item-{number:02}.md"
+        path.write_bytes(b'---\nstatus: "HOMOLOGATED"\n---\n' + path.read_bytes())
+    pending = directory / "item-03.md"
+    pending.write_text('---\nstatus: "ready-for-review"\n---\n# Pending', encoding="utf-8")
+    # A historical ID is not an active pointer. Test real req/batch names.
+    first = directory / "item-00.md"
+    original = first.read_bytes()
+    first.rename(directory / "req-001.md")
+    second = directory / "item-01.md"
+    second.rename(directory / "req-002.md")
+    (directory / "CURRENT.md").write_text("Active request: req-002\nHistory: req-001\n", encoding="utf-8")
+    plan = compact(tmp_path, approved_only=True)
+    assert set(plan["archive"]) == {"memory/human-requests/req-001.md", "memory/human-requests/item-02.md"}
+    result = compact(tmp_path, True, approved_only=True)
+    assert result["health"]["healthy"] and pending.exists() and (directory / "req-002.md").exists()
+    assert (directory / "archive/original/req-001.md").read_bytes() == original
+
+
+def test_approved_checklist_retention_keeps_older_pending_sections(tmp_path):
+    init(tmp_path)
+    checklist = tmp_path / "memory/validation/VALIDATION-CHECKLIST.md"
+    text = "# Validation\n\n" + "".join(f"## BATCH-{number:03}\n\n" +
+        ("Lote HOMOLOGATED.\n\n" if number == 5 else "- [ ] Homologação humana.\n\n") for number in range(1, 12))
+    checklist.write_text(text, encoding="utf-8")
+    compact(tmp_path, True, approved_only=True)
+    result = checklist.read_text(encoding="utf-8")
+    assert "## BATCH-001" in result and "## BATCH-005" not in result and "## BATCH-011" in result
+    assert next((checklist.parent / "archive/original").glob("VALIDATION-CHECKLIST-*.md")).read_text(encoding="utf-8") == text
+
+
+def test_retention_repairs_archive_narratives_without_rewriting_originals(tmp_path):
+    directory = populate(tmp_path)
+    narrative = directory / "archive/old.md"
+    snapshot = directory / "archive/original/old.md"
+    narrative.write_text("[old](../item-00.md)", encoding="utf-8")
+    snapshot.write_text("[old](../../item-00.md)", encoding="utf-8")
+    before = snapshot.read_bytes()
+    compact(tmp_path, True)
+    assert narrative.read_text() == "[old](original/item-00.md)"
+    assert snapshot.read_bytes() == before

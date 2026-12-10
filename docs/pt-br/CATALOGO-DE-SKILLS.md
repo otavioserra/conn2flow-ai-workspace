@@ -1,6 +1,6 @@
 ---
-verified_at: fb46fe7
-verified_in: BATCH-094
+verified_at: 90af52a
+verified_in: BATCH-105
 sources:
   - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
@@ -8,7 +8,7 @@ sources:
   - ../../scripts/skills/sync-skills.cjs
 ---
 
-# Catálogo de 48 skills canônicas
+# Catálogo de 49 skills canônicas
 
 [English](../en/SKILLS-CATALOG.md) · [Índice da documentação](README.md)
 
@@ -63,11 +63,12 @@ A fonte canônica é .gemini/skills/. Os kits .claude/, .cursor/, .codex/ e .git
 | [`c2f-variables-system`](../../.gemini/skills/c2f-variables-system/SKILL.md) | Rótulos, mensagens e textos de interface localizados e configuráveis. |
 | [`c2f-widget-development`](../../.gemini/skills/c2f-widget-development/SKILL.md) | Renderizadores de widgets, isolamento de escopo e grids modulares. |
 
-## Governança e workflow — 9 skills
+## Governança e workflow — 10 skills
 
 | Skill | Quando usar |
 | --- | --- |
 | [`c2f-mdd-indexing-and-handoffs`](../../.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md) | Frontmatter de memória, mutação atômica, índices derivados e handoffs por topologia/autonomia. |
+| [`c2f-infra-health-check`](../../.gemini/skills/c2f-infra-health-check/SKILL.md) | Estado persistente de infraestrutura, diagnóstico delimitado e reparo guiado de satélites via `mdd doctor`. |
 | [`mdd-workflow`](../../.gemini/skills/mdd-workflow/SKILL.md) | Classificar mudanças e seguir governança e autoridade da memória. |
 | [`start-mdd-slice`](../../.gemini/skills/start-mdd-slice/SKILL.md) | Iniciar requisição aprovada delimitada com critérios de aceite. |
 | [`continue-mdd-batch`](../../.gemini/skills/continue-mdd-batch/SKILL.md) | Retomar o lote atual sem repetir etapas concluídas. |

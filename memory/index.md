@@ -26,3 +26,25 @@
 - [reports](<reports/index.md>)
 - [sessions](<sessions/index.md>)
 - [validation](<validation/index.md>)
+
+## Catálogo de Pastas Temáticas / Thematic Folder Catalog
+
+| Folder | Purpose |
+| --- | --- |
+| [backlog](<backlog/README.md>) | Backlog de Ideias e Propostas Técnicas |
+| [change-requests](<change-requests/index.md>) | Index — change-requests |
+| [decisions](<decisions/index.md>) | Index — decisions |
+| [handoffs](<handoffs/index.md>) | Index — handoffs |
+| [human-requests](<human-requests/README.md>) | Human Requests |
+| [human-reviews](<human-reviews/README.md>) | Human Reviews |
+| [implementation](<implementation/index.md>) | Index — implementation |
+| [inbox](<inbox/index.md>) | Index — inbox |
+| [inbox/feedback](<inbox/feedback/README.md>) | Inbox de Feedback de Skills (ARCH-018 Fase 2) |
+| [learnings](<learnings/README.md>) | Memória Evolutiva de Aprendizados (`memory/learnings/`) |
+| [process](<process/index.md>) | Index — process |
+| [proxies](<proxies/index.md>) | Index — proxies |
+| [raw](<raw/index.md>) | Index — raw |
+| [raw/active](<raw/active/index.md>) | Index — active |
+| [reports](<reports/index.md>) | Index — reports |
+| [sessions](<sessions/README.md>) | Sessões Compartilhadas da Tríade SDD (sdd/sessions/) |
+| [validation](<validation/index.md>) | Index — validation |

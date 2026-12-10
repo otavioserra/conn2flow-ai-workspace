@@ -25,7 +25,7 @@ SKILLS = Path(".gemini/skills")
 TEMPLATES = Path("templates")
 # Keep in sync with scripts/skills/generate-skills-index.cjs (Skill Budget).
 BUDGET = {"persona": 200, "core": 300, "governance": 200}
-GOVERNANCE_C2F = {"c2f-mdd-indexing-and-handoffs", "c2f-multilingual-skills-governance"}
+GOVERNANCE_C2F = {"c2f-mdd-indexing-and-handoffs", "c2f-multilingual-skills-governance", "c2f-infra-health-check"}
 ASSERTIONS = ("must_include", "must_match", "must_not_include", "must_not_match")
 FIELDS = {"id", "title", "skill", "trap", "subskills", "translations", "max_lines"}
 RELATED_FIELDS = FIELDS - {"id", "title", "trap"}

@@ -96,3 +96,10 @@ Every prompt contains: project, absolute root, REQ, BATCH, topology, autonomy, s
 memory/human-reviews/ keeps up to ten rev-XXX.md active, as well as README/index. The Reviewer issues executive summary, security audit/variables/regression, evidence/tests, opinion RECOMMEND-APPROVAL or RECOMMEND-REVISION and `[ ] Homologado por: _____`. Only identified human signs human acceptance. File old homologated chips with original integrity in archive/original/ and traceable synthesis in archive/compacted/; update indexes and repair links. Do not file to-dos to artificially fulfill the ceiling.
 
 Stage/commits list specific paths. Skills are propagated exclusively by scripts/skills/sync-skills.cjs; do not overwrite local skills or declared translations. Can't healthy memory to close batch.
+
+## REQ-103 — Thematic folders and evidence
+
+Agents may freely create thematic folders under `memory/` and domain subfolders. Each new folder needs an `index.md` or `README.md` explaining its purpose and an entry in the Thematic Folder Catalog in `memory/index.md`; regenerate with `mdd index`.
+The Rule of 10 Active Files applies recursively to every canonical and thematic folder. Archive only eligible approved excess, preserving pending work: `archive/original/` stores the full original and `archive/compacted/` its summary, with deterministic link repair. Use `ai:archive-memory` v2 (Core REQ-341); confirm support in `--help`. Earlier Core versions cannot prove recursive dual retention.
+`memory/raw/active/` holds scratchpads, logs, dumps and heavy evidence; record only observations and shareable decision summaries, never private reasoning or secrets. At batch closure/acceptance, preserve conclusions in `memory/raw/archive/compacted/` and a recoverable original in `memory/raw/archive/original/` before cleaning authorized binaries/temporary files (DEC-136). Without removal authorization, preserve and report.
+`memory/validation/` contains only lightweight Markdown checklists, objective results and opinions, within ten batches. Screenshots and dumps belong in `raw/active/`. This does not authorize pruning healthy execution memory.

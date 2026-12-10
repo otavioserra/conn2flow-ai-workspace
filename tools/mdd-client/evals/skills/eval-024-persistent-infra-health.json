@@ -1,0 +1,13 @@
+{
+  "id": "EVAL-024-persistent-infra-health",
+  "title": "Persistent infrastructure happy and degraded paths",
+  "trap": "A current ok state must skip diagnostics; missing prerequisites must stay needs_setup with exact repair guidance.",
+  "skill": "c2f-infra-health-check",
+  "max_lines": 200,
+  "must_include": [".gemini/c2f-infra-state.json", "schema_version", "infra_version", "checked_at", "needs_setup", "mdd_cli_in_path", "mcp_conn2flow_hub", "memory_learnings_dir", "personas_v2_synced", "archive_memory_v2", "cloud_feedback_channel", "mdd doctor --fix --refresh", "Quer que eu resolva isso agora?", "--github"],
+  "must_match": ["zero-custo", "não comprova conexão", "já estiver autorizado"],
+  "translations": {"en": {
+    "must_include": [".gemini/c2f-infra-state.json", "schema_version", "infra_version", "checked_at", "needs_setup", "mdd_cli_in_path", "mcp_conn2flow_hub", "memory_learnings_dir", "personas_v2_synced", "archive_memory_v2", "cloud_feedback_channel", "mdd doctor --fix --refresh", "Would you like me to fix this now?", "--github"],
+    "must_match": ["zero-cost", "does not prove connectivity", "already authorizes repair"]
+  }}
+}

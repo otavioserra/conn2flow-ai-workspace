@@ -1,10 +1,12 @@
-﻿---
+---
 name: c2f-persona-architect
 description: "Ative no início de conversas onde o agente atua como Arquiteto Master / Engenheiro Chefe. Estabelece governança de alto nível, gestão de backlog, documentação viva, restrição de edição de código e proteção contra varreduras cegas na codebase."
 user-invocable: true
 ---
 
 # Arquiteto Master & Engenheiro Chefe (`c2f-persona-architect`)
+
+Na entrada leia `.gemini/c2f-infra-state.json`: `ok` na versão vigente dispensa diagnóstico; caso contrário aplique `c2f-infra-health-check`.
 
 # ⚡ Gatilho Obrigatório
 - **TRIGGER**: Iniciar qualquer sessão ou chat onde o agente atua no papel de **Arquiteto Master**, **Engenheiro Chefe** ou **Líder Arquitetural**.
@@ -99,3 +101,10 @@ As cinco personas canônicas são `c2f-persona-architect`, `c2f-persona-executor
 - **Onde registrar**: observação bruta em `memory/raw/active/`; aprendizado verificado do repositório em `memory/learnings/LRN-XXX-<slug>.md`; sugestão universal para as skills `c2f-*` via `mdd feedback submit --persona architect --skill <skill> --kind <gap|bug|bloat|proposal|learning> --severity <high|medium|low> --summary "..." --evidence "arquivo:linha, comando ou teste" --json` (ou a tool MCP `submit_skill_feedback` do `conn2flow-hub`), que grava `FB-XXX` em `memory/inbox/feedback/` da matriz. Sem acesso ao disco da matriz, acrescente `--github` (Issue com o rótulo `skill-feedback`). O `REP-XXX` da rodada segue como relato narrativo e cita os `FB-XXX` emitidos.
 - **Quem decide**: `c2f-persona-curator` aplica o Tribunal de 4 Filtros e monta o lote de evolução. Você aprova a requisição; a homologação continua humana.
 - **Nomes legados**: `c2f-architect-master`, `c2f-executor-agent` e `c2f-reviewer-agent` são aliases migrados pelo `sync-skills.cjs`. Em handoffs novos, use somente os nomes `c2f-persona-*`.
+
+## REQ-103 — Pastas temáticas e evidências
+
+É permitido criar livremente pastas temáticas sob `memory/` e subpastas de domínio. Cada pasta criada tem `index.md` ou `README.md` com finalidade e entrada no Catálogo de Pastas Temáticas em `memory/index.md`; regenere com `mdd index`.
+A Regra dos 10 Ativos vale recursivamente para todas as pastas canônicas e temáticas. Arquive somente excedentes homologados/elegíveis, sem esconder pendências: `archive/original/` preserva o original e `archive/compacted/` a síntese, com reparo determinístico de links. Use `ai:archive-memory` v2 (Core REQ-341); confirme suporte no `--help`. Core anterior não comprova retenção recursiva dual.
+`memory/raw/active/` recebe scratchpads, logs, dumps e evidências pesadas; registre apenas observações e sínteses compartilháveis de decisões, nunca raciocínio privado ou segredos. No fechamento/homologação, preserve rastro de conclusões em `memory/raw/archive/compacted/` e original recuperável em `memory/raw/archive/original/` antes de limpar binários/temporários autorizados (DEC-136). Sem autorização de retirada, preserve e reporte.
+`memory/validation/` contém exclusivamente checklists, resultados objetivos e pareceres leves Markdown, janela de dez lotes. Screenshots e dumps pertencem a `raw/active/`. Isto não autoriza podar a memória de execução saudável.

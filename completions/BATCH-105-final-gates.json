@@ -1,0 +1,140 @@
+{
+  "status": "LOCAL-GATES-PASS",
+  "core_dependency": "REQ-341 / BATCH-350: archive_memory_v2 unavailable on Core main",
+  "evals": {
+    "passed": 25,
+    "total": 25
+  },
+  "budget": {
+    "status": "REPORT",
+    "skills": 49,
+    "budget": {
+      "persona": 200,
+      "core": 300,
+      "governance": 200
+    },
+    "near_threshold": 0.8,
+    "counts": {
+      "OVER": 0,
+      "NEAR": 0,
+      "OK": 49
+    },
+    "over": [],
+    "near": []
+  },
+  "pytest": {
+    "tests": "218",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "180.826"
+  },
+  "coverage_percent": 95.90643274853801,
+  "doctor_coverage_percent": 100.0,
+  "skills_targets": 19,
+  "translation_drift": 0,
+  "memory": {
+    "project": "conn2flow-ai-workspace",
+    "active_files": 147,
+    "active_bytes": 659393,
+    "windows": {
+      "human-requests": 10,
+      "implementation": 10,
+      "decisions": 0,
+      "reports": 10
+    },
+    "oversized": [],
+    "near_limit": [],
+    "missing": [],
+    "history_violations": {},
+    "healthy": true
+  },
+  "links": {
+    "status": "PASS",
+    "checked": 1822,
+    "orphaned": 0,
+    "snapshot_links_resolved_by_source_provenance": 59,
+    "repaired_narratives": [],
+    "broken": [],
+    "legacy_core_limitation": "Core before REQ-341 scans snapshot links from their physical archive location."
+  },
+  "rollout": {
+    "selected": [
+      "c2f-infra-health-check",
+      "c2f-payment-gateways",
+      "c2f-persona-executor",
+      "mdd-workflow",
+      "c2f-project-pipeline-and-tasks",
+      "mdd-memory-gardening",
+      "c2f-mdd-indexing-and-handoffs",
+      "c2f-persona-architect",
+      "c2f-hooks-system",
+      "c2f-ai-features"
+    ],
+    "new_worktrees": 0,
+    "satellites": [
+      {
+        "repo": "conn2flow",
+        "selected_status": "PASS",
+        "selected_files_verified": 115,
+        "unselected_files_preserved": 245,
+        "full_catalog_status": "FAIL",
+        "out_of_scope_divergences": 41,
+        "infra": {
+          "schema_version": 1,
+          "infra_version": 1,
+          "checked_at": "2026-12-10T15:37:26.935443+00:00",
+          "status": "needs_setup",
+          "checks": {
+            "mdd_cli_in_path": true,
+            "mcp_conn2flow_hub": true,
+            "memory_learnings_dir": true,
+            "memory_raw_active_dir": true,
+            "personas_v2_synced": true,
+            "archive_memory_v2": false,
+            "cloud_feedback_channel": true
+          },
+          "pending": [
+            "archive_memory_v2"
+          ],
+          "feedback_channel": "matrix",
+          "repair_command": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow --matrix C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"
+        }
+      },
+      {
+        "repo": "conn2flow-site",
+        "selected_status": "PASS",
+        "selected_files_verified": 115,
+        "unselected_files_preserved": 251,
+        "full_catalog_status": "FAIL",
+        "out_of_scope_divergences": 70,
+        "infra": {
+          "schema_version": 1,
+          "infra_version": 1,
+          "checked_at": "2026-12-10T15:37:30.695737+00:00",
+          "status": "needs_setup",
+          "checks": {
+            "mdd_cli_in_path": true,
+            "mcp_conn2flow_hub": true,
+            "memory_learnings_dir": true,
+            "memory_raw_active_dir": true,
+            "personas_v2_synced": true,
+            "archive_memory_v2": false,
+            "cloud_feedback_channel": true
+          },
+          "pending": [
+            "archive_memory_v2"
+          ],
+          "feedback_channel": "matrix",
+          "repair_command": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site --matrix C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"
+        }
+      }
+    ]
+  },
+  "public_docs": {
+    "status": "PASS",
+    "relativeLinks": 288,
+    "canonicalSkills": 49
+  },
+  "diff_check": "PASS"
+}

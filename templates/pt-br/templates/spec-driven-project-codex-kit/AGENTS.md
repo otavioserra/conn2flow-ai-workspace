@@ -17,9 +17,9 @@
 
 ---
 
-## 📦 Configuração de Skills (46 Skills Oficiais)
+## 📦 Configuração de Skills (49 Skills Oficiais)
 
-Todas as **46 skills** do framework estão disponíveis em `.claude/skills/` e `.gemini/skills/` (com espelhamento nos demais clientes) e seguem o padrão aberto de progressive disclosure (`SKILL.md`):
+Todas as **49 skills** do framework estão disponíveis em `.claude/skills/` e `.gemini/skills/` (com espelhamento nos demais clientes) e seguem o padrão aberto de progressive disclosure (`SKILL.md`):
 
 ### 1. Skills de Papéis da Tríade SDD (3 Skills):
 > Consulte [sdd/process/STARTER-PROMPTS.md](sdd/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar.
@@ -58,7 +58,7 @@ Todas as **46 skills** do framework estão disponíveis em `.claude/skills/` e `
 - `c2f-quill-editor`
 - `c2f-assets-management`
 
-### 3. Skills de Governança e Workflow SDD (9 Skills):
+### 3. Skills de Governança e Workflow SDD (10 Skills):
 - `mdd-workflow`
 - `start-mdd-slice`
 - `continue-mdd-batch`
@@ -103,3 +103,13 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
 
 - `c2f-multilingual-skills-governance`: governança das traduções de skills e hash pairing SHA-256.
+
+## REQ-103 — Pastas temáticas e evidências
+
+É permitido criar livremente pastas temáticas sob `memory/` e subpastas de domínio. Cada pasta criada tem `index.md` ou `README.md` com finalidade e entrada no Catálogo de Pastas Temáticas em `memory/index.md`; regenere com `mdd index`.
+A Regra dos 10 Ativos vale recursivamente para todas as pastas canônicas e temáticas. Arquive somente excedentes homologados/elegíveis, sem esconder pendências: `archive/original/` preserva o original e `archive/compacted/` a síntese, com reparo determinístico de links. Use `ai:archive-memory` v2 (Core REQ-341); confirme suporte no `--help`. Core anterior não comprova retenção recursiva dual.
+`memory/raw/active/` recebe scratchpads, logs, dumps e evidências pesadas; registre apenas observações e sínteses compartilháveis de decisões, nunca raciocínio privado ou segredos. No fechamento/homologação, preserve rastro de conclusões em `memory/raw/archive/compacted/` e original recuperável em `memory/raw/archive/original/` antes de limpar binários/temporários autorizados (DEC-136). Sem autorização de retirada, preserve e reporte.
+`memory/validation/` contém exclusivamente checklists, resultados objetivos e pareceres leves Markdown, janela de dez lotes. Screenshots e dumps pertencem a `raw/active/`. Isto não autoriza podar a memória de execução saudável.
+
+
+- `c2f-infra-health-check`: estado persistente de infraestrutura (REQ-103).

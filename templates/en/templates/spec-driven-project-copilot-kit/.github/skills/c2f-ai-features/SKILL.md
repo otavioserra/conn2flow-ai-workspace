@@ -26,3 +26,8 @@ Origin: BL-028, REQ-067 / BATCH-069 (2026-10-09). Before implementing, check the
 ## Validation before delivery
 
 Follow `project-validation`: Inspect masked request and real response, with criteria supported by source; use menu screen, user with name in email format and component created after hook. Check permissions, hostile content, credits and no raw text in telemetry. Fixtures are removed in `finally`, with confirmation of cleaning. Without accessible provider, register tests with test double and the actual unexercised path without assigning real human acceptance.
+
+## Module modes and packaging
+
+Declare `resources.<language>.ai_modes` in `<module>.json`, with `id`, `name`, the module `target` and `default` where applicable; editable content lives in `resources/<language>/ai_modes/<id>/<id>.md`. Check the actual module schema and compile through the Resource System (never use an isolated INSERT).
+For distributed packaging include IDs in `distributed.execution.ai_modes` and validate metadata and `.md` files in every language, both in the execution copy and compiled resources. The mode must exist at the destination executing the call; presence only in the Central panel does not prove propagation. Permissions and the eight pillars' fixed security remain in code. Project overlay recipes belong in the private project skill.

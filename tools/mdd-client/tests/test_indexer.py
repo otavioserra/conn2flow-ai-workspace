@@ -13,6 +13,23 @@ from mdd_client.storage import lock
 from typer.testing import CliRunner
 
 
+def test_root_catalog_finds_nested_themes_without_archived_duplicates(tmp_path):
+    theme = tmp_path / "memory/human-requests/store/catalog"
+    theme.mkdir(parents=True)
+    (theme / "README.md").write_text("# Product catalog requests\n\nPurpose.\n", encoding="utf-8")
+    archive = theme / "archive/original"
+    archive.mkdir(parents=True)
+    (archive / "index.md").write_text("# Historical catalog\n", encoding="utf-8")
+    indexer.index(tmp_path, "memory")
+    text = (tmp_path / "memory/index.md").read_text(encoding="utf-8")
+    assert "human-requests/store/catalog/README.md" in text
+    assert "Product catalog requests" in text
+    assert "archive/original/index.md" not in text
+    first = (tmp_path / "memory/index.md").read_bytes()
+    indexer.index(tmp_path, "memory")
+    assert (tmp_path / "memory/index.md").read_bytes() == first
+
+
 def test_yaml_id_slug_fallback_and_cli_paths(tmp_path):
     reports = tmp_path / "memory/reports"
     reports.mkdir(parents=True)

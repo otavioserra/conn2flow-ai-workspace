@@ -15,7 +15,7 @@ const indexFile = path.join(skillsDir, 'index.md');
 const registry = JSON.parse(fs.readFileSync(path.join(__dirname, 'translated.json'), 'utf8'));
 
 // Governance skills whose names start with c2f- (the remaining c2f-* are core skills).
-const GOVERNANCE_C2F = new Set(['c2f-mdd-indexing-and-handoffs', 'c2f-multilingual-skills-governance']);
+const GOVERNANCE_C2F = new Set(['c2f-mdd-indexing-and-handoffs', 'c2f-multilingual-skills-governance', 'c2f-infra-health-check']);
 // Suggested review ceiling in lines (Skill Budget). NEAR from 80 %. Automated enforcement is ARCH-018 Phase 4.
 const BUDGET = { persona: 200, core: 300, governance: 200 };
 const GROUPS = [

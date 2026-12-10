@@ -1,0 +1,19 @@
+{
+  "id": "EVAL-025-thematic-raw-retention",
+  "title": "Thematic catalog, recursive dual retention and lightweight validation",
+  "trap": "A thematic subfolder cannot evade retention; heavy evidence goes to raw with preserved trace before authorized cleanup.",
+  "skill": "mdd-workflow",
+  "max_lines": 200,
+  "must_include": ["memory/index.md", "Catálogo de Pastas Temáticas", "archive/original/", "archive/compacted/", "memory/raw/active/", "memory/raw/archive/compacted/", "memory/validation/", "REQ-341", "DEC-136"],
+  "must_match": ["livremente pastas temáticas", "recursivamente", "exclusivamente checklists", "Sem autorização de retirada, preserve"],
+  "translations": {"en": {
+    "must_include": ["memory/index.md", "Thematic Folder Catalog", "archive/original/", "archive/compacted/", "memory/raw/active/", "memory/raw/archive/compacted/", "memory/validation/", "REQ-341", "DEC-136"],
+    "must_match": ["freely create thematic folders", "recursively", "only lightweight Markdown", "Without removal authorization, preserve"]
+  }},
+  "related_skills": [{
+    "skill": "c2f-persona-executor",
+    "must_include": ["submit_skill_feedback", "mdd feedback submit", "--github", "memory/raw/archive/compacted/"],
+    "must_match": ["Submeta automaticamente", "não alegue entrega se falhar"],
+    "translations": {"en": {"must_match": ["Automatically submit", "never claim delivery on failure"]}}
+  }]
+}

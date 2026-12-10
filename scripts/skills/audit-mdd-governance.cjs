@@ -8,7 +8,7 @@ const names = ['start-mdd-slice', 'continue-mdd-batch', 'mdd-workflow', 'mdd-mem
 const oldNames = ['start-sdd-slice', 'continue-sdd-batch', 'sdd-workflow', 'sdd-memory-gardening'];
 // REQ-088: persona aliases also count as legacy directories once a repository is migrated.
 const personaAliases = ['c2f-architect-master', 'c2f-executor-agent', 'c2f-reviewer-agent'];
-const EXPECTED = 48;
+const EXPECTED = 49;
 const reposArg = process.argv.indexOf('--repos');
 const repos = reposArg >= 0 ? process.argv[reposArg + 1].split(',').filter(Boolean)
   : ['conn2flow-ai-workspace', 'conn2flow', 'conn2flow-site', 'lumix', 'transformamp', 'conn2flow-home'];

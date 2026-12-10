@@ -1,0 +1,831 @@
+{
+  "gerado_em": "2026-12-10T15:26:38.307Z",
+  "modo": "apply",
+  "skills_canonicas": 49,
+  "selecionadas": [
+    "c2f-infra-health-check",
+    "c2f-payment-gateways",
+    "c2f-persona-executor",
+    "mdd-workflow",
+    "c2f-project-pipeline-and-tasks",
+    "mdd-memory-gardening",
+    "c2f-mdd-indexing-and-handoffs",
+    "c2f-persona-architect",
+    "c2f-hooks-system",
+    "c2f-ai-features"
+  ],
+  "alvos": 5,
+  "iguais": 185,
+  "traduzidas": 0,
+  "divergentes": [
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-agent-visual-inspection",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-agent-visual-inspection/SKILL.md",
+      "local_sha256": "eb14e79026b82444bef8514bb29fd317d94f64f4c2ac0994ae33b9e5e566aca8",
+      "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-database-operations",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-database-operations/SKILL.md",
+      "local_sha256": "9cad2a9b10a84cbd0bbe40f2174eb0d1064a936898991ef1668cd70a8bec6de3",
+      "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-database-testing",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-database-testing/SKILL.md",
+      "local_sha256": "31304cd373e0ab4fb4d770247b4f71c80fcf570ac6e37f2ae1d2bd84d91cbf78",
+      "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-dev-scripts",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-dev-scripts/SKILL.md",
+      "local_sha256": "80f707b5388593508427fb5006945695b493982a9419f16be9160bf7131aa09a",
+      "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-docker-environment",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-docker-environment/SKILL.md",
+      "local_sha256": "07c8de57a61d5a80419aadfb18ab60529958a90b74fec76c781886dce8cea774",
+      "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-global-variables",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-global-variables/SKILL.md",
+      "local_sha256": "714c77d758deb2abf6c8049ab8dd5aeea0154f0189cee1b47f3c4113ed60b0c3",
+      "seed_sha256": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-modelo-templates",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-modelo-templates/SKILL.md",
+      "local_sha256": "e60c5a0013366e22d7e80b4153e26405818bd3517fb1df31e2e0bc2f50840997",
+      "seed_sha256": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-resources-system",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-resources-system/SKILL.md",
+      "local_sha256": "065f90c2233caa5c185275341d7d2861f4fa082d06ee22fda9591adc3df9a369",
+      "seed_sha256": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-system-tasks",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-system-tasks/SKILL.md",
+      "local_sha256": "ace831ad0efbd4042f8277ce34878192a5c46023ddf5d845cd37a62d70463568",
+      "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-tailwind-css-architecture",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-tailwind-css-architecture/SKILL.md",
+      "local_sha256": "142a6eb23602989fd3f86f668a915f232a79954c87bd9328097754d87bd0f67f",
+      "seed_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-variables-system",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-variables-system/SKILL.md",
+      "local_sha256": "301ef3d529ae298545dec196723697ebb78819dde20933b46d7f499348ca362d",
+      "seed_sha256": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-widget-development",
+      "motivo": "conteúdo diferente",
+      "path": ".gemini/skills/c2f-widget-development/SKILL.md",
+      "local_sha256": "759d1eb709cacad90b67f8b154aeea8c2e97a667967e822e537db440e08b9cee",
+      "seed_sha256": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md",
+      "motivo": "subskill ausente",
+      "path": ".gemini/skills/c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.gemini",
+      "skill": "c2f-resources-system/subskills/project-tables-sync-resources.md",
+      "motivo": "subskill ausente",
+      "path": ".gemini/skills/c2f-resources-system/subskills/project-tables-sync-resources.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-agent-visual-inspection",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-agent-visual-inspection/SKILL.md",
+      "local_sha256": "eb14e79026b82444bef8514bb29fd317d94f64f4c2ac0994ae33b9e5e566aca8",
+      "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-database-operations",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-database-operations/SKILL.md",
+      "local_sha256": "9cad2a9b10a84cbd0bbe40f2174eb0d1064a936898991ef1668cd70a8bec6de3",
+      "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-database-testing",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-database-testing/SKILL.md",
+      "local_sha256": "31304cd373e0ab4fb4d770247b4f71c80fcf570ac6e37f2ae1d2bd84d91cbf78",
+      "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-dev-scripts",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-dev-scripts/SKILL.md",
+      "local_sha256": "80f707b5388593508427fb5006945695b493982a9419f16be9160bf7131aa09a",
+      "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-docker-environment",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-docker-environment/SKILL.md",
+      "local_sha256": "07c8de57a61d5a80419aadfb18ab60529958a90b74fec76c781886dce8cea774",
+      "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-global-variables",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-global-variables/SKILL.md",
+      "local_sha256": "714c77d758deb2abf6c8049ab8dd5aeea0154f0189cee1b47f3c4113ed60b0c3",
+      "seed_sha256": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-modelo-templates",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-modelo-templates/SKILL.md",
+      "local_sha256": "e60c5a0013366e22d7e80b4153e26405818bd3517fb1df31e2e0bc2f50840997",
+      "seed_sha256": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-resources-system",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-resources-system/SKILL.md",
+      "local_sha256": "065f90c2233caa5c185275341d7d2861f4fa082d06ee22fda9591adc3df9a369",
+      "seed_sha256": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-system-tasks",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-system-tasks/SKILL.md",
+      "local_sha256": "ace831ad0efbd4042f8277ce34878192a5c46023ddf5d845cd37a62d70463568",
+      "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-tailwind-css-architecture",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-tailwind-css-architecture/SKILL.md",
+      "local_sha256": "142a6eb23602989fd3f86f668a915f232a79954c87bd9328097754d87bd0f67f",
+      "seed_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-variables-system",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-variables-system/SKILL.md",
+      "local_sha256": "301ef3d529ae298545dec196723697ebb78819dde20933b46d7f499348ca362d",
+      "seed_sha256": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-widget-development",
+      "motivo": "conteúdo diferente",
+      "path": ".claude/skills/c2f-widget-development/SKILL.md",
+      "local_sha256": "759d1eb709cacad90b67f8b154aeea8c2e97a667967e822e537db440e08b9cee",
+      "seed_sha256": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md",
+      "motivo": "subskill ausente",
+      "path": ".claude/skills/c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.claude",
+      "skill": "c2f-resources-system/subskills/project-tables-sync-resources.md",
+      "motivo": "subskill ausente",
+      "path": ".claude/skills/c2f-resources-system/subskills/project-tables-sync-resources.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-agent-visual-inspection",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-agent-visual-inspection/SKILL.md",
+      "local_sha256": "eb14e79026b82444bef8514bb29fd317d94f64f4c2ac0994ae33b9e5e566aca8",
+      "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-database-operations",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-database-operations/SKILL.md",
+      "local_sha256": "9cad2a9b10a84cbd0bbe40f2174eb0d1064a936898991ef1668cd70a8bec6de3",
+      "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-database-testing",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-database-testing/SKILL.md",
+      "local_sha256": "31304cd373e0ab4fb4d770247b4f71c80fcf570ac6e37f2ae1d2bd84d91cbf78",
+      "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-dev-scripts",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-dev-scripts/SKILL.md",
+      "local_sha256": "80f707b5388593508427fb5006945695b493982a9419f16be9160bf7131aa09a",
+      "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-docker-environment",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-docker-environment/SKILL.md",
+      "local_sha256": "07c8de57a61d5a80419aadfb18ab60529958a90b74fec76c781886dce8cea774",
+      "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-global-variables",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-global-variables/SKILL.md",
+      "local_sha256": "714c77d758deb2abf6c8049ab8dd5aeea0154f0189cee1b47f3c4113ed60b0c3",
+      "seed_sha256": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-modelo-templates",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-modelo-templates/SKILL.md",
+      "local_sha256": "e60c5a0013366e22d7e80b4153e26405818bd3517fb1df31e2e0bc2f50840997",
+      "seed_sha256": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-resources-system",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-resources-system/SKILL.md",
+      "local_sha256": "065f90c2233caa5c185275341d7d2861f4fa082d06ee22fda9591adc3df9a369",
+      "seed_sha256": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-system-tasks",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-system-tasks/SKILL.md",
+      "local_sha256": "ace831ad0efbd4042f8277ce34878192a5c46023ddf5d845cd37a62d70463568",
+      "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-tailwind-css-architecture",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-tailwind-css-architecture/SKILL.md",
+      "local_sha256": "142a6eb23602989fd3f86f668a915f232a79954c87bd9328097754d87bd0f67f",
+      "seed_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-variables-system",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-variables-system/SKILL.md",
+      "local_sha256": "301ef3d529ae298545dec196723697ebb78819dde20933b46d7f499348ca362d",
+      "seed_sha256": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-widget-development",
+      "motivo": "conteúdo diferente",
+      "path": ".cursor/skills/c2f-widget-development/SKILL.md",
+      "local_sha256": "759d1eb709cacad90b67f8b154aeea8c2e97a667967e822e537db440e08b9cee",
+      "seed_sha256": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md",
+      "motivo": "subskill ausente",
+      "path": ".cursor/skills/c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.cursor",
+      "skill": "c2f-resources-system/subskills/project-tables-sync-resources.md",
+      "motivo": "subskill ausente",
+      "path": ".cursor/skills/c2f-resources-system/subskills/project-tables-sync-resources.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-agent-visual-inspection",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-agent-visual-inspection/SKILL.md",
+      "local_sha256": "eb14e79026b82444bef8514bb29fd317d94f64f4c2ac0994ae33b9e5e566aca8",
+      "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-database-operations",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-database-operations/SKILL.md",
+      "local_sha256": "9cad2a9b10a84cbd0bbe40f2174eb0d1064a936898991ef1668cd70a8bec6de3",
+      "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-database-testing",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-database-testing/SKILL.md",
+      "local_sha256": "31304cd373e0ab4fb4d770247b4f71c80fcf570ac6e37f2ae1d2bd84d91cbf78",
+      "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-dev-scripts",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-dev-scripts/SKILL.md",
+      "local_sha256": "80f707b5388593508427fb5006945695b493982a9419f16be9160bf7131aa09a",
+      "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-docker-environment",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-docker-environment/SKILL.md",
+      "local_sha256": "07c8de57a61d5a80419aadfb18ab60529958a90b74fec76c781886dce8cea774",
+      "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-global-variables",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-global-variables/SKILL.md",
+      "local_sha256": "714c77d758deb2abf6c8049ab8dd5aeea0154f0189cee1b47f3c4113ed60b0c3",
+      "seed_sha256": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-modelo-templates",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-modelo-templates/SKILL.md",
+      "local_sha256": "e60c5a0013366e22d7e80b4153e26405818bd3517fb1df31e2e0bc2f50840997",
+      "seed_sha256": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-resources-system",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-resources-system/SKILL.md",
+      "local_sha256": "065f90c2233caa5c185275341d7d2861f4fa082d06ee22fda9591adc3df9a369",
+      "seed_sha256": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-system-tasks",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-system-tasks/SKILL.md",
+      "local_sha256": "ace831ad0efbd4042f8277ce34878192a5c46023ddf5d845cd37a62d70463568",
+      "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-tailwind-css-architecture",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-tailwind-css-architecture/SKILL.md",
+      "local_sha256": "142a6eb23602989fd3f86f668a915f232a79954c87bd9328097754d87bd0f67f",
+      "seed_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-variables-system",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-variables-system/SKILL.md",
+      "local_sha256": "301ef3d529ae298545dec196723697ebb78819dde20933b46d7f499348ca362d",
+      "seed_sha256": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-widget-development",
+      "motivo": "conteúdo diferente",
+      "path": ".codex/skills/c2f-widget-development/SKILL.md",
+      "local_sha256": "759d1eb709cacad90b67f8b154aeea8c2e97a667967e822e537db440e08b9cee",
+      "seed_sha256": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md",
+      "motivo": "subskill ausente",
+      "path": ".codex/skills/c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.codex",
+      "skill": "c2f-resources-system/subskills/project-tables-sync-resources.md",
+      "motivo": "subskill ausente",
+      "path": ".codex/skills/c2f-resources-system/subskills/project-tables-sync-resources.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-agent-visual-inspection",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-agent-visual-inspection/SKILL.md",
+      "local_sha256": "eb14e79026b82444bef8514bb29fd317d94f64f4c2ac0994ae33b9e5e566aca8",
+      "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-database-operations",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-database-operations/SKILL.md",
+      "local_sha256": "9cad2a9b10a84cbd0bbe40f2174eb0d1064a936898991ef1668cd70a8bec6de3",
+      "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-database-testing",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-database-testing/SKILL.md",
+      "local_sha256": "31304cd373e0ab4fb4d770247b4f71c80fcf570ac6e37f2ae1d2bd84d91cbf78",
+      "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-dev-scripts",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-dev-scripts/SKILL.md",
+      "local_sha256": "80f707b5388593508427fb5006945695b493982a9419f16be9160bf7131aa09a",
+      "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-docker-environment",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-docker-environment/SKILL.md",
+      "local_sha256": "07c8de57a61d5a80419aadfb18ab60529958a90b74fec76c781886dce8cea774",
+      "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-global-variables",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-global-variables/SKILL.md",
+      "local_sha256": "714c77d758deb2abf6c8049ab8dd5aeea0154f0189cee1b47f3c4113ed60b0c3",
+      "seed_sha256": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-modelo-templates",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-modelo-templates/SKILL.md",
+      "local_sha256": "e60c5a0013366e22d7e80b4153e26405818bd3517fb1df31e2e0bc2f50840997",
+      "seed_sha256": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-resources-system",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-resources-system/SKILL.md",
+      "local_sha256": "065f90c2233caa5c185275341d7d2861f4fa082d06ee22fda9591adc3df9a369",
+      "seed_sha256": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-system-tasks",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-system-tasks/SKILL.md",
+      "local_sha256": "ace831ad0efbd4042f8277ce34878192a5c46023ddf5d845cd37a62d70463568",
+      "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-tailwind-css-architecture",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-tailwind-css-architecture/SKILL.md",
+      "local_sha256": "142a6eb23602989fd3f86f668a915f232a79954c87bd9328097754d87bd0f67f",
+      "seed_sha256": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-variables-system",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-variables-system/SKILL.md",
+      "local_sha256": "301ef3d529ae298545dec196723697ebb78819dde20933b46d7f499348ca362d",
+      "seed_sha256": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-widget-development",
+      "motivo": "conteúdo diferente",
+      "path": ".github/skills/c2f-widget-development/SKILL.md",
+      "local_sha256": "759d1eb709cacad90b67f8b154aeea8c2e97a667967e822e537db440e08b9cee",
+      "seed_sha256": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md",
+      "motivo": "subskill ausente",
+      "path": ".github/skills/c2f-agent-visual-inspection/subskills/chrome-devtools-mcp.md"
+    },
+    {
+      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site/.github",
+      "skill": "c2f-resources-system/subskills/project-tables-sync-resources.md",
+      "motivo": "subskill ausente",
+      "path": ".github/skills/c2f-resources-system/subskills/project-tables-sync-resources.md"
+    }
+  ],
+  "escritos": [
+    "conn2flow-site/.gemini/skills/c2f-infra-health-check/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-payment-gateways/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-persona-executor/SKILL.md",
+    "conn2flow-site/.gemini/skills/mdd-workflow/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-project-pipeline-and-tasks/SKILL.md",
+    "conn2flow-site/.gemini/skills/mdd-memory-gardening/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-persona-architect/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-hooks-system/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-ai-features/SKILL.md",
+    "conn2flow-site/.gemini/skills/c2f-payment-gateways/subskills/order-token-hmac.md",
+    "conn2flow-site/.gemini/skills/c2f-payment-gateways/subskills/sdk-loading.md",
+    "conn2flow-site/.gemini/skills/c2f-persona-executor/subskills/concurrent-main.md",
+    "conn2flow-site/.gemini/skills/c2f-persona-executor/subskills/friction-report.md",
+    "conn2flow-site/.gemini/skills/c2f-persona-executor/subskills/public-writing.md",
+    "conn2flow-site/.gemini/skills/mdd-workflow/subskills/request-reservation.md",
+    "conn2flow-site/.gemini/skills/mdd-workflow/subskills/shared-tree.md",
+    "conn2flow-site/.gemini/skills/c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+    "conn2flow-site/.gemini/skills/c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+    "conn2flow-site/.gemini/skills/c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+    "conn2flow-site/.claude/skills/c2f-infra-health-check/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-payment-gateways/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-persona-executor/SKILL.md",
+    "conn2flow-site/.claude/skills/mdd-workflow/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-project-pipeline-and-tasks/SKILL.md",
+    "conn2flow-site/.claude/skills/mdd-memory-gardening/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-mdd-indexing-and-handoffs/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-persona-architect/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-hooks-system/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-ai-features/SKILL.md",
+    "conn2flow-site/.claude/skills/c2f-payment-gateways/subskills/order-token-hmac.md",
+    "conn2flow-site/.claude/skills/c2f-payment-gateways/subskills/sdk-loading.md",
+    "conn2flow-site/.claude/skills/c2f-persona-executor/subskills/concurrent-main.md",
+    "conn2flow-site/.claude/skills/c2f-persona-executor/subskills/friction-report.md",
+    "conn2flow-site/.claude/skills/c2f-persona-executor/subskills/public-writing.md",
+    "conn2flow-site/.claude/skills/mdd-workflow/subskills/request-reservation.md",
+    "conn2flow-site/.claude/skills/mdd-workflow/subskills/shared-tree.md",
+    "conn2flow-site/.claude/skills/c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+    "conn2flow-site/.claude/skills/c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+    "conn2flow-site/.claude/skills/c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+    "conn2flow-site/.cursor/skills/c2f-infra-health-check/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-payment-gateways/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-persona-executor/SKILL.md",
+    "conn2flow-site/.cursor/skills/mdd-workflow/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-project-pipeline-and-tasks/SKILL.md",
+    "conn2flow-site/.cursor/skills/mdd-memory-gardening/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-mdd-indexing-and-handoffs/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-persona-architect/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-hooks-system/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-ai-features/SKILL.md",
+    "conn2flow-site/.cursor/skills/c2f-payment-gateways/subskills/order-token-hmac.md",
+    "conn2flow-site/.cursor/skills/c2f-payment-gateways/subskills/sdk-loading.md",
+    "conn2flow-site/.cursor/skills/c2f-persona-executor/subskills/concurrent-main.md",
+    "conn2flow-site/.cursor/skills/c2f-persona-executor/subskills/friction-report.md",
+    "conn2flow-site/.cursor/skills/c2f-persona-executor/subskills/public-writing.md",
+    "conn2flow-site/.cursor/skills/mdd-workflow/subskills/request-reservation.md",
+    "conn2flow-site/.cursor/skills/mdd-workflow/subskills/shared-tree.md",
+    "conn2flow-site/.cursor/skills/c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+    "conn2flow-site/.cursor/skills/c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+    "conn2flow-site/.cursor/skills/c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+    "conn2flow-site/.codex/skills/c2f-infra-health-check/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-payment-gateways/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-persona-executor/SKILL.md",
+    "conn2flow-site/.codex/skills/mdd-workflow/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-project-pipeline-and-tasks/SKILL.md",
+    "conn2flow-site/.codex/skills/mdd-memory-gardening/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-mdd-indexing-and-handoffs/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-persona-architect/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-hooks-system/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-ai-features/SKILL.md",
+    "conn2flow-site/.codex/skills/c2f-payment-gateways/subskills/order-token-hmac.md",
+    "conn2flow-site/.codex/skills/c2f-payment-gateways/subskills/sdk-loading.md",
+    "conn2flow-site/.codex/skills/c2f-persona-executor/subskills/concurrent-main.md",
+    "conn2flow-site/.codex/skills/c2f-persona-executor/subskills/friction-report.md",
+    "conn2flow-site/.codex/skills/c2f-persona-executor/subskills/public-writing.md",
+    "conn2flow-site/.codex/skills/mdd-workflow/subskills/request-reservation.md",
+    "conn2flow-site/.codex/skills/mdd-workflow/subskills/shared-tree.md",
+    "conn2flow-site/.codex/skills/c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+    "conn2flow-site/.codex/skills/c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+    "conn2flow-site/.codex/skills/c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+    "conn2flow-site/.github/skills/c2f-infra-health-check/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-payment-gateways/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-persona-executor/SKILL.md",
+    "conn2flow-site/.github/skills/mdd-workflow/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-project-pipeline-and-tasks/SKILL.md",
+    "conn2flow-site/.github/skills/mdd-memory-gardening/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-mdd-indexing-and-handoffs/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-persona-architect/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-hooks-system/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-ai-features/SKILL.md",
+    "conn2flow-site/.github/skills/c2f-payment-gateways/subskills/order-token-hmac.md",
+    "conn2flow-site/.github/skills/c2f-payment-gateways/subskills/sdk-loading.md",
+    "conn2flow-site/.github/skills/c2f-persona-executor/subskills/concurrent-main.md",
+    "conn2flow-site/.github/skills/c2f-persona-executor/subskills/friction-report.md",
+    "conn2flow-site/.github/skills/c2f-persona-executor/subskills/public-writing.md",
+    "conn2flow-site/.github/skills/mdd-workflow/subskills/request-reservation.md",
+    "conn2flow-site/.github/skills/mdd-workflow/subskills/shared-tree.md",
+    "conn2flow-site/.github/skills/c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+    "conn2flow-site/.github/skills/c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+    "conn2flow-site/.github/skills/c2f-project-pipeline-and-tasks/subskills/tasks-cli.md"
+  ],
+  "subskills": {
+    "c2f-agent-visual-inspection": [
+      "subskills/chrome-devtools-mcp.md"
+    ],
+    "c2f-javascript-ajax": [
+      "subskills/dispatcher-php.md",
+      "subskills/fetch-e-formdata.md",
+      "subskills/jquery-legado.md"
+    ],
+    "c2f-module-crud-scaffolding": [
+      "subskills/controller-escrita-e-historico.md",
+      "subskills/schema-declarativo.md"
+    ],
+    "c2f-payment-gateways": [
+      "subskills/mercadopago-webhook-hmac.md",
+      "subskills/order-token-hmac.md",
+      "subskills/paypal-autorizacao-e-captura.md",
+      "subskills/sdk-loading.md",
+      "subskills/testes-de-gateways.md"
+    ],
+    "c2f-persona-executor": [
+      "subskills/concurrent-main.md",
+      "subskills/friction-report.md",
+      "subskills/public-writing.md"
+    ],
+    "c2f-project-pipeline-and-tasks": [
+      "subskills/api-memory-diagnosis.md",
+      "subskills/deployment-verification.md",
+      "subskills/tasks-cli.md"
+    ],
+    "c2f-resources-system": [
+      "subskills/project-tables-sync-resources.md"
+    ],
+    "c2f-shell-and-windows-traps": [
+      "subskills/cli-e-ssh.md",
+      "subskills/scripts-e-caminhos-msys.md",
+      "subskills/worktrees-e-junctions.md"
+    ],
+    "mdd-workflow": [
+      "subskills/request-reservation.md",
+      "subskills/shared-tree.md"
+    ]
+  },
+  "subskills_iguais": 105,
+  "subskills_traduzidas": 0,
+  "aliases": {
+    "start-sdd-slice": "start-mdd-slice",
+    "continue-sdd-batch": "continue-mdd-batch",
+    "sdd-workflow": "mdd-workflow",
+    "sdd-memory-gardening": "mdd-memory-gardening",
+    "c2f-architect-master": "c2f-persona-architect",
+    "c2f-executor-agent": "c2f-persona-executor",
+    "c2f-reviewer-agent": "c2f-persona-reviewer"
+  },
+  "skills_locais_preservadas": 13,
+  "skills_locais_alteradas": [],
+  "md5": {
+    "c2f-agent-visual-inspection": "3f9c97b97c2a2b5672316746fc35f143",
+    "c2f-ai-features": "22e66a231285b34e7eaf27b55e820aa5",
+    "c2f-database-operations": "2eeca79fc5a03d592fa4d99d79c65db3",
+    "c2f-database-testing": "46a0dda692300fcacd10ef306c2d287e",
+    "c2f-dev-scripts": "fdc56366ea4b90c2020e2f01ed621a2f",
+    "c2f-docker-environment": "89b3f91bc36d1f1ccf9f4729ba951bbd",
+    "c2f-documentation": "b51701c72293d3540436177c1c103c8c",
+    "c2f-documentation-governance": "022f349c21e237766065c69b5b9ea187",
+    "c2f-environment-configuration": "6efcf0728615e3e3dc318152649e0e51",
+    "c2f-gd-image-safety": "da336a26bc7190d206a0124fdad15c87",
+    "c2f-gestor-functions": "5846423edf69faaaf67285f45a8e4d5f",
+    "c2f-global-variables": "b6a13fff4030e0c52aa97bdc99d4dbe9",
+    "c2f-hooks-system": "8422c2cf12564958908c9c8caf49c8be",
+    "c2f-html-css-pages-and-components": "dd9b50654c8609ccb84316f0eca9fae7",
+    "c2f-infra-health-check": "6e6935d4a35b29cbd9a57d541901dd20",
+    "c2f-interface-v2-architecture": "64e208034a3661d81d5f2dc24e14785b",
+    "c2f-javascript-ajax": "7c1ebe4b8fccfa356276d36387ff0d41",
+    "c2f-json-resources-sync": "c0ce79c0c1aec511ce80917d271261c0",
+    "c2f-mdd-indexing-and-handoffs": "22bb07edf104a71d3f833259f431bb88",
+    "c2f-modelo-templates": "a97ac6a0afaa22cca278b820dd21a53f",
+    "c2f-module-crud-scaffolding": "5463852ee0f83c51f9e320be431256be",
+    "c2f-module-visual-assets": "89ac2e2af1e73f1e9ed5802347bb59ea",
+    "c2f-multilingual-skills-governance": "47a191e4aafeb2f7d794a12b8450ea4f",
+    "c2f-multilingual-system": "41bc4d9f3871b120c3a8b2441ca31c71",
+    "c2f-mysql-utf8-emoji-encoding": "7222ca99ef3e2304937cafdbf6de5aba",
+    "c2f-payment-gateways": "673da252bb343d5e93dff342101ac38d",
+    "c2f-persona-architect": "77b63299155540225fe4222380425fda",
+    "c2f-persona-curator": "eb8da7dce346a54d80ab8061be8ad2b3",
+    "c2f-persona-executor": "662f696b1210fb0ec3728c070844ee6e",
+    "c2f-persona-optimizer": "7972144a554288894223f89f1d357e8b",
+    "c2f-persona-reviewer": "6661a8e52dd633b7305944bd3e765e30",
+    "c2f-plugin-architecture": "a2bf251dda479f6de8f120786a7e8a6a",
+    "c2f-preview-modals-system": "8590de3378a9a260abcc7691ce86a936",
+    "c2f-project-pipeline-and-tasks": "acd2c24d343754153cf2221450035806",
+    "c2f-projects-system": "0b8935dcbc4dc4ac8e3a1f988171eb47",
+    "c2f-resources-system": "f7cdfa3da4dbb7ac402cacbc5091b2d8",
+    "c2f-shell-and-windows-traps": "62bff19d025e7ec81b385f7c0241a3d4",
+    "c2f-system-tasks": "982d3b4671dec7f4a5cf545ba7e7c3b1",
+    "c2f-tailwind-css-architecture": "da800e3901ea936c3ead40c771be2a4d",
+    "c2f-tailwind-module-migration": "0cab1e31d9ac2800dfa75fd88f80abad",
+    "c2f-variables-system": "44e1f20e01d58443f4a93d93fb5b9886",
+    "c2f-widget-development": "5cf43076d362d5915391d591c7dff390",
+    "continue-mdd-batch": "57e2add3356e329e072c615e6f081193",
+    "mdd-memory-gardening": "700b8060944f87a646afac59570f0498",
+    "mdd-workflow": "2f9f96e003fa6c89d7f04c78e50b5cf0",
+    "project-validation": "fb3ecb28bafbf073fe42e2e95877f213",
+    "raise-spec-change": "a0bdd143e7b2b0481fa1f6f20f985f4f",
+    "review-current-batch": "79653a7035e117264f89acf4f3684ce2",
+    "start-mdd-slice": "77976c5a912ba26b9629e380a06fcbbf"
+  },
+  "sha256": {
+    "c2f-agent-visual-inspection": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18",
+    "c2f-ai-features": "0f1ba3e30c2d9323d0db153e1b3adf46254b34e5ce0cc72261cc07e3e008f7f7",
+    "c2f-database-operations": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c",
+    "c2f-database-testing": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed",
+    "c2f-dev-scripts": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7",
+    "c2f-docker-environment": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5",
+    "c2f-documentation": "fa1fdc97e76940831ee75e84df789221d70fa78f0b592b2ac8e5416e28cf8334",
+    "c2f-documentation-governance": "e808db1fed3160038a1ec32c400171483585a61d5ee2e4b96392e76166a6a067",
+    "c2f-environment-configuration": "dc8c24363ee71f981c656796ea4dd8ce7f7aee31e4e51ece90addd02c7aeacc7",
+    "c2f-gd-image-safety": "8c8aa58ba8fb6f5a544cfc00ece982edd985fd4fce84ac4f5b0bbc08b7151f1c",
+    "c2f-gestor-functions": "865f29065d23caf7f6e6d23094a5c6ccba50f2361fd962760a824da584c86e85",
+    "c2f-global-variables": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7",
+    "c2f-hooks-system": "22ce97d25f37cbe209f6759e676595c5475824ec79a758af5f7a3f5d72f1c55f",
+    "c2f-html-css-pages-and-components": "25c9252774afa0990539906f83fd4030b4bf13e2242dee667ee1323b528fc97e",
+    "c2f-infra-health-check": "ea027efbf04211f9565b53c68f06780875ce072e2fa8e3d87aea66e79cf5a932",
+    "c2f-interface-v2-architecture": "150d89388a8e65bbe12b99e94471645e8c6f03aa8747ac687d0621ea5a539f80",
+    "c2f-javascript-ajax": "d27ff99fc9370cff13f1f5ac9b0001e635420f407d70818336074d4c62154540",
+    "c2f-json-resources-sync": "c217829e60bd93faf17ea42dab1af5c7daf078a85dfd9d4a8b9d01a034f87d41",
+    "c2f-mdd-indexing-and-handoffs": "9f9286d872e9aecad09b5419a5a3bb1b8bf9d94c3132f8913f9ef21f0d83efee",
+    "c2f-modelo-templates": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11",
+    "c2f-module-crud-scaffolding": "37fe9dd100bfdcba861840f32792b55101be723e64311342c48c2f3f012908f6",
+    "c2f-module-visual-assets": "276b3443ee5c01b82b28035570300208dbae929f9cbe6c798587d630e5819c30",
+    "c2f-multilingual-skills-governance": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334",
+    "c2f-multilingual-system": "667ae2ae7e585d0dc79be9385683e50caadb24e127ca0f47410d36c7604b2b6e",
+    "c2f-mysql-utf8-emoji-encoding": "fc9bc4cd06742e65af07302ce208b916b71c936227fa64dc5f52d671258576a9",
+    "c2f-payment-gateways": "5ef1c51d6748b0fc29672875a0b60edfdae153c5f98ee78e82259d5bd6e5ff55",
+    "c2f-persona-architect": "7b3c0f11952761e4468cff6e3e3f8d6b585c293001e69d07e6baaed870c6fef0",
+    "c2f-persona-curator": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
+    "c2f-persona-executor": "0de0dce6ec1be7a593e8235343c809cd9d8c02c4460a075e0e3aa4611b046aea",
+    "c2f-persona-optimizer": "c9b1821a51a122825788119fa9f279885c2cadf7e6c391eeb4b734eee7f0d9cc",
+    "c2f-persona-reviewer": "48ab011def34fdcfc14ef5d9bc3c75d6a73989cb499295cbc0ce4a4cdd4f36ee",
+    "c2f-plugin-architecture": "6e545a90af35093d9016d1f30188c50ca687c4bcbec0121a639536772164bc96",
+    "c2f-preview-modals-system": "2e40803760f9addfd91d5cb2c2d7858393ccf0c5d27fa5717cfad6c4c4b7a816",
+    "c2f-project-pipeline-and-tasks": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61",
+    "c2f-projects-system": "0897d4cf5bead652cfb94590011606a4c4eeb9ac0cf83cd971454ba58c861109",
+    "c2f-resources-system": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17",
+    "c2f-shell-and-windows-traps": "be3d772b0ebfa664e1835cd3c51c8878a89a3895b5e050d1f20fea7abcdbacea",
+    "c2f-system-tasks": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4",
+    "c2f-tailwind-css-architecture": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff",
+    "c2f-tailwind-module-migration": "5603aecd495b8ac0762af4c4e1fe65022c4c69b8ea98e735b63c9d9c1c27a291",
+    "c2f-variables-system": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7",
+    "c2f-widget-development": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca",
+    "continue-mdd-batch": "f87d2e9f163409d386b3fac1ff49d5d820965cd572d5cf98cdd252f22d2d1ce5",
+    "mdd-memory-gardening": "43055c622369c7222307a311996fda0be890cdbecdf5996070f5cfff0497dadf",
+    "mdd-workflow": "a0d306ec4dbead0e7ce7ee3b1e7581897e55449f0ec6633f477ff930d02891fb",
+    "project-validation": "4dc309dffb67975ae2d96ec6d24bb72d46a18ce42a158f4279c201b73e320bb1",
+    "raise-spec-change": "36e80ed482ba43607cbac1d8c6107c12ed8fc1c0e7f568912aa9f40fd4139d9d",
+    "review-current-batch": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+    "start-mdd-slice": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80"
+  },
+  "customizadas": [],
+  "renamed_skills": [],
+  "legacy_skills": [],
+  "customizations_migrated": [],
+  "rules_written": [],
+  "rules_divergent": [],
+  "translation_drift": [],
+  "translation_copy_divergence": [],
+  "status": "FAIL"
+}

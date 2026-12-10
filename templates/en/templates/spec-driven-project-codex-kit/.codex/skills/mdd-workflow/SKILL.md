@@ -89,26 +89,7 @@ If the task points to `memory/human-requests/*.md` or to the `memory/human-reque
    - Activated when the request contains `modo: autonomo_headless`.
    - The agent executes pipeline via MCP Hub, issuing consolidated notification and report at the end; worktree only under proven concurrency and with secure cleanup when closing the batch.
 
-## 🔒 Concurrency & Atomic Request Reserve (`req-XXX.md`)
-
-1. **Absolute Prohibition of `git add -A` and `git commit -a`**:
-   - The agent MUST execute `git add <caminho-1> <caminho-2>` by listing strictly the files played in your approved batch, preventing commits from dragging concurrent code or files from other agents.
-2. **Atomic Reserve Protocol for Creation of `req-XXX.md`**:
-   - Any agent (Architect or Executor) is allowed to create new `req-XXX.md` files when instructed by the user in the chat or when raising an essential technical demand, strictly following:
-     1. Run `git pull origin <branch>` to get the latest status.
-     2. Atomically reload the `memory/human-requests/` directory to identify the next vague sequential number.
-     3. Create `req-XXX.md` file, update `memory/human-requests/CURRENT.md` and commit/pull immediately:
-        ```bash
-        git add memory/human-requests/req-XXX.md memory/human-requests/CURRENT.md
-        git commit -m "docs(mdd): reserve REQ-XXX for <titulo>"
-        git push origin <branch>
-        ```
-3. **Mandatory identification of Repository in Handoffs**:
-   - Every human-agent handoff or inter-agent shall state at the top of the message the identifier and absolute path of the root of the target repository:
-     * **Project**: `<nome-do-projeto>`
-     * **Root Path**: `<caminho-absoluto-da-raiz>`
-     * **Request**: `REQ-XXX` | **Batch**: `BATCH-YYY`
-   - Prevents execution agents or reviewers operating in the incorrect repository in environments with multiple open workspaces.
+Use explicit Git paths. A new request reservation requires verified remote refs and authorization for publication; supervised mode never permits automatic commit/push. Before reserving an ID, read: [subskills/request-reservation.md](subskills/request-reservation.md).
 
 ## 🧠 Canon Memory Layers
 
@@ -124,43 +105,7 @@ If the task points to `memory/human-requests/*.md` or to the `memory/human-reque
 
 ---
 
-## 🧯 Shared tree: what to check before each commit
-
-Another agent can change the branch of the tree and leave files in stage without warning. Before **all** commit to a tree that is not just yours:
-
-```bash
-git branch --show-current          # é a branch em que você pretende commitar?
-git diff --cached --name-only      # há stage que não é seu?
-```
-
-If the branch is not expected, or there are others' stages, **does not commit to the tree**. Mount the commit by separate index without touching the files or branch:
-
-```bash
-export GIT_INDEX_FILE="$TEMP/idx-meu-lote"
-git read-tree origin/main
-git add -- <caminho-1> <caminho-2>
-commit=$(git commit-tree "$(git write-tree)" -p origin/main -F mensagem.txt)
-unset GIT_INDEX_FILE
-git push origin "$commit:refs/heads/main"
-```
-
-Shared file (`pages.json`, MDD indexes) enters this commit as "`main` version plus my entries", never as the copy of the tree, which loads the work of the other.
-
-### Forbidden in Shared Tree
-
-- `git checkout -- <arquivo>` and `git restore <arquivo>`: delete change without commit from any batch, not just its editing. To undo the change itself, do the reverse editing.
-- `git reset` move the branch, `git stash` and `git clean`.
-- `git add -N` and any `git add` without path list.
-
-### Two agents in the same file-source
-
-When two batches need to write in the same content file, separate by file (one channel, one folder) and let the generator join. When not, the editing tool rereads the file at the time of recording and swaps only the blocks that are yours.
-
-### Leave a sign where the other one will read
-
-Coordination between agents is written in the request of the other batch (a block "Coordination", with date and author), not only said in the chat.
-
----
+Before every shared-tree commit verify branch and foreign stage; preserve others' work, never restore/reset/stash/clean it. Read the full coordination procedure: [subskills/shared-tree.md](subskills/shared-tree.md).
 
 ## 🧾 Before you claim something is pre-existing
 
@@ -180,3 +125,10 @@ Before reserving new number, see refs with git ls-remote --heads origin for all 
 - Before deploy, check `git branch --show-current` and `git status --short` at the origin; do not publish other/unfinished work. Check your destination and your clearance. Category B (skills/documentation/tests/memory): only local checks, without deploy. Sequence execution, foreground, logs and locks remain mandatory.
 - Worktrees for convenience are forbidden. Only create with concurrency multi-agent proven in the same repository; in doubt consult the human before. Register original root, temporary path and concurrency on request and batch. When completing/homologing, audit unique work, integration into main and junctions, then `git worktree remove <caminho>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve and report impediments.
 - DEC-136: maintain by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. Withdrawal turns clash pending; `--confirmar-retirada` only when requested by the operator. Source incomplete does not authorize withdrawal.
+
+## REQ-103 — Thematic folders and evidence
+
+Agents may freely create thematic folders under `memory/` and domain subfolders. Each new folder needs an `index.md` or `README.md` explaining its purpose and an entry in the Thematic Folder Catalog in `memory/index.md`; regenerate with `mdd index`.
+The Rule of 10 Active Files applies recursively to every canonical and thematic folder. Archive only eligible approved excess, preserving pending work: `archive/original/` stores the full original and `archive/compacted/` its summary, with deterministic link repair. Use `ai:archive-memory` v2 (Core REQ-341); confirm support in `--help`. Earlier Core versions cannot prove recursive dual retention.
+`memory/raw/active/` holds scratchpads, logs, dumps and heavy evidence; record only observations and shareable decision summaries, never private reasoning or secrets. At batch closure/acceptance, preserve conclusions in `memory/raw/archive/compacted/` and a recoverable original in `memory/raw/archive/original/` before cleaning authorized binaries/temporary files (DEC-136). Without removal authorization, preserve and report.
+`memory/validation/` contains only lightweight Markdown checklists, objective results and opinions, within ten batches. Screenshots and dumps belong in `raw/active/`. This does not authorize pruning healthy execution memory.

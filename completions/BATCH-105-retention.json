@@ -1,0 +1,66 @@
+{
+  "plan": {
+    "archive": [
+      "memory/human-requests/req-096.md",
+      "memory/implementation/batch-100.md",
+      "memory/reports/REP-020-batch103-resource-system.md"
+    ],
+    "split": [],
+    "trim": [
+      "memory/validation/VALIDATION-CHECKLIST.md"
+    ],
+    "protected": [],
+    "applied": false
+  },
+  "result": {
+    "archive": [
+      "memory/human-requests/req-096.md",
+      "memory/implementation/batch-100.md",
+      "memory/reports/REP-020-batch103-resource-system.md"
+    ],
+    "split": [],
+    "trim": [
+      "memory/validation/VALIDATION-CHECKLIST.md"
+    ],
+    "protected": [],
+    "applied": true,
+    "health": {
+      "project": "conn2flow-ai-workspace",
+      "active_files": 147,
+      "active_bytes": 671803,
+      "windows": {
+        "human-requests": 10,
+        "implementation": 10,
+        "decisions": 0,
+        "reports": 10
+      },
+      "oversized": [],
+      "near_limit": [],
+      "missing": [],
+      "history_violations": {},
+      "healthy": true
+    }
+  },
+  "originals_verified": [
+    {
+      "source": "memory/human-requests/req-096.md",
+      "original": "memory/human-requests/archive/original/req-096.md",
+      "sha256": "ea7e601c3e7738073a0aadb02540b5dc5b21933cc705e388f0a7142b9208a5c0"
+    },
+    {
+      "source": "memory/implementation/batch-100.md",
+      "original": "memory/implementation/archive/original/batch-100.md",
+      "sha256": "9f1a8219efe8d8dee61ddea420735a169b7ea838f286ed17d076ac82610e903d"
+    },
+    {
+      "source": "memory/reports/REP-020-batch103-resource-system.md",
+      "original": "memory/reports/archive/original/REP-020-batch103-resource-system.md",
+      "sha256": "28886fb15f7c2635dd467549f26a53495660bb005431959b64c75c8292c9d8c8"
+    },
+    {
+      "source": "memory/validation/VALIDATION-CHECKLIST.md",
+      "original": "memory/validation/archive/original/VALIDATION-CHECKLIST-ac952d691577.md",
+      "sha256": "ac952d691577ba48314e1ee0124bcac5c31eba92c73133c5803bba53b2bee3b3"
+    }
+  ]
+}

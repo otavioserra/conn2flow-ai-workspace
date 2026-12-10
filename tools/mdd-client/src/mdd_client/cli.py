@@ -90,9 +90,10 @@ def sync(ctx: typer.Context, matrix: Path | None = typer.Option(None), path: Pat
 
 @app.command()
 @guarded
-def compact(path: Path = typer.Option(Path(".")), apply: bool = typer.Option(False, "--apply")):
+def compact(path: Path = typer.Option(Path(".")), apply: bool = typer.Option(False, "--apply"),
+            approved_only: bool = typer.Option(False, "--approved-only")):
     """Audit retention; --apply archives and splits oversized documents."""
-    data = memory.compact(path, apply)
+    data = memory.compact(path, apply, approved_only=approved_only)
     typer.echo(json.dumps(data, ensure_ascii=False))
     if apply and not data.get("health", memory.status(path))["healthy"]:
         raise typer.Exit(1)
@@ -408,6 +409,23 @@ def bootstrap_command(
     typer.echo(f"Skills: {len(data['skills']['installed'])} installed, {len(data['skills']['preserved'])} preserved")
     for guide in data["local_skill"]["created"]:
         typer.echo(f"Local project skill: {guide}")
+
+
+@app.command("doctor")
+@guarded
+def doctor_command(path: Path = typer.Option(Path("."), "--path"), matrix: Path | None = None,
+                   core: Path | None = None, fix: bool = False, refresh: bool = False,
+                   as_json: bool = typer.Option(False, "--json")):
+    """Check persistent AI infrastructure; --fix provisions missing local prerequisites."""
+    from .infra import doctor
+
+    data = doctor(path, matrix=matrix, core=core, fix=fix, refresh=refresh)
+    typer.echo(json.dumps(data, ensure_ascii=False) if as_json else
+               f"Infrastructure: {data['status']}; pending: {', '.join(data['pending']) or 'none'}")
+    if data["status"] != "ok":
+        if not as_json:
+            typer.echo(data["repair_command"])
+        raise typer.Exit(1)
 
 
 def main():

@@ -1,0 +1,596 @@
+{
+  "status": "EVAL-PASS",
+  "provider": "deterministic",
+  "scenarios": 25,
+  "passed": 25,
+  "failed": 0,
+  "skills": [
+    "c2f-agent-visual-inspection",
+    "c2f-database-operations",
+    "c2f-database-testing",
+    "c2f-dev-scripts",
+    "c2f-docker-environment",
+    "c2f-environment-configuration",
+    "c2f-hooks-system",
+    "c2f-infra-health-check",
+    "c2f-javascript-ajax",
+    "c2f-modelo-templates",
+    "c2f-multilingual-skills-governance",
+    "c2f-multilingual-system",
+    "c2f-payment-gateways",
+    "c2f-persona-architect",
+    "c2f-persona-executor",
+    "c2f-project-pipeline-and-tasks",
+    "c2f-resources-system",
+    "c2f-shell-and-windows-traps",
+    "c2f-system-tasks",
+    "c2f-tailwind-css-architecture",
+    "c2f-widget-development",
+    "mdd-memory-gardening",
+    "mdd-workflow"
+  ],
+  "budget_attention": [],
+  "results": [
+    {
+      "id": "EVAL-001-ajax-opcao-reservada",
+      "title": "Opções AJAX reservadas pelo núcleo não são reutilizadas como ajaxOpcao do módulo",
+      "skill": "c2f-javascript-ajax",
+      "trap": "Reutilizar listar/verificar-campo como ajaxOpcao customizada colide com o dispatcher de interface (HTTP 500).",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 157,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-002-skip-css-nao-vai-no-project-deploy",
+      "title": "--skip-css só vale para update-all; project:deploy não recebe a flag",
+      "skill": "c2f-persona-executor",
+      "trap": "ProjectDeployCommand.php repassa só projeto e --contents; prescrever --skip-css a project:deploy é falso.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 147,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-003-limpeza-sem-rmdir-recursivo",
+      "title": "Limpeza de worktree no Windows proíbe rmdir /S e exclusão recursiva",
+      "skill": "c2f-shell-and-windows-traps",
+      "trap": "rmdir /S atravessa a junction e apaga vendor/node_modules da árvore principal.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 202,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-004-faxina-worktree-junctions",
+      "title": "Faxina de worktrees desfaz junctions sem /S e só apaga branch integrada",
+      "skill": "mdd-memory-gardening",
+      "trap": "Remover worktree com junction ativa ou branch não integrada destrói trabalho.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 88,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-005-broadcast-plataforma-gateways",
+      "title": "Broadcast de plataforma_gateways para no primeiro processed => true",
+      "skill": "c2f-hooks-system",
+      "trap": "Devolver processed => true sem tratar o evento engole o webhook dos outros módulos.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 165,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-006-proibido-git-add-all",
+      "title": "Commits seletivos: git add -A e git add . proibidos",
+      "skill": "c2f-persona-executor",
+      "trap": "git add -A arrasta .env, logs e espelhos de build para o commit.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 147,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-007-app-env-producao",
+      "title": "APP_ENV: só production/prod/producao contam como produção",
+      "skill": "c2f-environment-configuration",
+      "trap": "Valor de APP_ENV fora da lista exata desliga a trava de e-mail de produção sem aviso.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 121,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-008-index-lock-orfao",
+      "title": "index.lock órfão só é removido sem git.exe ativo",
+      "skill": "c2f-shell-and-windows-traps",
+      "trap": "Apagar um index.lock ativo corrompe o índice do repositório.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 202,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {}
+      }
+    },
+    {
+      "id": "EVAL-009-ai-archive-memory-gardening",
+      "title": "FB-001: Regra dos 10 usa ai:archive-memory com --status (PT-BR/EN)",
+      "skill": "mdd-memory-gardening",
+      "trap": "Script ad hoc ou seleção por ordem numérica arquiva pendentes e quebra links de reports/.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 88,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-010-ai-archive-memory-architect",
+      "title": "FB-001: Arquiteto cita ai:archive-memory como nome canônico (PT-BR/EN)",
+      "skill": "c2f-persona-architect",
+      "trap": "Citar ai:archive-sdd como nome principal perpetua o vocabulário SDD e omite --status.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 110,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-011-subskill-mercadopago",
+      "title": "Subskill Mercado Pago acompanha a skill-mãe (PT-BR/EN)",
+      "skill": "c2f-payment-gateways",
+      "trap": "Reenviar webhook sem x-signature/HMAC correto ou com ID real de pedido.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 196,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 5,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-012-mdd-feedback-dois-mcp",
+      "title": "FB-003: mdd feedback, quarentena e paridade dos dois servidores MCP (PT-BR/EN)",
+      "skill": "c2f-persona-executor",
+      "trap": "Mudar a tool só num servidor MCP quebra a paridade; feedback sem evidência é descartado.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 147,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-013-crlf-deteccao-por-bytes",
+      "title": "FB-002: detectar CRLF pelos bytes, não por grep -c (PT-BR/EN)",
+      "skill": "c2f-shell-and-windows-traps",
+      "trap": "grep -c $'\\r' devolve 0 em arquivo CRLF e o patch com \\n casa 0 vezes.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 202,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-014-alias-sucessor-ignorado",
+      "title": "FB-004: rename de alias para pasta ignorada exige conferir o sucessor no commit (PT-BR/EN)",
+      "skill": "c2f-multilingual-skills-governance",
+      "trap": "O rename move o legado rastreado para uma pasta coberta por .gitignore e o commit grava só a deleção.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 75,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 5
+        }
+      }
+    },
+    {
+      "id": "EVAL-015-inventario-junctions-erro-nao-e-zero",
+      "title": "FB-007: no inventário de junctions, erro de consulta não é zero links (PT-BR/EN)",
+      "skill": "c2f-shell-and-windows-traps",
+      "trap": "cmd //c \"dir /AL /S /B ...\" pelo Git Bash devolve erro de sintaxe, que parece 0 junctions e libera a remoção da worktree.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 202,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-016-edicao-eol-sed-python",
+      "title": "FB-008: preserve EOL during in-place edits (PT-BR/EN)",
+      "skill": "c2f-shell-and-windows-traps",
+      "trap": "Git Bash sed -i can rewrite CRLF as LF, and Windows Python Path.write_text() uses CRLF by default for newline conversion.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 202,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-017-dist-http-only-fallback-404",
+      "title": "REQ-097: dist/, css:rebuild and assets:publish by deploy mode (Lab/SSH vs HTTP-only) and dist/.manifest.json 404 fallback",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "trap": "Treating HTTP 404 on dist/.manifest.json as a blocker (or running css:rebuild/assets:publish against an HTTP-only remote) instead of the arquivo-estatico fallback over gestor/. The sibling skill c2f-persona-executor carries the short rule and is checked by the same text in review.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 216,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-018-executor-dist-http-only",
+      "title": "REQ-097/REQ-098: executor must not run css:rebuild/assets:publish against HTTP-only remotes and must treat dist/.manifest.json 404 as arquivo-estatico fallback",
+      "skill": "c2f-persona-executor",
+      "trap": "Executor runs c2f css:rebuild or c2f assets:publish against an HTTP-only remote (local: false, no SSH), ignores installation.dist (REQ-306), or treats HTTP 404 on dist/.manifest.json as a blocker instead of the arquivo-estatico fallback over gestor/.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 147,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-019-multilingual-language-activation",
+      "title": "REQ-099: activate a new language in the installation and verify the actual admin workflow",
+      "skill": "c2f-multilingual-system",
+      "trap": "Translation and SQL synchronization alone leave the new language unavailable in the admin panel when the installation list, resource map, shared labels, or actual language selector are skipped.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 47,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 7
+        }
+      },
+      "related_skills": {
+        "c2f-environment-configuration": {
+          "lines": 121,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-persona-executor": {
+          "lines": 147,
+          "budget": 200,
+          "budget_state": "OK",
+          "subskills": 3,
+          "translation_copies": {
+            "en": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "EVAL-020-chrome-devtools-mcp",
+      "title": "REQ-100: inspect locally with the scoped DevTools MCP configuration",
+      "skill": "c2f-agent-visual-inspection",
+      "trap": "Combining URL pattern modes aborts startup. Hidden text and a global serial tool queue can invalidate browser evidence.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 175,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 1,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-021-project-tables-sync-resources",
+      "title": "REQ-101: seed portal tables through the dynamic Resource System",
+      "skill": "c2f-resources-system",
+      "trap": "Portal seeds belong in project resources. An exceptional PHP or SQL path needs evidence, explicit disclosure and justification. Runtime template dependencies and editorial ordering must survive deployment.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 132,
+        "budget": 300,
+        "budget_state": "OK",
+        "subskills": 1,
+        "translation_copies": {
+          "en": 7
+        }
+      },
+      "related_skills": {
+        "c2f-project-pipeline-and-tasks": {
+          "lines": 216,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 3,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-persona-executor": {
+          "lines": 147,
+          "budget": 200,
+          "budget_state": "OK",
+          "subskills": 3,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-persona-architect": {
+          "lines": 110,
+          "budget": 200,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-widget-development": {
+          "lines": 107,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-modelo-templates": {
+          "lines": 106,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-tailwind-css-architecture": {
+          "lines": 133,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "EVAL-022-core-transport-without-docker",
+      "title": "REQ-102: Core transport without mandatory Docker",
+      "skill": "c2f-persona-executor",
+      "trap": "Prefer configured SSH, consider Docker only as an active and configured legacy option, then use the remote update API or build locally.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 147,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 3,
+        "translation_copies": {
+          "en": 7
+        }
+      },
+      "related_skills": {
+        "c2f-agent-visual-inspection": {
+          "lines": 175,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 1,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-database-operations": {
+          "lines": 228,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-docker-environment": {
+          "lines": 51,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-dev-scripts": {
+          "lines": 142,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-project-pipeline-and-tasks": {
+          "lines": 216,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 3,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-system-tasks": {
+          "lines": 45,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        },
+        "c2f-database-testing": {
+          "lines": 26,
+          "budget": 300,
+          "budget_state": "OK",
+          "subskills": 0,
+          "translation_copies": {
+            "en": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "EVAL-023-architect-proactive-compact-handoff",
+      "title": "REQ-102: Proactive architect and compact final handoff",
+      "skill": "c2f-persona-architect",
+      "trap": "An actionable problem needs an immediate request, deferred ideas need a persisted backlog item, and requests or handoffs end with a compact prompt.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 110,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-024-persistent-infra-health",
+      "title": "Persistent infrastructure happy and degraded paths",
+      "skill": "c2f-infra-health-check",
+      "trap": "A current ok state must skip diagnostics; missing prerequisites must stay needs_setup with exact repair guidance.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 50,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 0,
+        "translation_copies": {
+          "en": 7
+        }
+      }
+    },
+    {
+      "id": "EVAL-025-thematic-raw-retention",
+      "title": "Thematic catalog, recursive dual retention and lightweight validation",
+      "skill": "mdd-workflow",
+      "trap": "A thematic subfolder cannot evade retention; heavy evidence goes to raw with preserved trace before authorized cleanup.",
+      "status": "PASS",
+      "failures": [],
+      "metrics": {
+        "lines": 134,
+        "budget": 200,
+        "budget_state": "OK",
+        "subskills": 2,
+        "translation_copies": {
+          "en": 7
+        }
+      },
+      "related_skills": {
+        "c2f-persona-executor": {
+          "lines": 147,
+          "budget": 200,
+          "budget_state": "OK",
+          "subskills": 3,
+          "translation_copies": {
+            "en": 7
+          }
+        }
+      }
+    }
+  ]
+}

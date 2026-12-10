@@ -259,12 +259,21 @@ def retain_history(text: str, name: str) -> str:
     return text
 
 
-def compact(root: Path, apply: bool = False) -> dict:
+def compact(root: Path, apply: bool = False, approved_only: bool = False) -> dict:
     root = root.resolve()
     with lock(root):
         health = status(root)
         memory = root / "memory"
         keep = protected(root)
+        if approved_only:
+            # Historical mentions in CURRENT do not pin an approved file forever.
+            # Restrict this opt-in mode to retention, preserving every pending record.
+            current = memory / "human-requests/CURRENT.md"
+            lines = current.read_text(encoding="utf-8").splitlines() if current.exists() else []
+            pointers = "\n".join(line for line in lines if re.search(
+                r"active|ponteiro ativo|requisi[çc][ãa]o ativa|lote relacionado|lote atual|lote anterior", line, re.I))
+            ids = {value.lower() for value in re.findall(r"(?:req|batch)-\d+", pointers, re.I)}
+            keep = {p for p in keep if p.stem.lower() in ids or "CHIEF" in p.name.upper() or "CHEFIA" in p.name.upper()}
         moves: dict[Path, Path] = {}
         for area in WINDOWS:
             candidates = sorted(
@@ -272,13 +281,21 @@ def compact(root: Path, apply: bool = False) -> dict:
                 key=lambda p: (p.stat().st_mtime_ns, p.name),
             )
             count = max(0, len(candidates) - 10)
-            for path in [p for p in candidates if p not in keep][:count]:
+            eligible = [p for p in candidates if p not in keep]
+            if approved_only:
+                from .core.indexer import metadata
+
+                eligible = [p for p in eligible if metadata(p, root)["status"].upper() in {"HOMOLOGATED", "REVIEWED"}]
+                eligible.sort(key=lambda p: (metadata(p, root)["date"], p.name))
+            for path in eligible[:count]:
                 moves[path] = path.parent / "archive/original" / path.name
         oversized = [
             root / item["path"]
             for item in health["oversized"]
             if root / item["path"] not in keep and root / item["path"] not in moves
         ]
+        if approved_only:
+            oversized = []  # Execution-memory pruning is a separately authorized workflow.
         # JSON records must remain valid JSON: archive whole oversized records rather
         # than replacing their content with a Markdown router.
         for path in [p for p in oversized if p.suffix == ".json"]:
@@ -290,6 +307,13 @@ def compact(root: Path, apply: bool = False) -> dict:
             if active(path, memory) and path.name in {"VALIDATION-CHECKLIST.md", "DECISION-LOG.md", "BATCH-INDEX.md"}:
                 text = path.read_bytes().decode("utf-8")
                 trimmed = retain_history(text, path.name)
+                if approved_only and path.name == "VALIDATION-CHECKLIST.md":
+                    sections = list(re.finditer(r"^##\s+BATCH-(\d+)\b[^\n]*", text, re.M | re.I))
+                    blocks = [text[section.start():sections[i + 1].start() if i + 1 < len(sections) else len(text)]
+                              for i, section in enumerate(sections)]
+                    eligible = [i for i, block in enumerate(blocks) if re.search(r"HOMOLOGATED", block, re.I)]
+                    remove = set(sorted(eligible, key=lambda i: int(sections[i][1]))[:max(0, len(sections) - 10)])
+                    trimmed = text[:sections[0].start()] + "".join(block for i, block in enumerate(blocks) if i not in remove) if sections else text
                 if trimmed != text and path not in oversized:
                     history[path] = trimmed
         plan = {
@@ -352,9 +376,10 @@ def compact(root: Path, apply: bool = False) -> dict:
             write(root, path, data)
         for path, data in stubs.items():
             write(root, path, data)
-        # Original archive bytes remain untouched. Rewrite links only in active material.
+        # Originals remain byte-exact; retained archive narratives also need repaired references.
         for path in files(root):
-            if active(path, memory) and path not in moves and path.suffix == ".md":
+            original_snapshot = "archive" in path.parts and "original" in path.parts
+            if not original_snapshot and path not in moves and path.suffix == ".md":
                 old = path.read_text(encoding="utf-8")
                 revised = relink(old, path, path, moves, root)
                 if old != revised:
