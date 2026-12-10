@@ -188,7 +188,7 @@ def test_budget_report_is_readonly_and_lists_over_near():
 @pytest.mark.parametrize("name", ["eval-024-persistent-infra-health.json", "eval-025-thematic-raw-retention.json"])
 def test_req103_evals_reject_the_previous_corpus(name):
     scenario = next(s for s in skill_eval.load_scenarios(MATRIX / skill_eval.SCENARIOS) if s.path.endswith(name))
-    original = subprocess.run(["git", "show", f"HEAD:.gemini/skills/{scenario.skill}/SKILL.md"],
+    original = subprocess.run(["git", "show", f"90af52a:.gemini/skills/{scenario.skill}/SKILL.md"],
                               cwd=MATRIX, capture_output=True)
     before = original.stdout.decode("utf-8") if original.returncode == 0 else ""
     assert skill_eval._check(before, scenario.assertions, "before REQ-103")

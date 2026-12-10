@@ -3,15 +3,13 @@ import json
 import os
 import subprocess
 import sys
-from types import SimpleNamespace
 from contextlib import nullcontext
-from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
-from typer.testing import CliRunner
-
 from mdd_client import infra
 from mdd_client.cli import app
+from typer.testing import CliRunner
 
 
 @pytest.fixture

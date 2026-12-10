@@ -1,8 +1,8 @@
 # CURRENT ACTIVE REQUEST
 
-* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-103.md](req-103.md) / `BATCH-105`)
+* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-104.md](req-104.md) / `BATCH-106`)
 * **Status**: `IDLE` — pronto para abertura da próxima requisição
-* **Lote Relacionado**: `BATCH-105` ([batch-105.md](../implementation/batch-105.md), `HOMOLOGATED` em 2026-12-10; relatório [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md); coordenada com Core `REQ-341` / `BATCH-355`)
+* **Lote Relacionado**: `BATCH-106` ([batch-106.md](../implementation/batch-106.md), `HOMOLOGATED` em 2026-12-10; Hotfix CI `MDD Python` `ruff` + `test_eval.py`)
 * **Topologia de Agentes**: `dupla`
 * **Nível de Autonomia**: `supervisionado`
 * **Data de Entrada**: 2026-12-10

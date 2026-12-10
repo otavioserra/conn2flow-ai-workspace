@@ -2,11 +2,11 @@
 
 import json
 import os
-import shutil
 import shlex
+import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .storage import contained, lock, write
@@ -143,7 +143,7 @@ def doctor(root: Path, *, matrix: Path | None = None, core: Path | None = None,
         if core:
             repair_args += ["--core", str(core)]
         state = {"schema_version": SCHEMA_VERSION, "infra_version": INFRA_VERSION,
-                 "checked_at": datetime.now(timezone.utc).isoformat(),
+                 "checked_at": datetime.now(UTC).isoformat(),
                  "status": "needs_setup" if pending else "ok", "checks": checks, "pending": pending,
                  "feedback_channel": "matrix" if local else "github",
                  "repair_command": subprocess.list2cmdline(repair_args) if os.name == "nt" else shlex.join(repair_args)}
