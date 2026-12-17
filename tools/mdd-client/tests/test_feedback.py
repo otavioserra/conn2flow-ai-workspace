@@ -202,6 +202,7 @@ def test_governance_audit_ignores_crlf_only_differences(tmp_path):
     names = [f"skill-{n:02d}" for n in range(43)] + ["start-mdd-slice", "continue-mdd-batch", "mdd-workflow",
              "mdd-memory-gardening", "c2f-project-pipeline-and-tasks", "c2f-resources-system"]
     names[0] = "c2f-persona-executor"
+    names.append("c2f-persona-execution-architect")
     for name in names:
         text = f"---\nname: {name}\n---\nCategoria A\nCategoria B\nCategoria C\n--skip-css\n".encode()
         for kit in (".gemini", ".claude", ".cursor", ".codex", ".github"):
@@ -214,7 +215,7 @@ def test_governance_audit_ignores_crlf_only_differences(tmp_path):
                                 capture_output=True, text=True, timeout=60, check=False)
         return json.loads(result.stdout)
 
-    assert audit()["status"] == "PASS" and audit()["copies_checked"] == 245
+    assert audit()["status"] == "PASS" and audit()["copies_checked"] == 250
     (matrix / ".claude/skills/mdd-workflow/SKILL.md").write_bytes(b"---\r\nname: mdd-workflow\r\n---\r\nother\r\n")
     assert audit()["errors"] == [f"Different copy: {matrix / '.claude/skills/mdd-workflow/SKILL.md'}"]
 

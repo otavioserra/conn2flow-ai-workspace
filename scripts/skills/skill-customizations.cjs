@@ -1,6 +1,7 @@
 // Preserve exact local/seed SHA-256 acknowledgements across governance renames.
 const fs = require('node:fs');
 const path = require('node:path');
+const { normalizeLineEndings } = require('./translations.cjs');
 
 function loadManifests(targets, validate) {
   const states = new Map();
@@ -48,11 +49,19 @@ function saveManifests(states) {
   }
 }
 
+// Git may check the same content out as LF or CRLF (core.autocrlf), and older manifests hold raw-byte
+// hashes of either form. Accept both encodings of the content; any other change reopens the conflict.
+function acknowledges(recorded, bytes, hash) {
+  const lf = normalizeLineEndings(bytes);
+  const crlf = Buffer.from(lf.toString('latin1').replace(/\n/g, '\r\n'), 'latin1');
+  return [bytes, lf, crlf].some((form) => hash(form) === recorded);
+}
+
 function intentional(states, destination, local, seed, hash) {
   if (!local) return false;
   const root = path.dirname(path.dirname(path.dirname(path.dirname(destination))));
   const entry = states.get(root)?.data[path.relative(root, destination).replace(/\\/g, '/')];
-  return entry && entry.local_sha256 === hash(local) && entry.seed_sha256 === hash(seed);
+  return Boolean(entry) && acknowledges(entry.local_sha256, local, hash) && acknowledges(entry.seed_sha256, seed, hash);
 }
 
 module.exports = { loadManifests, planRenames, saveManifests, intentional };

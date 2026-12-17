@@ -1,5 +1,11 @@
 # Batch Index
 
+## Infraestrutura dos agentes · 17/12/2026
+
+[BATCH-119](infra-agentes/batch-119.md) · [REQ-117](../human-requests/infra-agentes/req-117.md) · Commit seletivo e push na nuvem das entregas homologadas da `REQ-116` (+ Adendo 1) na matriz e nos 8 satélites. Aprovado por Otávio em 17/12/2026; pronto para o Arquiteto de Execução.
+
+[BATCH-118](infra-agentes/batch-118.md) · [REQ-116](../human-requests/infra-agentes/req-116.md) · Doutrina do Arquiteto de Execução (`FEAT-030`) + Adendo 1. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`ruff` 0, `sync-skills` PASS 59 alvos, `mdd eval` 28/28, `pytest` 375/375; pendências residuais em `FEAT-031`).
+
 Este arquivo gerencia os lotes operacionais ativos e recentes do `conn2flow-ai-workspace`.
 
 Entrega em revisão: [REQ-103](../human-requests/req-103.md) / [BATCH-105](batch-105.md), `ready-for-review`. Skill #49 e doctor persistente; governança temática, curadoria, cinco lacunas privadas e Optimizer. Gates locais: 218 testes, 95,91% de cobertura, 25/25 evals, 49 skills sem OVER/NEAR e rollout seletivo. Dependência Core REQ-341 ainda explícita. [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md).

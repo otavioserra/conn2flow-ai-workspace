@@ -244,6 +244,11 @@
       "source_sha256": "2eafe76c9e8da5ef638063141ada7e753785c5a2de635a062c6b670c1f24c6b1",
       "translated_at": "2026-12-10",
       "translator": "executor-req103"
+    },
+    "c2f-persona-execution-architect": {
+      "source_sha256": "e9503297a7fae17de806d90542cde62d1adb56a37029bd6201f39c3da86df501",
+      "translated_at": "2026-12-17",
+      "translator": "mdd-agent"
     }
   }
 }

@@ -11,7 +11,8 @@ from mdd_client.memory import AREAS, init
 from mdd_client.sync import sync
 from test_sync import MATRIX
 
-PERSONAS = ["c2f-persona-architect", "c2f-persona-curator", "c2f-persona-executor",
+PERSONAS = ["c2f-persona-architect", "c2f-persona-curator", "c2f-persona-execution-architect",
+            "c2f-persona-executor",
             "c2f-persona-optimizer", "c2f-persona-reviewer"]
 ALIASES = {"c2f-architect-master": "c2f-persona-architect", "c2f-executor-agent": "c2f-persona-executor",
            "c2f-reviewer-agent": "c2f-persona-reviewer"}
@@ -22,10 +23,10 @@ def node(*args, cwd=None):
     return subprocess.run(["node", *map(str, args)], capture_output=True, text=True, encoding="utf-8", cwd=cwd)
 
 
-def test_catalog_has_five_personas_and_no_legacy_names():
+def test_catalog_has_six_personas_and_no_legacy_names():
     skills = MATRIX / ".gemini/skills"
     names = sorted(p.parent.name for p in skills.glob("*/SKILL.md"))
-    assert len(names) == 49
+    assert len(names) == 50
     assert [n for n in names if n.startswith("c2f-persona-")] == PERSONAS
     for legacy in ALIASES:
         assert not (skills / legacy).exists()
@@ -141,7 +142,7 @@ def test_skills_index_is_current_and_detects_staleness(tmp_path):
     check = node(MATRIX / "scripts/skills/generate-skills-index.cjs", "--check")
     assert check.returncode == 0, check.stdout + check.stderr
     index = (MATRIX / ".gemini/skills/index.md").read_text(encoding="utf-8")
-    assert "**49 skills** — 5 persona, 34 core, 10 governance; 23 subskill file(s)" in index
+    assert "**50 skills** — 6 persona, 34 core, 10 governance; 23 subskill file(s)" in index
     assert "OVER" not in index.split("## Budget attention", 1)[1]  # REQ-093: 0 skills over budget.
     assert f"]({SUBSKILL})" in index
 

@@ -1,5 +1,11 @@
 # CURRENT ACTIVE REQUEST
 
+## Infraestrutura dos agentes · 17/12/2026 · consolidação Git ativa e frente homologada
+
+[REQ-117](infra-agentes/req-117.md) / [BATCH-119](../implementation/infra-agentes/batch-119.md) · Commit seletivo e push na nuvem das entregas homologadas da `REQ-116` (+ Adendo 1) na matriz `conn2flow-ai-workspace` e nos 8 satélites, `main` (sem trocar de branch nos satélites), dupla supervisionada, categoria B. Aprovada por Otávio em 17/12/2026 para execução imediata pelo Arquiteto de Execução. Preservar integralmente `BATCH-114/115/116` e alterações alheias.
+
+[REQ-116](infra-agentes/req-116.md) / [BATCH-118](../implementation/infra-agentes/batch-118.md) · Doutrina do Arquiteto de Execução ([FEAT-030](../backlog/FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md)) + Adendo 1 no `conn2flow-ai-workspace`, `main`, dupla supervisionada, categoria B. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`ruff` 0 erros, `sync-skills.cjs` global PASS em 59 alvos / 0 divergências, `mdd eval` 28/28, `pytest` 375/375; 11 kits novos mantidos nos satélites; pendências residuais registradas em [FEAT-031](../backlog/FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md)). Sem commit/push automático; preserva alterações pré-existentes.
+
 * **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-104.md](req-104.md) / `BATCH-106`)
 * **Status**: `IDLE` — pronto para abertura da próxima requisição
 * **Lote Relacionado**: `BATCH-106` ([batch-106.md](../implementation/batch-106.md), `HOMOLOGATED` em 2026-12-10; Hotfix CI `MDD Python` `ruff` + `test_eval.py`)

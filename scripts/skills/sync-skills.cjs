@@ -28,7 +28,7 @@ const todas = args.includes('--all');
 const hashUpdate = args.indexOf('--update-translation-hash');
 const comValor = new Set(['--report', '--repos', '--target', '--translator']);
 const nomes = args.filter((a, i) => !a.startsWith('--') && !comValor.has(args[i - 1]));
-const repos = (valor('--repos') || 'conn2flow-ai-workspace,conn2flow,conn2flow-site,lumix,transformamp,conn2flow-home').split(',').filter(Boolean);
+const repos = (valor('--repos') || 'conn2flow-ai-workspace,conn2flow,conn2flow-site,lumix,conn2flow-nexus,conn2flow-app,transformamp,conn2flow-home,conn2flow-mkt').split(',').filter(Boolean);
 const kits = ['.gemini', '.claude', '.cursor', '.codex', '.github'];
 const existingKits = args.includes('--existing-kits');
 if (existingKits && !valor('--target')) throw new Error('--existing-kits requires --target');
@@ -43,7 +43,7 @@ const renamedSkills = {
   'c2f-architect-master': 'c2f-persona-architect', 'c2f-executor-agent': 'c2f-persona-executor',
   'c2f-reviewer-agent': 'c2f-persona-reviewer',
 };
-const EXPECTED_SKILLS = 49;
+const EXPECTED_SKILLS = 50;
 
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');

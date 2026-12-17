@@ -16,3 +16,4 @@
 ## Directories
 
 - [archive](<archive/index.md>)
+- [infra-agentes](<infra-agentes/index.md>)

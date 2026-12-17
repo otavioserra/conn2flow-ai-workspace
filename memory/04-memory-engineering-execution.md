@@ -57,3 +57,16 @@
 
 
 
+
+## 17/12/2026 · REQ-116 / BATCH-118 · Arquiteto de Execução
+
+Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 8 satélites). Recibo no [BATCH-118](implementation/infra-agentes/batch-118.md).
+
+- **Preflight:** pastas longas do `transformamp` passam de 260 caracteres e dão código 2. Apontar a raiz com o prefixo `\\?\`, sem omiti-la.
+- **Eval:** o que só ancora títulos não detecta inversão da regra. Testar com mutações semânticas, não só remoção de seção.
+- **Índice:** `generate-skills-index.cjs` grava por padrão e não tem `--help`. Para conferir, usar `--check`.
+- **Auditoria do sync:** passar o nome da skill (`node scripts/skills/sync-skills.cjs <skill>`) só enquanto houver nomes antigos e novos coexistindo nos satélites. Após o Adendo 1 a auditoria global fecha limpa.
+- **Antes de `--apply --all`:** conferir `memory/sync-customizations.json` de cada satélite. Auditoria PASS não revela customização sobrescrita, porque a cópia fica igual à matriz.
+- **`--all` x nomes explícitos:** `--all` cria kits ausentes; nomes explícitos atualizam só os existentes.
+- **Skill nova:** precisa do título `# ⚡ Gatilho Obrigatório` por causa do `ai:sync`.
+- Revisão independente em duas partes achou lacunas que o eval verde não via. Corrigir, repropagar e conferir por hash.

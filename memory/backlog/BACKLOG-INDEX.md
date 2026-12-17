@@ -24,6 +24,8 @@
 | [FEAT-017](FEAT-017-executor-ai-workspace-friction-report.md) | Governança / Skills / Melhoria Contínua | `COMPLETED` | Relatório obrigatório de dificuldades e aprendizados para o AI Workspace no encerramento do Executor | Homologado em `REQ-081` / `BATCH-083` | 2026-11-21 |
 | [FEAT-018](FEAT-018-skills-matrix-sync-and-crlf-hash-stability.md) | Governança / Skills / Ferramental | `COMPLETED` | Sync restrito à matriz (`--repos`) e estabilidade de hashes SHA-256 frente a finais de linha (CRLF/LF) | Homologado em `REQ-082` / `BATCH-084` (origem: `REP-004`) | 2026-11-23 |
 | [FEAT-019](FEAT-019-mdd-cli-resolve-by-yaml-id-and-slug.md) | Ferramental / CLI / Skills | `COMPLETED` | Resolução por ID YAML e prefixo com slug no `mdd meta get/set` e alinhamento da skill de indexação | Homologado em `REQ-082` / `BATCH-084` (origem: `REP-004`) | 2026-11-23 |
+| [FEAT-030](FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md) | Governança / Skills / Processo | `COMPLETED` | Doutrina do Arquiteto de Execução: em cima olhando, até 4 subagentes, pensar à frente, dinamicidade e modelo por perfil | Homologado em [REQ-116](../human-requests/infra-agentes/req-116.md) / [BATCH-118](../implementation/infra-agentes/batch-118.md) | 2026-12-17 |
+| [FEAT-031](FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md) | Governança / Skills / Higiene | `ICEBOX` | Higiene pós-REQ-116: gatilho multilingual-skills, audit/rollout, templates mdd-coordinator e referências legadas nos satélites | Aguardar próxima varredura na matriz | 2026-12-17 |
 
 ---
 
