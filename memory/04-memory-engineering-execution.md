@@ -70,3 +70,10 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **`--all` x nomes explícitos:** `--all` cria kits ausentes; nomes explícitos atualizam só os existentes.
 - **Skill nova:** precisa do título `# ⚡ Gatilho Obrigatório` por causa do `ai:sync`.
 - Revisão independente em duas partes achou lacunas que o eval verde não via. Corrigir, repropagar e conferir por hash.
+
+## 17/12/2026 · REQ-117 / BATCH-119
+
+- Commit seletivo com arquivos misturados se faz por blob parcial no índice (`git hash-object -w` + `git update-index --cacheinfo`) e se testa na árvore exportada, não na de trabalho.
+- `git commit --pathspec-from-file` não leva stage alheio.
+- Diff enorme pode ser só blob antigo em CRLF: conferir com `git ls-files --eol`.
+- Antes de atribuir um arquivo a um lote, conferir a origem no recibo.
