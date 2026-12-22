@@ -10,3 +10,4 @@
 | BATCH-119 | Consolidação Git seletiva e push na nuvem da REQ-116 (+ Adendo 1) na matriz e nos 8 satélites | Registro de commits seletivos e push na nuvem dos artefatos homologados da REQ-116 (+ Adendo 1) na matriz e nos 8 satélites. | [source](<batch-119.md>) | HOMOLOGATED |
 | BATCH-120 | Extensão VS Code e a memória ativa | Unificar descoberta de escopo, atalhos e prompts da extensão em memory/ sem fallback operacional legado. | [source](<batch-120.md>) | ready-for-review |
 | BATCH-121 | Sincronização reversa de hooks e marcadores MDD | Alinhar Shell e PowerShell aos hooks instalados pelo BATCH-116 e preservar customizações e skills locais. | [source](<batch-121.md>) | ready-for-review |
+| BATCH-132 | MDD Python · Índice de recibos e ajuda do CLI em Linux | Investigar duas falhas do MDD Python em Linux sem reduzir a cobertura de recibos ou da ajuda do CLI. | [source](<batch-132.md>) | planned |

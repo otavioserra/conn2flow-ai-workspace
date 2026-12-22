@@ -1,5 +1,7 @@
 # CURRENT ACTIVE REQUEST
 
+Proposta separada, sem despacho · [REQ-130](infra-agentes/req-130.md) / [BATCH-132](../implementation/infra-agentes/batch-132.md) · Duas falhas na CI do MDD Python em ca032aa. A terceira onda segue ativa.
+
 ## Terceira onda de 22/12/2026 · aprovada por Otávio em 22/12/2026, em execução
 
 [Guia](onda-2212-r3/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [REQ-126](onda-2212-r3/req-126.md) / BATCH-128 (painel), [REQ-127](onda-2212-r3/req-127.md) / BATCH-129 (recibos), [REQ-128](onda-2212-r3/req-128.md) / BATCH-130 (retenção, [CR-003](../change-requests/CR-003-retencao-segura.md)) e [REQ-129](onda-2212-r3/req-129.md) / BATCH-131 (kits). Sem arquivamento real. [Pendências do Core](onda-2212-r3/core-indice.md) ficam fora da onda. Testes manuais e homologação de Otávio ao fim.
