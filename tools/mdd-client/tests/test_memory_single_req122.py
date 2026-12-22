@@ -109,7 +109,7 @@ LEGITIMATE = ("O SDD é a origem conceitual do MDD. O alias `ai:archive-sdd` per
 
 def append(root, path, sentence):
     target = root / path
-    target.write_bytes(target.read_bytes() + f"\n{sentence}\n".encode("utf-8"))
+    target.write_bytes(target.read_bytes() + f"\n{sentence}\n".encode())
 
 
 @pytest.mark.parametrize("name", PARAPHRASES)
