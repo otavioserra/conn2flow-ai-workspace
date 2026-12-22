@@ -1,0 +1,1 @@
+Migration lock present (pid=1, time=2026-01-01T00:00:00Z): another migration is running or the lock is orphaned. If no installer is running, remove .mdd-migration/.lock and run again. Nothing was written.

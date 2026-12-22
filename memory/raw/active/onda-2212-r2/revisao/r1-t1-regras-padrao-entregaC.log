@@ -1,0 +1,127 @@
+OK   auto-teste: fixture legada 01-sdd-governance.md detectada como divergente (7 achados)
+OK   auto-teste: fixture legada 03-resources-tailwind.md detectada como divergente (3 achados)
+OK   auto-teste: fixture legada sdd.md detectada como divergente (18 achados)
+OK   auto-teste: fixture legada sdd.mdc detectada como divergente (10 achados)
+OK   auto-teste: fixture legada copilot-instructions.md detectada como divergente (1 achados)
+OK   auto-teste: fixture legada sdd.md detectada como divergente (3 achados)
+OK   auto-teste: projeto legado compatível 01-sdd-governance.md aceito
+OK   auto-teste: projeto legado compatível sdd.md aceito
+OK   auto-teste: pasta legado compatível (saída 0)
+OK   auto-teste: arquivo individual legado compatível (saída 0)
+OK   auto-teste: pasta com regras antigas (saída 1)
+OK   auto-teste: arquivo individual divergente (saída 1)
+OK   auto-teste: raiz de projeto conforme (sem vendor/docs) (saída 0)
+OK   auto-teste: raiz de projeto com regra antiga (kit legado) (saída 1)
+OK   auto-teste: raiz sem regras examináveis (alvo vazio) (saída 2)
+OK   auto-teste: pasta sem regras (alvo vazio) (saída 2)
+OK   auto-teste: alvo inexistente (saída 2)
+OK   auto-teste: misto: válido + inexistente (saída 2)
+OK   auto-teste: misto: válido + vazio (saída 2)
+OK   auto-teste: misto: divergente + inexistente (erro prevalece) (saída 2)
+OK   auto-teste: raiz com regra divergente em subpasta de .claude/rules (saída 1)
+OK   auto-teste: pasta com subpasta divergente (saída 1)
+OK   auto-teste: agentes instalados e mdd-boilerplate não são skill (saída 0)
+OK   auto-teste: REQ-125 texto antigo reprovado: CLAUDE.md (saída 1)
+OK   auto-teste: REQ-125 texto corrigido aceito: CLAUDE.md (saída 0)
+OK   auto-teste: REQ-125 texto antigo reprovado: .cursorrules (saída 1)
+OK   auto-teste: REQ-125 texto corrigido aceito: .cursorrules (saída 0)
+OK   auto-teste: REQ-125 texto antigo reprovado: .claude/settings.json (saída 1)
+OK   auto-teste: REQ-125 texto corrigido aceito: .claude/settings.json (saída 0)
+OK   auto-teste: REQ-125 texto antigo reprovado: .gemini 01 (saída 1)
+OK   auto-teste: REQ-125 texto corrigido aceito: .gemini 01 (saída 0)
+OK   auto-teste: REQ-125 raiz antiga: os 4 arquivos ocultos ou de entrada divergem (saída 1)
+OK   auto-teste: REQ-125 raiz corrigida aceita (saída 0)
+OK   auto-teste: REQ-125 frases ruins (22/22)
+OK   auto-teste: REQ-125 frases legitimas (21/21)
+OK   auto-teste: kit privado Claude conforme (claude-ok) (saída 0)
+OK   auto-teste: kit privado Copilot conforme EN (copilot-ok-en) (saída 0)
+OK   auto-teste: kit privado Claude legado permitido (saída 0)
+OK   auto-teste: kit privado Claude com regra antiga (saída 1)
+OK   auto-teste: kit privado Copilot com regra antiga (saída 1)
+OK   auto-teste: kit privado Claude sem CLAUDE.md (ausente) (saída 1)
+OK   auto-teste: kit privado Copilot sem copilot-instructions.md (ausente) (saída 1)
+OK   auto-teste: misto: kit conforme + kit sem arquivo esperado (saída 1)
+OK   auto-teste: raiz não varre node_modules/vendor/.git (saída 0)
+OK   auto-teste: subpastas de regras sem node_modules/vendor (saída 0)
+OK   auto-teste: raiz com fonte ilegível (AGENTS.md é pasta) (saída 2)
+OK   auto-teste: misto: válido + ilegível (saída 2)
+OK   auto-teste: pasta com arquivos vazios (saída 2)
+OK   auto-teste: arquivo individual vazio (saída 2)
+OK   auto-teste: arquivo individual não .md/.mdc (saída 2)
+OK   auto-teste: extensão .MD maiúscula é examinada (saída 1)
+OK   auto-teste: heurísticas ampliadas (update-all ao terminar, css:rebuild a cada deploy) (saída 1)
+OK   auto-teste: pasta de regras vazia ao lado de fonte válida: AVISO, saída inalterada (saída 0)
+OK   auto-teste: raiz não segue link/junction para fora do alvo (saída 2)
+OK   auto-teste: fonte conhecida externa + CLAUDE.md válido não dá 0 (saída 2)
+OK   auto-teste: subpasta de regras com link externo (saída 2)
+OK   auto-teste: REQ-125 string aninhada em JSON é examinada, com o caminho da chave (saída 1)
+OK   auto-teste: REQ-125 JSON inválido é erro de leitura (saída 2)
+OK   auto-teste: REQ-125 arquivo JSON inválido avulso (saída 2)
+OK   auto-teste: REQ-125 projeto sem .cursorrules nem settings.json não reprova (saída 0)
+OK   auto-teste: REQ-125 .cursorrules de projeto sem citar memory/ não reprova (saída 0)
+OK   auto-teste: REQ-125 .cursorrules avulso inexistente (saída 2)
+OK   auto-teste: REQ-125 vocabulário em kit sob templates/ é só aviso (saída 0)
+OK   auto-teste: inventário não sobe acima da raiz do alvo (saída 0)
+OK   auto-teste: detecção de skill não instalada preservada (saída 1)
+OK   auto-teste: .claude/skills como arquivo (ENOTDIR com causa) (saída 2)
+PASS matriz .gemini/rules/01-sdd-governance.md
+PASS matriz .gemini/rules/02-core-crud-v2.md
+PASS matriz .gemini/rules/03-resources-tailwind.md
+PASS matriz .claude/rules/sdd.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/02-core-crud-v2.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/03-resources-tailwind.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/02-core-crud-v2.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/03-resources-tailwind.md
+PASS kit-en templates/en/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+PASS kit-en templates/en/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+PASS kit-en templates/en/templates/spec-driven-project-codex-kit/AGENTS.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-codex-kit/AGENTS.md
+PASS matriz CLAUDE.md
+PASS matriz .cursorrules
+PASS matriz .claude/settings.json
+TOTAL alvo entradas da matriz [matriz]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
+PASS kit-en templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+     AVISO sdd.md:3 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO sdd.md:4 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO sdd.md:9 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO sdd.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+PASS kit-en templates/en/templates/spec-driven-project-claude-kit/CLAUDE.md
+     AVISO CLAUDE.md:12 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO CLAUDE.md:13 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO CLAUDE.md:18 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO CLAUDE.md:19 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+PASS kit-en templates/en/templates/spec-driven-project-claude-kit/.claude/settings.json
+TOTAL alvo templates/en/templates/spec-driven-project-claude-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1, .claude/settings.json=1
+PASS kit-en templates/en/templates/private-project-claude-kit/.claude/rules/php-gestor.md
+PASS kit-en templates/en/templates/private-project-claude-kit/.claude/rules/project-sdd.md
+PASS kit-en templates/en/templates/private-project-claude-kit/CLAUDE.md
+PASS kit-en templates/en/templates/private-project-claude-kit/.claude/settings.json
+TOTAL alvo templates/en/templates/private-project-claude-kit [raiz de projeto]: 4 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=2, CLAUDE.md=1, .claude/settings.json=1
+PASS kit-en templates/en/templates/private-project-copilot-kit/.github/instructions/php-gestor.instructions.md
+PASS kit-en templates/en/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS kit-en templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/en/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .github/instructions=2, .github/copilot-instructions.md=1
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+     AVISO sdd.md:3 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO sdd.md:9 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO sdd.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+     AVISO CLAUDE.md:14 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO CLAUDE.md:20 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     AVISO CLAUDE.md:21 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/.claude/settings.json
+TOTAL alvo templates/pt-br/templates/spec-driven-project-claude-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1, .claude/settings.json=1
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/.claude/rules/php-gestor.md
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/.claude/rules/project-sdd.md
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/.claude/settings.json
+TOTAL alvo templates/pt-br/templates/private-project-claude-kit [raiz de projeto]: 4 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=2, CLAUDE.md=1, .claude/settings.json=1
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/instructions/php-gestor.instructions.md
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .github/instructions=2, .github/copilot-instructions.md=1
+Todas as regras verificadas estão conformes.

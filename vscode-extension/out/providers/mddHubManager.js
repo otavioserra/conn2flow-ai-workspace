@@ -146,10 +146,10 @@ class MddHubManager {
                 return this.fail('mddHub.hubDistMissing', { path: spec.args[0] });
             return spec;
         }
-        const memoryRoot = sddScopeManager_1.SddScopeManager.getActiveSddRoot();
-        const projectRoot = memoryRoot && path.basename(memoryRoot).toLowerCase() === 'memory' ? path.dirname(memoryRoot) : aiRoot;
-        if (!projectRoot)
-            return this.fail('mddHub.matrixMissing');
+        const memoryRoot = sddScopeManager_1.SddScopeManager.requireActiveRoot();
+        if (!memoryRoot)
+            return undefined;
+        const projectRoot = path.dirname(memoryRoot);
         const config = vscode.workspace.getConfiguration('conn2flow');
         return (0, mddHubPolicy_1.buildMddClientSpec)((0, projectConflictsPolicy_1.resolveMddExecutable)(aiRoot, config.get('mddExecutable')), projectRoot, (0, mddHubPolicy_1.normalizePort)(config.get('mddHub.port')));
     }

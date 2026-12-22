@@ -1,0 +1,12 @@
+$ mdd req preflight memory/human-requests/onda-2212-r3/req-126.md --path C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Preflight REQ-126 (memory/human-requests/onda-2212-r3/req-126.md) target=conn2flow-ai-workspace roots=conn2flow-ai-workspace
+  L19   found            link  README.md [conn2flow-ai-workspace] -> memory/human-requests/onda-2212-r3/README.md
+  L19   found            link  ../CURRENT.md [conn2flow-ai-workspace] -> memory/human-requests/CURRENT.md
+  L19   found            link  ../../implementation/onda-2212-r3/batch-128.md [conn2flow-ai-workspace] -> memory/implementation/onda-2212-r3/batch-128.md
+  L19   found            link  ../../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md [conn2flow-ai-workspace] -> memory/reports/REP-032-onda-2212-r2-painel-indices-e-regras.md
+  L25   found            path  vscode-extension/test/releaseArguments.test.cjs [conn2flow-ai-workspace]
+  L26   found            path  vscode-extension/src/extension.ts [conn2flow-ai-workspace]
+  L27   found            path  docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md [conn2flow-ai-workspace]
+  L27   found            path  docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md [conn2flow-ai-workspace]
+Summary: found: 8; errors: 0; warnings: 0; read errors: 0; 9.6 ms
+exit 0

@@ -7,10 +7,10 @@ const fs = require("fs");
 const crypto_1 = require("crypto");
 const child_process_1 = require("child_process");
 const util_1 = require("util");
+const executableLocator_1 = require("../executableLocator");
 const actionFormPanel_1 = require("./actionFormPanel");
 const commandRunner_1 = require("./commandRunner");
 const localizationManager_1 = require("./localizationManager");
-const shellHelper_1 = require("./shellHelper");
 const workspaceLocator_1 = require("./workspaceLocator");
 const releasePolicy_1 = require("../releasePolicy");
 const execFileAsync = (0, util_1.promisify)(child_process_1.execFile);
@@ -105,8 +105,7 @@ class ReleaseManager {
         await this.saveDraft(initial);
         this.executionGates.set(product, initialDiagnostics.gate);
         onChanged?.();
-        const shell = shellHelper_1.ShellHelper.getActiveShellType();
-        const commandTemplate = `${shell === 'bash' ? './c2f' : 'php cli/c2f.php'} ${definition.command} {type} <tag-message> <commit-message> <mode>`;
+        const commandTemplate = `php cli/c2f.php ${definition.command} {type} <tag-message> <commit-message> <mode>`;
         const changedFiles = initialDiagnostics.dirtyFiles.length > 0
             ? initialDiagnostics.dirtyFiles.join(', ')
             : localizationManager_1.LocalizationManager.t('release.cleanTree');
@@ -224,6 +223,15 @@ class ReleaseManager {
             }));
             return;
         }
+        for (const [field, message] of [['tagMessage', draft.tagMessage], ['commitMessage', draft.commitMessage]]) {
+            const issue = (0, releasePolicy_1.releaseMessageIssue)(message);
+            if (!issue)
+                continue;
+            await this.showBlockedActions(product, localizationManager_1.LocalizationManager.t(`release.messageIssue.${issue}`, {
+                field: localizationManager_1.LocalizationManager.t(`release.${field}`)
+            }));
+            return;
+        }
         await this.verifyPermission(undefined, true);
         const definition = this.definition(product);
         const diagnostics = await this.diagnose(root, definition, draft.increment, true, draft.documentationFingerprint);
@@ -233,6 +241,11 @@ class ReleaseManager {
             await this.showBlockedActions(product, localizationManager_1.LocalizationManager.t('release.executionBlocked', {
                 blockers: diagnostics.gate.blockers.map(blocker => this.blockerLabel(blocker)).join('; ')
             }));
+            return;
+        }
+        const php = (0, executableLocator_1.findExecutable)('php');
+        if (!php) {
+            await this.showBlockedActions(product, localizationManager_1.LocalizationManager.t('release.phpMissing'));
             return;
         }
         const next = (0, releasePolicy_1.bumpSemver)(diagnostics.version, draft.increment);
@@ -246,12 +259,14 @@ class ReleaseManager {
         }), { modal: true }, localizationManager_1.LocalizationManager.t('command.confirmButton'));
         if (!finalConfirmation)
             return;
-        const shell = shellHelper_1.ShellHelper.getActiveShellType();
-        const args = [draft.increment, draft.tagMessage, draft.commitMessage, draft.mode]
-            .map(value => (0, releasePolicy_1.quoteShellArg)(value, shell)).join(' ');
         const triggeredAfter = new Date();
         const result = await runner.run({
-            command: `${shell === 'bash' ? './c2f' : 'php cli/c2f.php'} ${definition.command} ${args}`,
+            command: `php cli/c2f.php ${definition.command}`,
+            process: {
+                file: php,
+                args: (0, releasePolicy_1.releaseProcessArgs)(definition.command, [draft.increment, draft.tagMessage, draft.commitMessage, draft.mode]),
+                env: (0, executableLocator_1.gitBashEnvironment)()
+            },
             cwd: root,
             label: localizationManager_1.LocalizationManager.t(product === 'manager' ? 'release.executeManager' : 'release.executeInstaller'),
             impact: 'remote',
@@ -451,7 +466,7 @@ class ReleaseManager {
         const aiRoot = workspaceLocator_1.WorkspaceLocator.getAiWorkspaceRoot();
         if (!aiRoot)
             return '';
-        const current = path.join(aiRoot, 'sdd', 'human-requests', 'CURRENT.md');
+        const current = path.join(aiRoot, 'memory', 'human-requests', 'CURRENT.md');
         if (!fs.existsSync(current))
             return '';
         return fs.readFileSync(current, 'utf8').match(/BATCH-\d+/i)?.[0].toUpperCase() || '';

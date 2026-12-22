@@ -3,6 +3,9 @@ import * as path from 'path';
 import * as fs from 'fs';
 import * as os from 'os';
 import { LocalizationManager } from './localizationManager';
+import { findExecutable } from '../executableLocator';
+import { cloneRepository, CloneResult, CloneStatus, isGithubOwner } from '../gitClone';
+import { TranslationKey } from '../localizationCatalog';
 import { PREFERENCE_KEYS, PREFERENCE_SECTION, recognizeProjectId } from '../workspacePreferencesPolicy';
 import { isLocalVmProject, isVmProject } from '../projectEnvironmentPolicy';
 import { normalizeVmConnection, VmConnection } from '../vmDiagnosticsPolicy';
@@ -22,6 +25,18 @@ export interface DevProject {
   ssh_target_path?: string;
 }
 
+/** Motivo exibido para cada repositório que não foi clonado. */
+const CLONE_REASONS: Readonly<Record<CloneStatus | 'not-started', TranslationKey>> = {
+  cloned: 'projects.cloneDone',
+  cancelled: 'projects.cloneReasonCancelled',
+  timeout: 'projects.cloneReasonTimeout',
+  'destination-exists': 'projects.cloneReasonExists',
+  'destination-invalid': 'projects.cloneReasonInvalid',
+  'git-missing': 'projects.cloneGitMissing',
+  failed: 'projects.cloneReasonFailed',
+  'not-started': 'projects.cloneReasonNotStarted'
+};
+
 interface ScopedConfigSession {
   projectId: string;
   envPath: string;
@@ -32,6 +47,8 @@ interface ScopedConfigSession {
 export class ProjectsManager {
   /** Buffers temporários do Editor Isolado de Dados do Projeto (REQ-080). */
   private static readonly scopedConfigSessions = new Map<string, ScopedConfigSession>();
+
+  private static cloneActive = false;
 
   private static readonly targetProjectChangedEmitter = new vscode.EventEmitter<string>();
   public static readonly onTargetProjectChanged = this.targetProjectChangedEmitter.event;
@@ -594,7 +611,17 @@ export class ProjectsManager {
     });
   }
 
-  public static async cloneMissingRepository(runInTerminal: (cmd: string) => void, onUpdated?: () => void): Promise<void> {
+  /** `_runInTerminal` permanece na assinatura por compatibilidade; a clonagem não usa mais o terminal. */
+  public static async cloneMissingRepository(_runInTerminal: (cmd: string) => void, onUpdated?: () => void): Promise<void> {
+    if (!vscode.workspace.isTrusted) {
+      vscode.window.showWarningMessage(LocalizationManager.t('command.trustRequired'));
+      return;
+    }
+    if (this.cloneActive) {
+      vscode.window.showWarningMessage(LocalizationManager.t('projects.cloneBusy'));
+      return;
+    }
+
     const repos = this.checkAdjacentRepositories();
     const missing = repos.filter(r => !r.exists);
 
@@ -607,7 +634,11 @@ export class ProjectsManager {
     if (!owner) {
       owner = await vscode.window.showInputBox({ prompt: LocalizationManager.t('projects.githubOwnerPrompt') });
     }
-    if (!owner || !/^[A-Za-z0-9_.-]+$/.test(owner)) return;
+    if (!owner) return;
+    if (!isGithubOwner(owner)) {
+      vscode.window.showErrorMessage(LocalizationManager.t('projects.cloneOwnerInvalid', { owner }));
+      return;
+    }
 
     const items = missing.map(m => ({
       label: `📥 Clonar ${m.name}`,
@@ -631,15 +662,102 @@ export class ProjectsManager {
     const workspaceFolders = vscode.workspace.workspaceFolders;
     if (!workspaceFolders || workspaceFolders.length === 0) return;
     const parentPath = this.getRepositoryParent() || path.join(workspaceFolders[0].uri.fsPath, '..');
-    const clone = (repo: string) => `git -C '${parentPath.replace(/'/g, "''")}' clone 'https://github.com/${owner}/${repo}.git'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }`;
-
-    if (sel.repo === '__all__') {
-      const commands = missing.map(m => clone(m.name)).join('; ');
-      runInTerminal(`powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; ${commands}"`);
-    } else {
-      runInTerminal(`powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; ${clone(sel.repo)}"`);
-    }
+    const names = sel.repo === '__all__' ? missing.map(m => m.name) : [sel.repo];
+    await this.cloneRepositories(owner, names, parentPath);
     onUpdated?.();
+  }
+
+  /** Clona em sequência, sem shell, e informa o resultado confirmado de cada repositório. */
+  private static async cloneRepositories(owner: string, names: readonly string[], parentPath: string): Promise<void> {
+    const git = findExecutable('git');
+    if (!git) {
+      vscode.window.showErrorMessage(LocalizationManager.t('projects.cloneGitMissing'));
+      return;
+    }
+
+    // Dois seletores podem estar abertos ao mesmo tempo; a checagem vale também na hora de iniciar.
+    if (this.cloneActive) {
+      vscode.window.showWarningMessage(LocalizationManager.t('projects.cloneBusy'));
+      return;
+    }
+
+    const results = new Map<string, CloneResult>();
+    let cancelled = false;
+    this.cloneActive = true;
+    try {
+      await vscode.window.withProgress({
+        location: vscode.ProgressLocation.Notification,
+        title: LocalizationManager.t('projects.cloneTitle'),
+        cancellable: true
+      }, async (progress, token) => {
+        const controller = new AbortController();
+        const subscription = token.onCancellationRequested(() => controller.abort());
+        if (token.isCancellationRequested) controller.abort();
+        try {
+          for (const [index, name] of names.entries()) {
+            if (controller.signal.aborted) break;
+            const step = `${index + 1}/${names.length} · ${name}`;
+            progress.report({ message: step });
+            let shown = '';
+            const result = await cloneRepository({
+              git,
+              url: `https://github.com/${owner}/${name}.git`,
+              parent: parentPath,
+              name,
+              signal: controller.signal,
+              onProgress: line => {
+                // O Git repete a mesma etapa a cada 1%; a notificação só muda a cada 10%.
+                const key = line.replace(/(\d)%.*$/, '%');
+                if (key === shown) return;
+                shown = key;
+                progress.report({ message: `${step} · ${line}` });
+              }
+            });
+            results.set(name, result);
+            if (result.status === 'git-missing') break;
+          }
+        } finally {
+          subscription.dispose();
+        }
+        cancelled = controller.signal.aborted;
+      });
+    } finally {
+      this.cloneActive = false;
+    }
+    this.reportCloneResults(names, results, cancelled, parentPath);
+  }
+
+  private static reportCloneResults(
+    names: readonly string[],
+    results: ReadonlyMap<string, CloneResult>,
+    cancelled: boolean,
+    parentPath: string
+  ): void {
+    const cloned = names.filter(name => results.get(name)?.status === 'cloned');
+    if (cloned.length === names.length) {
+      vscode.window.setStatusBarMessage(
+        LocalizationManager.t('projects.cloneDone', { names: cloned.join(', '), path: parentPath }),
+        10000
+      );
+      return;
+    }
+
+    const problems = names.filter(name => !cloned.includes(name)).map(name => {
+      const result = results.get(name);
+      const reason = LocalizationManager.t(CLONE_REASONS[result?.status || 'not-started'], { detail: result?.detail || '-' });
+      const leftover = result?.leftover
+        ? ` ${LocalizationManager.t('projects.cloneLeftover', { path: result.leftover })}`
+        : '';
+      return `${name}: ${reason}${leftover}`;
+    }).join(' · ');
+    const message = LocalizationManager.t(cancelled ? 'projects.cloneCancelled' : 'projects.cloneIncomplete', {
+      done: cloned.length,
+      total: names.length,
+      names: cloned.join(', ') || '-',
+      problems
+    });
+    if (cancelled || cloned.length > 0) vscode.window.showWarningMessage(message);
+    else vscode.window.showErrorMessage(message);
   }
 
   public static async scaffoldNewSatelliteProject(onUpdated?: () => void): Promise<void> {

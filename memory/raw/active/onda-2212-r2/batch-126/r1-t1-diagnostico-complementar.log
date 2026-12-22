@@ -1,0 +1,62 @@
+caixas abertas em docs HOMOLOGATED:
+   human-requests req-097.md 6
+   human-requests req-098.md 5
+   human-requests req-099.md 6
+   human-requests req-100.md 12
+   human-requests req-101.md 10
+   human-requests req-102.md 10
+   human-requests req-104.md 3
+      batch-077.md | ready-for-human-review | 2026-10-14 | req:  batch: 
+      batch-078.md | ready-for-human-review | 2026-10-15 | req:  batch: 
+      batch-079.md | ready-for-review-with-preserva | 2026-11-05 | req:  batch: 
+      batch-080.md | ready-for-review | 2026-11-05 | req:  batch: 
+      batch-081.md | ready-for-review |  | req: REQ-079 batch: 
+      batch-101.md | HOMOLOGATED | 2026-11-27 | req: REQ-099 batch: 
+      batch-102.md | HOMOLOGATED | 2026-12-01 | req: REQ-100 batch: 
+      batch-103.md | HOMOLOGATED | 2026-12-01 | req: REQ-101 batch: 
+      batch-104.md | HOMOLOGATED | 2026-12-01 | req: REQ-102 batch: 
+   implementation batch-105.md 1
+      batch-105.md | HOMOLOGATED | 2026-12-10 | req:  batch: 
+      batch-106.md | HOMOLOGATED | 2026-12-10 | req:  batch: 
+      batch-107.md | HOMOLOGATED | 2026-12-12 | req:  batch: 
+      batch-108.md | HOMOLOGATED | 2026-12-13 | req:  batch: 
+      batch-109.md | HOMOLOGATED | 2026-12-13 | req:  batch: 
+      batch-110.md | HOMOLOGATED | 2026-12-13 | req:  batch: 
+      REP-011-batch091-feedback-bus-learnings. | READY_FOR_ARCHITECT | 2026-11-24 | req: REQ-089 batch: BATCH-091
+      REP-012-batch092-hub-control-and-core-cl | READY_FOR_ARCHITECT | 2026-11-24 | req: REQ-090 batch: BATCH-092
+      REP-013-batch093-anti-bloat-evals-and-gl | READY_FOR_ARCHITECT | 2026-11-24 | req: REQ-091 batch: BATCH-093
+      REP-014-batch094-vsix-skills-and-curatio | ready-for-review | 2026-11-24 | req: REQ-092 batch: BATCH-094
+      REP-015-batch095-domains-bootstrap-and-o | ready-for-review | 2026-11-24 | req: REQ-093 batch: BATCH-095
+      REP-016-batch096-ci-hub-i18n-and-memory. | ready-for-review | 2026-11-24 | req: REQ-094 batch: BATCH-096
+      REP-017-batch097-marketplace-and-rollout | ready-for-review | 2026-11-24 | req:  batch: 
+      REP-018-batch098-remote-skill-sync.md | ready-for-review | 2026-11-24 | req:  batch: 
+      REP-021-batch104-core-transport-and-arch | HOMOLOGATED | 2026-12-01 | req:  batch: BATCH-104
+      REP-022-batch105-satellite-infra-and-opt | HOMOLOGATED | 2026-12-10 | req: REQ-103 batch: BATCH-105
+      REP-023-batch109-hub-reserved-signals.md | ready-for-review | 2026-12-13 | req: REQ-107 batch: BATCH-109
+      REP-024-batch111-kanban.md | ready-for-review | 2026-12-13 | req: REQ-109 batch: BATCH-111
+      REP-025-batch112-kanban.md | ready-for-review | 2026-12-13 | req: REQ-110 batch: BATCH-112
+      REP-026-home-painel-planejador.md | IN-DISCUSSION | 2026-12-13 | req:  batch: BATCH-031
+      REP-027-retomada-master-home.md | ready-for-review | 2026-12-14 | req:  batch: 
+      REP-028-batch115-verificador-distribuica | ready-for-review | 2026-12-14 | req:  batch: 
+      REP-029-batch116-memoria-unica-instalado | ready-for-review | 2026-12-15 | req: REQ-114 batch: BATCH-116
+      REP-030-onda-2112-memoria-unica.md | ready-for-review | 2026-12-21 | req: REQ-115, REQ-118, REQ-119 batch: BATCH-117, BATCH-120, BATCH-121
+      REP-031-onda-2212-clonagem-hub-docker-e- | ready-for-review | 2026-12-22 | req: REQ-120, REQ-121, REQ-122 batch: BATCH-122, BATCH-123, BATCH-124
+   human-requests/infra-agentes req-116.md 20
+   human-requests/infra-agentes req-117.md 8
+recortes do checklist na copia:
+  removida ## BATCH-104 — REQ-102 (2026-12-01)
+  removida ## BATCH-103 — REQ-101 (2026-12-01)
+  removida ## BATCH-102 — REQ-100 (2026-12-01)
+links quebrados na matriz fora de archive: [('memory/04-memory-engineering-execution.md', '{currentPath}'), ('memory/reports/REP-012-batch092-hub-control-and-core-cli.md', 'req-083.md'), ('memory/validation/review-046.md', '{currentPath}')]
+ABERTA - [ ] BATCH-112 — homologação de Otávio.
+ABERTA - [ ] BATCH-113 — homologação de Otávio.
+ABERTA - [ ] BATCH-111 — homologação de Otávio.
+ABERTA - [ ] Core REQ-341 integrado e arquivador recursivo dual exercitado; ambos os satélites seguem needs_setup exclusivamente por archive_memory_v2.
+ABERTA - [ ] Revisão do Macro-Arquiteto e homologação humana.
+ABERTA - [ ] Revisão e homologação humana.
+ABERTA - [ ] Homologação humana. Revisão editorial humana integral não atribuída.
+ABERTA - [ ] Homologação humana.
+ABERTA - [ ] Homologação humana identificada.
+ABERTA - [ ] Homologação humana diferida; seguir fila do Engenheiro Chefe.
+ABERTA - [ ] Homologação visual de Otávio Serra, adiada explicitamente para o fim.
+inbox: render == arquivo? True recibos 35

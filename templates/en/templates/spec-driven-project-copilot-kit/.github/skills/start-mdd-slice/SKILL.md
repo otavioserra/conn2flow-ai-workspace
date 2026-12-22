@@ -29,6 +29,13 @@ Treat `$ARGUMENTS` as the new demand to be sorted and executed.
 3. Implement the lowest approved slice.
 4. Validate early with the smallest check capable of falsifying the current batch.
 
+## Block composition (FEAT-028)
+
+1. Record the item count per repository. Reference of 6 to 8, with no minimum; above eight, a warning and a split proposal or a justification.
+2. Split by disputed file, contract, cross dependency or financial risk, even below the limit; a financial item carries the financial acceptance (`c2f-payment-gateways` §9 and `review-current-batch`).
+3. One checkpoint with review per block; after fixes, repeat the checks of the block.
+4. Before dispatching, run `mdd req preflight <req> --path <root>` (one `--root NAME=PATH` per cited repository), also on the promoted backlog items, and record the result. Exit 1 or 2 blocks; `--warn-only` only turns 1 into 0, and 2 stays 2.
+
 ## Current demand
 
 $ARGUMENTS

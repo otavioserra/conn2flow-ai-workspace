@@ -1,0 +1,8 @@
+client: C:\Users\otavi\AppData\Local\Temp\onda2212r2-revisor-D\base\tools\mdd-client\src\mdd_client\__init__.py
+INFO init em inbox vazia: '# Review inbox\n\n\n'
+INFO compact: {'archive': 3, 'split': 0, 'trim': 0, 'protected': 0, 'applied': True, 'health': 9}
+INFO o produtor apaga anotações (Hub, fora do escopo): True
+INFO nomes hostis, igual ao produtor: False
+INFO diretório pasta.json listado: True · produtor listaria: True
+FALHA falha de escrita é relatada · engolida
+TOTAL 75 · passou 74 · falhou 1

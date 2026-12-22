@@ -1,0 +1,81 @@
+# Fase 2 · kits private-project da matriz e fixtures private-kits · 2026-12-14T09:41:16-03:00
+$ node scripts/tests/check-agent-rules.cjs templates/en/templates/private-project-claude-kit
+PASS alvo templates/en/templates/private-project-claude-kit/.claude/rules/php-gestor.md
+PASS alvo templates/en/templates/private-project-claude-kit/.claude/rules/project-sdd.md
+PASS alvo templates/en/templates/private-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/en/templates/private-project-claude-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=2, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs templates/pt-br/templates/private-project-claude-kit
+PASS alvo templates/pt-br/templates/private-project-claude-kit/.claude/rules/php-gestor.md
+PASS alvo templates/pt-br/templates/private-project-claude-kit/.claude/rules/project-sdd.md
+PASS alvo templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/pt-br/templates/private-project-claude-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=2, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs templates/en/templates/private-project-copilot-kit
+PASS alvo templates/en/templates/private-project-copilot-kit/.github/instructions/php-gestor.instructions.md
+PASS alvo templates/en/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS alvo templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/en/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .github/instructions=2, .github/copilot-instructions.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs templates/pt-br/templates/private-project-copilot-kit
+PASS alvo templates/pt-br/templates/private-project-copilot-kit/.github/instructions/php-gestor.instructions.md
+PASS alvo templates/pt-br/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS alvo templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .github/instructions=2, .github/copilot-instructions.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-ok
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/claude-ok/.claude/rules/project-sdd.md
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/claude-ok/CLAUDE.md
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-ok [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/instructions/project-sdd.instructions.md
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/copilot-instructions.md
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .github/instructions=1, .github/copilot-instructions.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/.claude/rules/project-sdd.md
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/CLAUDE.md
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule
+FAIL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule/.claude/rules/project-sdd.md
+     - project-sdd.md:8 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FAIL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule/CLAUDE.md
+     - CLAUDE.md:3 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:6 recomenda project:update-all como rotina (padrão é project:deploy <id>)
+     - CLAUDE.md:7 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+     - CLAUDE.md:5 referencia `/start-sdd-slice`, que o kit não instala (skills/prompts em claude-legacy-rule)
+     - CLAUDE.md não menciona memory/
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule [raiz de projeto]: 2 examinado(s), 2 divergente(s), 7 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 2 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule
+FAIL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule/.github/copilot-instructions.md
+     - copilot-instructions.md:3 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - copilot-instructions.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - copilot-instructions.md:5 referencia `/start-sdd-slice`, que o kit não instala (skills/prompts em copilot-legacy-rule)
+     - copilot-instructions.md não menciona memory/
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule [raiz de projeto]: 1 examinado(s), 1 divergente(s), 4 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .github/copilot-instructions.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file/.claude/rules/project-sdd.md
+AUSENTE alvo scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file: arquivo esperado ausente: CLAUDE.md (kit Claude detectado por .claude/skills, .claude/rules)
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 1 esperado(s) ausente(s) · fontes: .claude/rules=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 1 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file
+PASS alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file/.github/instructions/project-sdd.instructions.md
+AUSENTE alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file: arquivo esperado ausente: .github/copilot-instructions.md (kit Copilot detectado por .github/skills, .github/instructions)
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 1 esperado(s) ausente(s) · fontes: .github/instructions=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 1 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

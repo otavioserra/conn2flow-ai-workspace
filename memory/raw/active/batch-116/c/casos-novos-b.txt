@@ -1,0 +1,19 @@
+# check-installers-memory · 2026-12-15T20:19:47.584Z
+raiz=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace
+work-dir=C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\m116n
+bash=C:/Program Files/Git/bin/bash.exe
+
+## Complementares (kits spec-driven-claude-kit, spec-driven-cursor-kit, private-project-copilot-kit; pt-br; 6 casos)
+
+caso	kit	shell	resultado
+trava-orfa	spec-driven-claude-kit	sh	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+trava-orfa	spec-driven-cursor-kit	sh	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+trava-orfa	private-project-copilot-kit	sh	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+trava-orfa	spec-driven-claude-kit	ps1	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+trava-orfa	spec-driven-cursor-kit	ps1	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+trava-orfa	private-project-copilot-kit	ps1	APROVADO	.mdd-migration/.lock manual: exit 2 sem escrita (inclusive dry-run), citando a trava; removida, restaura e conclui
+
+## Resumo
+complementares: 6 casos · APROVADO 6 · FALHOU 0 · PULADO 0
+RESULTADO: APROVADO
+logs por caso: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\m116n\logs

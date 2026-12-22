@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: memory/ is the only operational memory and its numbered artifacts remain normative; classify human-requests before editing them; keep batches small and validation explicit.'"
+          }
+        ]
+      }
+    ]
+  }
+}

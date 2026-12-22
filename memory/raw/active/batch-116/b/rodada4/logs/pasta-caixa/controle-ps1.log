@@ -1,0 +1,95 @@
+State: both memory/ and sdd/ exist at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo
+  sdd/ files: 3; memory/ files: 3
+  copy from sdd/ to memory/: 1
+  identical in both, one copy kept (origin sdd+memory): 2
+  kept from memory/: 1
+  conflicts: 0
+  entry points to update (sdd/ -> memory/): 0
+  active links to prove: 0
+Recovery folder: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.mdd-migration\20261215T191344Z
+Proof passed: 4 inventory lines found in memory/ with identical SHA-256; 0 active links resolve; no existing entry point references sdd/ (installed kit files are checked after the copy).
+Retired sdd/ after proof. Recovery copy: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.mdd-migration\20261215T191344Z\sdd
+MDD migration completed: single active memory at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\memory
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\CODEX.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\AGENTS.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\config.toml
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\hooks.json
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\settings.json
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\hooks\pre-tool-guard.ps1
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\hooks\pre-tool-guard.sh
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-agent-visual-inspection\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-agent-visual-inspection\subskills\chrome-devtools-mcp.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-ai-features\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-database-operations\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-database-testing\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-dev-scripts\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-docker-environment\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-documentation\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-documentation-governance\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-environment-configuration\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-gd-image-safety\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-gestor-functions\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-global-variables\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-hooks-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-html-css-pages-and-components\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-infra-health-check\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-interface-v2-architecture\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-javascript-ajax\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-javascript-ajax\subskills\dispatcher-php.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-javascript-ajax\subskills\fetch-e-formdata.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-javascript-ajax\subskills\jquery-legado.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-json-resources-sync\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-mdd-indexing-and-handoffs\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-modelo-templates\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-module-crud-scaffolding\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-module-crud-scaffolding\subskills\controller-escrita-e-historico.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-module-crud-scaffolding\subskills\schema-declarativo.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-module-visual-assets\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-multilingual-skills-governance\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-multilingual-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-mysql-utf8-emoji-encoding\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\subskills\mercadopago-webhook-hmac.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\subskills\order-token-hmac.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\subskills\paypal-autorizacao-e-captura.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\subskills\sdk-loading.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-payment-gateways\subskills\testes-de-gateways.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-architect\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-curator\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-execution-architect\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-executor\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-executor\subskills\concurrent-main.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-executor\subskills\friction-report.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-executor\subskills\public-writing.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-optimizer\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-persona-reviewer\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-plugin-architecture\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-preview-modals-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-project-pipeline-and-tasks\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-project-pipeline-and-tasks\subskills\api-memory-diagnosis.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-project-pipeline-and-tasks\subskills\deployment-verification.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-project-pipeline-and-tasks\subskills\tasks-cli.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-projects-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-resources-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-resources-system\subskills\project-tables-sync-resources.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-shell-and-windows-traps\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-shell-and-windows-traps\subskills\cli-e-ssh.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-shell-and-windows-traps\subskills\scripts-e-caminhos-msys.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-shell-and-windows-traps\subskills\worktrees-e-junctions.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-system-tasks\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-tailwind-css-architecture\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-tailwind-module-migration\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-variables-system\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\c2f-widget-development\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\continue-mdd-batch\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\mdd-memory-gardening\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\mdd-workflow\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\mdd-workflow\subskills\request-reservation.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\mdd-workflow\subskills\shared-tree.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\project-validation\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\raise-spec-change\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\review-current-batch\SKILL.md
+Installed: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\controle-ps1 alvo\.codex\skills\start-mdd-slice\SKILL.md
+Final check: no entry point references sdd/.
+Spec-Driven Codex Kit installation finished.

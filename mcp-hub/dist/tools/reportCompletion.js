@@ -36,6 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.reportCompletion = reportCompletion;
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
+const taskQueue_js_1 = require("./taskQueue.js");
 function assertIdentifier(label, value, pattern) {
     if (!pattern.test(value)) {
         throw new Error(`Invalid ${label}: '${value}'`);
@@ -89,8 +90,14 @@ function resolveTask(args, workspaceRoot) {
 }
 /**
  * Record and report task completion back to the orchestrator.
+ * With C2F_HUB_QUEUE_DIR set, the receipt goes to the isolated queue and
+ * <workspaceRoot>/tasks and <workspaceRoot>/completions are never touched.
  */
 async function reportCompletion(args, workspaceRoot = path.resolve(__dirname, '../../../')) {
+    const queueDir = (0, taskQueue_js_1.resolveQueueDir)();
+    if (queueDir) {
+        return (0, taskQueue_js_1.queueReportCompletion)(args, queueDir);
+    }
     assertIdentifier('batch_id', args.batch_id, /^BATCH-\d+$/);
     if (args.task_id) {
         assertIdentifier('task_id', args.task_id, /^task-\d+-[a-z0-9]+$/);

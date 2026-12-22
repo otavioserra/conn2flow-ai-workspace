@@ -163,6 +163,30 @@ def index(target_path: str | None = typer.Argument(None), path: Path = typer.Opt
         typer.echo(str(target))
 
 
+@app.command("board")
+@guarded
+def board(
+    path: list[Path] = typer.Option(None, "--path", help="Project root; repeat for several projects."),
+    as_json: bool = typer.Option(False, "--json"),
+    include_archive: bool = typer.Option(False, "--include-archive"),
+):
+    """Read-only Kanban projection of memory states (contract mdd-board/v1)."""
+    from .board import COLUMNS, build_board
+
+    data = build_board(path or [Path(".")], include_archive=include_archive)
+    if as_json:
+        typer.echo(json.dumps(data, ensure_ascii=False, indent=2))
+        return
+    table = Table(title=f"MDD board — {', '.join(p['id'] for p in data['projects'])}")
+    for name in ("Column", "Card", "Raw status", "Reason", "Alerts"):
+        table.add_column(name)
+    for card in data["cards"]:
+        table.add_row(card["column"] or "PENDING", card["card_id"], card["raw_status"], card["reason"],
+                      ", ".join(alert["code"] for alert in card["alerts"]))
+    console.print(table)
+    console.print(" · ".join(f"{name}: {data['totals'][name]}" for name in (*COLUMNS, "PENDING")), markup=False)
+
+
 @meta_app.command("get")
 @guarded
 def meta_get(
@@ -181,6 +205,52 @@ def meta_get(
 def meta_set(target: str, field: str, value: str, path: Path = typer.Option(Path("."), "--path")):
     """Atomically update a field and rebuild its directory index."""
     typer.echo(str(indexer.set_metadata(path, target, {field: value})))
+
+
+req_app = typer.Typer(no_args_is_help=True, help="Read-only checks of human requests (REQ).")
+app.add_typer(req_app, name="req")
+
+
+@req_app.command("preflight")
+def req_preflight(
+    req: str = typer.Argument(..., help="REQ path under memory/ or unique ID (same resolution as meta get)."),
+    path: Path = typer.Option(Path("."), "--path", help="Root that holds the REQ; always a declared root."),
+    root: list[str] = typer.Option(None, "--root", help="Extra read-only root NAME=PATH; repeat for each repository."),
+    target: str | None = typer.Option(None, "--target", help="Declared root name the REQ targets (default: target_repo)."),
+    warn_only: bool = typer.Option(False, "--warn-only", help="Report confirmed errors but exit 0; read failures still exit 2."),
+    as_json: bool = typer.Option(False, "--json", help="Emit the mdd-req-preflight/v1 report as JSON."),
+):
+    """Check paths, links and routes cited by a REQ against declared roots (read-only).
+
+    Ok: found, planned-creation.
+
+    Errors (exit 1): missing, other-repo, route-unmatched.
+
+    Warnings: ambiguous, dynamic, inconclusive, outside-roots (outside the declared roots; not read).
+
+    Exit 0 = no error (or --warn-only), 1 = confirmed error, 2 = read failure.
+
+    Examples:
+
+      mdd req preflight REQ-244 --path ../conn2flow-site --root conn2flow=../conn2flow
+
+      mdd req preflight memory/human-requests/req-354.md --path ../conn2flow --warn-only --json
+    """
+    from .req_preflight import exit_code, preflight, render
+
+    try:
+        report = preflight(path, req, root, target)
+    except (OSError, ValueError) as exc:
+        console.print(f"[red]Read failure: {type(exc).__name__}: {exc}[/red]", markup=False)
+        raise typer.Exit(2) from exc
+    if as_json:
+        typer.echo(json.dumps(report | {"exit_code": exit_code(report, warn_only)}, ensure_ascii=False, indent=2))
+    else:
+        for line in render(report):
+            typer.echo(line)
+    code = exit_code(report, warn_only)
+    if code:
+        raise typer.Exit(code)
 
 
 db_app = typer.Typer(no_args_is_help=True, help="SQLite/FTS5 memory storage.")

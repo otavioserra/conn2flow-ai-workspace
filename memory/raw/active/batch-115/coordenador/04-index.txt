@@ -1,0 +1,1 @@
+{"status":"PASS","skills":50,"index":".gemini/skills/index.md"}

@@ -1,0 +1,23 @@
+$ antigo conn2flow-site
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.gemini/rules/02-core-crud-v2.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.gemini/rules/03-resources-tailwind.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.claude/rules/sdd.md
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.cursor/rules/sdd.mdc
+     - sdd.mdc:11 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - sdd.mdc:11 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - sdd.mdc:14 referencia `memory/process/MEMORY-GARDENING-GUIDELINES.md`, que o boilerplate não traz
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/instructions/php-gestor.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/instructions/project-sdd.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/instructions/sdd.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/instructions/src-python.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/instructions/tests-python.instructions.md
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/.github/copilot-instructions.md
+     - copilot-instructions.md:10 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - copilot-instructions.md:12 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/AGENTS.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-site/CLAUDE.md
+TOTAL alvo ../conn2flow-site [raiz de projeto]: 13 examinado(s), 3 divergente(s), 6 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .gemini/rules=3, .claude/rules=1, .cursor/rules=1, .github/instructions=5, .github/copilot-instructions.md=1, AGENTS.md=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 3 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

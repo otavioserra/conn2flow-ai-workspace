@@ -1,0 +1,46 @@
+morto core/receipts.py | return directory.resolve() == repo.resolve() / "memory/raw/inbox" -> return directory.name == "inbox" | FAILED tests/test_receipts_index.py::test_other_folders_keep_the_generic_table[memory/inbox]
+morto core/receipts.py | if SAFE.fullmatch(name): -> if True: | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+morto core/receipts.py | (?P<stem>[^/\\:]*) -> (?P<stem>.*) | FAILED tests/test_receipts_index.py::test_external_link_first_in_the_list_stays
+morto core/receipts.py | [^()\s&]* -> [^()\s]* | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+morto core/receipts.py | (?P<label>.*) \| (?P=label) \| See source -> .* \| .* \| .* | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+morto core/receipts.py | return name if name in names else None -> return None | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | elif line.rstrip() in (START, END): -> elif False: | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[region]
+morto core/receipts.py | elif mark:             result.append(True) -> elif mark:             result.append(Fal | FAILED tests/test_receipts_index.py::test_opening_line_of_a_block_is_not_a_heading[```yaml\n---\n```]
+morto core/receipts.py | elif line.lstrip().startswith("<!--"):             result.append(True) -> elif line.lstrip().startswith("<!--"):   | FAILED tests/test_receipts_index.py::test_opening_line_of_a_block_is_not_a_heading[<!-- remark\n---\n-->]
+morto core/receipts.py | fence = mark[1] -> pass | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+morto core/receipts.py | result.append(True)             comment = "-->" not in line         el -> result.append(False)             comment | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-table inside a comment]
+morto core/receipts.py | if HEADING.match(lines[n]):             return n -> (removido) | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+morto core/receipts.py | and UNDERLINE.fullmatch(lines[n + 1].rstrip()) -> and False | FAILED tests/test_receipts_index.py::test_setext_section_is_neither_repaired_nor_counted
+morto core/receipts.py | if opaque[i] or [line -> if [line | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-region inside a fence]
+morto core/receipts.py | rows = [line for line in lines[i + 2:end] if not ROW.fullmatch(line.rs -> rows = [] | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+morto core/receipts.py | limit = max(i, min(stop, end)) -> limit = stop | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+morto core/receipts.py | if limit == end and len(loose) < limit - i and -> if limit == end and | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-directories written by hand]
+morto core/receipts.py | if limit == end and len(loose) < limit - i and -> if False and | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+morto core/receipts.py | while first < 2 and n < -> while n < | FAILED tests/test_receipts_index.py::test_empty_list_does_not_adopt_the_lines_below_it
+morto core/receipts.py | (ITEM.match(notes[0]) and _generated(notes[0]) is None) -> ITEM.match(notes[0]) | FAILED tests/test_receipts_index.py::test_empty_list_does_not_adopt_the_lines_below_it
+morto core/receipts.py | head + newline + "".join(notes) -> head + "".join(notes) | FAILED tests/test_receipts_index.py::test_empty_list_does_not_adopt_the_lines_below_it
+VIVO  core/receipts.py | if opaque[i] or lines[i].rstrip() != START: -> if lines[i].rstrip() != START: | 109 passed in 14.78s
+morto core/receipts.py | if "".join(inner).strip():             result += [lines[i], *inner, li -> (removido) | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+morto core/receipts.py | result += [lines[i], *inner, lines[close]] -> result += inner | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+VIVO  core/receipts.py | if close is None or lines[close].rstrip() == START: -> if close is None: | 109 passed in 11.30s
+morto core/receipts.py | after.startswith(("  ", "\t")) or -> (removido) | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-missing receipt with a remark aft
+morto core/receipts.py | or (adjacent.strip() and not ITEM.match(adjacent)) -> (removido) | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-missing receipt continued on the 
+VIVO  core/receipts.py | not opaque[n] and _generated(section[n]) is not None -> _generated(section[n]) is not None | 109 passed in 11.25s
+morto core/receipts.py | while first < 2 and n < len(section) and -> n = max([k + 1 for k, x in enumerate(sec | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | bom = "\ufeff" if text -> bom = "" if text | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[\ufeff-\n-missing receipt under a rem
+morto core/receipts.py | text = text[len(bom):] -> pass | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[\ufeff-\n]
+morto core/receipts.py | [True] * first + _opaque(lines[first:]) -> _opaque(lines) | FAILED tests/test_receipts_index.py::test_index_without_any_heading_is_stable_from_the_first_pass[---\nowner: 
+VIVO  core/receipts.py | title = (titles or generic)[0] -> title = (generic or titles)[0] | 109 passed in 11.15s
+VIVO  core/receipts.py | while (repaired := -> if (repaired := | 109 passed in 9.66s
+morto core/receipts.py | listed -= { -> set() - { | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-present receipt under a remark]
+VIVO  core/receipts.py | strict=True) if not hidden} -> strict=True)} | 109 passed in 9.85s
+morto core/receipts.py | ("" if glued else newline) -> "" | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | ("" if glued else newline) -> newline | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | lstrip("\r\n") + rest if start < stop -> lstrip("\r\n") + rest if False | FAILED tests/test_receipts_index.py::test_empty_list_does_not_adopt_the_lines_below_it
+morto core/receipts.py | newline = "\r\n" if text -> newline = "\n" if text | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\r\n]
+morto core/indexer.py | return         text = latest -> return         break | FAILED tests/test_receipts_index.py::test_receipt_stored_during_the_write_is_not_lost[index]
+morto core/indexer.py | file=sys.stderr -> file=sys.stdout | FAILED tests/test_receipts_index.py::test_index_that_never_settles_warns_without_failing
+morto core/indexer.py | write_index(repo, path.parent, rendered) -> write(repo, path.parent / "index.md", re | FAILED tests/test_receipts_index.py::test_receipt_stored_during_the_write_is_not_lost[meta]
+morto core/indexer.py | for path in {*visible, *receipts.receipts(directory)}:         contain -> (removido) | FAILED tests/test_receipts_index.py::test_lock_undecodable_index_and_links_refuse_without_writing
+morto memory.py | if receipts.applies(root, directory): -> if False: | FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[init]
+mutantes 45 vivos 6

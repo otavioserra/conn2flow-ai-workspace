@@ -1,0 +1,14 @@
+$ mdd req preflight memory/human-requests/onda-2212-r2/req-125.md --path C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Preflight REQ-125 (memory/human-requests/onda-2212-r2/req-125.md) target=conn2flow-ai-workspace roots=conn2flow-ai-workspace
+  L19   found            link  README.md [conn2flow-ai-workspace] -> memory/human-requests/onda-2212-r2/README.md
+  L19   found            link  ../CURRENT.md [conn2flow-ai-workspace] -> memory/human-requests/CURRENT.md
+  L19   found            link  ../../implementation/onda-2212-r2/batch-127.md [conn2flow-ai-workspace] -> memory/implementation/onda-2212-r2/batch-127.md
+  L19   found            link  ../../reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md [conn2flow-ai-workspace] -> memory/reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md
+  L21   found            link  ../../implementation/onda-2212/batch-124.md [conn2flow-ai-workspace] -> memory/implementation/onda-2212/batch-124.md
+  L21   found            link  ../../change-requests/CR-002-memoria-unica-instaladores.md [conn2flow-ai-workspace] -> memory/change-requests/CR-002-memoria-unica-instaladores.md
+  L23   found            path  .gemini/rules/01-sdd-governance.md [conn2flow-ai-workspace]
+  L23   found            path  .claude/settings.json [conn2flow-ai-workspace]
+  L23   found            path  CLAUDE.md [conn2flow-ai-workspace]
+  L24   found            path  scripts/tests/check-agent-rules.cjs [conn2flow-ai-workspace]
+Summary: found: 10; errors: 0; warnings: 0; read errors: 0; 30.7 ms
+exit=0

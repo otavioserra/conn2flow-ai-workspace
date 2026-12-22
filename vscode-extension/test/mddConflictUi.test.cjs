@@ -16,7 +16,7 @@ Module._load = function (request, parent, isMain) {
         }
     };
     if (request === './localizationManager') return { LocalizationManager: { t: key => key } };
-    if (request === './sddScopeManager') return { SddScopeManager: { getActiveSddRoot: () => state.root, getScopeLabel: () => 'test' } };
+    if (request === './sddScopeManager') return { SddScopeManager: { requireActiveRoot: () => state.root } };
     if (request === './workspaceLocator') return { WorkspaceLocator: { getAiWorkspaceRoot: () => undefined } };
     if (request === 'child_process') return { execFile: (command, args, options, callback) => {
         state.calls.push({ command, args, options });

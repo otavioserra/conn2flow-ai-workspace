@@ -1,0 +1,184 @@
+private-project-claude-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+private-project-claude-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+private-project-claude-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+private-project-claude-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+private-project-claude-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+private-project-claude-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+private-project-claude-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+private-project-claude-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+private-project-claude-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+private-project-claude-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+private-project-claude-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+private-project-claude-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+private-project-claude-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+private-project-claude-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+private-project-claude-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+private-project-claude-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+private-project-claude-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+private-project-claude-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+private-project-claude-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+private-project-claude-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+private-project-claude-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+private-project-claude-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+private-project-claude-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+private-project-claude-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+private-project-claude-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+private-project-claude-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+private-project-copilot-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+private-project-copilot-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+private-project-copilot-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+private-project-copilot-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+private-project-copilot-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+private-project-copilot-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+private-project-copilot-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+private-project-copilot-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+private-project-copilot-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+private-project-copilot-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+private-project-copilot-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+private-project-copilot-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+private-project-copilot-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+private-project-copilot-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+private-project-copilot-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+private-project-copilot-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+private-project-copilot-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+private-project-copilot-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+private-project-copilot-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+private-project-copilot-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+private-project-copilot-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+private-project-copilot-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+private-project-copilot-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+private-project-copilot-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+private-project-copilot-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+private-project-copilot-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-claude-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-claude-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-claude-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-claude-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-claude-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-claude-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-claude-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-claude-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-claude-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-claude-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-claude-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-claude-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-claude-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-claude-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-claude-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-claude-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-claude-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-claude-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-claude-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-claude-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-claude-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-claude-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-claude-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-claude-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-claude-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-claude-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-codex-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-codex-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-codex-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-codex-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-codex-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-codex-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-codex-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-codex-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-codex-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-codex-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-codex-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-codex-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-codex-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-codex-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-codex-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-codex-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-codex-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-codex-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-codex-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-codex-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-codex-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-codex-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-codex-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-codex-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-codex-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-codex-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-copilot-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-copilot-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-copilot-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-copilot-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-copilot-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-copilot-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-copilot-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-copilot-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-copilot-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-copilot-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-copilot-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-copilot-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-copilot-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-copilot-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-copilot-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-copilot-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-copilot-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-copilot-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-copilot-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-copilot-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-copilot-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-copilot-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-copilot-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-copilot-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-copilot-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-copilot-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-cursor-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-cursor-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-cursor-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-cursor-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-cursor-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-cursor-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-cursor-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-cursor-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-cursor-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-cursor-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-cursor-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-cursor-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-cursor-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-cursor-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-cursor-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-cursor-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-cursor-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-cursor-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-cursor-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-cursor-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-cursor-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-cursor-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-cursor-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-cursor-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-cursor-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-cursor-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-gemini-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-gemini-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-gemini-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-gemini-kit	pt-br	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-gemini-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-gemini-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-gemini-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-gemini-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-gemini-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-gemini-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-gemini-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-gemini-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-gemini-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-gemini-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-gemini-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-gemini-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-gemini-kit	en	nova-verificacao-final	PASS	verificacao final executada; avisos de token: 0 
+spec-driven-gemini-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-gemini-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-gemini-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-gemini-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-gemini-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-gemini-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-gemini-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-gemini-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-gemini-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+TOTAL_FAILS	0
+rc=0

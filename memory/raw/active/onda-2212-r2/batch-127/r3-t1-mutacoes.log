@@ -1,0 +1,8 @@
+controle: saida 0  
+pare negado isenta: saida 1 MORTA ERRO auto-teste: REQ-125 frases ruins (81/82)
+caixa sensivel: saida 1 MORTA ERRO auto-teste: REQ-125 frases ruins (80/82)
+contagem de avisos zerada: saida 1 MORTA ERRO auto-teste: REQ-125 modo padrão, vocabulário em kit da matriz é aviso (saída 0, esperada 0)
+veto de autoridade removido: saida 1 MORTA ERRO auto-teste: REQ-125 frases ruins (81/82)
+pronome na linha removido: saida 1 MORTA ERRO auto-teste: REQ-125 frases ruins (81/82)
+condicao projeto que removida: saida 1 MORTA ERRO auto-teste: REQ-125 frases legitimas (55/56)
+negacao ignorada no veto de condicao: saida 1 MORTA ERRO auto-teste: REQ-125 frases ruins (80/82)

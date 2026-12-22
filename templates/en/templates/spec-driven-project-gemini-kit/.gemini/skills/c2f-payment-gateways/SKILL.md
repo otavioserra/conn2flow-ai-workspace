@@ -193,3 +193,18 @@ Checkout tests rely on **test doubles/mocks** of the gateway library functions, 
 
 > [!CAUTION]
 > In production environments, **always validate the webhook signature** (`Stripe-Signature` header). Direct `curl` tests must be restricted to development/staging environments.
+
+## 9. Behavioral proof and financial review (FEAT-020)
+
+A financial test executes the function or route with simulated inputs and asserts amounts, final state and side effects. Searching the source code (`strpos`, `substr_count`) is not coverage. Use SDK doubles; no charge, refund or webhook on a real account.
+
+| Case | Simulated input | Assert |
+| --- | --- | --- |
+| Webhook replay | the same `gateway_event_id` delivered twice, including out of order | a single effect: one record, one state change, one notification |
+| Per-installation isolation | two installations with the same reference, amount, currency and sandbox account | idempotency keys differ between installations and repeat within the same installation; the key includes the canonical installation and the account/gateway (FB-018, conn2flow-site BATCH-199 Round 3) |
+| Renewal × upgrade | renewal event for a plan X subscription | the plan stays X and only the period advances; only an explicit upgrade/downgrade event switches the plan |
+| Cancellation | cancel locally and remotely; a late webhook afterwards | `cancelled` state kept; the late webhook neither reactivates nor charges |
+| Coupon: consumption and refund | coupon applied and paid; coupon cancelled before payment; refund | usage counted once, only on confirmed payment; a cancelled or expired coupon gives no discount; the refund handles usage according to the request's rule |
+| Currency and rounding | BRL with half a cent, JPY without decimals, percentage discount over several items | correct minor unit per currency, declared rounding rule and a total equal to the amount sent to the gateway |
+
+A batch that touches money is committed only after the independent financial review of `review-current-batch`, performed by another agent or by the human.

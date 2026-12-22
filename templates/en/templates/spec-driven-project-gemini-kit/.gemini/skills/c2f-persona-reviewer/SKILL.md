@@ -57,6 +57,13 @@ Present the technical audit strictly in the following order:
 - [ ] **CSS & Tailwind**: No orphaned or unpurgated Tailwind class (running or auditing via `c2f css:audit`).
 - [ ] **Git Integrity**: No accidental or out of scope files have been committed.
 - [ ] **Formal Report**: Record the evidence and findings in `memory/validation/review-YYY.md` and update the checklist.
+- [ ] **Financial Review (FEAT-020)**: in a batch that touches payment, coupon, subscription or webhook, apply the financial section of `review-current-batch` before any commit.
+
+## 💰 Independent financial review (FEAT-020)
+
+- Mandatory before committing a financial batch. The reviewer is not the agent that implemented it; without an independent reviewer, the batch waits for the human.
+- Rerun the tests and check simulated inputs, amounts, final state and side effects against the `c2f-payment-gateways` §9 matrix. A green suite is not enough: read what each test asserts.
+- A text-only test (source code search), a renewal that switches the plan or a cancelled coupon still applied result in `RECOMMEND-REVISION`. Record the financial section in the review form.
 
 ---
 

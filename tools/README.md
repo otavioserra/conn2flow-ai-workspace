@@ -48,6 +48,15 @@ Mutation commands use an exclusive `memory/.mdd.lock`; they refuse symlinks/junc
 
 `report` writes versioned JSON with a UUID, UTC timestamp, memory health, friction counters and lessons. Only explicitly selected logs are scanned, at most 5 MiB each; counts of errors, warnings and timeouts are exported, without raw log text, absolute project paths or credentials. Relative `--log` paths resolve against `--path`. `--hub URL` submits the saved report and retains it if HTTP delivery fails.
 
+### REQ preflight
+
+```sh
+mdd req preflight REQ-244 --path ../conn2flow-site --root conn2flow=../conn2flow
+mdd req preflight memory/human-requests/req-354.md --path ../conn2flow --root conn2flow-site=../conn2flow-site --warn-only --json
+```
+
+`mdd req preflight <req>` is read-only. It resolves the REQ like `meta get` (path under `memory/` or unique ID) and checks inline-code paths, relative Markdown links and `/routes/` outside fenced code against declared roots only: `--path` plus each `--root NAME=PATH`. The target root is `--target`, else the frontmatter `target_repo`, else `--path`. Escapes (`..`, absolute paths, symlinks, junctions) are reported as `outside-roots`: outside the declared roots, not read. Absolute Unix system paths under `/var`, `/opt`, `/etc`, `/usr`, `/tmp`, `/proc` or `/sbin` are `outside-roots` too; `/home/...` and `/users/...` are treated as routes. Routes are matched against `"path"` values in module/resource JSON. Each finding shows line, target, root and state: `found`, `planned-creation` (only the first reference after a creation verb, references joined to it by `e`/`and`/`,`, the first reference of a list item under an H2+ creation heading, or the REQ's own `batch` receipt; heuristic limit: that first target counts as created even inside parentheses or when it is only context, so cite existing files before the verb or outside those list items), the errors `missing`, `other-repo` and `route-unmatched`, and the warnings `ambiguous`, `dynamic` (placeholders such as `<slug>` or `XXX`), `inconclusive` (removal/leak context, one-segment tokens such as `/goal` with no similar route in any declared root, no route registry) and `outside-roots`. Exit 0 = no error, 1 = confirmed error, 2 = read failure. `--warn-only` keeps findings and exits 0, except on read failures. Path anchors (`x.json#L3`), line suffixes (`:10-20`), backslashes and percent-encoding (`%20`) are normalized before checking. The index walk skips `node_modules`, `vendor`, `dev-environment`, `temp`, `backups`, `build`, `dist` and dot folders other than the agent kits (`.gemini`, `.claude`, `.github`, `.codex`, `.cursor`); a file mirrored in several kits counts as found. JSON uses `mdd-req-preflight/v1`.
+
 `daemon` and `watch` are aliases. They run a foreground asynchronous service, emit JSON when health changes, stop with Ctrl+C (exit 130), and support `--once`. They neither compact memory nor upload reports automatically. Use an OS service manager to host them in the background.
 
 ## Hub API

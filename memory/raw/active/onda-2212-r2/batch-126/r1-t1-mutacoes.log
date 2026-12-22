@@ -1,0 +1,23 @@
+morto core/receipts.py | return directory.resolve() == repo.resolve() / "memory/raw/i -> return directory.name == "inbox" | FAILED tests/test_receipts_index.py::test_other_folders_keep_the_generic_table[memory/inbox]
+morto core/receipts.py | sorted(directory.glob("*.json")) -> sorted(directory.glob("*.json"), reverse=True | FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[global]
+morto core/receipts.py | if SAFE.fullmatch(name): -> if True: | FAILED tests/test_receipts_index.py::test_hostile_names_make_one_valid_entry_each
+morto core/receipts.py | if SAFE.fullmatch(name): -> if name.isascii() and SAFE.fullmatch(name): | FAILED tests/test_receipts_index.py::test_hostile_names_make_one_valid_entry_each
+morto core/receipts.py | text = REGION.sub( -> REGION.sub( | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[region]
+morto core/receipts.py | text = TABLE.sub("", text) -> pass | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[table]
+morto core/receipts.py | if name not in names or name in seen: -> if name in seen: | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+VIVO  core/receipts.py | if name not in names or name in seen: -> if name not in names: | 34 passed in 8.75s
+morto core/receipts.py | return name if name in names else None -> return None | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+VIVO  core/receipts.py | [True] * first + _opaque(lines[first:]) -> [False] * len(lines) | 34 passed in 9.72s
+VIVO  core/receipts.py | [True] * first + _opaque(lines[first:]) -> _opaque(lines) | 34 passed in 9.72s
+morto core/receipts.py | if not last.endswith("\n"): -> if False: | FAILED tests/test_receipts_index.py::test_note_after_the_last_entry_without_final_newline
+morto core/receipts.py | other > order -> other < order | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | newline = "\r\n" if text -> newline = "\n" if text | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\r\n]
+morto core/receipts.py | return bom + before + lines[title] -> return before + lines[title] | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[\ufeff-\n]
+morto core/receipts.py | (?P<stem>[^/\\:]*) -> (?P<stem>.*) | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+VIVO  core/receipts.py | [^()\s&]* -> [^()\s]* | 34 passed in 8.88s
+morto core/indexer.py | if latest == text:             return         text = latest -> return | FAILED tests/test_receipts_index.py::test_receipt_stored_during_the_write_is_not_lost
+VIVO  core/indexer.py | write_index(repo, path.parent, rendered) -> write(repo, path.parent / "index.md", rendere | 34 passed in 9.14s
+morto core/indexer.py | for path in {*visible, *receipts.receipts(directory)}:       -> (removido) | FAILED tests/test_receipts_index.py::test_lock_undecodable_index_and_links_refuse_without_writing
+morto core/indexer.py | if receipts.applies(repo, directory):         return _render -> (removido) | FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[global]
+morto memory.py | if receipts.applies(root, directory): -> if False: | FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[init]
+mutantes 22 vivos 5

@@ -1,0 +1,53 @@
+case	expected	rc	result	note
+none-dryrun	0	0	PASS	target not created
+none	0	0	PASS	memory/ from mdd-boilerplate, no sdd/
+none-rerun	0	0	PASS	memory hash a3016f48a8813c6ce776698fdc3c638b15b2b4e9d230c7634553ee0d933a86c0 files=76 -> a3016f48a8813c6ce776698fdc3c638b15b2b4e9d230c7634553ee0d933a86c0 files=76
+memory	0	0	PASS	sentinels intact, no sdd/
+memory-force	0	0	PASS	-Force does not touch memory/
+memory-empty	0	0	PASS	warning printed, exit 0
+custom-force	0	0	PASS	local rules/skills preserved with -Force
+sdd-dryrun	0	0	PASS	tree hash unchanged ae059214371c28f2c3e4260436a6b6652e0065957639ac8319b6c9e650d9392b files=26
+sdd-dryrun-migrate	0	0	PASS	tree hash unchanged
+sdd-refuse	3	3	PASS	no -MigrateSdd: tree hash unchanged
+sdd-refuse-force	3	3	PASS	-Force does not authorize
+sdd-migrate	0	0	PASS	state=completed, sdd/ retired
+sdd-p2-p4	0	0	PASS	CODEX.md (=sdd/ rewritten, project/sdd/ kept), .cursorrules, .codex/hooks.json rewritten; skill kept with warning
+sdd-rerun	0	0	PASS	idempotent: memory unchanged
+both-dryrun	0	0	PASS	tree hash unchanged 41b01dcd8aae5e2d524d3a2e3b666f8278dc66303216f28d07f784b9df4c1c23 files=29
+both-dryrun-migrate	0	0	PASS	tree hash unchanged
+both-refuse	3	3	PASS	no -MigrateSdd: tree hash unchanged
+both-refuse-force	3	3	PASS	-Force does not authorize
+both-migrate	0	0	PASS	state=completed, sdd/ retired
+both-p2-p4	0	0	PASS	CODEX.md (=sdd/ rewritten, project/sdd/ kept), .cursorrules, .codex/hooks.json rewritten; skill kept with warning
+both-rerun	0	0	PASS	idempotent: memory unchanged
+conflict-content-dryrun	4	4	PASS	unchanged
+conflict-content	4	4	PASS	unchanged (with -Force)
+conflict-case-dryrun	4	4	PASS	unchanged
+conflict-case	4	4	PASS	unchanged (with -Force)
+conflict-id-dryrun	4	4	PASS	unchanged
+conflict-id	4	4	PASS	unchanged (with -Force)
+conflict-current-dryrun	4	4	PASS	unchanged
+conflict-current	4	4	PASS	unchanged (with -Force)
+unsafe-junction-dryrun	2	2	PASS	unchanged
+unsafe-junction	2	2	PASS	unchanged
+unsafe-memfile-dryrun	2	2	PASS	unchanged
+unsafe-memfile	2	2	PASS	unchanged
+unsafe-migfile-dryrun	2	2	PASS	unchanged
+unsafe-migfile	2	2	PASS	unchanged
+fail-planned	5	5	PASS	no restore, state left=planned
+fail-planned-next	0	0	PASS	restored then completed, states=restored,completed
+fail-backed-up	5	5	PASS	no restore, state left=backed-up
+fail-backed-up-next	0	0	PASS	restored then completed, states=restored,completed
+fail-merged	5	5	PASS	no restore, state left=merged
+fail-merged-restore-only	3	3	PASS	without -MigrateSdd: restored to original=True, state=restored
+fail-merged-next	0	0	PASS	restored then completed, states=restored,completed
+fail-verified	5	5	PASS	no restore, state left=verified
+fail-verified-next	0	0	PASS	restored then completed, states=restored,completed
+fail-retired	5	5	PASS	no restore, state left=retired
+fail-retired-next	0	0	PASS	restored then completed, states=restored,completed
+fail-completed	5	5	PASS	no restore, state left=completed
+fail-completed-next	0	0	PASS	migration no-op (states=completed), manifest-after intact=True; only missing loose files added
+link-already-broken	0	0	PASS	warning, migration completes
+proof-fail	5	5	PASS	link into sdd/ fails the proof; automatic restore, tree equal to original=True
+proof-fail-rerun	3	3	PASS	no pending recovery, refusal
+usage	1	1	PASS	invalid -Language

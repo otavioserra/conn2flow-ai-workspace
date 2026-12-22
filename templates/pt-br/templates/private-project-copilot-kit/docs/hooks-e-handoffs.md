@@ -40,4 +40,4 @@ Prompts iniciam fluxos, skills carregam runbooks, agentes moldam o comportamento
 
 ## Hook do kit
 
-O arquivo `.github/hooks/private-project-session-start.json` injeta um lembrete curto no início da sessão. Os scripts correspondentes ficam em `scripts/hooks/` para que o kit possa ser instalado por cópia ou por script sem depender de paths externos.
+O arquivo `.github/hooks/private-project-session-start.json` injeta um lembrete curto no início da sessão. Os scripts correspondentes ficam em `.github/hooks/scripts/` para que o kit possa ser instalado por cópia ou por script sem depender de paths externos.

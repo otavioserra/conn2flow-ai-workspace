@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-    echo "Usage: install-private-project-copilot-kit.sh <target-repo-path> [--force] [--agent-prefix <prefix>] [--language <pt-br|en>]" >&2
+    echo "Usage: install-private-project-copilot-kit.sh <target-repo-path> [--force] [--agent-prefix <prefix>] [--language <pt-br|en>] [--dry-run] [--migrate-sdd]" >&2
     exit 1
 fi
 
@@ -11,11 +11,19 @@ shift
 force="false"
 agent_prefix=""
 language="pt-br"
+dry_run="false"
+migrate_sdd="false"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --force)
             force="true"
+            ;;
+        --dry-run)
+            dry_run="true"
+            ;;
+        --migrate-sdd)
+            migrate_sdd="true"
             ;;
         --agent-prefix)
             if [[ $# -lt 2 ]]; then
@@ -50,7 +58,20 @@ fi
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 language_root="$(cd "$script_dir/../templates/$language" && pwd)"
 template_root="$(cd "$language_root/templates/private-project-copilot-kit" && pwd)"
-boilerplate_root="$(cd "$language_root/sdd-boilerplate/sdd" && pwd)"
+memory_boilerplate_root="$(cd "$language_root/mdd-boilerplate/memory" && pwd)"
+
+# Single memory (REQ-114, CR-002 R2): select or migrate memory/ before any write.
+# shellcheck source=lib/mdd-memory.sh
+source "$script_dir/lib/mdd-memory.sh"
+memory_rc=0
+mdd_memory_prepare "$target_root" "$memory_boilerplate_root" "$dry_run" "$migrate_sdd" "$template_root" .github docs || memory_rc=$?
+if [[ "$memory_rc" -ne 0 ]]; then
+    exit "$memory_rc"
+fi
+if [[ "$dry_run" == "true" ]]; then
+    echo "Dry run finished: nothing was written (neither kit files nor memory)."
+    exit 0
+fi
 
 mkdir -p "$target_root"
 target_root="$(cd "$target_root" && pwd)"
@@ -84,51 +105,10 @@ copy_path() {
     done < <(find "$source_path" -mindepth 1 -print0)
 }
 
+# Hook scripts ship inside .github/hooks/scripts/ (outside memory/); the template's
+# legacy scripts/hooks/ copy stays in the repository but is no longer installed.
 copy_path ".github" ".github"
 copy_path "docs" "docs"
-copy_path "scripts/hooks" "scripts/hooks"
-
-copy_path_from_root() {
-    local source_root="$1"
-    local destination_root="$2"
-
-    mkdir -p "$destination_root"
-
-    while IFS= read -r -d '' entry; do
-        local relative_path="${entry#$source_root/}"
-        local target_path="$destination_root/$relative_path"
-
-        if [[ -d "$entry" ]]; then
-            mkdir -p "$target_path"
-            continue
-        fi
-
-        mkdir -p "$(dirname "$target_path")"
-
-        if [[ -e "$target_path" && "$force" != "true" ]]; then
-            echo "Skipping existing file: $target_path"
-            continue
-        fi
-
-        cp "$entry" "$target_path"
-        echo "Installed: $target_path"
-    done < <(find "$source_root" -mindepth 1 -print0)
-}
-
-install_sdd_boilerplate() {
-    local source_root="$1"
-    local repo_root="$2"
-    local target_sdd="$repo_root/sdd"
-
-    if [[ -d "$target_sdd" ]]; then
-        echo "Preserving existing SDD directory: $target_sdd"
-        return 0
-    fi
-
-    copy_path_from_root "$source_root" "$target_sdd"
-}
-
-install_sdd_boilerplate "$boilerplate_root" "$target_root"
 
 bind_prompt_agents() {
     local repo_root="$1"
@@ -203,5 +183,7 @@ rebind_agent_prefix() {
 
 bind_prompt_agents "$target_root" "$agent_prefix"
 rebind_agent_prefix "$target_root" "$agent_prefix"
+mdd_final_check "$target_root"
+mdd_check_hook_targets "$target_root" "$target_root"/.github/hooks/*.json || true
 
 echo "Private Project Copilot Kit installation finished."

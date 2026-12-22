@@ -1,21 +1,21 @@
 # Copilot Instructions — Spec-Driven Development
 
-- Treat `sdd/README.md` and numbered specifications as normative sources of truth.
-- Read `sdd/README.md`, `sdd/process/00-START-HERE.md`, `sdd/process/01-WORKFLOW.md`, `sdd/implementation/BATCH-INDEX.md`, the active batch, and `sdd/validation/VALIDATION-CHECKLIST.md` before editing code.
-- Engineering Memories: read `sdd/03-memory-engineering-chief.md` and `sdd/04-memory-engineering-execution.md` at session start.
+- Treat `memory/README.md` and numbered specifications as normative sources of truth.
+- Read `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, the active batch, and `memory/validation/VALIDATION-CHECKLIST.md` before editing code.
+- Engineering Memories: read `memory/03-memory-engineering-chief.md` and `memory/04-memory-engineering-execution.md` at session start.
 
 ## MANDATORY Skills by Workflow Milestone
 
 Explicitly invoke the corresponding skill BEFORE editing code or closing batches:
-- **Task Start**: `start-sdd-slice`, `continue-sdd-batch`, `sdd-workflow`.
+- **Task Start**: `start-sdd-slice`, `continue-sdd-batch`, `mdd-workflow`.
 - **During Implementation**: invoke relevant Core Skills (`c2f-*`) for the stack being touched.
-- **Closing & Validation**: `project-validation`, `review-current-batch`, `sdd-memory-gardening`.
+- **Closing & Validation**: `project-validation`, `review-current-batch`, `mdd-memory-gardening`.
 - **Normative Changes**: `raise-spec-change`.
 
 ## Backlog Intake Gate
 
-- `sdd/backlog/` is an incubator draft space. Implementing items directly from it is strictly prohibited.
-- An item becomes executable only after human promotion to `sdd/human-requests/req-XXX.md` and batch association.
+- `memory/backlog/` is an incubator draft space. Implementing items directly from it is strictly prohibited.
+- An item becomes executable only after human promotion to `memory/human-requests/req-XXX.md` and batch association.
 
 
 ## 📋 Transparency Protocol & Live Todo List
@@ -50,4 +50,6 @@ Explicitly invoke the corresponding skill BEFORE editing code or closing batches
 1. **Strict Prohibition of `git add -A` and `git commit -a`**:
    - The agent MUST execute `git add <path-1> <path-2>` strictly listing the files touched in its approved batch, preventing commits from capturing concurrent code or uncommitted changes from other agents.
 2. **Atomic Numbering Check for `req-XXX.md`**:
-   - The agent must re-read `sdd/human-requests/` immediately before creating request files to prevent number collision and accidental overwrites.
+   - The agent must re-read `memory/human-requests/` immediately before creating request files to prevent number collision and accidental overwrites.
+
+- A legacy project that still keeps the `sdd` folder (pending MDD migration): run the installer with `--migrate-sdd` (`-MigrateSdd`); until then, no agent operates on the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.

@@ -9,12 +9,10 @@ const localizationManager_1 = require("./localizationManager");
 const sddScopeManager_1 = require("./sddScopeManager");
 class BacklogManager {
     static async browse(openFile) {
-        const root = sddScopeManager_1.SddScopeManager.getActiveSddRoot();
+        const root = sddScopeManager_1.SddScopeManager.requireActiveRoot();
         const scope = sddScopeManager_1.SddScopeManager.getScopeLabel();
-        if (!root) {
-            vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('sdd.folderMissing', { scope }));
+        if (!root)
             return;
-        }
         const backlogRoot = path.join(root, 'backlog');
         const indexPath = path.join(backlogRoot, 'BACKLOG-INDEX.md');
         if (!fs.existsSync(indexPath)) {

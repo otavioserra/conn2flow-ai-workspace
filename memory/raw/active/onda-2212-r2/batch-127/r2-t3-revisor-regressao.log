@@ -1,0 +1,38 @@
+$ node C:/Users/otavi/AppData/Local/Temp/onda2212r2-revisor-D/roteiros/r125-regressao.cjs scripts/tests/check-agent-rules.cjs C:/Users/otavi/AppData/Local/Temp/onda2212r2-revisor-D/base
+linhas examinadas 6273
+
+== perdidas: 1 linhas distintas
+- (2) conn2flow-ai-workspace/AGENTS.md :: Na matriz, leia memory/00-baseline-architecture.md, memory/01-general-memory.md e memory/02-policy.md; use index.md antes de documentos densos. São quatro camadas: episódica, semântica/normativa, procedural e raw, com arquivamento dual compacted/original. Matr
+
+== novas: 3 linhas distintas
+- (1) conn2flow-ai-workspace/.gemini/rules/01-sdd-governance.md :: - Projeto legado que ainda mantém o diretório `sdd/` (migração MDD pendente) usa os mesmos artefatos nesse caminho até migrar; não crie `sdd/` em projeto novo.
+- (1) kit:templates/en/mdd-boilerplate/memory/02-policy.md :: > **MDD (Memory Driven Development) is the direct evolution of SDD (Spec-Driven Development)**: it fully preserves the discipline of normative specifications, contracts, atomic requests and validation that AI models already master in SDD, and extends it with p
+- (1) kit:templates/pt-br/mdd-boilerplate/memory/02-policy.md :: > **MDD (Memory Driven Development) é a evolução direta do SDD (Spec-Driven Development)**: preserva integralmente toda a disciplina de especificações normativas, contratos, requisições atômicas e validação que os modelos de IA já dominam no SDD, ampliando-a c
+
+== vocab: 25 linhas distintas
+- (10) conn2flow-ai-workspace/CLAUDE.md :: - Trate `memory/README.md` e os sdd numerados como fonte normativa.
+- (10) conn2flow-ai-workspace/CLAUDE.md :: - Não reescreva os sdd numerados para comentários pequenos de review.
+- (10) conn2flow-ai-workspace/CLAUDE.md :: - Edite sdd numerados apenas quando requisito, contrato, critério de aceite ou decisão aprovada realmente mudar.
+- (1) conn2flow-ai-workspace/.cursorrules :: - Trate sdd/README.md e os arquivos SDD como fonte normativa.
+- (7) conn2flow-ai-workspace/.claude/settings.json :: "command": "echo 'Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts; keep batches small and validation explicit.'"
+- (7) conn2flow/.github/instructions/sdd.instructions.md :: - Os sdd numerados são a fonte normativa.
+- (7) conn2flow/.github/instructions/sdd.instructions.md :: - Trate `memory/human-requests/` apenas como intake humano não normativo; qualquer consolidação deve ir para `change-requests/`, `reviews/`, `implementation/`, `validation/`, `decisions/` ou sdd numerados quando aprovado.
+- (7) conn2flow/.github/instructions/sdd.instructions.md :: - Não reescreva os sdd numerados para comentários de review que não mudam o requisito.
+- (6) conn2flow/.github/instructions/src-python.instructions.md :: - Antes de mudar comportamento, releia o sdd numerado e o batch que controlam esse slice.
+- (6) conn2flow/.github/instructions/tests-python.instructions.md :: - Ancore cada teste novo ao sdd numerado e ao batch ativo.
+- (1) conn2flow-nexus/.github/instructions/sdd.instructions.md :: - Trate `memory/human-requests/` apenas como intake humano nao normativo; qualquer consolidacao deve ir para `memory/change-requests/`, `memory/reviews/`, `memory/implementation/`, `memory/validation/`, `memory/decisions/` ou para os sdd numerados quando aprov
+- (1) conn2flow-nexus/.github/instructions/sdd.instructions.md :: - Nao mova comentario de review para os sdd numerados se o requisito nao mudou.
+- (1) conn2flow-nexus/.github/copilot-instructions.md :: - Nao reescreva os sdd numerados para comentarios de review ou pequenos ajustes de implementacao; use `memory/change-requests/`, `memory/reviews/`, `memory/implementation/`, `memory/validation/` e `memory/decisions/`.
+- (1) conn2flow-nexus/.github/copilot-instructions.md :: - Edite os sdd numerados apenas quando requisito, contrato, criterio de aceite ou decisao aprovada realmente mudar.
+- (2) kit:templates/en/mdd-boilerplate/memory/process/01-WORKFLOW.md :: - Normative: `SPEC.md`, baseline, decisions, and other numbered SDD files.
+- (2) kit:templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md :: - Treat `memory/README.md` and numbered sdd documents as the normative source of truth.
+- (2) kit:templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md :: - Before editing code or SDD files, read `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, the current batch, `memory/validation/VALIDATION-CHECKLIST.md`, and `memory/decisions/DECIS
+- (2) kit:templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md :: - Do not rewrite numbered SDD files for minor review feedback.
+- (2) kit:templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md :: - Edit numbered SDD files only when requirements, contracts, acceptance criteria, or approved decisions actually change.
+- (1) kit:templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/sdd.instructions.md :: - Numbered SDD files are the normative source of truth.
+- (1) kit:templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/sdd.instructions.md :: - Treat `memory/human-requests/` only as non-normative human intake; any consolidation should go to `change-requests/`, `reviews/`, `implementation/`, `validation/`, `decisions/`, or approved numbered SDD files.
+- (1) kit:templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/sdd.instructions.md :: - Do not rewrite numbered SDD files for review comments that do not change the requirement.
+- (1) kit:templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/src-python.instructions.md :: - Before changing behavior, reread the numbered SDD file and the batch that control this slice.
+- (1) kit:templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/tests-python.instructions.md :: - Anchor each new test to the numbered SDD file and the active batch.
+- (2) kit:templates/pt-br/mdd-boilerplate/memory/process/01-WORKFLOW.md :: - Normativo: `SPEC.md`, baseline, decisões e demais SDD numerados.
+exit=0

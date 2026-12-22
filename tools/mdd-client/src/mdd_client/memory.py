@@ -56,6 +56,11 @@ def active(path: Path, memory: Path) -> bool:
 def update_index(root: Path, directory: Path) -> None:
     """Maintain a generated region while retaining handwritten index content."""
     target = contained(root, directory / "index.md")
+    from .core import indexer, receipts
+
+    if receipts.applies(root, directory):  # The Hub owns this format; a marked region would be foreign to it.
+        indexer.write_index(root, directory, indexer.render(root, directory))
+        return
     rows = [
         "<!-- mdd:index:start -->",
         "| ID | Title | Executive summary | Relative link | Status |",

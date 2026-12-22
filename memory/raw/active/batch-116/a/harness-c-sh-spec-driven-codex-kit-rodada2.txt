@@ -1,0 +1,47 @@
+# check-installers-memory · 2026-12-15T18:05:08.819Z
+raiz=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace
+work-dir=C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-a\harness-c-spec-driven-codex-kit
+bash=C:/Program Files/Git/bin/bash.exe
+
+## Matriz (8 combinações)
+
+kit	idioma	shell	estado	resultado
+spec-driven-codex-kit	pt-br	sh	nenhuma	APROVADO
+spec-driven-codex-kit	pt-br	sh	so-memory	APROVADO
+spec-driven-codex-kit	pt-br	sh	so-sdd	APROVADO
+spec-driven-codex-kit	pt-br	sh	ambas	APROVADO
+spec-driven-codex-kit	en	sh	nenhuma	APROVADO
+spec-driven-codex-kit	en	sh	so-memory	APROVADO
+spec-driven-codex-kit	en	sh	so-sdd	APROVADO
+spec-driven-codex-kit	en	sh	ambas	APROVADO
+
+## Complementares (kit spec-driven-codex-kit, pt-br, 21 casos)
+
+caso	shell	resultado
+colisao-conteudo	sh	APROVADO	mesmo caminho, conteúdo diferente
+colisao-caixa	sh	APROVADO	caminhos que diferem só por caixa
+mesmo-id-frontmatter	sh	APROVADO	mesmo id YAML em arquivos distintos
+current-incompativel	sh	APROVADO	CURRENT diferente nas duas árvores
+duplicata-identica	sh	APROVADO	mesmo arquivo nas duas árvores: uma cópia, duas origens
+ocultos-e-binario	sh	APROVADO	arquivos ocultos e binário preservados por hash
+link-simbolico	sh	APROVADO	link simbólico/junção em sdd/ (exit 2, sem escrita)
+memory-como-arquivo	sh	APROVADO	memory é arquivo (exit 2, sem escrita)
+sdd-como-arquivo	sh	APROVADO	sdd é arquivo (exit 2, sem escrita)
+migration-como-arquivo	sh	APROVADO	.mdd-migration ocupado por arquivo (exit 2, sem escrita)
+memoria-vazia	sh	APROVADO	memory/ vazia preservada com aviso
+memoria-parcial	sh	APROVADO	memory/ só com README preservada com aviso de CURRENT
+caminho-com-espacos	sh	APROVADO	destino com espaços migra com sucesso
+force-nao-muda-memoria	sh	APROVADO	--force não muda memória, não decide conflito e não autoriza retirada
+skill-e-regra-locais	sh	APROVADO	skill local e regra personalizada preservadas (migração e só memory)
+falha-em-planned	sh	APROVADO	MDD_MIGRATION_FAIL_AT=planned e recuperação na repetição
+falha-em-backed-up	sh	APROVADO	MDD_MIGRATION_FAIL_AT=backed-up e recuperação na repetição
+falha-em-merged	sh	APROVADO	MDD_MIGRATION_FAIL_AT=merged e recuperação na repetição
+falha-em-verified	sh	APROVADO	MDD_MIGRATION_FAIL_AT=verified e recuperação na repetição
+falha-em-retired	sh	APROVADO	MDD_MIGRATION_FAIL_AT=retired e recuperação na repetição
+falha-em-completed	sh	APROVADO	MDD_MIGRATION_FAIL_AT=completed e recuperação na repetição
+
+## Resumo
+matriz: 8 casos · APROVADO 8 · FALHOU 0 · PULADO 0
+complementares: 21 casos · APROVADO 21 · FALHOU 0 · PULADO 0
+RESULTADO: APROVADO
+logs por caso: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-a\harness-c-spec-driven-codex-kit\logs

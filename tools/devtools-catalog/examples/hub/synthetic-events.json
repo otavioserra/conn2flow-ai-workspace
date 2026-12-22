@@ -1,0 +1,37 @@
+{
+  "description": "Arquivos sintéticos no formato gravado pelo MCP Hub (modo diretório do workspace). Nenhum dado real; nenhuma fila consultada.",
+  "files": [
+    {
+      "path": "tasks/REQ-900.json",
+      "payload": { "taskId": "task-1765600000000-abcde", "reqId": "REQ-900", "repo": "demo", "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "createdAt": "2026-12-13T12:00:00.000Z", "status": "dispatched", "executionToken": "tok_sintetico" }
+    },
+    {
+      "path": "tasks/archive/REQ-899.json",
+      "payload": { "taskId": "task-1765500000000-fghij", "reqId": "REQ-899", "repo": "demo", "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "createdAt": "2026-12-12T12:00:00.000Z", "status": "completed", "executionToken": "tok_sintetico", "completedAt": "2026-12-12T13:00:00.000Z" }
+    },
+    {
+      "path": "completions/BATCH-900-executor-receipt.json",
+      "payload": { "receiptId": "rec_1765603600000", "batchId": "BATCH-900", "taskId": "task-1765600000000-abcde", "reqId": "REQ-900", "role": "executor", "status": "success", "timestamp": "2026-12-13T13:00:00.000Z", "logSize": 12, "acknowledgement": "Batch BATCH-900 marked as SUCCESS by MCP Hub Orchestrator.", "summary": "", "logs": "sintetico ok" }
+    },
+    {
+      "path": "completions/BATCH-900-receipt.json",
+      "payload": { "receiptId": "rec_1765603600000", "batchId": "BATCH-900", "taskId": "task-1765600000000-abcde", "reqId": "REQ-900", "role": "executor", "status": "success", "timestamp": "2026-12-13T13:00:00.000Z", "logSize": 12, "acknowledgement": "Batch BATCH-900 marked as SUCCESS by MCP Hub Orchestrator.", "summary": "", "logs": "sintetico ok" }
+    },
+    {
+      "path": "completions/BATCH-901-receipt.json",
+      "payload": { "receiptId": "rec_1765607200000", "batchId": "BATCH-901", "taskId": null, "reqId": null, "role": null, "status": "success", "timestamp": "2026-12-13T14:00:00.000Z", "logSize": 0, "acknowledgement": "Batch BATCH-901 marked as SUCCESS by MCP Hub Orchestrator.", "summary": "", "logs": "" }
+    },
+    {
+      "path": "completions/BATCH-902-executor-receipt.json",
+      "payload": { "receiptId": "rec_1765610800000", "batchId": "BATCH-902", "taskId": null, "reqId": "REQ-902", "role": "executor", "status": "failed", "timestamp": "2026-12-13T15:00:00.000Z", "logSize": 5, "acknowledgement": "Batch BATCH-902 marked as FAILED by MCP Hub Orchestrator.", "summary": "", "logs": "falha" }
+    },
+    {
+      "path": "completions/BATCH-903-reviewer-receipt.json",
+      "payload": { "receiptId": "rec_1765614400000", "batchId": "BATCH-903", "taskId": null, "reqId": null, "role": "reviewer", "status": "success", "timestamp": "2026-12-13T16:00:00.000Z", "logSize": 0, "acknowledgement": "Batch BATCH-903 marked as SUCCESS by MCP Hub Orchestrator.", "summary": "", "logs": "" }
+    },
+    {
+      "path": "completions/notes.json",
+      "payload": { "batchId": "BATCH-904", "role": "executor", "status": "success" }
+    }
+  ]
+}

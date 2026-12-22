@@ -1,0 +1,33 @@
+             mdd eval — EVAL-PASS (27/27, provider deterministic)              
+┌────────────────────┬─────────────────────┬────────┬──────────────┬──────────┐
+│ ID                 │ Skill               │ Status │ Lines/Budget │ Failures │
+├────────────────────┼─────────────────────┼────────┼──────────────┼──────────┤
+│ EVAL-001-ajax-opc… │ c2f-javascript-ajax │ PASS   │ 157/300 OK   │ —        │
+│ EVAL-002-skip-css… │ c2f-persona-execut… │ PASS   │ 153/200 OK   │ —        │
+│ EVAL-003-limpeza-… │ c2f-shell-and-wind… │ PASS   │ 202/300 OK   │ —        │
+│ EVAL-004-faxina-w… │ mdd-memory-gardeni… │ PASS   │ 88/200 OK    │ —        │
+│ EVAL-005-broadcas… │ c2f-hooks-system    │ PASS   │ 165/300 OK   │ —        │
+│ EVAL-006-proibido… │ c2f-persona-execut… │ PASS   │ 153/200 OK   │ —        │
+│ EVAL-007-app-env-… │ c2f-environment-co… │ PASS   │ 121/300 OK   │ —        │
+│ EVAL-008-index-lo… │ c2f-shell-and-wind… │ PASS   │ 202/300 OK   │ —        │
+│ EVAL-009-ai-archi… │ mdd-memory-gardeni… │ PASS   │ 88/200 OK    │ —        │
+│ EVAL-010-ai-archi… │ c2f-persona-archit… │ PASS   │ 121/200 OK   │ —        │
+│ EVAL-011-subskill… │ c2f-payment-gatewa… │ PASS   │ 211/300 OK   │ —        │
+│ EVAL-012-mdd-feed… │ c2f-persona-execut… │ PASS   │ 153/200 OK   │ —        │
+│ EVAL-013-crlf-det… │ c2f-shell-and-wind… │ PASS   │ 202/300 OK   │ —        │
+│ EVAL-014-alias-su… │ c2f-multilingual-s… │ PASS   │ 75/200 OK    │ —        │
+│ EVAL-015-inventar… │ c2f-shell-and-wind… │ PASS   │ 202/300 OK   │ —        │
+│ EVAL-016-edicao-e… │ c2f-shell-and-wind… │ PASS   │ 202/300 OK   │ —        │
+│ EVAL-017-dist-htt… │ c2f-project-pipeli… │ PASS   │ 216/300 OK   │ —        │
+│ EVAL-018-executor… │ c2f-persona-execut… │ PASS   │ 153/200 OK   │ —        │
+│ EVAL-019-multilin… │ c2f-multilingual-s… │ PASS   │ 47/300 OK    │ —        │
+│ EVAL-020-chrome-d… │ c2f-agent-visual-i… │ PASS   │ 175/300 OK   │ —        │
+│ EVAL-021-project-… │ c2f-resources-syst… │ PASS   │ 132/300 OK   │ —        │
+│ EVAL-022-core-tra… │ c2f-persona-execut… │ PASS   │ 153/200 OK   │ —        │
+│ EVAL-023-architec… │ c2f-persona-archit… │ PASS   │ 121/200 OK   │ —        │
+│ EVAL-024-persiste… │ c2f-infra-health-c… │ PASS   │ 55/200 OK    │ —        │
+│ EVAL-025-thematic… │ mdd-workflow        │ PASS   │ 134/200 OK   │ —        │
+│ EVAL-026-financia… │ review-current-bat… │ PASS   │ 54/200 OK    │ —        │
+│ EVAL-027-block-si… │ c2f-persona-archit… │ PASS   │ 121/200 OK   │ —        │
+└────────────────────┴─────────────────────┴────────┴──────────────┴──────────┘
+EVAL-PASS

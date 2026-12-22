@@ -39,11 +39,20 @@ const c2fCommand_js_1 = require("./tools/c2fCommand.js");
 const dispatchTask_js_1 = require("./tools/dispatchTask.js");
 const reportCompletion_js_1 = require("./tools/reportCompletion.js");
 const logSessionEvent_js_1 = require("./tools/logSessionEvent.js");
+const taskQueue_js_1 = require("./tools/taskQueue.js");
 const skillFeedback_js_1 = require("./tools/skillFeedback.js");
+const publicSignals_js_1 = require("./tools/publicSignals.js");
+const challenges_js_1 = require("./tools/challenges.js");
+const boardQuery_js_1 = require("./tools/boardQuery.js");
 class McpServer {
     tools = new Map();
-    constructor() {
+    boardQuery;
+    constructor(options = {}) {
+        this.boardQuery = options.boardQuery ? (0, boardQuery_js_1.createBoardQuery)(options.boardQuery) : null;
         this.registerTools();
+        if (this.boardQuery) {
+            this.tools.set(boardQuery_js_1.BOARD_QUERY_TOOL.name, boardQuery_js_1.BOARD_QUERY_TOOL);
+        }
     }
     registerTools() {
         this.tools.set('c2f_run_command', {
@@ -91,6 +100,19 @@ class McpServer {
                         type: 'string',
                         enum: ['supervised', 'live_autonomous', 'headless_autonomous'],
                         description: 'supervised (human review gate), live_autonomous (live visible autopilot in chat), or headless_autonomous (silent background worktree execution)'
+                    },
+                    project: {
+                        type: 'string',
+                        description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): project of the correlation key; defaults to repo'
+                    },
+                    batch_id: {
+                        type: 'string',
+                        description: 'Isolated queue only: batch of the correlation key (e.g. "BATCH-107"); required there'
+                    },
+                    attempt: {
+                        type: 'integer',
+                        minimum: 1,
+                        description: 'Isolated queue only: attempt number (default 1). Attempt N > 1 is a resume and needs attempt N - 1 failed'
                     }
                 },
                 required: ['repo', 'req_id', 'prompt']
@@ -131,6 +153,10 @@ class McpServer {
                         type: 'string',
                         enum: ['executor', 'reviewer', 'architect'],
                         description: 'Optional emitting role; creates a role-specific receipt alongside the canonical receipt'
+                    },
+                    claim_token: {
+                        type: 'string',
+                        description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): token returned by claim_task; required for the executor receipt'
                     }
                 },
                 required: ['batch_id', 'status', 'logs']
@@ -138,7 +164,7 @@ class McpServer {
         });
         this.tools.set('log_session_event', {
             name: 'log_session_event',
-            description: 'Append a structured event to the shared batch session timeline in sdd/sessions/.',
+            description: 'Append a structured event to the shared batch session timeline in memory/sessions/ of the workspace this Hub serves (the one that contains it, unless its operator configured another). Requires an initialized memory/ directory (never writes to a legacy sdd/ tree) and returns sessionFile relative to that workspace.',
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -213,6 +239,91 @@ class McpServer {
                 }
             }
         });
+        this.tools.set('approve_task', {
+            name: 'approve_task',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): record the human approval that allows a dispatched task to be claimed.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string', description: 'taskId returned by dispatch_task' },
+                    approved_by: { type: 'string', description: 'Identity of the approving human (e.g. "otavio")' },
+                    note: { type: 'string', description: 'Optional approval note' }
+                },
+                required: ['task_id', 'approved_by']
+            }
+        });
+        this.tools.set('claim_task', {
+            name: 'claim_task',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): atomically claim an approved task. Only one executor wins; returns the claim_token needed by report_completion.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string', description: 'taskId returned by dispatch_task' },
+                    executor: { type: 'string', description: 'Identity of the claiming executor (e.g. "claude-code-mdd-implementer")' }
+                },
+                required: ['task_id', 'executor']
+            }
+        });
+        this.tools.set('query_tasks', {
+            name: 'query_tasks',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): read-only view of tasks and their correlated receipts (project, REQ, batch, attempt, task). Claim tokens are redacted.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string' },
+                    project: { type: 'string' },
+                    req_id: { type: 'string' },
+                    batch_id: { type: 'string' },
+                    attempt: { type: 'integer', minimum: 1 },
+                    status: { type: 'string', enum: ['dispatched', 'approved', 'claimed', 'completed', 'failed'] },
+                    include_logs: { type: 'boolean', description: 'Include receipt logs (default false)' }
+                }
+            }
+        });
+        this.tools.set('emit_signal', {
+            name: 'emit_signal',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): emit a task_notice signal (codex -> claude) for a task. The public tool only accepts target claude with code task_notice; the mobile_reply signal (claude -> codex) is reserved to the UserPromptSubmit hook that consumes a challenge, and knowing a nonce does not grant it. reply_to answers one mobile_reply of the same task (hop 1; a reply cannot be answered; each signal is answered once). Carries no free text, never approves, claims or completes the task; a replay with the same nonce returns the stored signal without renewing it.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string', description: 'taskId returned by dispatch_task' },
+                    nonce: { type: 'string', pattern: '^[0-9a-f]{32}$', description: '32 lowercase hex characters; deduplication key per task' },
+                    code: { type: 'string', enum: ['task_notice'], description: 'Only task_notice is public' },
+                    ttl_seconds: { type: 'integer', minimum: 1, maximum: 300 },
+                    target: { type: 'string', enum: ['claude'], description: 'Receiver side: only claude is public (origin codex)' },
+                    reply_to: { type: 'string', pattern: '^[0-9a-f]{32}$', description: 'Optional nonce of a mobile_reply of the same task being answered' }
+                },
+                required: ['task_id', 'nonce', 'code', 'ttl_seconds', 'target'],
+                additionalProperties: false
+            }
+        });
+        this.tools.set('ack_signal', {
+            name: 'ack_signal',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): confirm, as the Claude receiver, an emitted and unexpired task_notice. The codex acknowledgement of a mobile_reply is reserved to the bridge. The confirmation authorizes no new work and never creates a signal.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string', description: 'taskId returned by dispatch_task' },
+                    nonce: { type: 'string', pattern: '^[0-9a-f]{32}$' },
+                    receiver: { type: 'string', enum: ['claude'], description: 'Only claude is public; must equal the target of the signal' }
+                },
+                required: ['task_id', 'nonce', 'receiver'],
+                additionalProperties: false
+            }
+        });
+        this.tools.set('open_challenge', {
+            name: 'open_challenge',
+            description: 'Isolated queue only (C2F_HUB_QUEUE_DIR): open the single pending single-use challenge of the queue for a task. Returns the 6-character code ONCE (only its salted hash is stored) and the nonce of the mobile_reply signal emitted when the human answers "OK <CODE>". The answer is accepted only by the UserPromptSubmit hook CLI, never by a tool; the challenge authorizes no action.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    task_id: { type: 'string', description: 'taskId returned by dispatch_task' },
+                    ttl_seconds: { type: 'integer', minimum: 30, maximum: 900 }
+                },
+                required: ['task_id', 'ttl_seconds'],
+                additionalProperties: false
+            }
+        });
     }
     async handleRequest(request) {
         const { id, method, params } = request;
@@ -256,6 +367,24 @@ class McpServer {
                     else if (toolName === 'report_completion') {
                         contentResult = await (0, reportCompletion_js_1.reportCompletion)(toolArgs);
                     }
+                    else if (toolName === 'approve_task') {
+                        contentResult = await (0, taskQueue_js_1.approveTask)(toolArgs, (0, taskQueue_js_1.requireQueueDir)());
+                    }
+                    else if (toolName === 'claim_task') {
+                        contentResult = await (0, taskQueue_js_1.claimTask)(toolArgs, (0, taskQueue_js_1.requireQueueDir)());
+                    }
+                    else if (toolName === 'query_tasks') {
+                        contentResult = await (0, taskQueue_js_1.queryTasks)(toolArgs, (0, taskQueue_js_1.requireQueueDir)());
+                    }
+                    else if (toolName === 'emit_signal') {
+                        contentResult = await (0, publicSignals_js_1.publicEmitSignal)(toolArgs, taskQueue_js_1.requireQueueDir);
+                    }
+                    else if (toolName === 'ack_signal') {
+                        contentResult = await (0, publicSignals_js_1.publicAckSignal)(toolArgs, taskQueue_js_1.requireQueueDir);
+                    }
+                    else if (toolName === 'open_challenge') {
+                        contentResult = await (0, challenges_js_1.openChallenge)(toolArgs, (0, taskQueue_js_1.requireQueueDir)());
+                    }
                     else if (toolName === 'log_session_event') {
                         contentResult = await (0, logSessionEvent_js_1.logSessionEvent)(toolArgs);
                     }
@@ -264,6 +393,9 @@ class McpServer {
                     }
                     else if (toolName === 'list_skill_feedback') {
                         contentResult = await (0, skillFeedback_js_1.listSkillFeedback)(toolArgs);
+                    }
+                    else if (toolName === boardQuery_js_1.BOARD_QUERY_TOOL.name && this.boardQuery) {
+                        contentResult = await this.boardQuery.query(params?.arguments);
                     }
                     else {
                         return {

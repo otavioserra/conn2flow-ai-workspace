@@ -1,0 +1,1021 @@
+{
+  "gerado_em": "2026-12-14T12:28:04.660Z",
+  "modo": "audit",
+  "skills_canonicas": 50,
+  "selecionadas": [],
+  "alvos": 19,
+  "iguais": 512,
+  "traduzidas": 342,
+  "divergentes": [
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-ai-features",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-ai-features\\SKILL.md",
+      "local_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
+      "seed_sha256": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-hooks-system",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-hooks-system\\SKILL.md",
+      "local_sha256": "759671a52234ca93db96fbd733787b418ebade1c1eee8a381c7fe1a817bfe5e9",
+      "seed_sha256": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-infra-health-check",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-infra-health-check\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-mdd-indexing-and-handoffs\\SKILL.md",
+      "local_sha256": "00b946d69fcdae0eece62326e91660f1c56d2ad6e8ec21e2faf1fba94758f0cf",
+      "seed_sha256": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-payment-gateways",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-payment-gateways\\SKILL.md",
+      "local_sha256": "e56dc745eb6df74b5f4f73a8881a0fc8aca0e3f5046fb4f2004bed7b54d5aee5",
+      "seed_sha256": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-architect",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-architect\\SKILL.md",
+      "local_sha256": "a1121bb7e715b47b149e82ab6a3daf66c895f7ac8d9d7ce2cc43395eb11a713f",
+      "seed_sha256": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-execution-architect",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-execution-architect\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-executor",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-executor\\SKILL.md",
+      "local_sha256": "548f72b197426812ccfd05f27aa36892b021bfa6b7a1db4cde66da8d85df62dc",
+      "seed_sha256": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-reviewer",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-reviewer\\SKILL.md",
+      "local_sha256": "234a7fba53ec82b0ec7ff87ae9a30a1023a872a10839983c9aa9483025847d3d",
+      "seed_sha256": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-project-pipeline-and-tasks\\SKILL.md",
+      "local_sha256": "463db773aadd5bcee21ef865dbec25d07ecfbd26db5d18b6e10d9d6581d3676a",
+      "seed_sha256": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "mdd-memory-gardening",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-memory-gardening\\SKILL.md",
+      "local_sha256": "0ae09ecae559a011b9fd33accbc9ca81ec1cabef8f1d739d1db2f37f138123b4",
+      "seed_sha256": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "mdd-workflow",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-workflow\\SKILL.md",
+      "local_sha256": "4bfc15f9d0cf72a65fca79a6f692ecfa38b69693e8883bfd7ee27cde319c5048",
+      "seed_sha256": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "review-current-batch",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\review-current-batch\\SKILL.md",
+      "local_sha256": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+      "seed_sha256": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "start-mdd-slice",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\start-mdd-slice\\SKILL.md",
+      "local_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80",
+      "seed_sha256": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-payment-gateways/subskills/order-token-hmac.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-payment-gateways\\subskills\\order-token-hmac.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-payment-gateways/subskills/sdk-loading.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-payment-gateways\\subskills\\sdk-loading.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-executor/subskills/concurrent-main.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-executor\\subskills\\concurrent-main.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-executor/subskills/friction-report.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-executor\\subskills\\friction-report.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-persona-executor/subskills/public-writing.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-persona-executor\\subskills\\public-writing.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-project-pipeline-and-tasks\\subskills\\api-memory-diagnosis.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-project-pipeline-and-tasks\\subskills\\deployment-verification.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\c2f-project-pipeline-and-tasks\\subskills\\tasks-cli.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "mdd-workflow/subskills/request-reservation.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-workflow\\subskills\\request-reservation.md"
+    },
+    {
+      "onde": "transformamp/.gemini",
+      "skill": "mdd-workflow/subskills/shared-tree.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-workflow\\subskills\\shared-tree.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-ai-features",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-ai-features\\SKILL.md",
+      "local_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
+      "seed_sha256": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-hooks-system",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-hooks-system\\SKILL.md",
+      "local_sha256": "759671a52234ca93db96fbd733787b418ebade1c1eee8a381c7fe1a817bfe5e9",
+      "seed_sha256": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-infra-health-check",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-infra-health-check\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-mdd-indexing-and-handoffs\\SKILL.md",
+      "local_sha256": "00b946d69fcdae0eece62326e91660f1c56d2ad6e8ec21e2faf1fba94758f0cf",
+      "seed_sha256": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-payment-gateways",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-payment-gateways\\SKILL.md",
+      "local_sha256": "e56dc745eb6df74b5f4f73a8881a0fc8aca0e3f5046fb4f2004bed7b54d5aee5",
+      "seed_sha256": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-architect",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-architect\\SKILL.md",
+      "local_sha256": "a1121bb7e715b47b149e82ab6a3daf66c895f7ac8d9d7ce2cc43395eb11a713f",
+      "seed_sha256": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-execution-architect",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-execution-architect\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-executor",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-executor\\SKILL.md",
+      "local_sha256": "548f72b197426812ccfd05f27aa36892b021bfa6b7a1db4cde66da8d85df62dc",
+      "seed_sha256": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-reviewer",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-reviewer\\SKILL.md",
+      "local_sha256": "234a7fba53ec82b0ec7ff87ae9a30a1023a872a10839983c9aa9483025847d3d",
+      "seed_sha256": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-project-pipeline-and-tasks\\SKILL.md",
+      "local_sha256": "463db773aadd5bcee21ef865dbec25d07ecfbd26db5d18b6e10d9d6581d3676a",
+      "seed_sha256": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "mdd-memory-gardening",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-memory-gardening\\SKILL.md",
+      "local_sha256": "0ae09ecae559a011b9fd33accbc9ca81ec1cabef8f1d739d1db2f37f138123b4",
+      "seed_sha256": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "mdd-workflow",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-workflow\\SKILL.md",
+      "local_sha256": "4bfc15f9d0cf72a65fca79a6f692ecfa38b69693e8883bfd7ee27cde319c5048",
+      "seed_sha256": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "review-current-batch",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\review-current-batch\\SKILL.md",
+      "local_sha256": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+      "seed_sha256": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "start-mdd-slice",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\start-mdd-slice\\SKILL.md",
+      "local_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80",
+      "seed_sha256": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-payment-gateways/subskills/order-token-hmac.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-payment-gateways\\subskills\\order-token-hmac.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-payment-gateways/subskills/sdk-loading.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-payment-gateways\\subskills\\sdk-loading.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-executor/subskills/concurrent-main.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-executor\\subskills\\concurrent-main.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-executor/subskills/friction-report.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-executor\\subskills\\friction-report.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-persona-executor/subskills/public-writing.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-persona-executor\\subskills\\public-writing.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-project-pipeline-and-tasks\\subskills\\api-memory-diagnosis.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-project-pipeline-and-tasks\\subskills\\deployment-verification.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\c2f-project-pipeline-and-tasks\\subskills\\tasks-cli.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "mdd-workflow/subskills/request-reservation.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-workflow\\subskills\\request-reservation.md"
+    },
+    {
+      "onde": "transformamp/.claude",
+      "skill": "mdd-workflow/subskills/shared-tree.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-workflow\\subskills\\shared-tree.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-ai-features",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-ai-features\\SKILL.md",
+      "local_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
+      "seed_sha256": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-hooks-system",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-hooks-system\\SKILL.md",
+      "local_sha256": "759671a52234ca93db96fbd733787b418ebade1c1eee8a381c7fe1a817bfe5e9",
+      "seed_sha256": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-infra-health-check",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-infra-health-check\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-mdd-indexing-and-handoffs\\SKILL.md",
+      "local_sha256": "00b946d69fcdae0eece62326e91660f1c56d2ad6e8ec21e2faf1fba94758f0cf",
+      "seed_sha256": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-payment-gateways",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-payment-gateways\\SKILL.md",
+      "local_sha256": "e56dc745eb6df74b5f4f73a8881a0fc8aca0e3f5046fb4f2004bed7b54d5aee5",
+      "seed_sha256": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-architect",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-architect\\SKILL.md",
+      "local_sha256": "a1121bb7e715b47b149e82ab6a3daf66c895f7ac8d9d7ce2cc43395eb11a713f",
+      "seed_sha256": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-execution-architect",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-execution-architect\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-executor",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-executor\\SKILL.md",
+      "local_sha256": "548f72b197426812ccfd05f27aa36892b021bfa6b7a1db4cde66da8d85df62dc",
+      "seed_sha256": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-reviewer",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-reviewer\\SKILL.md",
+      "local_sha256": "234a7fba53ec82b0ec7ff87ae9a30a1023a872a10839983c9aa9483025847d3d",
+      "seed_sha256": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-project-pipeline-and-tasks\\SKILL.md",
+      "local_sha256": "463db773aadd5bcee21ef865dbec25d07ecfbd26db5d18b6e10d9d6581d3676a",
+      "seed_sha256": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "mdd-memory-gardening",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-memory-gardening\\SKILL.md",
+      "local_sha256": "0ae09ecae559a011b9fd33accbc9ca81ec1cabef8f1d739d1db2f37f138123b4",
+      "seed_sha256": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "mdd-workflow",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-workflow\\SKILL.md",
+      "local_sha256": "4bfc15f9d0cf72a65fca79a6f692ecfa38b69693e8883bfd7ee27cde319c5048",
+      "seed_sha256": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "review-current-batch",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\review-current-batch\\SKILL.md",
+      "local_sha256": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+      "seed_sha256": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "start-mdd-slice",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\start-mdd-slice\\SKILL.md",
+      "local_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80",
+      "seed_sha256": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-payment-gateways/subskills/order-token-hmac.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-payment-gateways\\subskills\\order-token-hmac.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-payment-gateways/subskills/sdk-loading.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-payment-gateways\\subskills\\sdk-loading.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-executor/subskills/concurrent-main.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-executor\\subskills\\concurrent-main.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-executor/subskills/friction-report.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-executor\\subskills\\friction-report.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-persona-executor/subskills/public-writing.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-persona-executor\\subskills\\public-writing.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-project-pipeline-and-tasks\\subskills\\api-memory-diagnosis.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-project-pipeline-and-tasks\\subskills\\deployment-verification.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\c2f-project-pipeline-and-tasks\\subskills\\tasks-cli.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "mdd-workflow/subskills/request-reservation.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-workflow\\subskills\\request-reservation.md"
+    },
+    {
+      "onde": "transformamp/.cursor",
+      "skill": "mdd-workflow/subskills/shared-tree.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-workflow\\subskills\\shared-tree.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-ai-features",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-ai-features\\SKILL.md",
+      "local_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
+      "seed_sha256": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-hooks-system",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-hooks-system\\SKILL.md",
+      "local_sha256": "759671a52234ca93db96fbd733787b418ebade1c1eee8a381c7fe1a817bfe5e9",
+      "seed_sha256": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-infra-health-check",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-infra-health-check\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-mdd-indexing-and-handoffs\\SKILL.md",
+      "local_sha256": "00b946d69fcdae0eece62326e91660f1c56d2ad6e8ec21e2faf1fba94758f0cf",
+      "seed_sha256": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-payment-gateways",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-payment-gateways\\SKILL.md",
+      "local_sha256": "e56dc745eb6df74b5f4f73a8881a0fc8aca0e3f5046fb4f2004bed7b54d5aee5",
+      "seed_sha256": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-architect",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-architect\\SKILL.md",
+      "local_sha256": "a1121bb7e715b47b149e82ab6a3daf66c895f7ac8d9d7ce2cc43395eb11a713f",
+      "seed_sha256": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-execution-architect",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-execution-architect\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-executor",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-executor\\SKILL.md",
+      "local_sha256": "548f72b197426812ccfd05f27aa36892b021bfa6b7a1db4cde66da8d85df62dc",
+      "seed_sha256": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-reviewer",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-reviewer\\SKILL.md",
+      "local_sha256": "234a7fba53ec82b0ec7ff87ae9a30a1023a872a10839983c9aa9483025847d3d",
+      "seed_sha256": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-project-pipeline-and-tasks\\SKILL.md",
+      "local_sha256": "463db773aadd5bcee21ef865dbec25d07ecfbd26db5d18b6e10d9d6581d3676a",
+      "seed_sha256": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "mdd-memory-gardening",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-memory-gardening\\SKILL.md",
+      "local_sha256": "0ae09ecae559a011b9fd33accbc9ca81ec1cabef8f1d739d1db2f37f138123b4",
+      "seed_sha256": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "mdd-workflow",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-workflow\\SKILL.md",
+      "local_sha256": "4bfc15f9d0cf72a65fca79a6f692ecfa38b69693e8883bfd7ee27cde319c5048",
+      "seed_sha256": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "review-current-batch",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\review-current-batch\\SKILL.md",
+      "local_sha256": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+      "seed_sha256": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "start-mdd-slice",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\start-mdd-slice\\SKILL.md",
+      "local_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80",
+      "seed_sha256": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-payment-gateways/subskills/order-token-hmac.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-payment-gateways\\subskills\\order-token-hmac.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-payment-gateways/subskills/sdk-loading.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-payment-gateways\\subskills\\sdk-loading.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-executor/subskills/concurrent-main.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-executor\\subskills\\concurrent-main.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-executor/subskills/friction-report.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-executor\\subskills\\friction-report.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-persona-executor/subskills/public-writing.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-persona-executor\\subskills\\public-writing.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-project-pipeline-and-tasks\\subskills\\api-memory-diagnosis.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-project-pipeline-and-tasks\\subskills\\deployment-verification.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\c2f-project-pipeline-and-tasks\\subskills\\tasks-cli.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "mdd-workflow/subskills/request-reservation.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-workflow\\subskills\\request-reservation.md"
+    },
+    {
+      "onde": "transformamp/.codex",
+      "skill": "mdd-workflow/subskills/shared-tree.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-workflow\\subskills\\shared-tree.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-ai-features",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-ai-features\\SKILL.md",
+      "local_sha256": "f94130d472f54acf3d2e3a92b1b5b0d998fc5e330c7e17b9f7510e8999df5513",
+      "seed_sha256": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-hooks-system",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-hooks-system\\SKILL.md",
+      "local_sha256": "759671a52234ca93db96fbd733787b418ebade1c1eee8a381c7fe1a817bfe5e9",
+      "seed_sha256": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-infra-health-check",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-infra-health-check\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-mdd-indexing-and-handoffs\\SKILL.md",
+      "local_sha256": "00b946d69fcdae0eece62326e91660f1c56d2ad6e8ec21e2faf1fba94758f0cf",
+      "seed_sha256": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-payment-gateways",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-payment-gateways\\SKILL.md",
+      "local_sha256": "e56dc745eb6df74b5f4f73a8881a0fc8aca0e3f5046fb4f2004bed7b54d5aee5",
+      "seed_sha256": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-architect",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-architect\\SKILL.md",
+      "local_sha256": "a1121bb7e715b47b149e82ab6a3daf66c895f7ac8d9d7ce2cc43395eb11a713f",
+      "seed_sha256": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-execution-architect",
+      "motivo": "ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-execution-architect\\SKILL.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-executor",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-executor\\SKILL.md",
+      "local_sha256": "548f72b197426812ccfd05f27aa36892b021bfa6b7a1db4cde66da8d85df62dc",
+      "seed_sha256": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-reviewer",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-reviewer\\SKILL.md",
+      "local_sha256": "234a7fba53ec82b0ec7ff87ae9a30a1023a872a10839983c9aa9483025847d3d",
+      "seed_sha256": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-project-pipeline-and-tasks",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-project-pipeline-and-tasks\\SKILL.md",
+      "local_sha256": "463db773aadd5bcee21ef865dbec25d07ecfbd26db5d18b6e10d9d6581d3676a",
+      "seed_sha256": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "mdd-memory-gardening",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-memory-gardening\\SKILL.md",
+      "local_sha256": "0ae09ecae559a011b9fd33accbc9ca81ec1cabef8f1d739d1db2f37f138123b4",
+      "seed_sha256": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "mdd-workflow",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-workflow\\SKILL.md",
+      "local_sha256": "4bfc15f9d0cf72a65fca79a6f692ecfa38b69693e8883bfd7ee27cde319c5048",
+      "seed_sha256": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "review-current-batch",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\review-current-batch\\SKILL.md",
+      "local_sha256": "aee0081d38037213f19d3334000852191ce7337ff3a84343e27e1837d250f2c2",
+      "seed_sha256": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "start-mdd-slice",
+      "motivo": "conteúdo diferente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\start-mdd-slice\\SKILL.md",
+      "local_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80",
+      "seed_sha256": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-payment-gateways/subskills/order-token-hmac.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-payment-gateways\\subskills\\order-token-hmac.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-payment-gateways/subskills/sdk-loading.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-payment-gateways\\subskills\\sdk-loading.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-executor/subskills/concurrent-main.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-executor\\subskills\\concurrent-main.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-executor/subskills/friction-report.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-executor\\subskills\\friction-report.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-persona-executor/subskills/public-writing.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-persona-executor\\subskills\\public-writing.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-project-pipeline-and-tasks\\subskills\\api-memory-diagnosis.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/deployment-verification.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-project-pipeline-and-tasks\\subskills\\deployment-verification.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "c2f-project-pipeline-and-tasks/subskills/tasks-cli.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\c2f-project-pipeline-and-tasks\\subskills\\tasks-cli.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "mdd-workflow/subskills/request-reservation.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-workflow\\subskills\\request-reservation.md"
+    },
+    {
+      "onde": "transformamp/.github",
+      "skill": "mdd-workflow/subskills/shared-tree.md",
+      "motivo": "subskill ausente",
+      "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-workflow\\subskills\\shared-tree.md"
+    }
+  ],
+  "escritos": [],
+  "subskills": {
+    "c2f-agent-visual-inspection": [
+      "subskills/chrome-devtools-mcp.md"
+    ],
+    "c2f-javascript-ajax": [
+      "subskills/dispatcher-php.md",
+      "subskills/fetch-e-formdata.md",
+      "subskills/jquery-legado.md"
+    ],
+    "c2f-module-crud-scaffolding": [
+      "subskills/controller-escrita-e-historico.md",
+      "subskills/schema-declarativo.md"
+    ],
+    "c2f-payment-gateways": [
+      "subskills/mercadopago-webhook-hmac.md",
+      "subskills/order-token-hmac.md",
+      "subskills/paypal-autorizacao-e-captura.md",
+      "subskills/sdk-loading.md",
+      "subskills/testes-de-gateways.md"
+    ],
+    "c2f-persona-executor": [
+      "subskills/concurrent-main.md",
+      "subskills/friction-report.md",
+      "subskills/public-writing.md"
+    ],
+    "c2f-project-pipeline-and-tasks": [
+      "subskills/api-memory-diagnosis.md",
+      "subskills/deployment-verification.md",
+      "subskills/tasks-cli.md"
+    ],
+    "c2f-resources-system": [
+      "subskills/project-tables-sync-resources.md"
+    ],
+    "c2f-shell-and-windows-traps": [
+      "subskills/cli-e-ssh.md",
+      "subskills/scripts-e-caminhos-msys.md",
+      "subskills/worktrees-e-junctions.md"
+    ],
+    "mdd-workflow": [
+      "subskills/request-reservation.md",
+      "subskills/shared-tree.md"
+    ]
+  },
+  "subskills_iguais": 220,
+  "subskills_traduzidas": 161,
+  "aliases": {
+    "start-sdd-slice": "start-mdd-slice",
+    "continue-sdd-batch": "continue-mdd-batch",
+    "sdd-workflow": "mdd-workflow",
+    "sdd-memory-gardening": "mdd-memory-gardening",
+    "c2f-architect-master": "c2f-persona-architect",
+    "c2f-executor-agent": "c2f-persona-executor",
+    "c2f-reviewer-agent": "c2f-persona-reviewer"
+  },
+  "skills_locais_preservadas": 43,
+  "skills_locais_alteradas": [],
+  "md5": {
+    "c2f-agent-visual-inspection": "3f9c97b97c2a2b5672316746fc35f143",
+    "c2f-ai-features": "d7d6772ed228864b579d2b9332a19eef",
+    "c2f-database-operations": "2eeca79fc5a03d592fa4d99d79c65db3",
+    "c2f-database-testing": "46a0dda692300fcacd10ef306c2d287e",
+    "c2f-dev-scripts": "fdc56366ea4b90c2020e2f01ed621a2f",
+    "c2f-docker-environment": "89b3f91bc36d1f1ccf9f4729ba951bbd",
+    "c2f-documentation": "b51701c72293d3540436177c1c103c8c",
+    "c2f-documentation-governance": "022f349c21e237766065c69b5b9ea187",
+    "c2f-environment-configuration": "6efcf0728615e3e3dc318152649e0e51",
+    "c2f-gd-image-safety": "da336a26bc7190d206a0124fdad15c87",
+    "c2f-gestor-functions": "5846423edf69faaaf67285f45a8e4d5f",
+    "c2f-global-variables": "b6a13fff4030e0c52aa97bdc99d4dbe9",
+    "c2f-hooks-system": "621012221c532807bca10537ade5d23e",
+    "c2f-html-css-pages-and-components": "dd9b50654c8609ccb84316f0eca9fae7",
+    "c2f-infra-health-check": "aa86e3c11fb2ac6fa09ca0a9ddb9a42c",
+    "c2f-interface-v2-architecture": "64e208034a3661d81d5f2dc24e14785b",
+    "c2f-javascript-ajax": "7c1ebe4b8fccfa356276d36387ff0d41",
+    "c2f-json-resources-sync": "c0ce79c0c1aec511ce80917d271261c0",
+    "c2f-mdd-indexing-and-handoffs": "ebe186c5b199dca800d595956ffc9657",
+    "c2f-modelo-templates": "a97ac6a0afaa22cca278b820dd21a53f",
+    "c2f-module-crud-scaffolding": "5463852ee0f83c51f9e320be431256be",
+    "c2f-module-visual-assets": "89ac2e2af1e73f1e9ed5802347bb59ea",
+    "c2f-multilingual-skills-governance": "47a191e4aafeb2f7d794a12b8450ea4f",
+    "c2f-multilingual-system": "41bc4d9f3871b120c3a8b2441ca31c71",
+    "c2f-mysql-utf8-emoji-encoding": "7222ca99ef3e2304937cafdbf6de5aba",
+    "c2f-payment-gateways": "54169bcc9a14fde517ff800244d29930",
+    "c2f-persona-architect": "9c235c0456fa5cd5c543fb18912edb6a",
+    "c2f-persona-curator": "eb8da7dce346a54d80ab8061be8ad2b3",
+    "c2f-persona-execution-architect": "138175c62314d740b1cc3b883cf38006",
+    "c2f-persona-executor": "ea24c48a82f0ecfb858ed12c7057a366",
+    "c2f-persona-optimizer": "7972144a554288894223f89f1d357e8b",
+    "c2f-persona-reviewer": "caa00cf0909f4bb1655bb0a34659cb03",
+    "c2f-plugin-architecture": "a2bf251dda479f6de8f120786a7e8a6a",
+    "c2f-preview-modals-system": "8590de3378a9a260abcc7691ce86a936",
+    "c2f-project-pipeline-and-tasks": "acd2c24d343754153cf2221450035806",
+    "c2f-projects-system": "0b8935dcbc4dc4ac8e3a1f988171eb47",
+    "c2f-resources-system": "f7cdfa3da4dbb7ac402cacbc5091b2d8",
+    "c2f-shell-and-windows-traps": "62bff19d025e7ec81b385f7c0241a3d4",
+    "c2f-system-tasks": "982d3b4671dec7f4a5cf545ba7e7c3b1",
+    "c2f-tailwind-css-architecture": "da800e3901ea936c3ead40c771be2a4d",
+    "c2f-tailwind-module-migration": "0cab1e31d9ac2800dfa75fd88f80abad",
+    "c2f-variables-system": "44e1f20e01d58443f4a93d93fb5b9886",
+    "c2f-widget-development": "5cf43076d362d5915391d591c7dff390",
+    "continue-mdd-batch": "57e2add3356e329e072c615e6f081193",
+    "mdd-memory-gardening": "94228a19d52976fcbb82fba522481239",
+    "mdd-workflow": "efe476d670765c4156eb3bab7f4534da",
+    "project-validation": "fb3ecb28bafbf073fe42e2e95877f213",
+    "raise-spec-change": "a0bdd143e7b2b0481fa1f6f20f985f4f",
+    "review-current-batch": "1601534cae85d957960a1a74337521a0",
+    "start-mdd-slice": "b50ba05f1c59bb5be238db347ea95f51"
+  },
+  "sha256": {
+    "c2f-agent-visual-inspection": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18",
+    "c2f-ai-features": "1c0c5c002b161eae118f384aeefefe92cde9e9697186c119d7a93852c5013dce",
+    "c2f-database-operations": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c",
+    "c2f-database-testing": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed",
+    "c2f-dev-scripts": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7",
+    "c2f-docker-environment": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5",
+    "c2f-documentation": "fa1fdc97e76940831ee75e84df789221d70fa78f0b592b2ac8e5416e28cf8334",
+    "c2f-documentation-governance": "e808db1fed3160038a1ec32c400171483585a61d5ee2e4b96392e76166a6a067",
+    "c2f-environment-configuration": "dc8c24363ee71f981c656796ea4dd8ce7f7aee31e4e51ece90addd02c7aeacc7",
+    "c2f-gd-image-safety": "8c8aa58ba8fb6f5a544cfc00ece982edd985fd4fce84ac4f5b0bbc08b7151f1c",
+    "c2f-gestor-functions": "865f29065d23caf7f6e6d23094a5c6ccba50f2361fd962760a824da584c86e85",
+    "c2f-global-variables": "de9b2477716f30f35b46161772fe05d3e5291d477d5d4eba6d03583b28c45aa7",
+    "c2f-hooks-system": "000c7fe51960869dd220f725fcdd3f25cafc2be6e8be9119abbfd3bcc7dfa925",
+    "c2f-html-css-pages-and-components": "25c9252774afa0990539906f83fd4030b4bf13e2242dee667ee1323b528fc97e",
+    "c2f-infra-health-check": "2eafe76c9e8da5ef638063141ada7e753785c5a2de635a062c6b670c1f24c6b1",
+    "c2f-interface-v2-architecture": "150d89388a8e65bbe12b99e94471645e8c6f03aa8747ac687d0621ea5a539f80",
+    "c2f-javascript-ajax": "d27ff99fc9370cff13f1f5ac9b0001e635420f407d70818336074d4c62154540",
+    "c2f-json-resources-sync": "c217829e60bd93faf17ea42dab1af5c7daf078a85dfd9d4a8b9d01a034f87d41",
+    "c2f-mdd-indexing-and-handoffs": "a604cc518e7b40579e65fddde24a8052e19a65e1e0ff804ebce268db4638118c",
+    "c2f-modelo-templates": "2fa4a4514c9788a992de9923cd2c26dc877ce9764f84b69baece6723b16b2b11",
+    "c2f-module-crud-scaffolding": "37fe9dd100bfdcba861840f32792b55101be723e64311342c48c2f3f012908f6",
+    "c2f-module-visual-assets": "276b3443ee5c01b82b28035570300208dbae929f9cbe6c798587d630e5819c30",
+    "c2f-multilingual-skills-governance": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334",
+    "c2f-multilingual-system": "667ae2ae7e585d0dc79be9385683e50caadb24e127ca0f47410d36c7604b2b6e",
+    "c2f-mysql-utf8-emoji-encoding": "fc9bc4cd06742e65af07302ce208b916b71c936227fa64dc5f52d671258576a9",
+    "c2f-payment-gateways": "242642d6840028d0de68349f341521ceef40dbf1c9964731fc1080b01baa32bf",
+    "c2f-persona-architect": "988ed471fd08b268594756562c575cefc9379a289d57c373357ae4edbfba73f5",
+    "c2f-persona-curator": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
+    "c2f-persona-execution-architect": "a9619bc4ed21c33b6a1a0d52ea85147e0c904959e8f97947c69e1690dc86ab26",
+    "c2f-persona-executor": "cabf13513116659891e7ad37342cecf97ec471d6037969e7deace413bb43bd5f",
+    "c2f-persona-optimizer": "c9b1821a51a122825788119fa9f279885c2cadf7e6c391eeb4b734eee7f0d9cc",
+    "c2f-persona-reviewer": "8cae09a87a54ca5accb8d10223da71cf229e516eac7d348d21b920360a6c8614",
+    "c2f-plugin-architecture": "6e545a90af35093d9016d1f30188c50ca687c4bcbec0121a639536772164bc96",
+    "c2f-preview-modals-system": "2e40803760f9addfd91d5cb2c2d7858393ccf0c5d27fa5717cfad6c4c4b7a816",
+    "c2f-project-pipeline-and-tasks": "19afc4c48d6b6a6b59dc61b3dafd0c7ca08f4b6033b61e6846dd3ae576594b61",
+    "c2f-projects-system": "0897d4cf5bead652cfb94590011606a4c4eeb9ac0cf83cd971454ba58c861109",
+    "c2f-resources-system": "f4673f228e3404e1431a4dd7895d6de127f2e5f48478d7489c0bf05acf1e1e17",
+    "c2f-shell-and-windows-traps": "be3d772b0ebfa664e1835cd3c51c8878a89a3895b5e050d1f20fea7abcdbacea",
+    "c2f-system-tasks": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4",
+    "c2f-tailwind-css-architecture": "fb14cd49a241a48a3ecd63e0af9893f9b78d1d3fdab8056ca15ddf564df226ff",
+    "c2f-tailwind-module-migration": "5603aecd495b8ac0762af4c4e1fe65022c4c69b8ea98e735b63c9d9c1c27a291",
+    "c2f-variables-system": "3298150c3c6ad28c15f24a398d8cfea26748071a49bdf5f2bbfcb0b209a6efc7",
+    "c2f-widget-development": "a85b273af0af524ec04f9722c8407ed6217d0e0cc30d1fbad8c15675ed121bca",
+    "continue-mdd-batch": "f87d2e9f163409d386b3fac1ff49d5d820965cd572d5cf98cdd252f22d2d1ce5",
+    "mdd-memory-gardening": "baf33b6364baab18ae33658b1ed3ebe578240ea9908110a6eeade8e8cacdf637",
+    "mdd-workflow": "a6524e9cde11a7da9421f9e8c28f4f45e93c04a9dddd263d3b1895bedfcb28aa",
+    "project-validation": "4dc309dffb67975ae2d96ec6d24bb72d46a18ce42a158f4279c201b73e320bb1",
+    "raise-spec-change": "36e80ed482ba43607cbac1d8c6107c12ed8fc1c0e7f568912aa9f40fd4139d9d",
+    "review-current-batch": "38a735f977927c794c2406b6e69cb72b5e0ef81309bc034e9792d0394cb7093f",
+    "start-mdd-slice": "4253bcac7118223acf70d84aa4c24c8743df596690dc3a828efc469dc0415dea"
+  },
+  "customizadas": [],
+  "renamed_skills": [],
+  "legacy_skills": [],
+  "customizations_migrated": [],
+  "rules_written": [],
+  "rules_divergent": [],
+  "translation_drift": [],
+  "translation_copy_divergence": [],
+  "status": "FAIL"
+}

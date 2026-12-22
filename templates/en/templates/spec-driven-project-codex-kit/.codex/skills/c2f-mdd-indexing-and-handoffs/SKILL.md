@@ -10,7 +10,16 @@ description: "Use when creating MDD metadata, rebuilding index.md, changing stat
 - **SKIP ONLY IF**: Work without memory artifacts or role transition.
 - **CONSEQUENCE OF IGNORING**: Out-of-date indices, loss of handoff scope and false human acceptance.
 
-Read CURRENT.md and the approved request in the target repository. In the matrix and migrated satellites use memory/; legacy boilerplates use sdd/ until migration is authorized. Existing code/configuration prevails over historical memory.
+Read CURRENT.md and the approved request in the target repository. Use only memory/, including for review reports (memory/validation/); a legacy project follows the Single memory section. Existing code/configuration prevails over historical memory.
+
+## Single memory (CR-002)
+
+`memory/` is the only operational memory; SDD remains the concept MDD comes from. Before reading or writing artifacts, check the project root:
+
+- **Only `memory/`**: read and write in it.
+- **`memory/` and the legacy `sdd` folder**: operate only in `memory/`; do not use the old one as a source or write to it. Warn the operator and point to the migration.
+- **Only the legacy `sdd` folder**: do not run the request or write in it. Stop and point to the migration through the kit installer: first `--dry-run` (`-DryRun`) and, with operator authorization, `--migrate-sdd` (`-MigrateSdd`).
+- **Neither folder**: do not improvise the structure; point to initialization through the kit installer or `mdd init`.
 
 ## Canon Frontmatter
 

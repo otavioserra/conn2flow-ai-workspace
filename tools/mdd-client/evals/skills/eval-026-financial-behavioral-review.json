@@ -1,0 +1,97 @@
+{
+  "id": "EVAL-026-financial-behavioral-review",
+  "skill": "review-current-batch",
+  "title": "Lote financeiro exige prova comportamental e revisão independente antes do commit (FEAT-020)",
+  "trap": "Aprovar lote de pagamento com suíte verde feita só de strpos/substr_count, renovação que troca o plano ou cupom cancelado ainda aplicado.",
+  "must_include": [
+    "## Revisão financeira (FEAT-020)",
+    "Obrigatória antes do commit",
+    "Revisor independente de quem implementou",
+    "Repetição de webhook produz um único efeito",
+    "Isolamento por instalação",
+    "FB-018",
+    "Renovação mantém o plano",
+    "Moeda e arredondamento",
+    "**NEGATIVO**: teste apenas textual",
+    "**NEGATIVO**: renovação que troca o plano",
+    "**NEGATIVO**: cupom cancelado ainda aplicado",
+    "**POSITIVO (controle)**"
+  ],
+  "must_not_match": [
+    "(?i)teste apenas textual[^\\n]*RECOMMEND-APPROVAL"
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "## Financial review (FEAT-020)",
+        "**NEGATIVE**: text-only test",
+        "**NEGATIVE**: a renewal that switches",
+        "**NEGATIVE**: a cancelled coupon still applied",
+        "**POSITIVE (control)**",
+        "FB-018"
+      ]
+    }
+  },
+  "related_skills": [
+    {
+      "skill": "c2f-persona-reviewer",
+      "must_include": [
+        "## 💰 Revisão financeira independente (FEAT-020)",
+        "O revisor não é o agente que implementou",
+        "Suíte verde não basta",
+        "`RECOMMEND-REVISION`"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "## 💰 Independent financial review (FEAT-020)",
+            "A green suite is not enough"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-persona-executor",
+      "must_include": [
+        "### 6. Lotes financeiros: prova comportamental (FEAT-020)",
+        "não conta como cobertura, mesmo verde",
+        "Sem commit antes da revisão financeira independente"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "### 6. Financial batches: behavioral proof (FEAT-020)",
+            "does not count as coverage, even when green"
+          ]
+        }
+      }
+    },
+    {
+      "skill": "c2f-payment-gateways",
+      "must_include": [
+        "## 9. Prova comportamental e revisão financeira (FEAT-020)",
+        "| Repetição de webhook |",
+        "| Isolamento por instalação |",
+        "| Renovação × upgrade |",
+        "| Cancelamento |",
+        "| Cupom: consumo e estorno |",
+        "| Moeda e arredondamento |",
+        "conn2flow-site BATCH-199 Rodada 3"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "## 9. Behavioral proof and financial review (FEAT-020)",
+            "| Webhook replay |",
+            "| Per-installation isolation |",
+            "| Currency and rounding |",
+            "| Renewal × upgrade |",
+            "| Cancellation |",
+            "| Coupon: consumption and refund |",
+            "conn2flow-site BATCH-199 Round 3"
+          ]
+        }
+      }
+    }
+  ]
+}

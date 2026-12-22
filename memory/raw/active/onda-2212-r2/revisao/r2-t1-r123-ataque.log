@@ -1,0 +1,46 @@
+NOTA manager.cssRebuild: ".." passou intacto como um argumento
+NOTA manager.cssRebuild: " x" passou intacto como um argumento
+NOTA manager.cssRebuild: "x " passou intacto como um argumento
+NOTA manager.cssRebuild: "a=b" passou intacto como um argumento
+NOTA manager.cssRebuild: "a:b" passou intacto como um argumento
+NOTA manager.cssAudit: ".." passou intacto como um argumento
+NOTA manager.cssAudit: " x" passou intacto como um argumento
+NOTA manager.cssAudit: "x " passou intacto como um argumento
+NOTA manager.cssAudit: "a=b" passou intacto como um argumento
+NOTA manager.cssAudit: "a:b" passou intacto como um argumento
+NOTA projects.deployTarget: ".." passou intacto como um argumento
+NOTA projects.deployTarget: " x" passou intacto como um argumento
+NOTA projects.deployTarget: "x " passou intacto como um argumento
+NOTA projects.deployTarget: "a=b" passou intacto como um argumento
+NOTA projects.deployTarget: "a:b" passou intacto como um argumento
+NOTA projects.syncCoreTarget: ".." passou intacto como um argumento
+NOTA projects.syncCoreTarget: " x" passou intacto como um argumento
+NOTA projects.syncCoreTarget: "x " passou intacto como um argumento
+NOTA projects.syncCoreTarget: "a=b" passou intacto como um argumento
+NOTA projects.syncCoreTarget: "a:b" passou intacto como um argumento
+NOTA projects.syncFilesTarget: ".." passou intacto como um argumento
+NOTA projects.syncFilesTarget: " x" passou intacto como um argumento
+NOTA projects.syncFilesTarget: "x " passou intacto como um argumento
+NOTA projects.syncFilesTarget: "a=b" passou intacto como um argumento
+NOTA projects.syncFilesTarget: "a:b" passou intacto como um argumento
+NOTA projects.deployWithSelect: ".." passou intacto como um argumento
+NOTA projects.deployWithSelect: " x" passou intacto como um argumento
+NOTA projects.deployWithSelect: "x " passou intacto como um argumento
+NOTA projects.deployWithSelect: "a=b" passou intacto como um argumento
+NOTA projects.deployWithSelect: "a:b" passou intacto como um argumento
+NOTA projects.updateAllTarget: ".." passou intacto como um argumento
+NOTA projects.updateAllTarget: " x" passou intacto como um argumento
+NOTA projects.updateAllTarget: "x " passou intacto como um argumento
+NOTA projects.updateAllTarget: "a=b" passou intacto como um argumento
+NOTA projects.updateAllTarget: "a:b" passou intacto como um argumento
+NOTA projects.updateAllWithSelect: ".." passou intacto como um argumento
+NOTA projects.updateAllWithSelect: " x" passou intacto como um argumento
+NOTA projects.updateAllWithSelect: "x " passou intacto como um argumento
+NOTA projects.updateAllWithSelect: "a=b" passou intacto como um argumento
+NOTA projects.updateAllWithSelect: "a:b" passou intacto como um argumento
+NOTA projects.deployOther: ".." passou intacto como um argumento
+NOTA projects.deployOther: " x" passou intacto como um argumento
+NOTA projects.deployOther: "x " passou intacto como um argumento
+NOTA projects.deployOther: "a=b" passou intacto como um argumento
+NOTA projects.deployOther: "a:b" passou intacto como um argumento
+TOTAL 555 · passou 555 · falhou 0

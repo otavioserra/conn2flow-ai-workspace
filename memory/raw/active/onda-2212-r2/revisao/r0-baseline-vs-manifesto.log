@@ -1,0 +1,23 @@
+fora-do-manifesto tools/mdd-client/.coverage
+fora-do-manifesto tools/mdd-client/.pytest_cache/.gitignore
+fora-do-manifesto tools/mdd-client/.pytest_cache/CACHEDIR.TAG
+fora-do-manifesto tools/mdd-client/.pytest_cache/README.md
+fora-do-manifesto tools/mdd-client/.pytest_cache/v/cache/lastfailed
+fora-do-manifesto tools/mdd-client/.pytest_cache/v/cache/nodeids
+fora-do-manifesto tools/mdd-client/.ruff_cache/.gitignore
+fora-do-manifesto tools/mdd-client/.ruff_cache/0.16.10/2228749768403303186
+fora-do-manifesto tools/mdd-client/.ruff_cache/0.16.10/8289916384446025712
+fora-do-manifesto tools/mdd-client/.ruff_cache/CACHEDIR.TAG
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/PKG-INFO
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/SOURCES.txt
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/dependency_links.txt
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/entry_points.txt
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/requires.txt
+fora-do-manifesto tools/mdd-client/src/mdd_client.egg-info/top_level.txt
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/PKG-INFO
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/SOURCES.txt
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/dependency_links.txt
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/entry_points.txt
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/requires.txt
+fora-do-manifesto tools/mdd-hub/src/mdd_hub.egg-info/top_level.txt
+{'igual': 434, 'fora-do-manifesto': 150}

@@ -1,0 +1,276 @@
+private-project-claude-kit-ps1-atualizacao	installed=0	skipped=85	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-claude-kit-ps1-nova\sdd
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-ps1-force	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-claude-kit-ps1-nova\sdd
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-ps1-mdd	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-ps1-nova	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-ps1-sdd	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-claude-kit-ps1-sdd\sdd
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-atualizacao	installed=0	skipped=85	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-claude-kit-sh-nova/sdd
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-en	installed=138	skipped=0	preserving=0	erros=0
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-force	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-claude-kit-sh-nova/sdd
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-mdd	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-nova	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Claude Kit installation finished.
+private-project-claude-kit-sh-sdd	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-claude-kit-sh-sdd/sdd
+    Private Project Claude Kit installation finished.
+private-project-copilot-kit-ps1-atualizacao	installed=0	skipped=85	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-copilot-kit-ps1-nova\sdd
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-ps1-force	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-copilot-kit-ps1-nova\sdd
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-ps1-mdd	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-ps1-nova	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-ps1-sdd	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\private-project-copilot-kit-ps1-sdd\sdd
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-atualizacao	installed=0	skipped=85	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-copilot-kit-sh-nova/sdd
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-en	installed=138	skipped=0	preserving=0	erros=0
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-force	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-copilot-kit-sh-nova/sdd
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-mdd	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-nova	installed=130	skipped=0	preserving=0	erros=0
+    Private Project Copilot Kit installation finished.
+private-project-copilot-kit-sh-sdd	installed=85	skipped=0	preserving=1	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/private-project-copilot-kit-sh-sdd/sdd
+    Private Project Copilot Kit installation finished.
+spec-driven-claude-kit-ps1-atualizacao	installed=0	skipped=84	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-ps1-force	installed=84	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-ps1-mdd	installed=84	skipped=0	preserving=2	erros=0
+    Preserving existing MDD memory directory, SDD boilerplate not installed: <scratch>\alvos\spec-driven-claude-kit-ps1-mdd\memory
+    Preserving existing MDD memory directory, SDD memory files not installed: <scratch>\alvos\spec-driven-claude-kit-ps1-mdd\memory
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-ps1-nova	installed=129	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-ps1-sdd	installed=92	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-claude-kit-ps1-sdd\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-claude-kit-ps1-sdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-sh-atualizacao	installed=0	skipped=84	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-sh-force	installed=84	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-sh-mdd	installed=84	skipped=0	preserving=2	erros=0
+    Preserving existing MDD memory directory, SDD boilerplate not installed: <scratch>/alvos/spec-driven-claude-kit-sh-mdd/memory
+    Preserving existing MDD memory directory, SDD memory files not installed: <scratch>/alvos/spec-driven-claude-kit-sh-mdd/memory
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-sh-nova	installed=129	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-claude-kit-sh-sdd	installed=92	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-claude-kit-sh-sdd/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-claude-kit-sh-sdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Claude Kit installation finished.
+spec-driven-codex-kit-ps1-atualizacao	installed=0	skipped=78	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-ps1-force	installed=78	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-ps1-mdd	installed=123	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-mdd\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-mdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-ps1-nova	installed=123	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-ps1-sdd	installed=86	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-codex-kit-ps1-sdd\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-codex-kit-ps1-sdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-sh-atualizacao	installed=0	skipped=78	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-sh-force	installed=78	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-sh-mdd	installed=123	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-mdd/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-mdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-sh-nova	installed=123	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-codex-kit-sh-sdd	installed=86	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-codex-kit-sh-sdd/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-codex-kit-sh-sdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Codex Kit installation finished.
+spec-driven-copilot-kit-ps1-atualizacao	installed=0	skipped=87	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-ps1-force	installed=87	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-ps1-mdd	installed=87	skipped=0	preserving=2	erros=0
+    Preserving existing MDD memory directory, SDD boilerplate not installed: <scratch>\alvos\spec-driven-copilot-kit-ps1-mdd\memory
+    Preserving existing MDD memory directory, SDD memory files not installed: <scratch>\alvos\spec-driven-copilot-kit-ps1-mdd\memory
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-ps1-nova	installed=132	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-ps1-sdd	installed=95	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-copilot-kit-ps1-sdd\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-copilot-kit-ps1-sdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-sh-atualizacao	installed=0	skipped=87	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-sh-force	installed=87	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-sh-mdd	installed=87	skipped=0	preserving=2	erros=0
+    Preserving existing MDD memory directory, SDD boilerplate not installed: <scratch>/alvos/spec-driven-copilot-kit-sh-mdd/memory
+    Preserving existing MDD memory directory, SDD memory files not installed: <scratch>/alvos/spec-driven-copilot-kit-sh-mdd/memory
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-sh-nova	installed=132	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-copilot-kit-sh-sdd	installed=95	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-copilot-kit-sh-sdd/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-copilot-kit-sh-sdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Copilot Kit installation finished.
+spec-driven-cursor-kit-ps1-atualizacao	installed=0	skipped=76	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-ps1-force	installed=76	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-ps1-mdd	installed=121	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-mdd\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-mdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-ps1-nova	installed=121	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-ps1-sdd	installed=84	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-cursor-kit-ps1-sdd\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-cursor-kit-ps1-sdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-sh-atualizacao	installed=0	skipped=76	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-sh-force	installed=76	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-sh-mdd	installed=121	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-mdd/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-mdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-sh-nova	installed=121	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-cursor-kit-sh-sdd	installed=84	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-cursor-kit-sh-sdd/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-cursor-kit-sh-sdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Cursor Kit installation finished.
+spec-driven-gemini-kit-ps1-atualizacao	installed=0	skipped=86	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-ps1-force	installed=86	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-ps1-mdd	installed=131	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-mdd\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-mdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-ps1-nova	installed=131	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-nova\sdd\04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-ps1-sdd	installed=94	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>\alvos\spec-driven-gemini-kit-ps1-sdd\sdd
+    Preserving existing memory file: <scratch>\alvos\spec-driven-gemini-kit-ps1-sdd\sdd\04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-sh-atualizacao	installed=0	skipped=86	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-sh-force	installed=86	skipped=0	preserving=3	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-sh-mdd	installed=131	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-mdd/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-mdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-sh-nova	installed=131	skipped=0	preserving=2	erros=0
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/03-memory-engineering-chief.md
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-nova/sdd/04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.
+spec-driven-gemini-kit-sh-sdd	installed=94	skipped=0	preserving=2	erros=0
+    Preserving existing SDD directory: <scratch>/alvos/spec-driven-gemini-kit-sh-sdd/sdd
+    Preserving existing memory file: <scratch>/alvos/spec-driven-gemini-kit-sh-sdd/sdd/04-memory-engineering-execution.md
+    Spec-Driven Gemini Kit installation finished.

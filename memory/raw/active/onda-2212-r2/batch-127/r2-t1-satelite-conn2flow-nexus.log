@@ -1,0 +1,25 @@
+$ node scripts/tests/check-agent-rules.cjs ../conn2flow-nexus
+FAIL alvo ../conn2flow-nexus/.claude/rules/sdd.md
+     - sdd.md:8 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.md:9 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.md:11 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-nexus/.github/instructions/sdd.instructions.md
+     - sdd.instructions.md:8 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.instructions.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-nexus/.github/instructions/src-python.instructions.md
+     - src-python.instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-nexus/.github/instructions/tests-python.instructions.md
+     - tests-python.instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-nexus/.github/copilot-instructions.md
+     - copilot-instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - copilot-instructions.md:8 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-nexus/CLAUDE.md
+     - CLAUDE.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:16 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:17 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:29 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-nexus)
+FAIL alvo ../conn2flow-nexus/.claude/settings.json
+     - settings.json (hooks.SessionStart[0].hooks[0].command) chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+TOTAL alvo ../conn2flow-nexus [raiz de projeto]: 7 examinado(s), 7 divergente(s), 14 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, .github/instructions=3, .github/copilot-instructions.md=1, CLAUDE.md=1, .claude/settings.json=1
+RESULTADO: 1 alvo(s), 7 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

@@ -1,0 +1,5 @@
+# 800 .md em sdd/ + 50 em memory/ (Git Bash, Windows)
+antes (rodada 4): id_sdd_ms=43940 ids=800
+depois (rodada 5): id_sdd_ms=135 ids=800
+antes (rodada 4) _mdd_plan: plan_total_ms=48208
+depois (rodada 5) _mdd_plan: plan_total_ms=1554

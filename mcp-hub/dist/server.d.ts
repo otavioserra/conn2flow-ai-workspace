@@ -1,11 +1,20 @@
+import { type BoardQueryConfig } from './tools/boardQuery.js';
 export interface McpTool {
     name: string;
     description: string;
     inputSchema: Record<string, unknown>;
 }
+export interface McpServerOptions {
+    /**
+     * REQ-110 / BATCH-112: read-only MDD board query. Off by default; only a server
+     * constructed with this option (test servers) exposes `query_mdd_board`.
+     */
+    boardQuery?: BoardQueryConfig;
+}
 export declare class McpServer {
     private tools;
-    constructor();
+    private readonly boardQuery;
+    constructor(options?: McpServerOptions);
     private registerTools;
     handleRequest(request: Record<string, any>): Promise<Record<string, any>>;
     /**

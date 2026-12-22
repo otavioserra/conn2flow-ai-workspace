@@ -9,6 +9,25 @@
         "--watchConfig",
         "--filesystemRoot=C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace"
       ]
+    },
+    "conn2flow-hub": {
+      "command": "node",
+      "args": [
+        "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/mcp-hub/dist/index.js"
+      ],
+      "env": {
+        "C2F_HUB_QUEUE_DIR": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/raw/active/batch-107-hub-queue"
+      }
+    },
+    "conn2flow-channel": {
+      "command": "node",
+      "args": [
+        "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/mcp-hub/dist/channel.js"
+      ],
+      "env": {
+        "C2F_HUB_QUEUE_DIR": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/raw/active/batch-107-hub-queue",
+        "C2F_HUB_PROJECT": "conn2flow-ai-workspace"
+      }
     }
   }
 }

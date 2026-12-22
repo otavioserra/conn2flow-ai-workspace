@@ -1,0 +1,1717 @@
+✖ sdd.runGardening · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (978.3174ms)
+✖ manager.updateAll · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (467.7938ms)
+✖ manager.syncResources · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (612.0903ms)
+✖ manager.cssRebuild · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (724.4943ms)
+✖ manager.cssAudit · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (758.9391ms)
+✖ projects.deployTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (466.1693ms)
+✖ projects.syncCoreTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (403.2918ms)
+✖ projects.syncFilesTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (596.7375ms)
+✖ projects.deployWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (586.5637ms)
+✖ projects.updateAllTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (450.3865ms)
+✖ projects.updateAllWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (588.4518ms)
+✖ ai.sync · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (226.6524ms)
+✖ ai.syncSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (101.7534ms)
+✖ ai.validateSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (116.5046ms)
+✖ projects.deployOther · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (104.2542ms)
+✖ sdd.runGardening · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (147.7161ms)
+✖ manager.updateAll · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (146.9833ms)
+✖ manager.syncResources · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (424.9658ms)
+✖ manager.cssRebuild · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (183.9136ms)
+✖ manager.cssAudit · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (199.9913ms)
+✖ projects.deployTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (176.8367ms)
+✖ projects.syncCoreTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (177.703ms)
+✖ projects.syncFilesTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (131.7135ms)
+✖ projects.deployWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (328.6239ms)
+✖ projects.updateAllTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (295.7826ms)
+✖ projects.updateAllWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (101.7602ms)
+✖ ai.sync · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (99.3632ms)
+✖ ai.syncSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (79.9198ms)
+✖ ai.validateSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (97.7451ms)
+✖ projects.deployOther · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (117.8259ms)
+✖ sdd.runGardening · Git Bash: PHP direto, argumentos separados e Core como cwd (126.4594ms)
+✖ manager.updateAll · Git Bash: PHP direto, argumentos separados e Core como cwd (110.7788ms)
+✖ manager.syncResources · Git Bash: PHP direto, argumentos separados e Core como cwd (65.2897ms)
+✖ manager.cssRebuild · Git Bash: PHP direto, argumentos separados e Core como cwd (98.021ms)
+✖ manager.cssAudit · Git Bash: PHP direto, argumentos separados e Core como cwd (84.7034ms)
+✖ projects.deployTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (256.6332ms)
+✖ projects.syncCoreTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (114.9835ms)
+✖ projects.syncFilesTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (66.5756ms)
+✖ projects.deployWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (69.7051ms)
+✖ projects.updateAllTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (62.5942ms)
+✖ projects.updateAllWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (79.8886ms)
+✖ ai.sync · Git Bash: PHP direto, argumentos separados e Core como cwd (101.4969ms)
+✖ ai.syncSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (53.4794ms)
+✖ ai.validateSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (74.1798ms)
+✖ projects.deployOther · Git Bash: PHP direto, argumentos separados e Core como cwd (96.5223ms)
+✖ sdd.runGardening · cmd: PHP direto, argumentos separados e Core como cwd (82.4787ms)
+✖ manager.updateAll · cmd: PHP direto, argumentos separados e Core como cwd (96.5654ms)
+✖ manager.syncResources · cmd: PHP direto, argumentos separados e Core como cwd (58.4026ms)
+✖ manager.cssRebuild · cmd: PHP direto, argumentos separados e Core como cwd (81.7675ms)
+✖ manager.cssAudit · cmd: PHP direto, argumentos separados e Core como cwd (74.0726ms)
+✖ projects.deployTarget · cmd: PHP direto, argumentos separados e Core como cwd (74.3613ms)
+✖ projects.syncCoreTarget · cmd: PHP direto, argumentos separados e Core como cwd (113.9222ms)
+✖ projects.syncFilesTarget · cmd: PHP direto, argumentos separados e Core como cwd (102.382ms)
+✖ projects.deployWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (71.412ms)
+✖ projects.updateAllTarget · cmd: PHP direto, argumentos separados e Core como cwd (72.7608ms)
+✖ projects.updateAllWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (63.2839ms)
+✖ ai.sync · cmd: PHP direto, argumentos separados e Core como cwd (58.5944ms)
+✖ ai.syncSkills · cmd: PHP direto, argumentos separados e Core como cwd (57.8212ms)
+✖ ai.validateSkills · cmd: PHP direto, argumentos separados e Core como cwd (58.7884ms)
+✖ projects.deployOther · cmd: PHP direto, argumentos separados e Core como cwd (73.7805ms)
+✖ sdd.runGardening · nenhum terminal: PHP direto, argumentos separados e Core como cwd (54.8615ms)
+✖ manager.updateAll · nenhum terminal: PHP direto, argumentos separados e Core como cwd (76.7606ms)
+✖ manager.syncResources · nenhum terminal: PHP direto, argumentos separados e Core como cwd (57.4035ms)
+✖ manager.cssRebuild · nenhum terminal: PHP direto, argumentos separados e Core como cwd (56.619ms)
+✖ manager.cssAudit · nenhum terminal: PHP direto, argumentos separados e Core como cwd (60.0541ms)
+✖ projects.deployTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (60.3272ms)
+✖ projects.syncCoreTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (51.7387ms)
+✖ projects.syncFilesTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (90.2101ms)
+✖ projects.deployWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (97.8197ms)
+✖ projects.updateAllTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (159.2146ms)
+✖ projects.updateAllWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (132.8148ms)
+✖ ai.sync · nenhum terminal: PHP direto, argumentos separados e Core como cwd (158.5661ms)
+✖ ai.syncSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (181.4002ms)
+✖ ai.validateSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (218.6651ms)
+✖ projects.deployOther · nenhum terminal: PHP direto, argumentos separados e Core como cwd (221.6478ms)
+✖ todos os pontos: PHP ausente, CLI ausente e workspace não confiável não iniciam nada (202.0381ms)
+✔ todos os pontos: saída não zero é falha com o código e nunca sucesso (4211.5626ms)
+✔ tarefa encerrada pelo operador, sem código de saída, é falha (736.6995ms)
+✖ deploy: a confirmação mostra alvo e comando, e cancelar não inicia nada (407.5464ms)
+✔ seletor cancelado não inicia nada (2877.7711ms)
+✖ identificador inválido é recusado antes da confirmação e do processo (545.7002ms)
+✖ ID digitado com espaço nas pontas chega limpo (374.4673ms)
+✖ --confirmar-remoto só acompanha project:update-all em VM local, como argumento próprio (426.54ms)
+✖ comando exclusivo em andamento bloqueia o seguinte e libera ao terminar (432.44ms)
+✖ Core: a pasta aberta vence a vizinha do primeiro workspace, em qualquer ordem (474.8446ms)
+✖ Core: aberto sem CLI não é trocado pelo vizinho, e dois possíveis são recusados (395.908ms)
+✖ sem Core ao lado, o primeiro workspace não vira diretório de execução (492.2616ms)
+✖ Windows: o Bash do Git vem antes do Bash do WSL no PATH do comando (671.1791ms)
+✔ sem Git for Windows, o comando segue com o ambiente original (999.7906ms)
+✖ recusas existem em inglês (788.5785ms)
+✖ nenhum outro ponto do painel monta comando do CLI para um shell (8.2974ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 4
+ℹ fail 87
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31202.9107
+
+✖ failing tests:
+
+test at test\coreCli.test.cjs:196:5
+✖ sdd.runGardening · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (978.3174ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:prune-memories'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:prune-memories',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.updateAll · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (467.7938ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f manager:update-all'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f manager:update-all',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.syncResources · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (612.0903ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f resources:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f resources:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssRebuild · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (724.4943ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:rebuild --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:rebuild --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssAudit · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (758.9391ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:audit --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:audit --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (466.1693ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncCoreTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (403.2918ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-core site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-core site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncFilesTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (596.7375ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-files site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-files site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (586.5637ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (450.3865ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (588.4518ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.sync · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (226.6524ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.syncSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (101.7534ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.validateSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (116.5046ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployOther · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (104.2542ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ sdd.runGardening · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (147.7161ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:prune-memories'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:prune-memories',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.updateAll · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (146.9833ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php manager:update-all'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php manager:update-all',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.syncResources · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (424.9658ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php resources:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php resources:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssRebuild · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (183.9136ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php css:rebuild --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php css:rebuild --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssAudit · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (199.9913ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php css:audit --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php css:audit --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (176.8367ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncCoreTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (177.703ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:sync-core site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:sync-core site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncFilesTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (131.7135ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:sync-files site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:sync-files site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (328.6239ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (295.7826ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (101.7602ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.sync · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (99.3632ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.syncSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (79.9198ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.validateSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (97.7451ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployOther · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (117.8259ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ sdd.runGardening · Git Bash: PHP direto, argumentos separados e Core como cwd (126.4594ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:prune-memories'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:prune-memories',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.updateAll · Git Bash: PHP direto, argumentos separados e Core como cwd (110.7788ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f manager:update-all'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f manager:update-all',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.syncResources · Git Bash: PHP direto, argumentos separados e Core como cwd (65.2897ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f resources:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f resources:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssRebuild · Git Bash: PHP direto, argumentos separados e Core como cwd (98.021ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:rebuild --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:rebuild --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssAudit · Git Bash: PHP direto, argumentos separados e Core como cwd (84.7034ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:audit --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:audit --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (256.6332ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncCoreTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (114.9835ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-core site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-core site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncFilesTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (66.5756ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-files site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-files site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (69.7051ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (62.5942ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (79.8886ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.sync · Git Bash: PHP direto, argumentos separados e Core como cwd (101.4969ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.syncSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (53.4794ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.validateSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (74.1798ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployOther · Git Bash: PHP direto, argumentos separados e Core como cwd (96.5223ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ sdd.runGardening · cmd: PHP direto, argumentos separados e Core como cwd (82.4787ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:prune-memories'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:prune-memories',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.updateAll · cmd: PHP direto, argumentos separados e Core como cwd (96.5654ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php manager:update-all'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php manager:update-all',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.syncResources · cmd: PHP direto, argumentos separados e Core como cwd (58.4026ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php resources:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php resources:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssRebuild · cmd: PHP direto, argumentos separados e Core como cwd (81.7675ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php css:rebuild --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php css:rebuild --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssAudit · cmd: PHP direto, argumentos separados e Core como cwd (74.0726ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php css:audit --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php css:audit --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployTarget · cmd: PHP direto, argumentos separados e Core como cwd (74.3613ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncCoreTarget · cmd: PHP direto, argumentos separados e Core como cwd (113.9222ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:sync-core site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:sync-core site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncFilesTarget · cmd: PHP direto, argumentos separados e Core como cwd (102.382ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:sync-files site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:sync-files site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (71.412ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllTarget · cmd: PHP direto, argumentos separados e Core como cwd (72.7608ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (63.2839ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.sync · cmd: PHP direto, argumentos separados e Core como cwd (58.5944ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.syncSkills · cmd: PHP direto, argumentos separados e Core como cwd (57.8212ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.validateSkills · cmd: PHP direto, argumentos separados e Core como cwd (58.7884ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployOther · cmd: PHP direto, argumentos separados e Core como cwd (73.7805ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + 'php cli/c2f.php project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'php cli/c2f.php project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ sdd.runGardening · nenhum terminal: PHP direto, argumentos separados e Core como cwd (54.8615ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:prune-memories'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:prune-memories',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.updateAll · nenhum terminal: PHP direto, argumentos separados e Core como cwd (76.7606ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f manager:update-all'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f manager:update-all',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.syncResources · nenhum terminal: PHP direto, argumentos separados e Core como cwd (57.4035ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f resources:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f resources:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssRebuild · nenhum terminal: PHP direto, argumentos separados e Core como cwd (56.619ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:rebuild --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:rebuild --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ manager.cssAudit · nenhum terminal: PHP direto, argumentos separados e Core como cwd (60.0541ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f css:audit --project=site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f css:audit --project=site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (60.3272ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncCoreTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (51.7387ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-core site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-core site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.syncFilesTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (90.2101ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:sync-files site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:sync-files site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (97.8197ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (159.2146ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.updateAllWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (132.8148ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:update-all site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:update-all site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.sync · nenhum terminal: PHP direto, argumentos separados e Core como cwd (158.5661ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.syncSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (181.4002ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ ai.validateSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (218.6651ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f ai:sync'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f ai:sync',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:196:5
+✖ projects.deployOther · nenhum terminal: PHP direto, argumentos separados e Core como cwd (221.6478ms)
+  AssertionError [ERR_ASSERTION]: comando entregue a um shell
+  + actual - expected
+  
+  + './c2f project:deploy site_a.local'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:203:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: './c2f project:deploy site_a.local',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:223:1
+✖ todos os pontos: PHP ausente, CLI ausente e workspace não confiável não iniciam nada (202.0381ms)
+  AssertionError [ERR_ASSERTION]: sdd.runGardening
+  + actual - expected
+  
+    [
+  +   1,
+  -   0,
+      [],
+      []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:191:10)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:228:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, [], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:259:1
+✖ deploy: a confirmação mostra alvo e comando, e cancelar não inicia nada (407.5464ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'site_a.local',
+  +   './c2f project:deploy site_a.local'
+  -   'php cli/c2f.php project:deploy site_a.local'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:268:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'site_a.local', './c2f project:deploy site_a.local' ],
+    expected: [ 'site_a.local', 'php cli/c2f.php project:deploy site_a.local' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:285:1
+✖ identificador inválido é recusado antes da confirmação e do processo (545.7002ms)
+  Error: Comando não enviado: um identificador de projeto ou caminho tem caracteres que o terminal pode interpretar como comando.
+      at ShellHelper.formatC2fCommand (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\out\providers\shellHelper.js:34:19)
+      at C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\out\extension.js:519:49
+      at Object.start (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:177:44)
+      at Object.run (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:181:18)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:290:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at test\coreCli.test.cjs:299:1
+✖ ID digitado com espaço nas pontas chega limpo (374.4673ms)
+  TypeError: Cannot read properties of undefined (reading 'slice')
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:302:52)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\coreCli.test.cjs:305:1
+✖ --confirmar-remoto só acompanha project:update-all em VM local, como argumento próprio (426.54ms)
+  TypeError: Cannot read properties of undefined (reading 'slice')
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:312:56)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\coreCli.test.cjs:317:1
+✖ comando exclusivo em andamento bloqueia o seguinte e libera ao terminar (432.44ms)
+  TypeError: Cannot read properties of undefined (reading '1')
+      at C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:326:65
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:326:34)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\coreCli.test.cjs:337:1
+✖ Core: a pasta aberta vence a vizinha do primeiro workspace, em qualquer ordem (474.8446ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:345:49)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\coreCli.test.cjs:350:1
+✖ Core: aberto sem CLI não é trocado pelo vizinho, e dois possíveis são recusados (395.908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   1,
+  -   0,
+      [],
+      []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:191:10)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:357:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, [], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:368:1
+✖ sem Core ao lado, o primeiro workspace não vira diretório de execução (492.2616ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   1,
+  -   0,
+      [],
+      []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:191:10)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:374:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, [], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:378:1
+✖ Windows: o Bash do Git vem antes do Bash do WSL no PATH do comando (671.1791ms)
+  TypeError: Cannot convert undefined or null to object
+      at Object.keys (<anonymous>)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:387:27)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\coreCli.test.cjs:406:1
+✖ recusas existem em inglês (788.5785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   1,
+  -   0,
+      [],
+      []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:191:10)
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:410:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, [], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:415:1
+✖ nenhum outro ponto do painel monta comando do CLI para um shell (8.2974ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 15
+  
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-antes\test\coreCli.test.cjs:417:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 15,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

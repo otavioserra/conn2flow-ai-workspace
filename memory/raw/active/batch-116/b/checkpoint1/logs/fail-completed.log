@@ -1,0 +1,34 @@
+State: both memory/ and sdd/ exist at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\falha completed
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\falha completed
+  sdd/ files: 7; memory/ files: 2
+  copy from sdd/ to memory/: 6
+  identical in both, one copy kept (origin sdd+memory): 1
+  kept from memory/: 1
+  conflicts: 0
+  entry points to update (sdd/ -> memory/): 6
+    .claude/rules/custom.md
+    .codex/hooks.json
+    .cursorrules
+    .github/hooks/session.json
+    CLAUDE.md
+    CODEX.md
+  active links to prove: 2
+Warning: skill keeps the sdd/ path token (skills are not rewritten): .claude/skills/local-skill/SKILL.md
+Recovery folder: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\falha completed\.mdd-migration\20261215T174657Z
+Updated path token sdd/ -> memory/: .claude/rules/custom.md
+Updated path token sdd/ -> memory/: .codex/hooks.json
+Updated path token sdd/ -> memory/: .cursorrules
+Updated path token sdd/ -> memory/: .github/hooks/session.json
+Updated path token sdd/ -> memory/: CLAUDE.md
+Updated path token sdd/ -> memory/: CODEX.md
+Proof passed: 8 inventory lines found in memory/ with identical SHA-256; 2 active links resolve; no entry point references sdd/.
+Retired sdd/ after proof. Recovery copy: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\falha completed\.mdd-migration\20261215T174657Z\sdd
+powershell.exe : Induced failure after state 'completed' (MDD_MIGRATION_FAIL_AT). Nothing was cleaned up; the next run 
+restores from C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\falha 
+completed\.mdd-migration\20261215T174657Z.
+No C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\checkpoint1.ps1:31 caractere:5
++     & powershell.exe @argList *> $log
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Induced failure...261215T174657Z.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

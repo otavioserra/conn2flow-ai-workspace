@@ -1,10 +1,10 @@
 # Spec-Driven Development Project
 
-- Treat `sdd/README.md` and numbered sdd documents as the normative source of truth.
-- Before editing code or SDD files, read `sdd/README.md`, `sdd/process/00-START-HERE.md`, `sdd/process/01-WORKFLOW.md`, `sdd/implementation/BATCH-INDEX.md`, the current batch, `sdd/validation/VALIDATION-CHECKLIST.md`, and `sdd/decisions/DECISION-LOG.md`.
-- Treat `sdd/human-requests/` solely as human intake. If a request is provided as a Markdown path or folder, read that material first and classify it into the correct SDD artifact.
-- **Engineering Memories**: At the start of each session, mandatorily read `sdd/03-memory-engineering-chief.md` and `sdd/04-memory-engineering-execution.md` to align context before making any changes.
-- **Execution Memory Maintenance**: At the end of each task, update `sdd/04-memory-engineering-execution.md` with new findings, resolved bugs, and environment quirks. Never modify `sdd/03-memory-engineering-chief.md` without explicit human instruction.
+- Treat `memory/README.md` and numbered sdd documents as the normative source of truth.
+- Before editing code or SDD files, read `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, the current batch, `memory/validation/VALIDATION-CHECKLIST.md`, and `memory/decisions/DECISION-LOG.md`.
+- Treat `memory/human-requests/` solely as human intake. If a request is provided as a Markdown path or folder, read that material first and classify it into the correct SDD artifact.
+- **Engineering Memories**: At the start of each session, mandatorily read `memory/03-memory-engineering-chief.md` and `memory/04-memory-engineering-execution.md` to align context before making any changes.
+- **Execution Memory Maintenance**: At the end of each task, update `memory/04-memory-engineering-execution.md` with new findings, resolved bugs, and environment quirks. Never modify `memory/03-memory-engineering-chief.md` without explicit human instruction.
 - Classify the request early: change request, batch implementation, review, or validation.
 - Do not rewrite numbered SDD files for minor review feedback.
 - Edit numbered SDD files only when requirements, contracts, acceptance criteria, or approved decisions actually change.
@@ -20,17 +20,17 @@ Consult the corresponding skills in `.codex/skills/` BEFORE editing code or clos
 
 ## Context Optimization and Archiving
 
-- Keep `sdd/decisions/DECISION-LOG.md`, `sdd/implementation/BATCH-INDEX.md`, and `sdd/validation/VALIDATION-CHECKLIST.md` at a maximum of 10 active items.
-- Keep `sdd/human-requests/` lean, preserving at most 10 active requests outside of `archive/`.
-- Move older history to the corresponding `archive/` subfolder: `sdd/decisions/archive/`, `sdd/human-requests/archive/`, `sdd/implementation/archive/`, or `sdd/validation/archive/`.
+- Keep `memory/decisions/DECISION-LOG.md`, `memory/implementation/BATCH-INDEX.md`, and `memory/validation/VALIDATION-CHECKLIST.md` at a maximum of 10 active items.
+- Keep `memory/human-requests/` lean, preserving at most 10 active requests outside of `archive/`.
+- Move older history to the corresponding `archive/` subfolder: `memory/decisions/archive/`, `memory/human-requests/archive/`, `memory/implementation/archive/`, or `memory/validation/archive/`.
 - In the main files, replace archived history with clean Markdown summary tables linking directly to the archived files.
 - When loading initial context, prioritize active files and load archived files only when referenced by the active batch or requirement.
 
 ## Backlog Intake Gate
 
-- `sdd/backlog/` is an incubator draft space managed by the User and the Architect AI.
+- `memory/backlog/` is an incubator draft space managed by the User and the Architect AI.
 - The Executor may read items for context, but is strictly prohibited from implementing them or editing code directly from backlog files.
-- An item becomes executable only after explicit human promotion to `sdd/human-requests/req-XXX.md`, updating `CURRENT.md`, and associating it with an active batch.
+- An item becomes executable only after explicit human promotion to `memory/human-requests/req-XXX.md`, updating `CURRENT.md`, and associating it with an active batch.
 
 ## 📋 Transparency Protocol & Live Todo List
 
@@ -64,4 +64,4 @@ Consult the corresponding skills in `.codex/skills/` BEFORE editing code or clos
 1. **Strict Prohibition of `git add -A` and `git commit -a`**:
    - The agent MUST execute `git add <path-1> <path-2>` strictly listing the files touched in its approved batch, preventing commits from capturing concurrent code or uncommitted changes from other agents.
 2. **Atomic Numbering Check for `req-XXX.md`**:
-   - The agent must re-read `sdd/human-requests/` immediately before creating request files to prevent number collision and accidental overwrites.
+   - The agent must re-read `memory/human-requests/` immediately before creating request files to prevent number collision and accidental overwrites.

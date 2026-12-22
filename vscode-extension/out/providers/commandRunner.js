@@ -70,7 +70,9 @@ class CommandRunner {
             type: 'conn2flow',
             impact: request.impact
         };
-        const execution = new vscode.ShellExecution(request.command, { cwd: request.cwd });
+        const execution = request.process
+            ? new vscode.ProcessExecution(request.process.file, [...request.process.args], { cwd: request.cwd, env: request.process.env })
+            : new vscode.ShellExecution(request.command, { cwd: request.cwd });
         const task = new vscode.Task(definition, vscode.TaskScope.Workspace, request.label, 'Conn2Flow', execution);
         task.presentationOptions = {
             reveal: vscode.TaskRevealKind.Always,

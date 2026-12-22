@@ -4,10 +4,10 @@ import * as fs from 'fs';
 import { createHash } from 'crypto';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
+import { findExecutable, gitBashEnvironment } from '../executableLocator';
 import { ActionFormPanel } from './actionFormPanel';
 import { CommandRunner } from './commandRunner';
 import { LocalizationManager } from './localizationManager';
-import { ShellHelper } from './shellHelper';
 import { WorkspaceLocator } from './workspaceLocator';
 import { TranslationKey } from '../localizationCatalog';
 import {
@@ -19,7 +19,8 @@ import {
   inspectReleaseDocumentContents,
   inspectReleaseDocumentPaths,
   productVersionCandidates,
-  quoteShellArg,
+  releaseMessageIssue,
+  releaseProcessArgs,
   resolveProductVersion,
   selectWorkflowRun,
   PRODUCT_VERSION_SOURCES,
@@ -192,8 +193,7 @@ export class ReleaseManager {
     this.executionGates.set(product, initialDiagnostics.gate);
     onChanged?.();
 
-    const shell = ShellHelper.getActiveShellType();
-    const commandTemplate = `${shell === 'bash' ? './c2f' : 'php cli/c2f.php'} ${definition.command} {type} <tag-message> <commit-message> <mode>`;
+    const commandTemplate = `php cli/c2f.php ${definition.command} {type} <tag-message> <commit-message> <mode>`;
     const changedFiles = initialDiagnostics.dirtyFiles.length > 0
       ? initialDiagnostics.dirtyFiles.join(', ')
       : LocalizationManager.t('release.cleanTree');
@@ -336,6 +336,15 @@ export class ReleaseManager {
       return;
     }
 
+    for (const [field, message] of [['tagMessage', draft.tagMessage], ['commitMessage', draft.commitMessage]] as const) {
+      const issue = releaseMessageIssue(message);
+      if (!issue) continue;
+      await this.showBlockedActions(product, LocalizationManager.t(`release.messageIssue.${issue}`, {
+        field: LocalizationManager.t(`release.${field}`)
+      }));
+      return;
+    }
+
     await this.verifyPermission(undefined, true);
     const definition = this.definition(product);
     const diagnostics = await this.diagnose(
@@ -358,6 +367,12 @@ export class ReleaseManager {
       return;
     }
 
+    const php = findExecutable('php');
+    if (!php) {
+      await this.showBlockedActions(product, LocalizationManager.t('release.phpMissing'));
+      return;
+    }
+
     const next = bumpSemver(diagnostics.version, draft.increment);
     const tag = definition.tagPrefix + next;
     const finalConfirmation = await vscode.window.showWarningMessage(
@@ -373,12 +388,14 @@ export class ReleaseManager {
     );
     if (!finalConfirmation) return;
 
-    const shell = ShellHelper.getActiveShellType();
-    const args = [draft.increment, draft.tagMessage, draft.commitMessage, draft.mode]
-      .map(value => quoteShellArg(value, shell)).join(' ');
     const triggeredAfter = new Date();
     const result = await runner.run({
-      command: `${shell === 'bash' ? './c2f' : 'php cli/c2f.php'} ${definition.command} ${args}`,
+      command: `php cli/c2f.php ${definition.command}`,
+      process: {
+        file: php,
+        args: releaseProcessArgs(definition.command, [draft.increment, draft.tagMessage, draft.commitMessage, draft.mode]),
+        env: gitBashEnvironment()
+      },
       cwd: root,
       label: LocalizationManager.t(product === 'manager' ? 'release.executeManager' : 'release.executeInstaller'),
       impact: 'remote',
@@ -609,7 +626,7 @@ export class ReleaseManager {
   private static activeBatch(): string {
     const aiRoot = WorkspaceLocator.getAiWorkspaceRoot();
     if (!aiRoot) return '';
-    const current = path.join(aiRoot, 'sdd', 'human-requests', 'CURRENT.md');
+    const current = path.join(aiRoot, 'memory', 'human-requests', 'CURRENT.md');
     if (!fs.existsSync(current)) return '';
     return fs.readFileSync(current, 'utf8').match(/BATCH-\d+/i)?.[0].toUpperCase() || '';
   }

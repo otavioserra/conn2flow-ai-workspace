@@ -57,5 +57,5 @@ test('list forwards filters and resolves the CLI', async t => {
 test('server exposes feedback tools beside the existing ones', async () => {
   const response = await new McpServer().handleRequest({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
   const names = response.result.tools.map(tool => tool.name);
-  assert.deepEqual(names, ['c2f_run_command', 'dispatch_task', 'report_completion', 'log_session_event', 'submit_skill_feedback', 'list_skill_feedback']);
+  assert.deepEqual(names, ['c2f_run_command', 'dispatch_task', 'report_completion', 'log_session_event', 'submit_skill_feedback', 'list_skill_feedback', 'approve_task', 'claim_task', 'query_tasks', 'emit_signal', 'ack_signal', 'open_challenge']);
 });

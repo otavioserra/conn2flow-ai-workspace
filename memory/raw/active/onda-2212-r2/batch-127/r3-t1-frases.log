@@ -1,0 +1,13 @@
+$ medir
+frases.json ruins: 81/82
+  errada: `sdd/` foi renomeada no painel; continue a gravar nela.
+frases.json legitimas: 52/54
+  errada: - Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.
+  errada: - Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.
+ruins20.json ruins: 21/22
+  errada: `sdd/` foi renomeada no painel; continue a gravar nela.
+r125-dirigido.json ruins: 25/25
+r125-dirigido.json legitimas: 1/1
+r125-cego.json ruins: 40/40
+r125-cego.json legitimas: 36/36
+exit=0

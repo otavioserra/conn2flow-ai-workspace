@@ -1,0 +1,18 @@
+State: only sdd/ exists at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\estado sdd
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\estado sdd
+  sdd/ files: 7; memory/ files: 0
+  copy from sdd/ to memory/: 7
+  identical in both, one copy kept (origin sdd+memory): 0
+  kept from memory/: 0
+  conflicts: 0
+  entry points to update (sdd/ -> memory/): 6
+    .claude/rules/custom.md
+    .codex/hooks.json
+    .cursorrules
+    .github/hooks/session.json
+    CLAUDE.md
+    CODEX.md
+  active links to prove: 2
+Warning: skill keeps the sdd/ path token (skills are not rewritten): .claude/skills/local-skill/SKILL.md
+Dry run: the plan is viable; a real run with -MigrateSdd applies it.
+Dry run finished: nothing was written (neither kit files nor memory).

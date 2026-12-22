@@ -7,7 +7,11 @@ param(
     [string]$AgentPrefix = "",
 
     [ValidateSet('pt-br', 'en')]
-    [string]$Language = 'pt-br'
+    [string]$Language = 'pt-br',
+
+    [switch]$DryRun,
+
+    [switch]$MigrateSdd
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,10 +19,18 @@ $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $languageRoot = (Resolve-Path (Join-Path $scriptDir "..\templates\$Language")).Path
 $templateRoot = (Resolve-Path (Join-Path $languageRoot 'templates\spec-driven-project-cursor-kit')).Path
-$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'sdd-boilerplate\sdd')).Path
+$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'mdd-boilerplate\memory')).Path
 
-New-Item -ItemType Directory -Force -Path $TargetRepoPath | Out-Null
-$targetRoot = (Resolve-Path $TargetRepoPath).Path
+# Memory selection (CR-002 R2): only memory/, sdd/ merged on explicit -MigrateSdd. See scripts/lib/mdd-memory.ps1.
+. (Join-Path $scriptDir 'lib\mdd-memory.ps1')
+$targetRoot = Resolve-MddTargetRoot -Path $TargetRepoPath
+$mddExitCode = Invoke-MddMemorySetup -TargetRoot $targetRoot -BoilerplateRoot $boilerplateRoot -DryRun:$DryRun -MigrateSdd:$MigrateSdd -KitTemplateRoot $templateRoot -KitPaths @('.cursorrules', '.cursor')
+if ($mddExitCode -ne 0) { exit $mddExitCode }
+if ($DryRun) {
+    Write-Host 'Dry run finished: nothing was written (neither kit files nor memory).'
+    exit 0
+}
+[void][System.IO.Directory]::CreateDirectory($targetRoot)
 $installedFiles = [System.Collections.Generic.List[string]]::new()
 
 function Copy-CursorFile {
@@ -60,65 +72,6 @@ function Copy-CursorTree {
     }
 }
 
-function Install-SddBoilerplate {
-    $targetSdd = Join-Path $targetRoot 'sdd'
-    if (Test-Path -LiteralPath $targetSdd) {
-        Write-Host "Preserving existing SDD directory: $targetSdd"
-        return
-    }
-
-    Copy-CursorTree -SourceRoot $boilerplateRoot -DestinationRoot $targetSdd
-}
-
-function Install-EngineeringMemories {
-    $targetSdd = Join-Path $targetRoot 'sdd'
-    if (-not (Test-Path -LiteralPath $targetSdd)) {
-        return
-    }
-
-    Get-ChildItem -LiteralPath $boilerplateRoot -File | Where-Object {
-        $_.Name -match '^(03-memory-engineering-chief|04-memory-engineering-execution)\.md$'
-    } | ForEach-Object {
-        $targetPath = Join-Path $targetSdd $_.Name
-        if (Test-Path -LiteralPath $targetPath) {
-            Write-Host "Preserving existing memory file: $targetPath"
-            return
-        }
-        Copy-CursorFile -SourcePath $_.FullName -DestinationPath $targetPath
-    }
-}
-
-function Install-SddArchiveGovernance {
-    $targetSdd = Join-Path $targetRoot 'sdd'
-    if (-not (Test-Path -LiteralPath $targetSdd)) {
-        return
-    }
-
-    foreach ($section in @('decisions', 'human-requests', 'implementation', 'validation')) {
-        $sourceReadme = Join-Path $boilerplateRoot "$section\archive\README.md"
-        $targetArchive = Join-Path $targetSdd "$section\archive"
-        $targetReadme = Join-Path $targetArchive 'README.md'
-        New-Item -ItemType Directory -Force -Path $targetArchive | Out-Null
-
-        if ((Test-Path -LiteralPath $sourceReadme) -and -not (Test-Path -LiteralPath $targetReadme)) {
-            Copy-CursorFile -SourcePath $sourceReadme -DestinationPath $targetReadme
-        }
-    }
-}
-
-function Install-SddBacklogGovernance {
-    $targetSdd = Join-Path $targetRoot 'sdd'
-    if (-not (Test-Path -LiteralPath $targetSdd)) { return }
-
-    foreach ($relativePath in @('README.md', 'BACKLOG-INDEX.md', 'archive\README.md')) {
-        $sourcePath = Join-Path $boilerplateRoot "backlog\$relativePath"
-        $targetPath = Join-Path $targetSdd "backlog\$relativePath"
-        if ((Test-Path -LiteralPath $sourcePath) -and -not (Test-Path -LiteralPath $targetPath)) {
-            Copy-CursorFile -SourcePath $sourcePath -DestinationPath $targetPath
-        }
-    }
-}
-
 function Set-AgentIdentity {
     $agentName = if ([string]::IsNullOrWhiteSpace($AgentPrefix)) {
         'sdd-executor'
@@ -140,10 +93,9 @@ function Set-AgentIdentity {
 
 Copy-CursorFile -SourcePath (Join-Path $templateRoot '.cursorrules') -DestinationPath (Join-Path $targetRoot '.cursorrules')
 Copy-CursorTree -SourceRoot (Join-Path $templateRoot '.cursor') -DestinationRoot (Join-Path $targetRoot '.cursor')
-Install-SddBoilerplate
-Install-EngineeringMemories
-Install-SddArchiveGovernance
-Install-SddBacklogGovernance
 Set-AgentIdentity
+
+# Final check after the kit copy (section 9, I2): warning only.
+Write-MddFinalEntrypointCheck -TargetRoot $targetRoot
 
 Write-Host 'Spec-Driven Cursor Kit installation finished.'

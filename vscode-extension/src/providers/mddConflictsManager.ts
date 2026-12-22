@@ -13,11 +13,8 @@ export class MddConflictsManager {
             vscode.window.showWarningMessage(LocalizationManager.t('command.trustRequired'));
             return;
         }
-        const memoryRoot = SddScopeManager.getActiveSddRoot();
-        if (!memoryRoot) {
-            vscode.window.showWarningMessage(LocalizationManager.t('sdd.folderMissing', { scope: SddScopeManager.getScopeLabel() }));
-            return;
-        }
+        const memoryRoot = SddScopeManager.requireActiveRoot();
+        if (!memoryRoot) return;
         const root = path.dirname(memoryRoot);
         try {
             const conflicts = parseMemorySyncReport(await this.run(buildMemorySyncArgs(root), root, true));

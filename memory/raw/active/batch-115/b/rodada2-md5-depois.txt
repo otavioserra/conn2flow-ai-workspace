@@ -1,0 +1,2 @@
+38296edb2698fa3636ad4cbf1bb5e2b6 *templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+e9d475d4486486ce7024648019ac4261 *templates/en/templates/spec-driven-project-claude-kit/CLAUDE.md

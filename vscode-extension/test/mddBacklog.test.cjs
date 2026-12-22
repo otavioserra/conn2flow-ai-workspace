@@ -4,7 +4,7 @@ const path = require('node:path');
 const { buildBacklogSourcePath } = require('../out/backlogPolicy.js');
 const { translate } = require('../out/localizationCatalog.js');
 
-for (const folder of ['memory', 'sdd']) {
+for (const folder of ['memory']) {
   test(`backlog promotion points at the ${folder} scope`, () => {
     const source = buildBacklogSourcePath(path.resolve('project', folder), 'BL-001.md');
     assert.equal(source, `${folder}/backlog/BL-001.md`);

@@ -10,12 +10,12 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 110 | 12623 | 200 | OK | yes | — | en 2026-12-10 |
+| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 130 | 15094 | 200 | OK | yes | — | en 2026-12-22 |
 | [`c2f-persona-curator`](c2f-persona-curator/SKILL.md) | 69 | 6127 | 200 | OK | yes | — | en 2026-11-24 |
 | [`c2f-persona-execution-architect`](c2f-persona-execution-architect/SKILL.md) | 96 | 8054 | 200 | OK | yes | — | en 2026-12-17 |
-| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 147 | 18556 | 200 | OK | yes | [concurrent-main.md](c2f-persona-executor/subskills/concurrent-main.md) (11)<br>[friction-report.md](c2f-persona-executor/subskills/friction-report.md) (13)<br>[public-writing.md](c2f-persona-executor/subskills/public-writing.md) (11) | en 2026-12-10 |
+| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 162 | 20136 | 200 | NEAR | yes | [concurrent-main.md](c2f-persona-executor/subskills/concurrent-main.md) (11)<br>[friction-report.md](c2f-persona-executor/subskills/friction-report.md) (13)<br>[public-writing.md](c2f-persona-executor/subskills/public-writing.md) (11) | en 2026-12-22 |
 | [`c2f-persona-optimizer`](c2f-persona-optimizer/SKILL.md) | 52 | 4249 | 200 | OK | yes | — | en 2026-11-24 |
-| [`c2f-persona-reviewer`](c2f-persona-reviewer/SKILL.md) | 96 | 7524 | 200 | OK | yes | — | en 2026-11-24 |
+| [`c2f-persona-reviewer`](c2f-persona-reviewer/SKILL.md) | 103 | 8300 | 200 | OK | yes | — | en 2026-12-14 |
 
 ## Core skills (`c2f-*`) — 34
 
@@ -43,7 +43,7 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | [`c2f-module-visual-assets`](c2f-module-visual-assets/SKILL.md) | 75 | 4643 | 300 | OK | yes | — | en 2026-11-05 |
 | [`c2f-multilingual-system`](c2f-multilingual-system/SKILL.md) | 47 | 3616 | 300 | OK | no | — | en 2026-11-27 |
 | [`c2f-mysql-utf8-emoji-encoding`](c2f-mysql-utf8-emoji-encoding/SKILL.md) | 21 | 1478 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-payment-gateways`](c2f-payment-gateways/SKILL.md) | 196 | 9414 | 300 | OK | yes | [mercadopago-webhook-hmac.md](c2f-payment-gateways/subskills/mercadopago-webhook-hmac.md) (27)<br>[order-token-hmac.md](c2f-payment-gateways/subskills/order-token-hmac.md) (27)<br>[paypal-autorizacao-e-captura.md](c2f-payment-gateways/subskills/paypal-autorizacao-e-captura.md) (34)<br>[sdk-loading.md](c2f-payment-gateways/subskills/sdk-loading.md) (27)<br>[testes-de-gateways.md](c2f-payment-gateways/subskills/testes-de-gateways.md) (60) | en 2026-12-10 |
+| [`c2f-payment-gateways`](c2f-payment-gateways/SKILL.md) | 211 | 11237 | 300 | OK | yes | [mercadopago-webhook-hmac.md](c2f-payment-gateways/subskills/mercadopago-webhook-hmac.md) (27)<br>[order-token-hmac.md](c2f-payment-gateways/subskills/order-token-hmac.md) (27)<br>[paypal-autorizacao-e-captura.md](c2f-payment-gateways/subskills/paypal-autorizacao-e-captura.md) (34)<br>[sdk-loading.md](c2f-payment-gateways/subskills/sdk-loading.md) (27)<br>[testes-de-gateways.md](c2f-payment-gateways/subskills/testes-de-gateways.md) (60) | en 2026-12-14 |
 | [`c2f-plugin-architecture`](c2f-plugin-architecture/SKILL.md) | 60 | 2219 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-preview-modals-system`](c2f-preview-modals-system/SKILL.md) | 47 | 2583 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 216 | 17605 | 300 | OK | no | [api-memory-diagnosis.md](c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md) (21)<br>[deployment-verification.md](c2f-project-pipeline-and-tasks/subskills/deployment-verification.md) (33)<br>[tasks-cli.md](c2f-project-pipeline-and-tasks/subskills/tasks-cli.md) (19) | en 2026-12-10 |
@@ -61,16 +61,16 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
 | [`c2f-infra-health-check`](c2f-infra-health-check/SKILL.md) | 55 | 4153 | 200 | OK | no | — | en 2026-12-10 |
-| [`c2f-mdd-indexing-and-handoffs`](c2f-mdd-indexing-and-handoffs/SKILL.md) | 105 | 9024 | 200 | OK | no | — | en 2026-12-10 |
+| [`c2f-mdd-indexing-and-handoffs`](c2f-mdd-indexing-and-handoffs/SKILL.md) | 114 | 9749 | 200 | OK | no | — | en 2026-12-22 |
 | [`c2f-multilingual-skills-governance`](c2f-multilingual-skills-governance/SKILL.md) | 75 | 8517 | 200 | OK | no | — | en 2026-11-24 |
 | [`continue-mdd-batch`](continue-mdd-batch/SKILL.md) | 27 | 1281 | 200 | OK | yes | — | en 2026-11-24 |
 | [`mdd-memory-gardening`](mdd-memory-gardening/SKILL.md) | 88 | 9016 | 200 | OK | no | — | en 2026-12-10 |
 | [`mdd-workflow`](mdd-workflow/SKILL.md) | 134 | 12414 | 200 | OK | no | [request-reservation.md](mdd-workflow/subskills/request-reservation.md) (20)<br>[shared-tree.md](mdd-workflow/subskills/shared-tree.md) (37) | en 2026-12-10 |
 | [`project-validation`](project-validation/SKILL.md) | 51 | 4085 | 200 | OK | no | — | en 2026-11-24 |
 | [`raise-spec-change`](raise-spec-change/SKILL.md) | 27 | 1157 | 200 | OK | yes | — | en 2026-11-24 |
-| [`review-current-batch`](review-current-batch/SKILL.md) | 34 | 1058 | 200 | OK | yes | — | en 2026-11-05 |
-| [`start-mdd-slice`](start-mdd-slice/SKILL.md) | 34 | 1719 | 200 | OK | yes | — | en 2026-11-24 |
+| [`review-current-batch`](review-current-batch/SKILL.md) | 54 | 2622 | 200 | OK | yes | — | en 2026-12-14 |
+| [`start-mdd-slice`](start-mdd-slice/SKILL.md) | 41 | 2467 | 200 | OK | yes | — | en 2026-12-14 |
 
 ## Budget attention
 
-- None.
+- `c2f-persona-executor`: 162/200 lines (NEAR)

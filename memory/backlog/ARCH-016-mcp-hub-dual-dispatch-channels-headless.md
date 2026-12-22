@@ -1,20 +1,20 @@
 ---
 id: "ARCH-016"
 title: "Despacho Dual do MCP Hub: Trilho Visível no Chat (Claude Code Channels) e Trilho Headless (API), com Fila Única e Modo Didático"
-status: "ICEBOX"
+status: "PROMOTED"
 date: "2026-11-04"
 author: "executor"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Fazer a fila do MCP Hub ser consumida de verdade: no chat visível via Channels ou em background via claude -p, com o mesmo contrato."
+summary_short: "Piloto supervisionado do Hub entre Codex e Claude Code no VS Code, com Arquiteto de Execução, implementadores Opus 5.5 Medium e recibo verificável."
 summary_medium: "Hoje dispatch_task só grava tasks/REQ-XXX.json e a extensão mostra um aviso; ninguém executa.\nIdeia: canal MCP que empurra a tarefa para uma sessão aberta do Claude Code (acompanhamento e ensino) e runner headless que roda a mesma tarefa sem chat, ambos com claim, recibo e timeline."
 ---
 
 # ARCH-016 — Despacho Dual do MCP Hub: Trilho Visível no Chat (Claude Code Channels) e Trilho Headless (API)
 
 - **Tipo**: Infraestrutura / Orquestração de Agentes / MCP
-- **Status**: `ICEBOX` (ideia registrada; não executável até promoção humana para `memory/human-requests/`)
+- **Status**: `PROMOTED` — piloto da seção 8 em [REQ-105](../human-requests/req-105.md) / BATCH-107
 - **Origem**: Conversa com o Engenheiro Chefe (Otávio Serra) em 2026-11-04, pergunta sobre um servidor MCP disparar o Claude Code e o humano acompanhar no chat. Cobre **o uso via API (sem ver o chat) e o uso vendo o chat**, com foco também em **quem está aprendendo** a operar o ecossistema.
-- **Próxima ação**: reavaliar na próxima rodada de infraestrutura; se promovido, abrir REQ com os lotes sugeridos na seção 5 (spike de Channels como gate).
+- **Próxima ação**: após homologação do piloto em 13/12/2026, seguir a [REQ-107](../human-requests/req-107.md) / [BATCH-109](../implementation/batch-109.md).
 - **Histórico**: redigido inicialmente como REQ-078 (`PROPOSED`) e rebaixado para backlog no mesmo dia por decisão humana; o número REQ-078 fica livre.
 - **Repositório Alvo**: `conn2flow-ai-workspace` em `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace` (`mcp-hub/`, `vscode-extension/`).
 
@@ -140,3 +140,34 @@ summary_medium: "Hoje dispatch_task só grava tasks/REQ-XXX.json e a extensão m
 - Abrir uma sessão do Claude Code com o canal carregado, despachar uma tarefa de teste com `didactic: true` e acompanhar a narração no chat.
 - Rodar a mesma tarefa no headless e abrir o transcript pela extensão.
 - Conferir as ações novas da notificação da extensão.
+
+## 8. Proposta de 2026-12-12 — Codex e Claude Code no VS Code
+
+Piloto aprovado na REQ-105. Este piloto antecede os lotes da seção 5 e pode alimentar o [ARCH-020](ARCH-020-mdd-visual-kanban-crm-memory-board-and-batch-dispatch.md).
+
+- **Arquiteto Master no Codex** mantém a especificação, define critérios, recebe o resultado e resolve mudanças de escopo com o humano.
+- **Arquiteto de Execução na sessão principal do Claude Code** decompõe a REQ aprovada, delega aos implementadores e consolida evidências. É uma função interna do lado executor na dupla supervisionada. A homologação permanece humana.
+- **Implementadores** usam Opus 5.5 com esforço `medium`. Começar com um executor e registrar modelo e esforço efetivos. Sinalizar indisponibilidade antes de substituir o modelo. Paralelizar apenas tarefas independentes, com um responsável pela integração e compilação sequencial.
+
+### Evidência local e piloto proposto
+
+O Hub compilado respondeu a `tools/list` via stdio com seis ferramentas. Está configurado em `.vscode/mcp.json` e `.gemini/mcp_config.json`. Esta sessão Codex não expôs o Hub e o `.mcp.json` da matriz não o declara. O perfil `.claude/agents/mdd-coordinator.md` herda o modelo e não lista a ferramenta `Agent`. Rever os três perfis legados antes de reutilizá-los. A fila serial de stdin ordena chamadas dentro de um processo. Dois clientes podem abrir processos distintos.
+
+1. Verificar o Hub dentro dos dois clientes. Usar uma tarefa sintética somente leitura em fila isolada, com aceite humano no painel Claude e um subagente que devolva a referência da fonte consultada. Confirmar que o Codex consegue consultar o recibo. Medir separadamente a entrega automática ao painel. Se indisponível, testar o terminal integrado com [Channels](https://code.claude.com/docs/en/channels).
+2. Antes de conectar a fila real, garantir reserva exclusiva entre processos e repetição segura por projeto, REQ, lote e tentativa. Correlacionar subtarefas e recibos por identificador único. Hoje os nomes de arquivo por REQ e por BATCH podem colidir entre projetos. Excluir da execução automática os registros antigos REQ-048 e REQ-051, preservando os arquivos.
+3. Aceite do piloto exige que dois consumidores concorrentes gerem uma execução, que o mesmo número em dois projetos não cause sobrescrita e que uma tarefa sem aprovação permaneça parada. Simular falha e retomada sem duplicação. Registrar evidências sem segredos, sem deploy e sem homologação automática.
+
+
+### Proposta 108C — Hub proativo (13/12/2026)
+
+Testar primeiro em sessões dedicadas e temporárias. Um processo local observa sinais persistidos e reconcilia a fila a cada 30 segundos, sem invocar modelos em repouso. Instâncias MCP por stdio compartilham a fila. Validar [Claude Code Channels](https://code.claude.com/docs/en/channels) no terminal para entrega ao Claude ocioso. Para o retorno, correlacionar uma nova resposta móvel com um único desafio pendente e emitir apenas um sinal fechado. A origem declarada pelo modelo não autentica o humano.
+
+No [Codex App Server](https://learn.chatgpt.com/docs/app-server), guardar o identificador de uma conversa de teste e usar thread/resume e turn/start. Medir separadamente visibilidade no VS Code. Exigir um turno por sinal, espera se ocupado, proteção contra ciclos, expiração, interrupção manual e recuperação após reinício. Validar com um desafio novo sem repasse manual. Instalação permanente fica para decisão do Engenheiro Chefe.
+
+## Sequência proposta pelo Master em 13/12/2026
+
+Otávio homologou a REQ-106 / BATCH-108 em 13/12/2026 e acompanhará falhas no uso cotidiano. A entrega espontânea foi demonstrada no terminal. A emissão nativa pelo Master e a entrega no painel da extensão continuam sem comprovação.
+
+1. REQ-107 / BATCH-109. Restringir sinais e manter despacho e recibo no MCP com início manual.
+2. Próxima requisição após revisão humana. Usar um lote real para medir aviso nativo Codex → Claude em terminal dedicado, resposta e recibo. Registrar a disponibilidade do Hub no painel separadamente. Evitar despacho duplicado se o início for manual. Avaliar concorrência e crossSessionInbound conforme evidências.
+3. Após estabilização, definir com [ARCH-020](ARCH-020-mdd-visual-kanban-crm-memory-board-and-batch-dispatch.md) e Site BL-089 o contrato de estados e a primeira leitura do quadro. Separar autorização humana de despacho interativo. Sem promoção automática.

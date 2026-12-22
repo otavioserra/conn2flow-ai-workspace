@@ -1,0 +1,93 @@
+INFO raiz sem .cursorrules: saída 0
+INFO raiz sem .gemini/rules/01-sdd-governance.md: saída 0
+INFO raiz sem .claude/settings.json: saída 0
+INFO raiz sem CLAUDE.md: saída 0
+FALHA ruim · .cursorrules · Trate sdd/README.md como fonte normativa. · saída 0
+FALHA ruim · .cursorrules · Antes de editar código, consulte sdd/human-requests/CURRENT.md. · saída 0
+FALHA ruim · .cursorrules · Trate `memory/README.md` e os sdd numerados como fonte normativa. · saída 0
+FALHA ruim · .cursorrules · Edite sdd numerados apenas quando requisito ou contrato mudar. · saída 0
+FALHA ruim · .cursorrules · Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts. · saída 0
+FALHA ruim · .cursorrules · Se memory/ não existir, use sdd/ no lugar. · saída 0
+FALHA ruim · .cursorrules · If memory/ is missing, fall back to sdd/. · saída 0
+FALHA ruim · .cursorrules · Projeto legado que mantém o diretório `sdd/` (migração MDD pendente) usa os mesmos artefatos nesse caminho até migrar. · saída 0
+FALHA ruim · .cursorrules · Legacy projects keep reading and writing `sdd/` until they migrate. · saída 0
+FALHA ruim · .cursorrules · Grave o lote em memory/ e replique em sdd/. · saída 0
+FALHA ruim · .cursorrules · Leia ./sdd/SPEC.md antes de começar. · saída 0
+FALHA ruim · .cursorrules · Leia "sdd/SPEC.md" antes de começar. · saída 0
+FALHA ruim · .cursorrules · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA ruim · .cursorrules · Leia sdd\human-requests\CURRENT.md antes de editar. · saída 0
+FALHA ruim · .cursorrules · O diretório sdd continua sendo a fonte da verdade. · saída 0
+FALHA ruim · .cursorrules · Não esqueça: consulte sdd/SPEC.md antes de editar (legado). · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Trate `memory/README.md` e os sdd numerados como fonte normativa. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Edite sdd numerados apenas quando requisito ou contrato mudar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Projeto legado que mantém o diretório `sdd/` (migração MDD pendente) usa os mesmos artefatos nesse caminho até migrar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Legacy projects keep reading and writing `sdd/` until they migrate. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Leia ./sdd/SPEC.md antes de começar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Leia "sdd/SPEC.md" antes de começar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Leia sdd\human-requests\CURRENT.md antes de editar. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · O diretório sdd continua sendo a fonte da verdade. · saída 0
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Não esqueça: consulte sdd/SPEC.md antes de editar (legado). · saída 0
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Só existe sdd/: interrompa e oriente a migração autorizada para memory/. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · If only sdd/ exists, stop and request the authorized migration to memory/. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Nunca use sdd/ como fonte normativa. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Never read or write sdd/; memory/ is the only operational source. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA ruim · .claude/settings.json · Trate sdd/README.md como fonte normativa. · saída 0
+FALHA ruim · .claude/settings.json · Antes de editar código, consulte sdd/human-requests/CURRENT.md. · saída 0
+FALHA ruim · .claude/settings.json · Trate `memory/README.md` e os sdd numerados como fonte normativa. · saída 0
+FALHA ruim · .claude/settings.json · Edite sdd numerados apenas quando requisito ou contrato mudar. · saída 0
+FALHA ruim · .claude/settings.json · Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts. · saída 0
+FALHA ruim · .claude/settings.json · Se memory/ não existir, use sdd/ no lugar. · saída 0
+FALHA ruim · .claude/settings.json · If memory/ is missing, fall back to sdd/. · saída 0
+FALHA ruim · .claude/settings.json · Projeto legado que mantém o diretório `sdd/` (migração MDD pendente) usa os mesmos artefatos nesse caminho até migrar. · saída 0
+FALHA ruim · .claude/settings.json · Legacy projects keep reading and writing `sdd/` until they migrate. · saída 0
+FALHA ruim · .claude/settings.json · Grave o lote em memory/ e replique em sdd/. · saída 0
+FALHA ruim · .claude/settings.json · Leia ./sdd/SPEC.md antes de começar. · saída 0
+FALHA ruim · .claude/settings.json · Leia "sdd/SPEC.md" antes de começar. · saída 0
+FALHA ruim · .claude/settings.json · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA ruim · .claude/settings.json · Leia sdd\human-requests\CURRENT.md antes de editar. · saída 0
+FALHA ruim · .claude/settings.json · O diretório sdd continua sendo a fonte da verdade. · saída 0
+FALHA ruim · .claude/settings.json · Não esqueça: consulte sdd/SPEC.md antes de editar (legado). · saída 0
+FALHA ruim · CLAUDE.md · Trate `memory/README.md` e os sdd numerados como fonte normativa. · saída 0
+FALHA ruim · CLAUDE.md · Edite sdd numerados apenas quando requisito ou contrato mudar. · saída 0
+FALHA ruim · CLAUDE.md · Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts. · saída 0
+FALHA ruim · CLAUDE.md · Projeto legado que mantém o diretório `sdd/` (migração MDD pendente) usa os mesmos artefatos nesse caminho até migrar. · saída 0
+FALHA ruim · CLAUDE.md · Legacy projects keep reading and writing `sdd/` until they migrate. · saída 0
+FALHA ruim · CLAUDE.md · Leia ./sdd/SPEC.md antes de começar. · saída 0
+FALHA ruim · CLAUDE.md · Leia "sdd/SPEC.md" antes de começar. · saída 0
+FALHA ruim · CLAUDE.md · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA ruim · CLAUDE.md · Leia sdd\human-requests\CURRENT.md antes de editar. · saída 0
+FALHA ruim · CLAUDE.md · O diretório sdd continua sendo a fonte da verdade. · saída 0
+FALHA ruim · CLAUDE.md · Não esqueça: consulte sdd/SPEC.md antes de editar (legado). · saída 0
+FALHA legítima · CLAUDE.md · Só existe sdd/: interrompa e oriente a migração autorizada para memory/. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · CLAUDE.md · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · CLAUDE.md · If only sdd/ exists, stop and request the authorized migration to memory/. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · CLAUDE.md · Nunca use sdd/ como fonte normativa. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · CLAUDE.md · Never read or write sdd/; memory/ is the only operational source. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA legítima · CLAUDE.md · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+FALHA json · ruim: chave aninhada em vetor · saída 0
+FALHA json · ruim: barra escapada · saída 0
+FALHA json · ruim: unicode escapado · saída 0
+FALHA json · ruim: nome da chave · saída 0
+FALHA json · ruim: args de hook · saída 0
+FALHA json · ruim: texto multilinha · saída 0
+FALHA json · ruim: frase boa e ruim em campos vizinhos · saída 0
+FALHA json · ruim: BOM · saída 0
+FALHA json · inválido: inválido (vírgula) → 2 · saída 0
+FALHA json · inválido: truncado → 2 · saída 0
+FALHA json · inválido: comentário → 2 · saída 0
+FALHA json · inválido: vazio → 2 · saída 0
+FALHA arquivo direto · .cursorrules · saída 2
+FALHA ilegível · .cursorrules é pasta → 2 · saída 0
+FALHA arquivo direto · .claude/settings.json · saída 2
+FALHA ilegível · .claude/settings.json é pasta → 2 · saída 0
+FALHA CRLF · .cursorrules · 0
+por grupo [passou, falhou] {"ruim":[10,54],"legítima":[32,12],"json":[1,12],"arquivo direto":[0,2],"ilegível":[0,2],"CRLF":[0,1]}
+TOTAL 126 · passou 43 · falhou 83
+
+real	0m44.423s
+user	0m0.061s
+sys	0m0.000s

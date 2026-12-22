@@ -1,0 +1,28 @@
+State: both memory/ and sdd/ exist at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\conflict-content
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\conflict-content
+  sdd/ files: 7; memory/ files: 1
+  copy from sdd/ to memory/: 6
+  identical in both, one copy kept (origin sdd+memory): 0
+  kept from memory/: 0
+  conflicts: 1
+  entry points to update (sdd/ -> memory/): 6
+    .claude/rules/custom.md
+    .codex/hooks.json
+    .cursorrules
+    .github/hooks/session.json
+    CLAUDE.md
+    CODEX.md
+  active links to prove: 2
+Warning: skill keeps the sdd/ path token (skills are not rewritten): .claude/skills/local-skill/SKILL.md
+powershell.exe : Conflict (content): SPEC.md differs between sdd/ 
+(44649061b9ba7d6dade5c7285dd2fa6ab4bdc1d20c240e6d06ae2275a376fc93) and memory/ 
+(dcb8695b4f15f9b185dcca1cf437319ad5bf0780dfda247193c29a9e3950ee8e).
+No C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\checkpoint1.ps1:31 caractere:5
++     & powershell.exe @argList *> $log
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Conflict (conte...29a9e3950ee8e).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+How to resolve: move or rename one of the sides and run again. Both versions are kept until you decide; neither the 
+newest file nor -Force decides.
+Nothing was written.

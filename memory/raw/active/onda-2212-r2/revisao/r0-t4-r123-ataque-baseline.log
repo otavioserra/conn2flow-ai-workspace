@@ -1,0 +1,193 @@
+FALHA sdd.runGardening: argv · 'SHELL: ./c2f ai:prune-memories'
+FALHA sdd.runGardening: executável = PHP absoluto do PATH · undefined
+FALHA sdd.runGardening: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:prune-memories', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\4 espaço & ção\\conn2flow' } } ], [] ]
+FALHA sdd.runGardening: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:prune-memories', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\5 espaço & ção\\conn2flow' } } ], [] ]
+FALHA sdd.runGardening: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f ai:prune-memories', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\6 espaço & ção\\conn2flow' } } ]
+FALHA sdd.runGardening: Core irmao no workspace · [ ShellExecution { commandLine: './c2f ai:prune-memories', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\7 espaço & ção\\conn2flow' } } ]
+FALHA sdd.runGardening: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f ai:prune-memories', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\8 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA manager.updateAll: argv · 'SHELL: ./c2f manager:update-all'
+FALHA manager.updateAll: executável = PHP absoluto do PATH · undefined
+FALHA manager.updateAll: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f manager:update-all', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\13 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.updateAll: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f manager:update-all', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\14 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.updateAll: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f manager:update-all', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\15 espaço & ção\\conn2flow' } } ]
+FALHA manager.updateAll: Core irmao no workspace · [ ShellExecution { commandLine: './c2f manager:update-all', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\16 espaço & ção\\conn2flow' } } ]
+FALHA manager.updateAll: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f manager:update-all', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\17 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA manager.syncResources: argv · 'SHELL: ./c2f resources:sync'
+FALHA manager.syncResources: executável = PHP absoluto do PATH · undefined
+FALHA manager.syncResources: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f resources:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\22 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.syncResources: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f resources:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\23 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.syncResources: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f resources:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\24 espaço & ção\\conn2flow' } } ]
+FALHA manager.syncResources: Core irmao no workspace · [ ShellExecution { commandLine: './c2f resources:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\25 espaço & ção\\conn2flow' } } ]
+FALHA manager.syncResources: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f resources:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\26 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA manager.cssRebuild: argv · 'SHELL: ./c2f css:rebuild --project=alvo-1'
+FALHA manager.cssRebuild: executável = PHP absoluto do PATH · undefined
+FALHA manager.cssRebuild: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f css:rebuild --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\31 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.cssRebuild: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f css:rebuild --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\32 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.cssRebuild: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f css:rebuild --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\33 espaço & ção\\conn2flow' } } ]
+FALHA manager.cssRebuild: Core irmao no workspace · [ ShellExecution { commandLine: './c2f css:rebuild --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\34 espaço & ção\\conn2flow' } } ]
+FALHA manager.cssAudit: argv · 'SHELL: ./c2f css:audit --project=alvo-1'
+FALHA manager.cssAudit: executável = PHP absoluto do PATH · undefined
+FALHA manager.cssAudit: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f css:audit --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\40 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.cssAudit: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f css:audit --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\41 espaço & ção\\conn2flow' } } ], [] ]
+FALHA manager.cssAudit: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f css:audit --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\42 espaço & ção\\conn2flow' } } ]
+FALHA manager.cssAudit: Core irmao no workspace · [ ShellExecution { commandLine: './c2f css:audit --project=alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\43 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployTarget: argv · 'SHELL: ./c2f project:deploy alvo-1'
+FALHA projects.deployTarget: executável = PHP absoluto do PATH · undefined
+FALHA projects.deployTarget: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\52 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployTarget: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\53 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployTarget: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\54 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployTarget: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\55 espaço & ção\\conn2flow' } } ]
+FALHA projects.syncCoreTarget: argv · 'SHELL: ./c2f project:sync-core alvo-1'
+FALHA projects.syncCoreTarget: executável = PHP absoluto do PATH · undefined
+FALHA projects.syncCoreTarget: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:sync-core alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\61 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.syncCoreTarget: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:sync-core alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\62 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.syncCoreTarget: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:sync-core alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\63 espaço & ção\\conn2flow' } } ]
+FALHA projects.syncCoreTarget: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:sync-core alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\64 espaço & ção\\conn2flow' } } ]
+FALHA projects.syncFilesTarget: argv · 'SHELL: ./c2f project:sync-files alvo-1'
+FALHA projects.syncFilesTarget: executável = PHP absoluto do PATH · undefined
+FALHA projects.syncFilesTarget: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:sync-files alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\70 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.syncFilesTarget: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:sync-files alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\71 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.syncFilesTarget: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:sync-files alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\72 espaço & ção\\conn2flow' } } ]
+FALHA projects.syncFilesTarget: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:sync-files alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\73 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployWithSelect: argv · 'SHELL: ./c2f project:deploy alvo-1'
+FALHA projects.deployWithSelect: executável = PHP absoluto do PATH · undefined
+FALHA projects.deployWithSelect: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\82 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployWithSelect: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\83 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployWithSelect: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\84 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployWithSelect: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\85 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployWithSelect: sem Core não executa em outra pasta · [ [], [] ]
+FALHA projects.updateAllTarget: argv · 'SHELL: ./c2f project:update-all alvo-1'
+FALHA projects.updateAllTarget: executável = PHP absoluto do PATH · undefined
+FALHA projects.updateAllTarget: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\91 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.updateAllTarget: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\92 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.updateAllTarget: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\93 espaço & ção\\conn2flow' } } ]
+FALHA projects.updateAllTarget: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\94 espaço & ção\\conn2flow' } } ]
+FALHA projects.updateAllWithSelect: argv · 'SHELL: ./c2f project:update-all alvo-1'
+FALHA projects.updateAllWithSelect: executável = PHP absoluto do PATH · undefined
+FALHA projects.updateAllWithSelect: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\100 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.updateAllWithSelect: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\101 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.updateAllWithSelect: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\102 espaço & ção\\conn2flow' } } ]
+FALHA projects.updateAllWithSelect: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:update-all alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\103 espaço & ção\\conn2flow' } } ]
+FALHA projects.updateAllWithSelect: sem Core não executa em outra pasta · [ [], [] ]
+FALHA ai.sync: argv · 'SHELL: ./c2f ai:sync'
+FALHA ai.sync: executável = PHP absoluto do PATH · undefined
+FALHA ai.sync: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\109 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.sync: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\110 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.sync: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\111 espaço & ção\\conn2flow' } } ]
+FALHA ai.sync: Core irmao no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\112 espaço & ção\\conn2flow' } } ]
+FALHA ai.sync: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\113 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA ai.syncSkills: argv · 'SHELL: ./c2f ai:sync'
+FALHA ai.syncSkills: executável = PHP absoluto do PATH · undefined
+FALHA ai.syncSkills: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\118 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.syncSkills: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\119 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.syncSkills: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\120 espaço & ção\\conn2flow' } } ]
+FALHA ai.syncSkills: Core irmao no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\121 espaço & ção\\conn2flow' } } ]
+FALHA ai.syncSkills: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\122 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA ai.validateSkills: argv · 'SHELL: ./c2f ai:sync'
+FALHA ai.validateSkills: executável = PHP absoluto do PATH · undefined
+FALHA ai.validateSkills: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\127 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.validateSkills: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\128 espaço & ção\\conn2flow' } } ], [] ]
+FALHA ai.validateSkills: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\129 espaço & ção\\conn2flow' } } ]
+FALHA ai.validateSkills: Core irmao no workspace · [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\130 espaço & ção\\conn2flow' } } ]
+FALHA ai.validateSkills: sem Core não executa em outra pasta · [ [ ShellExecution { commandLine: './c2f ai:sync', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\131 espaço & ção\\conn2flow-site' } } ], [] ]
+FALHA projects.deployOther: argv · 'SHELL: ./c2f project:deploy alvo-1'
+FALHA projects.deployOther: executável = PHP absoluto do PATH · undefined
+FALHA projects.deployOther: PHP ausente (isca na pasta e "." no PATH) recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\139 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployOther: CLI ausente recusa e avisa · [ [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\140 espaço & ção\\conn2flow' } } ], [] ]
+FALHA projects.deployOther: Core ultimo no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\141 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployOther: Core irmao no workspace · [ ShellExecution { commandLine: './c2f project:deploy alvo-1', options: { cwd: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\r123 ação BKIC85\\142 espaço & ção\\conn2flow' } } ]
+FALHA projects.deployOther: sem Core não executa em outra pasta · [ [], [] ]
+FALHA terminal/perfil não muda a execução · [ '[null,null,"./c2f project:deploy alvo-1"]', '[null,null,"php cli/c2f.php project:deploy alvo-1"]' ]
+FALHA projects.updateAllTarget: --confirmar-remoto é argumento separado na VM local · 'SHELL: ./c2f project:update-all alvo-1 --confirmar-remoto'
+FALHA projects.updateAllWithSelect: --confirmar-remoto é argumento separado na VM local · 'SHELL: ./c2f project:update-all alvo-1 --confirmar-remoto'
+FALHA manager.cssRebuild: hostil "a b" · 'SHELL: ./c2f css:rebuild --project=a b'
+FALHA manager.cssRebuild: hostil "x --confirmar-remoto" · 'SHELL: ./c2f css:rebuild --project=x --confirmar-remoto'
+FALHA manager.cssRebuild: hostil "--confirmar-remoto" · 'SHELL: ./c2f css:rebuild --project=--confirmar-remoto'
+FALHA manager.cssRebuild: hostil "--help" · 'SHELL: ./c2f css:rebuild --project=--help'
+FALHA manager.cssRebuild: hostil "-x" · 'SHELL: ./c2f css:rebuild --project=-x'
+FALHA manager.cssRebuild: hostil ".." · 'SHELL: ./c2f css:rebuild --project=..'
+FALHA manager.cssRebuild: hostil " x" · 'SHELL: ./c2f css:rebuild --project= x'
+FALHA manager.cssRebuild: hostil "x " · 'SHELL: ./c2f css:rebuild --project=x '
+FALHA manager.cssRebuild: hostil "a=b" · 'SHELL: ./c2f css:rebuild --project=a=b'
+FALHA manager.cssRebuild: hostil "a:b" · 'SHELL: ./c2f css:rebuild --project=a:b'
+FALHA manager.cssAudit: hostil "a b" · 'SHELL: ./c2f css:audit --project=a b'
+FALHA manager.cssAudit: hostil "x --confirmar-remoto" · 'SHELL: ./c2f css:audit --project=x --confirmar-remoto'
+FALHA manager.cssAudit: hostil "--confirmar-remoto" · 'SHELL: ./c2f css:audit --project=--confirmar-remoto'
+FALHA manager.cssAudit: hostil "--help" · 'SHELL: ./c2f css:audit --project=--help'
+FALHA manager.cssAudit: hostil "-x" · 'SHELL: ./c2f css:audit --project=-x'
+FALHA manager.cssAudit: hostil ".." · 'SHELL: ./c2f css:audit --project=..'
+FALHA manager.cssAudit: hostil " x" · 'SHELL: ./c2f css:audit --project= x'
+FALHA manager.cssAudit: hostil "x " · 'SHELL: ./c2f css:audit --project=x '
+FALHA manager.cssAudit: hostil "a=b" · 'SHELL: ./c2f css:audit --project=a=b'
+FALHA manager.cssAudit: hostil "a:b" · 'SHELL: ./c2f css:audit --project=a:b'
+FALHA projects.deployTarget: hostil "a b" · 'SHELL: ./c2f project:deploy a b'
+FALHA projects.deployTarget: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:deploy x --confirmar-remoto'
+FALHA projects.deployTarget: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:deploy --confirmar-remoto'
+FALHA projects.deployTarget: hostil "--help" · 'SHELL: ./c2f project:deploy --help'
+FALHA projects.deployTarget: hostil "-x" · 'SHELL: ./c2f project:deploy -x'
+FALHA projects.deployTarget: hostil ".." · 'SHELL: ./c2f project:deploy ..'
+FALHA projects.deployTarget: hostil " x" · 'SHELL: ./c2f project:deploy  x'
+FALHA projects.deployTarget: hostil "x " · 'SHELL: ./c2f project:deploy x '
+FALHA projects.deployTarget: hostil "a=b" · 'SHELL: ./c2f project:deploy a=b'
+FALHA projects.deployTarget: hostil "a:b" · 'SHELL: ./c2f project:deploy a:b'
+FALHA projects.syncCoreTarget: hostil "a b" · 'SHELL: ./c2f project:sync-core a b'
+FALHA projects.syncCoreTarget: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:sync-core x --confirmar-remoto'
+FALHA projects.syncCoreTarget: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:sync-core --confirmar-remoto'
+FALHA projects.syncCoreTarget: hostil "--help" · 'SHELL: ./c2f project:sync-core --help'
+FALHA projects.syncCoreTarget: hostil "-x" · 'SHELL: ./c2f project:sync-core -x'
+FALHA projects.syncCoreTarget: hostil ".." · 'SHELL: ./c2f project:sync-core ..'
+FALHA projects.syncCoreTarget: hostil " x" · 'SHELL: ./c2f project:sync-core  x'
+FALHA projects.syncCoreTarget: hostil "x " · 'SHELL: ./c2f project:sync-core x '
+FALHA projects.syncCoreTarget: hostil "a=b" · 'SHELL: ./c2f project:sync-core a=b'
+FALHA projects.syncCoreTarget: hostil "a:b" · 'SHELL: ./c2f project:sync-core a:b'
+FALHA projects.syncFilesTarget: hostil "a b" · 'SHELL: ./c2f project:sync-files a b'
+FALHA projects.syncFilesTarget: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:sync-files x --confirmar-remoto'
+FALHA projects.syncFilesTarget: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:sync-files --confirmar-remoto'
+FALHA projects.syncFilesTarget: hostil "--help" · 'SHELL: ./c2f project:sync-files --help'
+FALHA projects.syncFilesTarget: hostil "-x" · 'SHELL: ./c2f project:sync-files -x'
+FALHA projects.syncFilesTarget: hostil ".." · 'SHELL: ./c2f project:sync-files ..'
+FALHA projects.syncFilesTarget: hostil " x" · 'SHELL: ./c2f project:sync-files  x'
+FALHA projects.syncFilesTarget: hostil "x " · 'SHELL: ./c2f project:sync-files x '
+FALHA projects.syncFilesTarget: hostil "a=b" · 'SHELL: ./c2f project:sync-files a=b'
+FALHA projects.syncFilesTarget: hostil "a:b" · 'SHELL: ./c2f project:sync-files a:b'
+FALHA projects.deployWithSelect: hostil "a b" · 'SHELL: ./c2f project:deploy a b'
+FALHA projects.deployWithSelect: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:deploy x --confirmar-remoto'
+FALHA projects.deployWithSelect: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:deploy --confirmar-remoto'
+FALHA projects.deployWithSelect: hostil "--help" · 'SHELL: ./c2f project:deploy --help'
+FALHA projects.deployWithSelect: hostil "-x" · 'SHELL: ./c2f project:deploy -x'
+FALHA projects.deployWithSelect: hostil ".." · 'SHELL: ./c2f project:deploy ..'
+FALHA projects.deployWithSelect: hostil " x" · 'SHELL: ./c2f project:deploy  x'
+FALHA projects.deployWithSelect: hostil "x " · 'SHELL: ./c2f project:deploy x '
+FALHA projects.deployWithSelect: hostil "a=b" · 'SHELL: ./c2f project:deploy a=b'
+FALHA projects.deployWithSelect: hostil "a:b" · 'SHELL: ./c2f project:deploy a:b'
+FALHA projects.updateAllTarget: hostil "a b" · 'SHELL: ./c2f project:update-all a b'
+FALHA projects.updateAllTarget: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:update-all x --confirmar-remoto'
+FALHA projects.updateAllTarget: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:update-all --confirmar-remoto'
+FALHA projects.updateAllTarget: hostil "--help" · 'SHELL: ./c2f project:update-all --help'
+FALHA projects.updateAllTarget: hostil "-x" · 'SHELL: ./c2f project:update-all -x'
+FALHA projects.updateAllTarget: hostil ".." · 'SHELL: ./c2f project:update-all ..'
+FALHA projects.updateAllTarget: hostil " x" · 'SHELL: ./c2f project:update-all  x'
+FALHA projects.updateAllTarget: hostil "x " · 'SHELL: ./c2f project:update-all x '
+FALHA projects.updateAllTarget: hostil "a=b" · 'SHELL: ./c2f project:update-all a=b'
+FALHA projects.updateAllTarget: hostil "a:b" · 'SHELL: ./c2f project:update-all a:b'
+FALHA projects.updateAllWithSelect: hostil "a b" · 'SHELL: ./c2f project:update-all a b'
+FALHA projects.updateAllWithSelect: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:update-all x --confirmar-remoto'
+FALHA projects.updateAllWithSelect: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:update-all --confirmar-remoto'
+FALHA projects.updateAllWithSelect: hostil "--help" · 'SHELL: ./c2f project:update-all --help'
+FALHA projects.updateAllWithSelect: hostil "-x" · 'SHELL: ./c2f project:update-all -x'
+FALHA projects.updateAllWithSelect: hostil ".." · 'SHELL: ./c2f project:update-all ..'
+FALHA projects.updateAllWithSelect: hostil " x" · 'SHELL: ./c2f project:update-all  x'
+FALHA projects.updateAllWithSelect: hostil "x " · 'SHELL: ./c2f project:update-all x '
+FALHA projects.updateAllWithSelect: hostil "a=b" · 'SHELL: ./c2f project:update-all a=b'
+FALHA projects.updateAllWithSelect: hostil "a:b" · 'SHELL: ./c2f project:update-all a:b'
+FALHA projects.deployOther: hostil "a b" · 'SHELL: ./c2f project:deploy a b'
+FALHA projects.deployOther: hostil "x --confirmar-remoto" · 'SHELL: ./c2f project:deploy x --confirmar-remoto'
+FALHA projects.deployOther: hostil "--confirmar-remoto" · 'SHELL: ./c2f project:deploy --confirmar-remoto'
+FALHA projects.deployOther: hostil "--help" · 'SHELL: ./c2f project:deploy --help'
+FALHA projects.deployOther: hostil "-x" · 'SHELL: ./c2f project:deploy -x'
+FALHA projects.deployOther: hostil ".." · 'SHELL: ./c2f project:deploy ..'
+FALHA projects.deployOther: hostil " x" · 'SHELL: ./c2f project:deploy  x'
+FALHA projects.deployOther: hostil "x " · 'SHELL: ./c2f project:deploy x '
+FALHA projects.deployOther: hostil "a=b" · 'SHELL: ./c2f project:deploy a=b'
+FALHA projects.deployOther: hostil "a:b" · 'SHELL: ./c2f project:deploy a:b'
+TOTAL 510 · passou 318 · falhou 192

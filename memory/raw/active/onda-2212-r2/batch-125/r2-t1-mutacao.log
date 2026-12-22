@@ -1,0 +1,24 @@
+controle ℹ pass 95 ℹ fail 0
+detectada PHP relativo ℹ pass 20 ℹ fail 75
+detectada CLI relativo ℹ pass 19 ℹ fail 76
+detectada cwd errado ℹ pass 18 ℹ fail 77
+detectada aceita espaço interno ℹ pass 93 ℹ fail 2
+detectada aceita hífen inicial ℹ pass 94 ℹ fail 1
+detectada sem lista restrita ℹ pass 94 ℹ fail 1
+detectada perde --project= ℹ pass 84 ℹ fail 11
+detectada flags sem separar ℹ pass 15 ℹ fail 80
+detectada aceita Core ambíguo ℹ pass 94 ℹ fail 1
+detectada sem Git Bash no PATH ℹ pass 94 ℹ fail 1
+detectada pasta aberta não vence ℹ pass 92 ℹ fail 3
+detectada aceita environment de outro Core ℹ pass 93 ℹ fail 2
+detectada compara sem caminho real ℹ pass 94 ℹ fail 1
+detectada aceita Core sem environment próprio ℹ pass 94 ℹ fail 1
+detectada recusa quando não há environment ℹ pass 94 ℹ fail 1
+detectada recusa também comandos sem projeto ℹ pass 94 ℹ fail 1
+detectada env não chega à tarefa ℹ pass 94 ℹ fail 1
+detectada falha vira sucesso ℹ pass 93 ℹ fail 2
+detectada deploy sem confirmar ℹ pass 79 ℹ fail 16
+detectada risco rebaixado ℹ pass 89 ℹ fail 6
+detectada perde --confirmar-remoto ℹ pass 94 ℹ fail 1
+detectada flag indevida ℹ pass 89 ℹ fail 6
+não detectadas/aplicadas 0

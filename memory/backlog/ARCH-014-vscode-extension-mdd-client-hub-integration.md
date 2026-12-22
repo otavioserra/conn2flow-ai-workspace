@@ -57,3 +57,20 @@ A extensão detectará o contexto do workspace e as credenciais do usuário para
 
 ### 3. Comunicação IPC / CLI
 * A extensão interage com o `mdd` (CLI Python) e com o Hub via subprocessos rápidos ou sockets locais (API REST/FastAPI em `localhost`), com fallback para execução direta de comandos CLI formatados em JSON.
+
+## Pendências da extensão 1.2.4 — 13/12/2026
+
+Triagem futura a partir do [BATCH-113](../implementation/devtools/batch-113.md) e de [POLITICAS.md](../../tools/devtools-catalog/docs/POLITICAS.md). Não alterar a extensão no lote do catálogo.
+
+- Verificar notificações duplicadas por recibos de papel e canônicos, falha e conclusão sem papel, nomes fora do contrato e arquivos arquivados. Distinguir o alcance dos padrões do watcher em tasks e completions dos recibos da fila isolada. Avaliar deduplicação por identidade e consulta MCP.
+- Corrigir a divergência confirmada entre ai.validateSkills e a sincronização ai:sync. Revisar destinos dos guias Tailwind, Docker e Recursos e o rótulo de gardening.
+- Auditar comandos internos custom.runTerminal e custom.openFile e as 13 diferenças de confirmação relatadas. Registro interno por si só não comprova defeito. Não disponibilizar ações sensíveis no Home por inferência.
+- Separar a abertura local do handoff e a notificação efetiva do Master. Aguardar reprodução controlada e requisição própria.
+
+## 13/12/2026 · Seguimento da REQ-111 — observação do Hub
+
+Fonte [BATCH-113, rodada 2](../implementation/devtools/batch-113.md). A modelagem sintética indica que recibos da fila isolada em receipts/ ficam invisíveis e que o número da REQ sozinho confunde tentativas. O comando bridge.notifyArchitect só atua na interface do editor.
+
+- [ ] Validar no VS Code com fila descartável dentro e fora da raiz, observação de pastas ocultas e arquivos excluídos, criação e renomeação. Respeitar limites de acesso e explicitar quando a fila estiver fora da observação.
+- [ ] Identificar projeto, REQ, BATCH e tentativa. Deduplicar por evento, ignorar JSON alheio, distinguir sucesso e falha. Mostrar approved e claimed no histórico. Decidir alertas por preferência. Não inferir homologação de recibo.
+- [ ] Abrir requisição própria para a extensão após priorização. Nenhuma alteração do Hub autorizada por este registro.

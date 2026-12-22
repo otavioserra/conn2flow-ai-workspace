@@ -1,0 +1,13 @@
+powershell.exe : 
+C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\install-spec-driven-codex-kit.ps1 : Não é 
+No C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\checkpoint1.ps1:31 caractere:5
++     & powershell.exe @argList *> $log
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\otavi\...it.ps1 : Não é :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+possível validar o argumento no parâmetro 'Language'. O argumento "fr" não pertence ao conjunto "pt-br;en" 
+especificado pelo atributo ValidateSet. Forneça um argumento que esteja no conjunto e tente o comando novamente.
+    + CategoryInfo          : InvalidData: (:) [install-spec-driven-codex-kit.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,install-spec-driven-codex-kit.ps1
+ 

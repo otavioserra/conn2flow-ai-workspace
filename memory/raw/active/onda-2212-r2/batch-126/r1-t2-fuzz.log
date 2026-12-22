@@ -1,0 +1,14 @@
+C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\tools\mdd-client\src\mdd_client\__init__.py
+0 ['idempotencia'] '- [a](a.json)\r\n- [d[e](f)](d[e](f).json)\r\n- [g%20h](g%20h.json)\r\n- [a](a.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n\r\n- [a](a.json)\r\n- [d[e](f)](d[e](f).json)\r\n- [g%20h](g%20h.json)\r\n- [a](a.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n'
+2 ['idempotencia'] '- [b c](b c.json)\n- [b c](b c.json)\n---\n\n\ttab 67\n- [`i`](`i`.json)\n' 
+ -> '# Review inbox\n\n- [b c](<b%20c.json>)\n- [j&#38;amp&#59;](<j%26amp%3B.json>)\n\n- [b c](b c.json)\n- [b c](b c.json)\n---\n\n\ttab 67\n- [`i`](`i`.json)\n' 
+ -> '# Review inbox\n\n- [b c](<b%20c.json>)\n- [j&#38;amp&#59;](<j%26amp%3B.json>)\n\n- [b c](b c.json)\n---\n\n\ttab 67\n'
+6 ['idempotencia'] '- [b c](b c.json)\r\n* [x] [a](a.json) feito 21\r\n- [`i`](`i`.json)\r\n- [j&amp;](j&amp;.json)\r\n## Seção\r\n* [x] [a](a.json) feito 57\r\n## Seção\r\n* [x] [a](a.json) feito 15\r\n- [k_l_](k_l_.json)\r\n- [g%20h](g%20h.json)\r\n- [d[e](f)](d[e](f).json)\r\n<!--\r\n- [b c](b c.json)' 
+ -> '# Review inbox\r\n\r\n- [&#96;i&#96;](<%60i%60.json>)\r\n- [a](a.json)\r\n- [ação](ação.json)\r\n- [b c](<b%20c.json>)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [zz-0123](zz-0123.json)\r\n\r\n- [b c](b c.json)\r\n* [x] [a](a.json) feito 21\r\n- [`i`](`i`.json)\r\n- [j&amp;](j&amp;.json)\r\n## Seção\r\n* [x] [a](a.json) feito 57\r\n## Seção\r\n* [x] [a](a.json) feito 15\r\n- [k_l_](k_l_.json)\r\n- [g%20h](g%20h.json)\r\n- [d[e](f)](d[e](f).json)\r\n<!--\r\n- [b c](b c.json)' 
+ -> '# Review inbox\r\n\r\n- [&#96;i&#96;](<%60i%60.json>)\r\n- [ação](ação.json)\r\n- [b c](<b%20c.json>)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [zz-0123](zz-0123.json)\r\n\r\n* [x] [a](a.json) feito 21\r\n## Seção\r\n* [x] [a](a.json) feito 57\r\n## Seção\r\n* [x] [a](a.json) feito 15\r\n- [k_l_](k_l_.json)\r\n- [g%20h](g%20h.json)\r\n- [d[e](f)](d[e](f).json)\r\n<!--\r\n- [b c](b c.json)'
+10 ['idempotencia'] '- [k_l_](k_l_.json)\r\n- [a](a.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [b c](<b%20c.json>)\r\n- [g&#37;20h](<g%2520h.json>)\r\n- [k_l_](k_l_.json)\r\n\r\n- [k_l_](k_l_.json)\r\n- [a](a.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [b c](<b%20c.json>)\r\n- [g&#37;20h](<g%2520h.json>)\r\n- [k_l_](k_l_.json)\r\n'
+iteracoes 6000 com problema 2318

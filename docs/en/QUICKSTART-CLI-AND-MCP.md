@@ -53,7 +53,18 @@ The default is a read-only audit. Applying a named skill writes configured kits 
 .\scripts\install-spec-driven-codex-kit.ps1 -TargetRepoPath "C:\projects\my-project" -Language en
 ```
 
-That installer still provisions sdd/ and preserves an existing SDD folder. It does not implement mdd init or prove a satellite has migrated.
+The seven installers (Shell and PowerShell) use `memory/` as the only operational memory; SDD remains the conceptual foundation of MDD. They accept two new options: `--dry-run` (`-DryRun`) prints the plan without writing anything, and `--migrate-sdd` (`-MigrateSdd`) authorizes incorporating a legacy `sdd` folder into `memory/` and retiring it from the root after SHA-256 proof. `--force` applies to kit files only and never decides a memory conflict.
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Success (or `--dry-run` with a viable plan) |
+| 1 | Usage or argument error |
+| 2 | Unsafe target (`memory` or `sdd` is a file, symbolic link or junction, path escaping the root), `.mdd-migration/.lock` present (check that no installer is running and remove the orphan lock recursively: in the Shell `.mdd-migration/.lock` is a folder with an `owner` file, in PowerShell it is a file; the Git Bash PID is the MSYS one and may not show in Task Manager), or path above 260 characters on Windows PowerShell 5.1 (use a short path or `pwsh`) |
+| 3 | `sdd` folder without `--migrate-sdd`: plan printed, nothing written |
+| 4 | Conflict (content, name case, identifier, `CURRENT.md`): nothing written; resolve by moving or renaming one side |
+| 5 | Migration failure: target restored |
+
+Each migration writes its recovery to `.mdd-migration/<YYYYMMDDTHHMMSSZ>/` (copy of `sdd`, `memory-before/`, TSV manifests, `state`). An interrupted run is restored by the next run, and repeating the installation after success does not change the memory. That installer does not implement `mdd init` or prove a satellite has migrated.
 
 ## MDD Client
 

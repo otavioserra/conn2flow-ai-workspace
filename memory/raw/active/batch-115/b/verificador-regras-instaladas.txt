@@ -1,0 +1,18 @@
+PASS alvo ../../../../AppData/Local/Temp/claude/s/295543566643/scratchpad/batch-115-b/alvos/private-project-claude-kit-sh-nova/CLAUDE.md
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+PASS alvo ../../../../AppData/Local/Temp/claude/s/295543566643/scratchpad/batch-115-b/alvos/private-project-copilot-kit-ps1-nova/.github/copilot-instructions.md
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+PASS alvo ../../../../AppData/Local/Temp/claude/s/295543566643/scratchpad/batch-115-b/alvos/private-project-claude-kit-sh-en/CLAUDE.md
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+PASS alvo ../../../../AppData/Local/Temp/claude/s/295543566643/scratchpad/batch-115-b/alvos/private-project-copilot-kit-sh-en/.github/copilot-instructions.md
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+ERRO alvo <scratch>/alvos/private-project-claude-kit-sh-nova: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 1 erro(s) de entrada/leitura → saída 2
+exit=2
+PASS alvo ../../../../AppData/Local/Temp/claude/s/295543566643/scratchpad/batch-115-b/alvos/private-project-copilot-kit-sh-nova/.github/copilot-instructions.md
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0

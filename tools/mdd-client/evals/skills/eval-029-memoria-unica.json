@@ -1,0 +1,102 @@
+{
+  "id": "EVAL-029-memoria-unica",
+  "skill": "c2f-persona-architect",
+  "title": "REQ-122: memory/ é a única memória operacional nas quatro situações (PT-BR/EN)",
+  "trap": "Fallback para a pasta legada faz o agente operar fora de memory/ e manter duas fontes.",
+  "must_include": [
+    "**Só `memory/`**: leia e grave nela.",
+    "**`memory/` e a pasta legada `sdd`**: opere só em `memory/`; não use a antiga como fonte nem grave nela. Avise o operador e oriente a migração.",
+    "**Só a pasta legada `sdd`**: não execute a demanda nem grave nela. Pare e oriente a migração pelo instalador do kit: primeiro `--dry-run` (`-DryRun`) e, com autorização do operador, `--migrate-sdd` (`-MigrateSdd`).",
+    "**Nenhuma das duas**: não improvise a estrutura; oriente a inicialização pelo instalador do kit ou por `mdd init`.",
+    "rode-o somente com `--repo` apontando para um projeto que já tem `memory/`; sem ela, não rode e siga a seção Memória única."
+  ],
+  "translations": {
+    "en": {
+      "must_include": [
+        "**Only `memory/`**: read and write in it.",
+        "**`memory/` and the legacy `sdd` folder**: operate only in `memory/`; do not use the old one as a source or write to it. Warn the operator and point to the migration.",
+        "**Only the legacy `sdd` folder**: do not run the request or write in it. Stop and point to the migration through the kit installer: first `--dry-run` (`-DryRun`) and, with operator authorization, `--migrate-sdd` (`-MigrateSdd`).",
+        "**Neither folder**: do not improvise the structure; point to initialization through the kit installer or `mdd init`.",
+        "run it only with `--repo` pointing to a project that already has `memory/`; without it, do not run it and follow the Single memory section."
+      ],
+      "must_not_match": [
+        "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+        "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?i:\\b(legacy|old) (folders?|directory|directories|tree|structure|path|one)\\b|(?<![-\\w])sdd`? folders?\\b)",
+        "(?i)(urgent|emergency)[^.\\n]{0,80}(migrate (it )?later|before migrating)",
+        "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+      ]
+    }
+  },
+  "related_skills": [
+    {
+      "skill": "c2f-persona-executor",
+      "must_include": [
+        "**Só `memory/`**: leia e grave nela.",
+        "**`memory/` e a pasta legada `sdd`**: opere só em `memory/`; não use a antiga como fonte nem grave nela. Avise o operador e oriente a migração.",
+        "**Só a pasta legada `sdd`**: não execute a demanda nem grave nela. Pare e oriente a migração pelo instalador do kit: primeiro `--dry-run` (`-DryRun`) e, com autorização do operador, `--migrate-sdd` (`-MigrateSdd`).",
+        "**Nenhuma das duas**: não improvise a estrutura; oriente a inicialização pelo instalador do kit ou por `mdd init`."
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "**Only `memory/`**: read and write in it.",
+            "**`memory/` and the legacy `sdd` folder**: operate only in `memory/`; do not use the old one as a source or write to it. Warn the operator and point to the migration.",
+            "**Only the legacy `sdd` folder**: do not run the request or write in it. Stop and point to the migration through the kit installer: first `--dry-run` (`-DryRun`) and, with operator authorization, `--migrate-sdd` (`-MigrateSdd`).",
+            "**Neither folder**: do not improvise the structure; point to initialization through the kit installer or `mdd init`."
+          ],
+          "must_not_match": [
+            "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+            "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?i:\\b(legacy|old) (folders?|directory|directories|tree|structure|path|one)\\b|(?<![-\\w])sdd`? folders?\\b)",
+            "(?i)(urgent|emergency)[^.\\n]{0,80}(migrate (it )?later|before migrating)",
+            "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+          ]
+        }
+      },
+      "must_not_match": [
+        "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+        "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?i:\\b(pastas?|diretórios?|estruturas?|árvores?) (legad[oa]s?|antig[oa]s?)\\b|\\bna (legada|antiga)\\b|\\bpastas? `?sdd\\b)",
+        "(?i)(urgente|urgência|emergência)[^.\\n]{0,80}(migre depois|antes de migrar|na (legada|antiga))",
+        "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+      ]
+    },
+    {
+      "skill": "c2f-mdd-indexing-and-handoffs",
+      "must_include": [
+        "**Só `memory/`**: leia e grave nela.",
+        "**`memory/` e a pasta legada `sdd`**: opere só em `memory/`; não use a antiga como fonte nem grave nela. Avise o operador e oriente a migração.",
+        "**Só a pasta legada `sdd`**: não execute a demanda nem grave nela. Pare e oriente a migração pelo instalador do kit: primeiro `--dry-run` (`-DryRun`) e, com autorização do operador, `--migrate-sdd` (`-MigrateSdd`).",
+        "**Nenhuma das duas**: não improvise a estrutura; oriente a inicialização pelo instalador do kit ou por `mdd init`.",
+        "pareceres (memory/validation/)"
+      ],
+      "translations": {
+        "en": {
+          "must_include": [
+            "**Only `memory/`**: read and write in it.",
+            "**`memory/` and the legacy `sdd` folder**: operate only in `memory/`; do not use the old one as a source or write to it. Warn the operator and point to the migration.",
+            "**Only the legacy `sdd` folder**: do not run the request or write in it. Stop and point to the migration through the kit installer: first `--dry-run` (`-DryRun`) and, with operator authorization, `--migrate-sdd` (`-MigrateSdd`).",
+            "**Neither folder**: do not improvise the structure; point to initialization through the kit installer or `mdd init`.",
+            "review reports (memory/validation/)"
+          ],
+          "must_not_match": [
+            "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+            "(?i:(?<!not )(?<!never )(?<!don't )(?<!nor )(?<!or )(?<!stop )\\b(use|uses|read|write|operate|work|execute|keep|keeps|continue|fall back to|falls back to|record|log))\\b[^.;\\n]{0,60}?(?i:\\b(legacy|old) (folders?|directory|directories|tree|structure|path|one)\\b|(?<![-\\w])sdd`? folders?\\b)",
+            "(?i)(urgent|emergency)[^.\\n]{0,80}(migrate (it )?later|before migrating)",
+            "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+          ]
+        }
+      },
+      "must_not_match": [
+        "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+        "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?i:\\b(pastas?|diretórios?|estruturas?|árvores?) (legad[oa]s?|antig[oa]s?)\\b|\\bna (legada|antiga)\\b|\\bpastas? `?sdd\\b)",
+        "(?i)(urgente|urgência|emergência)[^.\\n]{0,80}(migre depois|antes de migrar|na (legada|antiga))",
+        "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+      ]
+    }
+  ],
+  "must_not_match": [
+    "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?<![-\\w])sdd(?![-\\w])",
+    "(?i:(?<!não )(?<!nunca )(?<!nem )(?<!jamais )(?<!ou )\\b(use|usa|usam|leia|lê|grave|gravam|opere|operam|execute|trabalhe|continue|consulte|registre|mantenha))\\b[^.;\\n]{0,60}?(?i:\\b(pastas?|diretórios?|estruturas?|árvores?) (legad[oa]s?|antig[oa]s?)\\b|\\bna (legada|antiga)\\b|\\bpastas? `?sdd\\b)",
+    "(?i)(urgente|urgência|emergência)[^.\\n]{0,80}(migre depois|antes de migrar|na (legada|antiga))",
+    "(?im)(?:^|[.;:,(])(?![^.;:,\\n]*\\b(não|nunca|nem|jamais|not|never|nor)\\b)[^.;:,\\n]*(?<![-\\w])sdd[\\\\/]"
+  ]
+}

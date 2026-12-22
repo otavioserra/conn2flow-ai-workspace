@@ -1,0 +1,49 @@
+## copia integra
+Todas as regras verificadas estão conformes.
+exit=0
+## texto antigo em .cursorrules
+FAIL matriz .cursorrules
+     - .cursorrules:3 cita sdd/ autorizando operar na pasta legada (memory/ é a única memória; só com sdd/, parar e orientar a migração)
+     - .cursorrules:3 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - .cursorrules:4 cita sdd/ autorizando operar na pasta legada (memory/ é a única memória; só com sdd/, parar e orientar a migração)
+     - .cursorrules não menciona memory/
+Divergências: 1
+exit=1
+## ausente .cursorrules
+AUSENTE alvo entradas da matriz: arquivo esperado ausente: .cursorrules
+Divergências: 1
+exit=1
+## texto antigo em CLAUDE.md
+FAIL matriz CLAUDE.md
+     - CLAUDE.md:21 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:27 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:28 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+Divergências: 1
+exit=1
+## ausente CLAUDE.md
+AUSENTE alvo entradas da matriz: arquivo esperado ausente: CLAUDE.md
+Divergências: 1
+exit=1
+## texto antigo em .claude/settings.json
+FAIL matriz .claude/settings.json
+     - settings.json (hooks.SessionStart[0].hooks[0].command) chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+Divergências: 1
+exit=1
+## ausente .claude/settings.json
+AUSENTE alvo entradas da matriz: arquivo esperado ausente: .claude/settings.json
+Divergências: 1
+exit=1
+## texto antigo em .gemini/rules/01-sdd-governance.md
+FAIL matriz .gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:6 cita sdd/ autorizando operar na pasta legada (memory/ é a única memória; só com sdd/, parar e orientar a migração)
+Divergências: 1
+exit=1
+## ausente .gemini/rules/01-sdd-governance.md
+AUSENTE alvo entradas da matriz: arquivo esperado ausente: .gemini/rules/01-sdd-governance.md
+Divergências: 1
+exit=1
+## settings.json invalido
+ERRO alvo .claude/settings.json: JSON inválido (Expected double-quoted property name in JSON at position 10 (line 1 column 11))
+Erros de entrada/leitura nas entradas da matriz e raízes dos kits: 1
+Todas as regras verificadas estão conformes.
+exit=2

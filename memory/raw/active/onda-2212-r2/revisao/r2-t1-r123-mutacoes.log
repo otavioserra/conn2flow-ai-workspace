@@ -1,0 +1,8 @@
+controle sem mutação: exit 0
+morta      sem recusa (não compila)
+morta      recusa sempre invertida
+morta      erro de leitura libera
+morta      sem env recusa
+morta      comando sem projeto tambem recusa
+morta      compara texto, nao caminho real
+sobreviventes: 0 de 6

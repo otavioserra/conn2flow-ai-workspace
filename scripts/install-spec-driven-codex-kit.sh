@@ -8,10 +8,14 @@ TARGET_REPO=""
 FORCE=false
 AGENT_PREFIX=""
 LANGUAGE="pt-br"
+DRY_RUN=false
+MIGRATE_SDD=false
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --force) FORCE=true; shift ;;
+        --dry-run) DRY_RUN=true; shift ;;
+        --migrate-sdd) MIGRATE_SDD=true; shift ;;
         --agent-prefix) AGENT_PREFIX="$2"; shift 2 ;;
         --language) LANGUAGE="$2"; shift 2 ;;
         *) TARGET_REPO="$1"; shift ;;
@@ -19,12 +23,30 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$TARGET_REPO" ]]; then
-    echo "Usage: $0 <target-repo-path> [--force] [--agent-prefix <prefix>] [--language pt-br|en]"
+    echo "Usage: $0 <target-repo-path> [--force] [--agent-prefix <prefix>] [--language pt-br|en] [--dry-run] [--migrate-sdd]"
+    exit 1
+fi
+
+if [[ "$LANGUAGE" != "pt-br" && "$LANGUAGE" != "en" ]]; then
+    echo "Invalid language: $LANGUAGE. Use pt-br or en." >&2
     exit 1
 fi
 
 TEMPLATE_ROOT="$WORKSPACE_ROOT/templates/$LANGUAGE/templates/spec-driven-project-codex-kit"
-BOILERPLATE_ROOT="$WORKSPACE_ROOT/templates/$LANGUAGE/sdd-boilerplate/sdd"
+MEMORY_BOILERPLATE_ROOT="$WORKSPACE_ROOT/templates/$LANGUAGE/mdd-boilerplate/memory"
+
+# Single memory (REQ-114, CR-002 R2): select or migrate memory/ before any write.
+# shellcheck source=lib/mdd-memory.sh
+source "$SCRIPT_DIR/lib/mdd-memory.sh"
+MEMORY_RC=0
+mdd_memory_prepare "$TARGET_REPO" "$MEMORY_BOILERPLATE_ROOT" "$DRY_RUN" "$MIGRATE_SDD" "$TEMPLATE_ROOT" CODEX.md AGENTS.md .codex || MEMORY_RC=$?
+if [[ "$MEMORY_RC" -ne 0 ]]; then
+    exit "$MEMORY_RC"
+fi
+if [[ "$DRY_RUN" == "true" ]]; then
+    echo "Dry run finished: nothing was written (neither kit files nor memory)."
+    exit 0
+fi
 
 mkdir -p "$TARGET_REPO"
 TARGET_ROOT="$(cd "$TARGET_REPO" && pwd)"
@@ -57,48 +79,6 @@ done
 # Install .codex/ directory (settings + skills)
 copy_tree "$TEMPLATE_ROOT/.codex" "$TARGET_ROOT/.codex"
 
-# Install SDD boilerplate if not present
-if [[ ! -d "$TARGET_ROOT/sdd" ]]; then
-    copy_tree "$BOILERPLATE_ROOT" "$TARGET_ROOT/sdd"
-else
-    echo "Preserving existing SDD directory: $TARGET_ROOT/sdd"
-fi
-
-# Install engineering memories
-if [[ -d "$TARGET_ROOT/sdd" ]]; then
-    for mem in "$BOILERPLATE_ROOT"/03-memory-engineering-chief.md "$BOILERPLATE_ROOT"/04-memory-engineering-execution.md; do
-        [[ -f "$mem" ]] || continue
-        local_name="$(basename "$mem")"
-        if [[ -f "$TARGET_ROOT/sdd/$local_name" ]]; then
-            echo "Preserving existing memory file: $TARGET_ROOT/sdd/$local_name"
-        else
-            copy_file "$mem" "$TARGET_ROOT/sdd/$local_name"
-        fi
-    done
-fi
-
-# Install archive governance
-if [[ -d "$TARGET_ROOT/sdd" ]]; then
-    for section in decisions human-requests implementation validation; do
-        src_readme="$BOILERPLATE_ROOT/$section/archive/README.md"
-        dst_readme="$TARGET_ROOT/sdd/$section/archive/README.md"
-        if [[ -f "$src_readme" ]] && [[ ! -f "$dst_readme" ]]; then
-            copy_file "$src_readme" "$dst_readme"
-        fi
-    done
-fi
-
-# Install backlog governance
-if [[ -d "$TARGET_ROOT/sdd" ]]; then
-    for relpath in README.md BACKLOG-INDEX.md archive/README.md; do
-        src_path="$BOILERPLATE_ROOT/backlog/$relpath"
-        dst_path="$TARGET_ROOT/sdd/backlog/$relpath"
-        if [[ -f "$src_path" ]] && [[ ! -f "$dst_path" ]]; then
-            copy_file "$src_path" "$dst_path"
-        fi
-    done
-fi
-
 # Resolve {{AGENT_NAME}}
 AGENT_NAME="sdd-executor"
 [[ -n "$AGENT_PREFIX" ]] && AGENT_NAME="$AGENT_PREFIX-sdd-executor"
@@ -107,5 +87,7 @@ find "$TARGET_ROOT/.codex" "$TARGET_ROOT/CODEX.md" "$TARGET_ROOT/AGENTS.md" -typ
         sed -i "s/{{AGENT_NAME}}/$AGENT_NAME/g" "$file"
     fi
 done
+mdd_final_check "$TARGET_ROOT"
+mdd_check_hook_targets "$TARGET_ROOT" "$TARGET_ROOT/.codex/hooks.json" || true
 
 echo "Spec-Driven Codex Kit installation finished."

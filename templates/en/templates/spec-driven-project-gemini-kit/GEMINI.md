@@ -1,5 +1,14 @@
 # Ecossistema Google Antigravity — Regras & Orquestração Multi-Modelo
 
+## MDD persona selection
+
+Only the human is Chief Engineer. Follow the human's latest explicit role selection at any time, regardless of model or client. Read the corresponding local SKILL.md and preserve pending work and approval boundaries. Role mentions and quoted prompts do not switch roles.
+
+- Master Architect (Arquiteto Master) uses `c2f-persona-architect` for scope and acceptance criteria.
+- Execution Architect (Arquiteto de Execução) uses `c2f-persona-execution-architect` for technical planning and delegation.
+- Implementer or Executor (Implementador or Executor) uses `c2f-persona-executor` for implementation and validation.
+- Reviewer, Curator and Optimizer use `c2f-persona-reviewer`, `c2f-persona-curator` and `c2f-persona-optimizer` respectively.
+
 Você está operando no ecossistema **Google Antigravity / Antigravity IDE** do Conn2Flow.
 Este documento rege as diretrizes arquiteturais, personas especializadas e regras de governança para execução de tarefas orientadas a especificações (SDD).
 
@@ -12,15 +21,15 @@ O Antigravity suporta 3 papéis distintos no ecossistema:
 ### 1. 🏛️ Macro-Arquiteto (Planner Master / Human Interface)
 - **Atuação**: Diálogo direto com o operador humano, planejamento estratégico e governança de especificações.
 - **Responsabilidades**:
-  * Traduzir briefings humanos em especificações normativas (`sdd/SPEC.md`), registros de decisão (`sdd/decisions/`) e requisições formais (`sdd/human-requests/req-XXX.md`).
-  * Apontar a requisição ativa e metadados de topologia/autonomia em `sdd/human-requests/CURRENT.md`.
-  * Homologar entregas técnicas em `sdd/validation/VALIDATION-CHECKLIST.md`.
+  * Traduzir briefings humanos em especificações normativas (`memory/SPEC.md`), registros de decisão (`memory/decisions/`) e requisições formais (`memory/human-requests/req-XXX.md`).
+  * Apontar a requisição ativa e metadados de topologia/autonomia em `memory/human-requests/CURRENT.md`.
+  * Registrar evidências para homologação humana em `memory/validation/VALIDATION-CHECKLIST.md`.
 - **Fronteira**: Nunca edita código-fonte de módulos ou core diretamente.
 
 ### 2. ⚙️ Micro-Executor Nativo (`c2f_executor`)
 - **Atuação**: Execução direta de código ou delegação para subagente de escrita.
 - **Responsabilidades**:
-  * Ler o briefing em `sdd/human-requests/CURRENT.md` antes de qualquer alteração.
+  * Ler o briefing em `memory/human-requests/CURRENT.md` antes de qualquer alteração.
   * Renderizar e atualizar a Live Todo List (`[ ]` ➔ `[x]`) a cada etapa.
   * Implementar código, compilar recursos (`c2f resources:sync`) e rodar testes (`c2f test:run`).
   * Executar pipelines oficiais (`./c2f manager:update-all` ou `./c2f project:deploy <id>`).
@@ -32,7 +41,7 @@ O Antigravity suporta 3 papéis distintos no ecossistema:
   * Auditar diffs de código (`git diff`) checando padrões de segurança, `variables.json` mandatório e CSRF.
   * Executar `php cli/c2f.php ai:sync` para validar os contratos das 49 skills.
   * Executar `c2f css:audit` para assegurar que não haja classes órfãs ou dívidas em PHP/JS.
-  * Gerar o relatório de homologação técnica em `sdd/validation/review-YYY.md`.
+  * Gerar o relatório de homologação técnica em `memory/validation/review-YYY.md`.
 
 ---
 
@@ -74,11 +83,8 @@ O arquivo `.gemini/config.json` é o ponto canônico de configuração por proje
 
 Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
 1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
-2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `sdd/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
-3. **Ativação Automática por Papel**:
-   - **No Antigravity (Arquiteto Master / Engenheiro Chefe)**: Ativa `c2f-persona-architect`, lê `sdd/03-memory-engineering-chief.md`, verifica pendências e propõe o próximo plano estratégico ao usuário.
-   - **No VS Code / Claude Code / Codex (Executor Tático)**: Ativa `c2f-persona-executor`, renderiza de imediato a **Live Todo List (`[ ]` ➔ `[x]`)** a partir da requisição ativa e inicia a implementação do menor slice aprovado.
-   - **No Revisor (Auditor de Qualidade)**: Ativa `c2f-persona-reviewer`, audita diffs e valida contratos de segurança/skills.
+2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
+3. Aplique a escolha da persona MDD definida no início deste documento.
 4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
 
 ---
@@ -87,7 +93,7 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 
 1. **Fronteira de Escrita**: Respeite a divisão entre área normativa (apenas leitura para executores) e área de implementação.
 2. **Proibição Absoluta de `git add -A` e `git commit -a`**: Commits devem listar arquivos específicos (`git add <caminhos-especificos>`).
-3. **Reserva Atômica de Requisições**: Ao criar uma nova requisição, verificar a sequência existente em `sdd/human-requests/` após `git pull`, commitando e enviando para o repositório imediatamente para evitar colisões entre agentes.
+3. **Reserva Atômica de Requisições**: Ao criar uma nova requisição, verificar a sequência existente em `memory/human-requests/` após `git pull`, commitando e enviando para o repositório imediatamente para evitar colisões entre agentes.
 4. **Fonte da Verdade em Runtime**: O runtime serve HTML e CSS exclusivamente do banco de dados SQL. `resources/` é a semente de autoria.
 5. **Version Bump Mandatório**: Ao alterar scripts JS ou estilos estáticos, incremente a versão no metadado `<id>.json` do recurso.
 6. **Identificação de Repositório em Prompts para Agentes**: Sempre que o Macro-Arquiteto preparar mensagens para o usuário repassar a agentes executores ou revisores, DEVE incluir o identificador e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) para evitar confusão de contexto em sessões com múltiplos repositórios abertos.
@@ -98,7 +104,7 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 ## 📦 Skills e Ferramentas
 
 O workspace possui **49 skills oficiais** em `.gemini/skills/` que seguem o padrão aberto de progressive disclosure (`SKILL.md`):
-- Papéis da Tríade SDD: `c2f-persona-architect`, `c2f-persona-executor`, `c2f-persona-reviewer` (consulte [sdd/process/STARTER-PROMPTS.md](sdd/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat).
+- Papéis da Tríade SDD: `c2f-persona-architect`, `c2f-persona-executor`, `c2f-persona-reviewer` (consulte [memory/process/00-START-HERE.md](memory/process/00-START-HERE.md) para modelos de abertura rápida de chat).
 - Planejamento e fluxo SDD: `mdd-workflow`, `start-mdd-slice`, `continue-mdd-batch`.
 - Mudanças e Governança: `raise-spec-change`, `mdd-memory-gardening`, `project-validation`.
 - Arquitetura do Core: `c2f-*` (29 skills para pipelines, recursos, banco, Docker, Tailwind, shell e Windows traps).

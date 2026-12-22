@@ -1,0 +1,113 @@
+PASS nova exit 0 (rc=0)
+PASS nova memory/ criada e sdd/ ausente
+PASS nova CURRENT e req-000 presentes
+PASS nova memory/ igual ao mdd-boilerplate (hash)
+PASS nova sem .mdd-migration
+PASS nova-repeticao exit 0 e memory/ inalterada
+PASS nova-dry exit 0 e alvo nao criado
+PASS so-memory exit 0, memory/ intacta, sem sdd/
+PASS so-memory-vazia exit 0, memory/ continua vazia, aviso de incompleta
+PASS so-sdd-dry exit 0 e arvore identica (hash d0ad48465619565b)
+PASS so-sdd-dry-migrate exit 0 e arvore identica
+PASS so-sdd-recusa exit 3 e arvore identica
+PASS so-sdd-recusa-force --force nao autoriza: exit 3 e arvore identica
+PASS so-sdd-migra exit 0 (rc=0)
+PASS so-sdd-migra sdd/ ausente na raiz
+PASS so-sdd-migra cada arquivo do sdd/ em memory/ com o mesmo hash
+PASS so-sdd-migra state completed
+PASS so-sdd-migra recuperacao com sdd/, manifestos e entrypoints
+PASS so-sdd-migra cabecalho do manifesto
+PASS so-sdd-migra manifesto sem CR e ordenado por dest (C)
+PASS so-sdd-migra CLAUDE.md: token trocado, nomes e prosa preservados
+PASS so-sdd-migra CLAUDE.md manteve CRLF
+PASS so-sdd-migra README.md CRLF e binario intactos
+PASS so-sdd-migra oculto, espaco, acento e pasta vazia migrados
+PASS so-sdd-migra hooks do kit instalados nao dependem de sdd/
+PASS so-sdd-repeticao exit 0, memory/ e CLAUDE.md inalterados, sem sdd/
+PASS so-sdd-repeticao sem nova recuperacao
+PASS ambas-conteudo-dry exit 4 e arvore identica
+PASS ambas-conteudo exit 4 e arvore identica
+PASS ambas-conteudo mensagem: Conflict (content): raw/dados.bin
+PASS ambas-current-dry exit 4 e arvore identica
+PASS ambas-current exit 4 e arvore identica
+PASS ambas-current mensagem: Conflict (CURRENT)
+PASS ambas-caixa-dry exit 4 e arvore identica
+PASS ambas-caixa exit 4 e arvore identica
+PASS ambas-caixa mensagem: Conflict (case)
+PASS ambas-id-dry exit 4 e arvore identica
+PASS ambas-id exit 4 e arvore identica
+PASS ambas-id mensagem: Conflict (id): id "REQ-001"
+PASS ambas-id-crlf-dry exit 4 e arvore identica
+PASS ambas-id-crlf exit 4 e arvore identica
+PASS ambas-id-crlf mensagem: Conflict (id): id "REQ-001"
+PASS ambas-ok-recusa exit 3 e arvore identica
+PASS ambas-ok exit 0, sdd/ ausente, exclusivo de memory preservado
+PASS ambas-ok duplicata registrada como sdd+memory
+PASS ambas-ok memory-before preservado na recuperacao
+PASS falha-planned exit 5 e state planned gravado
+PASS falha-planned-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-planned-recupera state restored e mensagem
+PASS falha-planned-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-backed-up exit 5 e state backed-up gravado
+PASS falha-backed-up-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-backed-up-recupera state restored e mensagem
+PASS falha-backed-up-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-merged exit 5 e state merged gravado
+PASS falha-merged-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-merged-recupera state restored e mensagem
+PASS falha-merged-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-verified exit 5 e state verified gravado
+PASS falha-verified-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-verified-recupera state restored e mensagem
+PASS falha-verified-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-retired exit 5 e state retired gravado
+PASS falha-retired-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-retired-recupera state restored e mensagem
+PASS falha-retired-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-merged-direto recupera e conclui na mesma execucao (exit 0)
+PASS pontos-p2-p4 exit 0 e sdd/ ausente
+PASS pontos-p2-p4 CODEX.md: sdd/ e =sdd/ trocados; /sdd/ e project/sdd/ mantidos; CRLF mantido
+PASS pontos-p2-p4 .cursorrules, .codex/hooks.json e .gemini/hooks.json reescritos
+PASS pontos-p2-p4 .github/hooks/*.json realocado para .github/hooks/scripts/
+PASS pontos-p2-p4 skills intactas e avisadas em stdout
+PASS pontos-p2-p4 entrypoints.tsv lista os 5 arquivos
+PASS inseguro-arquivo memory como arquivo: exit 2 e arvore identica
+PASS inseguro-juncao juncao criada (pre-condicao)
+PASS inseguro-juncao juncao dentro de sdd/: exit 2 e arvore identica
+PASS inseguro-juncao-dry dry-run tambem exit 2
+PASS inseguro-mig .mdd-migration como arquivo: exit 2
+PASS r4-i1-manifesto exit 5, memory/ do usuario intacta na raiz, nada em memory-failed
+PASS r4-i1-manifesto carimbo com had-memory=yes e state restored
+PASS r4-i1-sem-state exit 3, memory/ intacta, state restored
+PASS r4-i1-sem-state fecho do exit 3: restored pending migration; nothing else was written
+PASS r4-i1-state-vazio exit 3, memory/ intacta, state restored
+PASS r4-i1-state-vazio fecho do exit 3: restored pending migration; nothing else was written
+PASS r4-i1-had-memory exit 3, memory/ mantida e mensagem Kept memory/ in place
+PASS r4-i2-lista exit 0 e os 6 caminhos novos sem o token
+PASS r4-i2-lista prova nao afirma o estado final e a verificacao final roda
+PASS r4-i2-final exit 0 e aviso com o caminho
+PASS r4-i3-kit juncao .claude criada (pre-condicao)
+FAIL r4-i3-kit exit 2, pasta externa intacta, memory/ nao criada
+PASS r4-i3-carimbo juncao do carimbo criada (pre-condicao)
+FAIL r4-i3-carimbo exit 2, carimbo externo intacto, memory/ intacta
+PASS r4-m1-acento exit 4, arvore identica e Conflict (case)
+PASS r4-m1-pasta exit 4, arvore identica e Conflict (case)
+PASS r4-m2-archive segmento Archive/ excluido sem diferenciar caixa: exit 0
+PASS r4-m2-chave chave ID: maiuscula nao conta: exit 0
+PASS r4-m2-bom-pontos-ext BOM+CRLF, ... nao fecha, .mD e aspas nas pontas: Conflict (id), exit 4
+FAIL r4-m3-trava trava existente: exit 2, arvore identica, mensagem
+PASS r4-m3-trava-dry dry-run com trava: exit 2
+PASS r4-m3-trava migracao normal libera a trava (ambas-ok e so-sdd sem .lock)
+PASS r4-m3-ordem exit 0; o mais antigo restaurado por ultimo (memory/v.txt = ANTIGO); sem trava
+PASS r4-m3-para exit 5, carimbo antigo intocado (backed-up), mensagem, sem trava
+PASS r5-mr1-fora-do-kit juncao .github criada (pre-condicao)
+FAIL r5-mr1-fora-do-kit so memory/ + juncao em .github fora do kit: exit 0 (dry-run 2, real 2), pasta externa intacta
+PASS r5-mr1-com-sdd sdd/ + ponto de entrada existente sob juncao: exit 2, pasta externa e sdd/ intactas
+FAIL r5-juncao-lista exit 2; cabecalho uma vez e uma linha por caminho (.claude e memory)
+FAIL r5-mr3-trava-pasta exit 2, mensagem com pid e time, trava mantida, arvore identica
+FAIL r5-mr3-trava-arquivo trava em arquivo (PowerShell): exit 2 no dry-run, pid=777 lido, trava mantida
+PASS r5-mr3-queda trava orfa: exit 2 e carimbo intocado; removida a trava, restaura (state restored) e cai na recusa (exit 3)
+FAIL r5-mr3-dono trava propria com pid=<num> e time=<UTC ISO>; exit 0 e trava liberada
+PASS uso argumento desconhecido: exit 1 e nada criado
+TOTAL_FAILS=8
+rc=1

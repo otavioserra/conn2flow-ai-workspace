@@ -31,10 +31,6 @@ export function buildRepositoryRootCandidates(workspacePaths: readonly string[],
   return candidates;
 }
 
-export function buildRepositorySddCandidates(workspacePaths: readonly string[], repoName: string): string[] {
-  return buildRepositoryRootCandidates(workspacePaths, repoName).map(root => path.join(root, 'sdd'));
-}
-
 export function inferScopeIdFromWorkspace(workspacePaths: readonly string[]): string {
   const names = workspacePaths.map(workspacePath => normalizeName(path.basename(path.resolve(workspacePath))));
   if (names.includes('conn2flow-ai-workspace')) {

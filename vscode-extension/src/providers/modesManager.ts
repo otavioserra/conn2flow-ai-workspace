@@ -39,7 +39,7 @@ export class ModesManager {
     return this.cachedModes;
   }
 
-  /** Relê as preferências persistidas (usado após troca de escopo SDD). */
+  /** Relê as preferências persistidas (usado após troca de escopo MDD). */
   public static reload(): SDDModes {
     this.initFromPersistedSources();
     this.initialized = true;
@@ -178,6 +178,6 @@ export class ModesManager {
   }
 
   private static getCurrentFilePath(): string | undefined {
-    return SddScopeManager.resolveSddFile('sdd/human-requests/CURRENT.md');
+    return SddScopeManager.resolveSddFile('memory/human-requests/CURRENT.md');
   }
 }

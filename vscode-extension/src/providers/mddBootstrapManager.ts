@@ -11,7 +11,9 @@ import {
   parseDomainList
 } from '../domainPolicy';
 import { LocalizationManager } from './localizationManager';
+import { inspectMemoryState } from '../memoryScopePolicy';
 import { MddHubManager } from './mddHubManager';
+import { SddScopeManager } from './sddScopeManager';
 import { WorkspaceLocator } from './workspaceLocator';
 
 /**
@@ -28,6 +30,11 @@ export class MddBootstrapManager {
     if (!folder) return false;
     const matrix = WorkspaceLocator.getAiWorkspaceRoot();
     const name = path.basename(folder);
+    // Inicializar sobre sdd/ isolada criaria uma segunda memória ao lado do histórico.
+    if (inspectMemoryState(folder) === 'legacy') {
+      SddScopeManager.warnState('legacy', name, folder);
+      return false;
+    }
 
     let catalog: DomainCatalog;
     try {

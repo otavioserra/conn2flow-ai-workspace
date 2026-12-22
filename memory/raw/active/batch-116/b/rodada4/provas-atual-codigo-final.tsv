@@ -1,0 +1,23 @@
+caso	versao	rc	observado	ok
+I1a	atual	5	memory/ na raiz=True	sim
+I1b	atual	3	state=restored memory=True	sim
+I1c	atual	3	memory/ na raiz=True state=restored	sim
+I2a	atual	0	prompt='leia memory/README.md'	sim
+I2b	atual	0	aviso final=True	sim
+I3a	atual	2	externo='leia sdd/README.md'	sim
+I3b	atual	2	arquivos no externo=0	sim
+N6	atual	2	memory intacta=True state externo=merged	sim
+M1	atual	4	msg sistema de arquivos=True	sim
+M1b	atual	0	DEC-1 x dec-1	sim
+M2a	atual	0	ID: maiusculo	sim
+M2b	atual	0	id na linha 252	sim
+M2c	atual	4	id: "DEC-9 com BOM e CRLF	sim
+M2d	atual	0	Archive/ excluido	sim
+M3a	atual	2	nada escrito=True	sim
+M3b	atual	3	memory=m0.md	sim
+M3c	atual	5	state do antigo=backed-up	sim
+Nit3	atual	3	fecho novo=True	sim
+N5	atual	2	nada escrito=True	sim
+L260	atual	2	msg=True nada escrito=True raiz=150	sim
+Arq	atual	4	nada escrito=True msg pasta=True	sim
+L260k	atual	2	msg=True itens criados=0 raiz=200	sim

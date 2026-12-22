@@ -1,5 +1,18 @@
 # Conn2Flow Tools changelog
 
+## Unreleased
+
+- `memory/` is now the only MDD folder the extension reads or writes. Projects that only have `sdd/` get migration guidance, and projects with neither folder get initialization guidance. No files are created in either case.
+- The selected scope is never swapped for another open project. Folders that are not in `environment.json` can now be selected as a scope, and the selection is remembered.
+- The active request follows the link in `CURRENT.md`, including themed subfolders. When the top block lists several requests, the status bar and the agent prompt name all of them instead of picking one.
+- The request, batch, decision and handoff browsers include themed subfolders.
+- Cloning missing repositories now runs Git directly, waits for each clone and reports what was cloned, what failed and why. It can be cancelled, and an interrupted clone leaves no partial repository behind. Before, the command could finish without calling Git.
+- Release tag and commit messages reach the Core CLI intact, including quotes, typographic apostrophes and `$`. On Windows, the Core still replaces double quotes, `%` and `!` with spaces. Releases no longer go through the terminal shell.
+- Release messages that are empty, have more than one line, contain control characters or start with `-` are refused before anything runs. They could turn a manual release into an automatic one.
+- Core commands (Core update, resources, CSS, deploy, project sync, project update, AI sync and memory check) now run PHP directly with separate arguments, whatever terminal is active. Before, with PowerShell or with no terminal, Windows could open the "Open with" dialog instead of running the command. Output still appears in the task terminal, where it can be interrupted.
+- Core commands and releases put Git Bash first on PATH on Windows, so the Core scripts no longer depend on opening VS Code from Git Bash.
+- Core commands are refused, with the reason, when the project identifier is invalid, PHP is missing, the Core CLI is missing, more than one Core could be used or the project comes from the `environment.json` of another Core.
+
 ## 1.2.4 — 2026-11-24
 
 - Added remote skill checks, opt-in automatic updates and a manual sync command in MDD Hub & Skills Control.

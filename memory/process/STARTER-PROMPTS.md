@@ -1,17 +1,28 @@
 ﻿# Starter Prompts — Inicialização Rápida de Conversas
 
+## Escolha da persona MDD
+
+O Engenheiro Chefe é sempre o humano. A qualquer momento, siga a última escolha explícita do humano, inclusive no meio da conversa. A escolha independe do aplicativo, do modelo e da persona anterior. Carregue o SKILL.md correspondente no kit local ou em `.gemini/skills/` e preserve o lote, as pendências e as autorizações. Citar um papel não o ativa.
+
+- “Assuma a persona Arquiteto Master” ativa `c2f-persona-architect` para escopo, decisões e critérios de aceite.
+- “Assuma a persona Arquiteto de Execução” ativa `c2f-persona-execution-architect` para o plano técnico, a delegação e a integração.
+- “Assuma a persona Implementador” ou “Assuma a persona Executor” ativa `c2f-persona-executor` para implementação, testes e evidências.
+- Revisor, Curador e Otimizador ativam respectivamente `c2f-persona-reviewer`, `c2f-persona-curator` e `c2f-persona-optimizer`.
+
+Aceite também “assuma o persona” e variações de caixa e acentuação. Se ainda não houver persona definida, use a tarefa e o contexto MDD para identificar o papel. Na dúvida entre planejar e executar, confirme a intenção antes de alterar arquivos.
+
 Este documento contém os blocos de prompt prontos para copiar e colar ao abrir uma nova conversa com agentes no ecossistema Conn2Flow.
 
 Como o histórico de cada conversa acumula mensagens e pode degradar após muitas iterações (ou gerar erros de payload como `HTTP 400 Bad Request`), **a melhor prática é adotar conversas curtas focadas em um único lote ou objetivo**.
 
 ---
 
-## 🏛️ 1. Prompt para o Arquiteto Master (Engenheiro Chefe)
+## 🏛️ 1. Prompt para o Arquiteto Master
 
 > **Quando usar**: No início de uma nova conversa para planejamento estratégico, criação de novas requisições em `memory/human-requests/`, gestão de backlog (`memory/backlog/`), governança de documentação viva (`README.md`, `CHANGELOG.md`, `docs/`) ou preparação de releases.
 
 ```text
-Ative a skill c2f-persona-architect. Você é meu Arquiteto Master e Engenheiro Chefe no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-architect. Você é meu Arquiteto Master no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 
 Atue em nível macro na governança, especificações e documentação viva. Não edite código sem autorização prévia expressa e não faça varreduras cegas na codebase.
 Consulte memory/human-requests/CURRENT.md e memory/03-memory-engineering-chief.md.
@@ -89,7 +100,7 @@ Aponte skills acima do Skill Budget, redundâncias, contradições e receitas ca
 Caso um chat tenha sido interrompido ou travado, você nunca precisa reexplicar o que já foi feito. Basta iniciar o novo chat com:
 
 ```text
-Ative a skill c2f-persona-architect. Você é o Engenheiro Chefe no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-architect. Você é o Arquiteto Master no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 Retome o trabalho a partir do estado registrado em memory/human-requests/CURRENT.md e me informe o status atual para seguirmos.
 ```
 

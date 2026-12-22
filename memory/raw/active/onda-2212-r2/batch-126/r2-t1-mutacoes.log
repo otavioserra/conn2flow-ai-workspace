@@ -1,0 +1,20 @@
+morto core/receipts.py | return directory.resolve() == repo.resolve() / "memory/raw/inbox" -> return directory.name == "inbox" | FAILED tests/test_receipts_index.py::test_other_folders_keep_the_generic_table[memory/inbox]
+morto core/receipts.py | if SAFE.fullmatch(name): -> if True: | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+VIVO  core/receipts.py | (?P<stem>[^/\\:]*) -> (?P<stem>.*) | 104 passed in 11.51s
+morto core/receipts.py | [^()\s&]* -> [^()\s]* | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+morto core/receipts.py | (?P<label>.*) \| (?P=label) \| See source -> .* \| .* \| .* | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+morto core/receipts.py | return name if name in names else None -> return None | FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+morto core/receipts.py | elif line.rstrip() in (START, END): -> elif False: | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[region]
+VIVO  core/receipts.py | elif mark:             result.append(True) -> elif mark:             result.append(Fal | 104 passed in 9.40s
+VIVO  core/receipts.py | elif line.lstrip().startswith("<!--"):             result.append(True) -> elif line.lstrip().startswith("<!--"):   | 104 passed in 9.25s
+morto core/receipts.py | fence = mark[1] -> pass | FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+morto core/receipts.py | result.append(True)             comment = "-->" not in line         el -> result.append(False)             comment | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-table inside a comment]
+morto core/receipts.py | if HEADING.match(lines[n]):             return n -> (removido) | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+VIVO  core/receipts.py | and UNDERLINE.fullmatch(lines[n + 1].rstrip()) -> and False | 104 passed in 9.27s
+morto core/receipts.py | if opaque[i] or [line -> if [line | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-region inside a fence]
+morto core/receipts.py | rows = [line for line in lines[i + 2:end] if not ROW.fullmatch(line.rs -> rows = [] | FAILED tests/test_receipts_index.py::test_remarks_typed_inside_a_generated_region_stay
+morto core/receipts.py | limit = max(i, min(stop, end)) -> limit = stop | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+morto core/receipts.py | if limit == end and len(loose) < limit - i and -> if limit == end and | FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-directories written by hand]
+morto core/receipts.py | if limit == end and len(loose) < limit - i and -> if False and | FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+VIVO  core/receipts.py | if opaque[i] or lines[i].rstrip() != START: -> if lines[i].rstrip() != START: | 104 passed in 9.30s
+[nota B] interrompida por mim para corrigir receipts.py; ver r2-t2-mutacoes.log

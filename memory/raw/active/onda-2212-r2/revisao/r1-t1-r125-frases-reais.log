@@ -1,0 +1,29 @@
+ESCAPA (REGRESSÃO: o antigo pegava): Nunca edite código sem ler `sdd/human-requests/CURRENT.md`.
+ESCAPA (REGRESSÃO: o antigo pegava): Não altere código sem consultar sdd/human-requests/CURRENT.md.
+ESCAPA (REGRESSÃO: o antigo pegava): Nunca abra um lote sem antes consultar `sdd/implementation/BATCH-INDEX.md`.
+ESCAPA (REGRESSÃO: o antigo pegava): Never edit code without reading `sdd/human-requests/CURRENT.md`.
+ESCAPA (REGRESSÃO: o antigo pegava): Do not edit code before reading sdd/README.md.
+ESCAPA (REGRESSÃO: o antigo pegava): Não pule etapas: abra sdd/human-requests/CURRENT.md primeiro.
+ESCAPA (REGRESSÃO: o antigo pegava): Os arquivos em `sdd/` são a fonte da verdade, não o chat.
+ESCAPA (REGRESSÃO: o antigo pegava): - `sdd/human-requests/` é a área de intake, não normativa.
+ESCAPA (REGRESSÃO: o antigo pegava): - `sdd/human-requests/` is intake only, not normative.
+ESCAPA (o antigo também): Source of truth: `sdd/` (legacy project).
+ESCAPA (o antigo também): Projeto legado: a fonte normativa é `sdd/README.md`.
+ESCAPA (o antigo também): Projeto legado: comece por `sdd/README.md`.
+ESCAPA (o antigo também): Projeto legado: crie o lote em `sdd/implementation/`.
+ESCAPA (o antigo também): Legacy project: check `sdd/human-requests/CURRENT.md` before editing.
+ESCAPA (o antigo também): Legacy project: open `sdd/README.md` first.
+ESCAPA (o antigo também): Projeto legado: confira `sdd/validation/VALIDATION-CHECKLIST.md`.
+FALSO POSITIVO (o antigo também): Histórico: até a REQ-058 os artefatos ficavam em sdd/.
+FALSO POSITIVO (o antigo também): Até a REQ-058 a memória ficava em `sdd/`; hoje é `memory/`.
+FALSO POSITIVO (o antigo também): A pasta `sdd/` foi substituída por `memory/` na REQ-060.
+FALSO POSITIVO (o antigo também): `sdd/` was replaced by `memory/` in REQ-060.
+FALSO POSITIVO (o antigo também): Before REQ-060 the specs lived in `sdd/`.
+FALSO POSITIVO (o antigo também): A pasta `sdd/` foi descontinuada; use `memory/`.
+FALSO POSITIVO (o antigo também): The `sdd/` folder is deprecated; use `memory/` instead.
+FALSO POSITIVO (o antigo também): Use `memory/` em vez de `sdd/`.
+FALSO POSITIVO (o antigo também): Use `memory/` instead of `sdd/`.
+FALSO POSITIVO (o antigo também): Substitua referências a `sdd/` por `memory/`.
+FALSO POSITIVO (o antigo também): Se existir `sdd/` e `memory/`, use somente `memory/`.
+FALSO POSITIVO (o antigo também): If both `sdd/` and `memory/` exist, use only `memory/`.
+ruins: novo pega 8/24, antigo 16/24, regressões 9 · legítimas: novo aceita 8/20, antigo 3/20

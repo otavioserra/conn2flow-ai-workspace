@@ -1,0 +1,55 @@
+FALHA nota dentro da regiao mdd:index [LF] PERDEU ['MINHA NOTA']
+FALHA nota dentro da regiao mdd:index [LF BOM] PERDEU ['MINHA NOTA']
+FALHA nota dentro da regiao mdd:index [CRLF] PERDEU ['MINHA NOTA']
+FALHA nota dentro da regiao mdd:index [CRLF BOM] PERDEU ['MINHA NOTA']
+FALHA nota na celula da tabela [LF] PERDEU ['MINHA NOTA']
+FALHA nota na celula da tabela [LF BOM] PERDEU ['MINHA NOTA']
+FALHA nota na celula da tabela [CRLF] PERDEU ['MINHA NOTA']
+FALHA nota na celula da tabela [CRLF BOM] PERDEU ['MINHA NOTA']
+FALHA exemplo de regiao em cerca de codigo [LF] PERDEU ['EXEMPLO']
+FALHA exemplo de regiao em cerca de codigo [LF BOM] PERDEU ['EXEMPLO']
+FALHA exemplo de regiao em cerca de codigo [CRLF] PERDEU ['EXEMPLO']
+FALHA exemplo de regiao em cerca de codigo [CRLF BOM] PERDEU ['EXEMPLO']
+FALHA tabela em outra secao [LF] PERDEU ['LINHA MINHA']
+FALHA tabela em outra secao [LF BOM] PERDEU ['LINHA MINHA']
+FALHA tabela em outra secao [CRLF] PERDEU ['LINHA MINHA']
+FALHA tabela em outra secao [CRLF BOM] PERDEU ['LINHA MINHA']
+FALHA lista humana de tratados na secao do titulo [LF] PERDEU ['velho-0123456789ab']
+FALHA lista humana de tratados na secao do titulo [LF BOM] PERDEU ['velho-0123456789ab']
+FALHA lista humana de tratados na secao do titulo [CRLF] PERDEU ['velho-0123456789ab']
+FALHA lista humana de tratados na secao do titulo [CRLF BOM] PERDEU ['velho-0123456789ab']
+ok    tratados sob ## [LF] 
+ok    ausente com nota na linha [LF] 
+ok    ausente com nota aninhada [LF] 
+ok    ausente com nota apos linha vazia [LF] 
+ok    ausente com continuacao preguicosa [LF] 
+ok    caixa de tarefa ausente [LF] 
+ok    tachado [LF] 
+ok    rotulo proprio [LF] 
+ok    outra pasta [LF] 
+ok    externo [LF] 
+ok    asterisco [LF] 
+ok    numerada [LF] 
+ok    comentario humano na linha [LF] 
+ok    titulo setext [LF] 
+FALHA secao setext depois da lista [LF] PERDEU ['velho.json']
+FALHA secao setext depois da lista [LF BOM] PERDEU ['velho.json']
+FALHA secao setext depois da lista [CRLF] PERDEU ['velho.json']
+FALHA secao setext depois da lista [CRLF BOM] PERDEU ['velho.json']
+ok    dois titulos [LF] 
+ok    comentario nao fechado [LF] 
+ok    regiao so com inicio [LF] 
+FALHA marcadores em prosa [LF] PERDEU ['MEU MEIO']
+FALHA marcadores em prosa [LF BOM] PERDEU ['MEU MEIO']
+FALHA marcadores em prosa [CRLF] PERDEU ['MEU MEIO']
+FALHA marcadores em prosa [CRLF BOM] PERDEU ['MEU MEIO']
+ok    erro de escrita relatado; indice intacto: True lock solto: True
+INFO  gravacao continua: gravacoes 5 faltando no indice ao sair ['s0005.json'] retorno 1 (sem aviso)
+INFO  caixa diferente: '# Review inbox\n\n'
+INFO  junction inbox/index: ValueError: Path escapes project: C:\Users\otavi\AppData\Local\Temp\n124; tabela=False; recibos=0
+INFO  junction inbox/global: sem erro; tabela=False; recibos=0
+INFO  junction inbox/update_index: ValueError: Path escapes project: C:\Users\otavi\AppData\Local\Temp\n124; tabela=False; recibos=0
+INFO  junction raiz/index: sem erro; tabela=False; recibos=2
+INFO  junction raiz/global: sem erro; tabela=False; recibos=2
+INFO  junction raiz/update_index: ValueError: Linked path is not writable: C:\Users\otavi\AppData\Local\Te; tabela=False; recibos=0
+casos com problema 28

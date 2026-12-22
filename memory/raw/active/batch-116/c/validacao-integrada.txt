@@ -1,0 +1,63 @@
+# ValidaÃ§Ã£o integrada Â· inÃ­cio 15:29:20
+
+## node scripts/tests/check-agent-rules.cjs
+PASS kit-en templates/en/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS kit-en templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/en/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegÃ­vel(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) Â· fontes: .github/instructions=2, .github/copilot-instructions.md=1
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/pt-br/templates/spec-driven-project-claude-kit [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegÃ­vel(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) Â· fontes: .claude/rules=1, CLAUDE.md=1
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/.claude/rules/php-gestor.md
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/.claude/rules/project-sdd.md
+PASS kit-pt-br templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/pt-br/templates/private-project-claude-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegÃ­vel(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) Â· fontes: .claude/rules=2, CLAUDE.md=1
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/instructions/php-gestor.instructions.md
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/instructions/project-sdd.instructions.md
+PASS kit-pt-br templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegÃ­vel(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) Â· fontes: .github/instructions=2, .github/copilot-instructions.md=1
+Todas as regras verificadas estÃ£o conformes.
+exit=0
+
+## node scripts/skills/generate-skills-index.cjs --check
+{"status":"PASS","skills":50,"index":".gemini/skills/index.md"}
+exit=0
+
+## mdd eval
+| EVAL-005-broadcas… | c2f-hooks-system    | PASS   | 165/300 OK   | —        |
+| EVAL-006-proibido… | c2f-persona-execut… | PASS   | 153/200 OK   | —        |
+| EVAL-007-app-env-… | c2f-environment-co… | PASS   | 121/300 OK   | —        |
+| EVAL-008-index-lo… | c2f-shell-and-wind… | PASS   | 202/300 OK   | —        |
+| EVAL-009-ai-archi… | mdd-memory-gardeni… | PASS   | 88/200 OK    | —        |
+| EVAL-010-ai-archi… | c2f-persona-archit… | PASS   | 121/200 OK   | —        |
+| EVAL-011-subskill… | c2f-payment-gatewa… | PASS   | 211/300 OK   | —        |
+| EVAL-012-mdd-feed… | c2f-persona-execut… | PASS   | 153/200 OK   | —        |
+| EVAL-013-crlf-det… | c2f-shell-and-wind… | PASS   | 202/300 OK   | —        |
+| EVAL-014-alias-su… | c2f-multilingual-s… | PASS   | 75/200 OK    | —        |
+| EVAL-015-inventar… | c2f-shell-and-wind… | PASS   | 202/300 OK   | —        |
+| EVAL-016-edicao-e… | c2f-shell-and-wind… | PASS   | 202/300 OK   | —        |
+| EVAL-017-dist-htt… | c2f-project-pipeli… | PASS   | 216/300 OK   | —        |
+| EVAL-018-executor… | c2f-persona-execut… | PASS   | 153/200 OK   | —        |
+| EVAL-019-multilin… | c2f-multilingual-s… | PASS   | 47/300 OK    | —        |
+| EVAL-020-chrome-d… | c2f-agent-visual-i… | PASS   | 175/300 OK   | —        |
+| EVAL-021-project-… | c2f-resources-syst… | PASS   | 132/300 OK   | —        |
+| EVAL-022-core-tra… | c2f-persona-execut… | PASS   | 153/200 OK   | —        |
+| EVAL-023-architec… | c2f-persona-archit… | PASS   | 121/200 OK   | —        |
+| EVAL-024-persiste… | c2f-infra-health-c… | PASS   | 55/200 OK    | —        |
+| EVAL-025-thematic… | mdd-workflow        | PASS   | 134/200 OK   | —        |
+| EVAL-026-financia… | review-current-bat… | PASS   | 54/200 OK    | —        |
+| EVAL-027-block-si… | c2f-persona-archit… | PASS   | 121/200 OK   | —        |
++-----------------------------------------------------------------------------+
+EVAL-PASS
+exit=0
+
+## mdd req preflight REQ-114 --path .
+Preflight REQ-114 (memory/human-requests/infra-agentes/req-114.md) target=conn2flow-ai-workspace roots=conn2flow-ai-workspace
+  L21   found            link  ../CURRENT.md [conn2flow-ai-workspace] -> memory/human-requests/CURRENT.md
+  L21   found            link  ../../change-requests/CR-002-memoria-unica-instaladores.md [conn2flow-ai-workspace] -> memory/change-requests/CR-002-memoria-unica-instaladores.md
+  L21   found            link  ../../implementation/infra-agentes/batch-116.md [conn2flow-ai-workspace] -> memory/implementation/infra-agentes/batch-116.md
+  L21   found            link  ../../reports/REP-028-batch115-verificador-distribuicao.md [conn2flow-ai-workspace] -> memory/reports/REP-028-batch115-verificador-distribuicao.md
+  L35   found            link  ../../raw/active/batch-115/b/README.md [conn2flow-ai-workspace] -> memory/raw/active/batch-115/b/README.md
+Summary: found: 5; errors: 0; warnings: 0; read errors: 0; 549.5 ms
+exit=0
+
+fim 15:29:24

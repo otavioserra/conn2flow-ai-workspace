@@ -25,6 +25,21 @@ Findings por gravidade, com arquivo/linha e evidência. Verificar CSRF e variabl
 
 Comandos, ambiente, resultados reais e links ao lote, checklist e recibo. Nomear verificações não executadas.
 
+### 3.1 Revisão financeira independente (lote que toca dinheiro)
+
+Preencher antes de qualquer commit; senão, escrever "não se aplica" com o motivo. Revisor: _____ (diferente de quem implementou).
+
+| Caso | Entrada simulada | Esperado | Observado | Teste executado |
+| --- | --- | --- | --- | --- |
+| Repetição de webhook | | | | |
+| Isolamento por instalação | | | | |
+| Renovação × upgrade | | | | |
+| Cancelamento | | | | |
+| Cupom: consumo e estorno | | | | |
+| Moeda e arredondamento | | | | |
+
+Teste apenas textual, renovação que troca o plano ou cupom cancelado ainda aplicado exigem RECOMMEND-REVISION. Nenhum pagamento real.
+
 ## 4. Parecer Técnico do Revisor
 
 Selecionar RECOMMEND-APPROVAL ou RECOMMEND-REVISION com justificativa e pendências.

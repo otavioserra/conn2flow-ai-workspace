@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-    echo "Usage: install-spec-driven-gemini-kit.sh <target-repo-path> [--force] [--agent-prefix <prefix>] [--language <pt-br|en>]" >&2
+    echo "Usage: install-spec-driven-gemini-kit.sh <target-repo-path> [--force] [--agent-prefix <prefix>] [--language <pt-br|en>] [--dry-run] [--migrate-sdd]" >&2
     exit 1
 fi
 
@@ -11,10 +11,14 @@ shift
 force="false"
 agent_prefix=""
 language="pt-br"
+dry_run="false"
+migrate_sdd="false"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --force) force="true" ;;
+        --dry-run) dry_run="true" ;;
+        --migrate-sdd) migrate_sdd="true" ;;
         --agent-prefix)
             [[ $# -ge 2 ]] || { echo "Missing value for --agent-prefix" >&2; exit 1; }
             agent_prefix="$2"
@@ -42,7 +46,21 @@ fi
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 language_root="$(cd "$script_dir/../templates/$language" && pwd)"
 template_root="$(cd "$language_root/templates/spec-driven-project-gemini-kit" && pwd)"
-boilerplate_root="$(cd "$language_root/sdd-boilerplate/sdd" && pwd)"
+memory_boilerplate_root="$(cd "$language_root/mdd-boilerplate/memory" && pwd)"
+
+# Single memory (REQ-114, CR-002 R2): select or migrate memory/ before any write.
+# shellcheck source=lib/mdd-memory.sh
+source "$script_dir/lib/mdd-memory.sh"
+memory_rc=0
+mdd_memory_prepare "$target_root" "$memory_boilerplate_root" "$dry_run" "$migrate_sdd" "$template_root" GEMINI.md .geminiignore .aiexclude .gemini || memory_rc=$?
+if [[ "$memory_rc" -ne 0 ]]; then
+    exit "$memory_rc"
+fi
+if [[ "$dry_run" == "true" ]]; then
+    echo "Dry run finished: nothing was written (neither kit files nor memory)."
+    exit 0
+fi
+
 mkdir -p "$target_root"
 target_root="$(cd "$target_root" && pwd)"
 installed_files=()
@@ -75,53 +93,6 @@ copy_gemini_tree() {
     done < <(find "$source_root" -mindepth 1 -print0)
 }
 
-install_sdd_boilerplate() {
-    local target_sdd="$target_root/sdd"
-    if [[ -d "$target_sdd" ]]; then
-        echo "Preserving existing SDD directory: $target_sdd"
-        return 0
-    fi
-    copy_gemini_tree "$boilerplate_root" "$target_sdd"
-}
-
-install_engineering_memories() {
-    local target_sdd="$target_root/sdd"
-    [[ -d "$target_sdd" ]] || return 0
-    for memory_file in "$boilerplate_root"/03-memory-engineering-chief.md "$boilerplate_root"/04-memory-engineering-execution.md; do
-        [[ -f "$memory_file" ]] || continue
-        local target_path="$target_sdd/$(basename "$memory_file")"
-        if [[ -e "$target_path" ]]; then
-            echo "Preserving existing memory file: $target_path"
-        else
-            copy_gemini_file "$memory_file" "$target_path"
-        fi
-    done
-}
-
-install_sdd_archive_governance() {
-    local target_sdd="$target_root/sdd"
-    [[ -d "$target_sdd" ]] || return 0
-    for section in decisions human-requests implementation validation; do
-        local source_readme="$boilerplate_root/$section/archive/README.md"
-        local target_readme="$target_sdd/$section/archive/README.md"
-        if [[ -f "$source_readme" && ! -e "$target_readme" ]]; then
-            copy_gemini_file "$source_readme" "$target_readme"
-        fi
-    done
-}
-
-install_sdd_backlog_governance() {
-    local target_sdd="$target_root/sdd"
-    [[ -d "$target_sdd" ]] || return 0
-    for relative_path in README.md BACKLOG-INDEX.md archive/README.md; do
-        local source_path="$boilerplate_root/backlog/$relative_path"
-        local target_path="$target_sdd/backlog/$relative_path"
-        if [[ -f "$source_path" && ! -e "$target_path" ]]; then
-            copy_gemini_file "$source_path" "$target_path"
-        fi
-    done
-}
-
 set_agent_identity() {
     local agent_name="sdd-executor"
     [[ -z "$agent_prefix" ]] || agent_name="$agent_prefix-sdd-executor"
@@ -135,10 +106,8 @@ for filename in GEMINI.md .geminiignore .aiexclude; do
     copy_gemini_file "$template_root/$filename" "$target_root/$filename"
 done
 copy_gemini_tree "$template_root/.gemini" "$target_root/.gemini"
-install_sdd_boilerplate
-install_engineering_memories
-install_sdd_archive_governance
-install_sdd_backlog_governance
 set_agent_identity
+mdd_final_check "$target_root"
+mdd_check_hook_targets "$target_root" "$target_root/.gemini/hooks.json" || true
 
 echo "Spec-Driven Gemini Kit installation finished."

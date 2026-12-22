@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildRepositoryRootCandidates = buildRepositoryRootCandidates;
-exports.buildRepositorySddCandidates = buildRepositorySddCandidates;
 exports.inferScopeIdFromWorkspace = inferScopeIdFromWorkspace;
 const path = require("path");
 function normalizeName(value) {
@@ -28,9 +27,6 @@ function buildRepositoryRootCandidates(workspacePaths, repoName) {
         add(path.join(resolvedWorkspace, repoName));
     }
     return candidates;
-}
-function buildRepositorySddCandidates(workspacePaths, repoName) {
-    return buildRepositoryRootCandidates(workspacePaths, repoName).map(root => path.join(root, 'sdd'));
 }
 function inferScopeIdFromWorkspace(workspacePaths) {
     const names = workspacePaths.map(workspacePath => normalizeName(path.basename(path.resolve(workspacePath))));

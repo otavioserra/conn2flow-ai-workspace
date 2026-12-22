@@ -10,7 +10,16 @@ description: "Use ao criar metadados de memória MDD, regenerar index.md, altera
 - **SKIP APENAS SE**: Trabalho sem artefatos de memória nem transição de papel.
 - **CONSEQUÊNCIA DE IGNORAR**: Índices desatualizados, perda do escopo do handoff e falsa homologação.
 
-Leia CURRENT.md e a requisição aprovada no repositório alvo. Na matriz e satélites migrados use memory/; boilerplates legados usam sdd/ até migração autorizada. Código/configuração vigentes prevalecem sobre memória histórica.
+Leia CURRENT.md e a requisição aprovada no repositório alvo. Use somente memory/, inclusive para pareceres (memory/validation/); projeto legado segue a seção Memória única. Código/configuração vigentes prevalecem sobre memória histórica.
+
+## Memória única (CR-002)
+
+`memory/` é a única memória operacional; o SDD segue como conceito de origem do MDD. Antes de ler ou gravar artefatos, confira a raiz do projeto:
+
+- **Só `memory/`**: leia e grave nela.
+- **`memory/` e a pasta legada `sdd`**: opere só em `memory/`; não use a antiga como fonte nem grave nela. Avise o operador e oriente a migração.
+- **Só a pasta legada `sdd`**: não execute a demanda nem grave nela. Pare e oriente a migração pelo instalador do kit: primeiro `--dry-run` (`-DryRun`) e, com autorização do operador, `--migrate-sdd` (`-MigrateSdd`).
+- **Nenhuma das duas**: não improvise a estrutura; oriente a inicialização pelo instalador do kit ou por `mdd init`.
 
 ## Frontmatter canônico
 

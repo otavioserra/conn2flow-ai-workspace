@@ -6,7 +6,7 @@ Use MDD with Node.js, Python, PHP, Go, or any other stack. The `domains/` catalo
 
 ## What you can do
 
-- **Browse project memory with MDD Explorer.** Open the active request, implementation batches, decisions, handoffs, and backlog for the selected workspace. The Explorer also supports older projects that use `sdd/`.
+- **Browse project memory with MDD Explorer.** Open the active request, implementation batches, decisions, handoffs, and backlog for the selected workspace. It reads only the `memory/` folder of the selected project. If a project only has the older `sdd/` folder, the extension tells you how to migrate it.
 - **Operate MDD Hub & Skills Control.** Check the status of the MDD Client and the Conn2Flow MCP Hub. Start, stop, or restart servers managed by the extension. Browse the `FB-XXX` feedback queue, optionally include GitHub Issues, and triage skill feedback from the view.
 - **Give each agent a defined role.** The **Architect** turns requests into specifications. The **Executor** implements and validates changes. The **Reviewer** audits the result. The **Curator** evaluates skill feedback and captures reusable lessons. The **Optimizer** trims and organizes the skill catalog.
 - **Initialize and check your workflow.** `mdd bootstrap` detects a domain and sets up project memory and agent kits while preserving existing files. Run `mdd eval` against the skill catalog to verify its guidance.

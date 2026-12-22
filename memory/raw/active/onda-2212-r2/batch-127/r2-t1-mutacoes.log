@@ -1,0 +1,11 @@
+$ python mutar.py
+controle   controle sem mutação: saída 0; 
+morta      modo padrão ignora ausência: saída 1; ERRO auto-teste: REQ-125 modo padrão, ausente CLAUDE.md (saída 0, esperada 1)
+morta      modo padrão ignora divergência das entradas: saída 1; ERRO auto-teste: REQ-125 modo padrão, entrada regredida (saída 0, esperada 1)
+morta      modo padrão ignora erros das entradas: saída 1; ERRO auto-teste: REQ-125 modo padrão, JSON inválido (saída 0, esperada 2)
+morta      BOM não removido: saída 1; ERRO auto-teste: REQ-125 modo padrão, BOM não esconde o conteúdo (saída 2, esperada 1)
+morta      sem 'até migrar': saída 1; ERRO auto-teste: REQ-125 frases ruins (58/60)
+morta      .cursorrules da matriz sem memory/: saída 1; ERRO auto-teste: REQ-125 modo padrão, .cursorrules sem memory/ (saída 0, esperada 1)
+morta      isenção ignora ordem de usar a pasta: saída 1; ERRO auto-teste: REQ-125 frases ruins (53/60)
+morta      templates fora da matriz volta a ser aviso: saída 1; ERRO auto-teste: REQ-125 pasta templates/ fora da matriz não rebaixa o vocabulário — saída 0, esperada 1
+exit=0

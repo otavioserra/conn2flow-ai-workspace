@@ -5,60 +5,79 @@ import * as fs from 'fs';
 import { SddScopeManager } from './sddScopeManager';
 import { LocalizationManager } from './localizationManager';
 import { ModesManager } from './modesManager';
+import {
+  ActiveRequestReference,
+  describeRequests,
+  requestLabel,
+  resolveActiveRequest,
+  summarizeRequests
+} from '../memoryScopePolicy';
+import { isSafeTerminalPath } from '../terminalTextPolicy';
 import { AgentPromptIdentity, buildAgentPromptIdentity, resolvePromptModeKeys } from '../agentPromptPolicy';
 
 export interface ActiveRequestFile {
+  /** Caminho relativo a `human-requests/`, ou `CURRENT.md` sem ponteiro único. */
   pointer: string;
+  /** Requisições do bloco do topo quando há mais de uma ativa. */
+  multiple: ActiveRequestReference[];
   fullPath: string;
   currentPath: string;
   content: string;
 }
 
 export class AgentBridgeManager {
-  private static getWorkspaceRoot(): string | undefined {
-    const workspaceFolders = vscode.workspace.workspaceFolders;
-    if (!workspaceFolders || workspaceFolders.length === 0) return undefined;
-    return workspaceFolders[0].uri.fsPath;
-  }
-
+  /** Lê somente o `CURRENT.md` da raiz selecionada; sem ele não há requisição ativa. */
   public static getActiveRequestFile(): ActiveRequestFile | undefined {
-    let currentPath = SddScopeManager.resolveSddFile('sdd/human-requests/CURRENT.md');
-
-    if (!currentPath || !fs.existsSync(currentPath)) {
-      const root = this.getWorkspaceRoot();
-      if (!root) return undefined;
-      currentPath = path.join(root, 'sdd', 'human-requests', 'CURRENT.md');
-      if (!fs.existsSync(currentPath)) return undefined;
-    }
+    const memoryRoot = SddScopeManager.getActiveSddRoot();
+    const currentPath = SddScopeManager.resolveSddFile('memory/human-requests/CURRENT.md');
+    if (!memoryRoot || !currentPath) return undefined;
 
     const currentContent = fs.readFileSync(currentPath, 'utf8');
-    const pointerMatch = currentContent.match(/\[(req-[0-9a-zA-Z_-]+\.md)\]/);
-    const pointer = pointerMatch ? pointerMatch[1] : 'CURRENT.md';
-    const reqPath = path.join(path.dirname(currentPath), pointer);
-
-    const reqContent = fs.existsSync(reqPath) ? fs.readFileSync(reqPath, 'utf8') : currentContent;
+    const { fullPath, pointer, multiple } = resolveActiveRequest(currentContent, memoryRoot);
 
     return {
-      pointer,
-      fullPath: reqPath,
+      pointer: pointer || 'CURRENT.md',
+      multiple,
+      fullPath: fullPath || currentPath,
       currentPath,
-      content: reqContent
+      content: fullPath ? fs.readFileSync(fullPath, 'utf8') : currentContent
     };
+  }
+
+  /** Texto curto da requisição ativa para a barra de status, sem caminhos. */
+  public static describeActiveRequest(active: ActiveRequestFile | undefined): string {
+    if (!active) return LocalizationManager.t('status.noRequest');
+    return active.multiple.length ? summarizeRequests(active.multiple) : requestLabel(active.pointer);
+  }
+
+  /** Requisição ativa ou a orientação do que falta, sem recorrer a outro projeto. */
+  private static requireActiveRequest(): ActiveRequestFile | undefined {
+    const memoryRoot = SddScopeManager.requireActiveRoot();
+    if (!memoryRoot) return undefined;
+    const active = this.getActiveRequestFile();
+    if (!active) {
+      vscode.window.showErrorMessage(LocalizationManager.t('agents.activeMissing', {
+        currentPath: path.join(memoryRoot, 'human-requests', 'CURRENT.md')
+      }));
+    }
+    return active;
   }
 
   /**
    * Identificação obrigatória do repositório alvo (REQ-044): projeto, raiz
-   * absoluta, raiz do SDD e caminhos absolutos de entrada, resolvidos a partir
-   * do escopo SDD ativo para evitar ambiguidade entre repositórios abertos.
+   * absoluta, raiz do MDD e caminhos absolutos de entrada, resolvidos a partir
+   * do escopo MDD ativo para evitar ambiguidade entre repositórios abertos.
    */
   public static resolvePromptIdentity(active?: ActiveRequestFile): AgentPromptIdentity {
     return buildAgentPromptIdentity(
       {
         sddRoot: SddScopeManager.getActiveSddRoot(),
-        workspaceRoot: this.getWorkspaceRoot(),
+        workspaceRoot: SddScopeManager.getCurrentScope().root,
         currentPath: active?.currentPath,
         reqPath: active?.fullPath,
-        request: active?.pointer
+        request: active?.multiple.length
+          ? LocalizationManager.t('agents.multipleActive', { requests: describeRequests(active.multiple) })
+          : active?.pointer
       },
       LocalizationManager.t('common.unknown')
     );
@@ -81,25 +100,6 @@ export class AgentBridgeManager {
   }
 
   public static async launchClaudeGoal(runInTerminal: (cmd: string, name?: string) => void): Promise<void> {
-    const active = this.getActiveRequestFile();
-    const identity = this.resolvePromptIdentity(active);
-    const reqName = identity.request;
-
-    const modes = this.resolvePromptModes();
-    const instruction = LocalizationManager.t('agents.goalInstruction', {
-      repo: identity.repo,
-      root: identity.root,
-      sddRoot: identity.sddRoot,
-      currentPath: identity.currentPath,
-      reqPath: identity.reqPath,
-      request: reqName,
-      topology: modes.topology,
-      autonomy: modes.autonomy,
-      roles: modes.roles
-    }).replace(/"/g, '\\"');
-    const goalPrompt = `claude "${instruction}"`;
-    const npxGoalPrompt = `npx -y @anthropic-ai/claude-code "${instruction}"`;
-
     const items = [
       {
         label: LocalizationManager.t('agents.copyOption'), action: 'copy'
@@ -123,23 +123,42 @@ export class AgentBridgeManager {
 
     if (sel.action === 'copy') {
       await this.copyExecutorPrompt();
-    } else if (sel.action === 'cli') {
-      runInTerminal(goalPrompt, 'Conn2Flow: Claude Code');
-      vscode.window.setStatusBarMessage(LocalizationManager.t('agents.started', { request: reqName }), 2500);
-    } else if (sel.action === 'npx') {
-      runInTerminal(npxGoalPrompt, 'Conn2Flow: Claude Code');
-      vscode.window.setStatusBarMessage(LocalizationManager.t('agents.started', { request: reqName }), 2500);
-    } else if (sel.action === 'install') {
-      runInTerminal('npm install -g @anthropic-ai/claude-code', 'Conn2Flow: Instalação Claude');
+      return;
     }
+    if (sel.action === 'install') {
+      runInTerminal('npm install -g @anthropic-ai/claude-code', 'Conn2Flow: Instalação Claude');
+      return;
+    }
+
+    const active = this.requireActiveRequest();
+    if (!active) return;
+    const identity = this.resolvePromptIdentity(active);
+    // O CURRENT.md é texto livre: ao terminal vão só rótulos e caminhos da lista restrita.
+    if (![identity.root, identity.currentPath].every(isSafeTerminalPath)) {
+      vscode.window.showErrorMessage(LocalizationManager.t('agents.unsafePath', { root: identity.root }));
+      return;
+    }
+    const reqName = active.multiple.length
+      ? LocalizationManager.t('agents.multipleActive', { requests: summarizeRequests(active.multiple) })
+      : isSafeTerminalPath(active.pointer) ? active.pointer : requestLabel(active.pointer);
+
+    const modes = this.resolvePromptModes();
+    const instruction = LocalizationManager.t('agents.goalInstruction', {
+      repo: identity.repo,
+      root: identity.root,
+      currentPath: identity.currentPath,
+      request: reqName,
+      topology: modes.topology,
+      autonomy: modes.autonomy
+    });
+    const executable = sel.action === 'npx' ? 'npx -y @anthropic-ai/claude-code' : 'claude';
+    runInTerminal(`${executable} "${instruction}"`, 'Conn2Flow: Claude Code');
+    vscode.window.setStatusBarMessage(LocalizationManager.t('agents.started', { request: reqName }), 2500);
   }
 
   public static async copyExecutorPrompt(): Promise<void> {
-    const active = this.getActiveRequestFile();
-    if (!active || !active.content) {
-      vscode.window.showErrorMessage(LocalizationManager.t('agents.activeMissing'));
-      return;
-    }
+    const active = this.requireActiveRequest();
+    if (!active) return;
 
     const identity = this.resolvePromptIdentity(active);
 
@@ -149,6 +168,7 @@ export class AgentBridgeManager {
       root: identity.root,
       sddRoot: identity.sddRoot,
       currentPath: identity.currentPath,
+      currentLink: identity.currentLink,
       reqPath: identity.reqPath,
       request: identity.request,
       topology: modes.topology,
@@ -162,7 +182,7 @@ export class AgentBridgeManager {
   }
 
   public static async recordTerminalHandoff(openMarkdownFile: (file: string) => Promise<void>): Promise<void> {
-    const sddRoot = SddScopeManager.getActiveSddRoot();
+    const sddRoot = SddScopeManager.requireActiveRoot();
     if (!sddRoot) return;
 
     const handoffPath = path.join(sddRoot, 'handoffs', 'CURRENT-HANDOFF.md');
@@ -185,12 +205,13 @@ export class AgentBridgeManager {
       fs.writeFileSync(handoffPath, initial, 'utf8');
     }
 
-    await openMarkdownFile('sdd/handoffs/CURRENT-HANDOFF.md');
+    await openMarkdownFile('memory/handoffs/CURRENT-HANDOFF.md');
     vscode.window.setStatusBarMessage(LocalizationManager.t('agents.handoffOpened'), 2000);
   }
 
   public static async notifyArchitect(openMarkdownFile: (file: string) => Promise<void>): Promise<void> {
-    await openMarkdownFile('sdd/handoffs/CURRENT-HANDOFF.md');
+    if (!SddScopeManager.requireActiveRoot()) return;
+    await openMarkdownFile('memory/handoffs/CURRENT-HANDOFF.md');
     await vscode.commands.executeCommand('workbench.view.scm');
     vscode.window.setStatusBarMessage(LocalizationManager.t('agents.reviewReady'), 2500);
   }

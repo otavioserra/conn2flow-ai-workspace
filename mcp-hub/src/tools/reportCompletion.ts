@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { TaskRecord } from './dispatchTask.js';
+import { queueReportCompletion, resolveQueueDir, type QueueReceipt } from './taskQueue.js';
 
 export type CompletionRole = 'executor' | 'reviewer' | 'architect';
 
@@ -12,6 +13,8 @@ export interface ReportCompletionArgs {
   task_id?: string;
   req_id?: string;
   role?: CompletionRole;
+  /** Isolated queue only (C2F_HUB_QUEUE_DIR): token returned by claim_task, required for the executor receipt. */
+  claim_token?: string;
 }
 
 export interface CompletionReceipt {
@@ -89,11 +92,18 @@ function resolveTask(args: ReportCompletionArgs, workspaceRoot: string): Resolve
 
 /**
  * Record and report task completion back to the orchestrator.
+ * With C2F_HUB_QUEUE_DIR set, the receipt goes to the isolated queue and
+ * <workspaceRoot>/tasks and <workspaceRoot>/completions are never touched.
  */
 export async function reportCompletion(
   args: ReportCompletionArgs,
   workspaceRoot = path.resolve(__dirname, '../../../')
-): Promise<CompletionReceipt> {
+): Promise<CompletionReceipt | QueueReceipt> {
+  const queueDir = resolveQueueDir();
+  if (queueDir) {
+    return queueReportCompletion(args, queueDir);
+  }
+
   assertIdentifier('batch_id', args.batch_id, /^BATCH-\d+$/);
   if (args.task_id) {
     assertIdentifier('task_id', args.task_id, /^task-\d+-[a-z0-9]+$/);

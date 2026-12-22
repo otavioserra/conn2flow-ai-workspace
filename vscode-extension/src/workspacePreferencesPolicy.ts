@@ -96,10 +96,10 @@ export function recognizeAutonomy(value: unknown): AutonomyLevel | undefined {
   return AUTONOMY_ALIASES[aliasKey(value)];
 }
 
-/** Escopos válidos: `core`, `ai-workspace` ou `project:<id>`. */
+/** Escopos válidos: `core`, `ai-workspace`, `project:<id>` ou `folder:<pasta aberta>#<hash>`. */
 export function recognizeScopeId(value: unknown): string | undefined {
   const raw = String(value ?? '').trim();
-  return /^(core|ai-workspace|project:[A-Za-z0-9._-]+)$/.test(raw) ? raw : undefined;
+  return /^(core|ai-workspace|project:[A-Za-z0-9._-]+|folder:.+)$/.test(raw) ? raw : undefined;
 }
 
 export function recognizeProjectId(value: unknown): string | undefined {

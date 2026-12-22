@@ -1,0 +1,2 @@
+cópia completa: {'id': 'conn2flow', 'evidence': ['dir:gestor'], 'fallback': False}
+raiz sem gestor/: {'id': 'generic', 'evidence': [], 'fallback': True}

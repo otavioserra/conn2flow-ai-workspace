@@ -1,0 +1,62 @@
+....F................F..........                                         [100%]
+================================== FAILURES ===================================
+_________ test_every_regeneration_route_keeps_the_producer_bytes[mcp] _________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_every_regeneration_route_4/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_every_regeneration_route_4/project/memory/raw/inbox')
+route = 'mcp'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+>           ROUTES[route](repo)
+
+tests\test_receipts_index.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_every_regeneration_route_4/project')
+
+    def by_mcp(root):
+>       from mdd_client.mcp_server import create
+E       ImportError: cannot import name 'create' from 'mdd_client.mcp_server' (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\tools\mdd-client\src\mdd_client\mcp_server.py)
+
+tests\test_receipts_index.py:63: ImportError
+________________ test_hostile_names_make_one_valid_entry_each _________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_hostile_names_make_one_va0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_hostile_names_make_one_va0/project/memory/raw/inbox')
+
+    def test_hostile_names_make_one_valid_entry_each(repo, inbox):
+        for name in HOSTILE:
+>           (inbox / name).write_text("{}", encoding="utf-8")
+
+tests\test_receipts_index.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python312\Lib\pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt1/test_hostile_names_make_one_va0/project/memory/raw/inbox/a](https:/evil.example) x.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 22] Invalid argument: 'C:\\Users\\otavi\\AppData\\Local\\Temp\\c2f-req124-B\\bt1\\test_hostile_names_make_one_va0\\project\\memory\\raw\\inbox\\a](https:\\evil.example) x.json'
+
+C:\Python312\Lib\pathlib.py:1013: OSError
+=========================== short test summary info ===========================
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[mcp]
+FAILED tests/test_receipts_index.py::test_hostile_names_make_one_valid_entry_each
+2 failed, 30 passed in 23.26s

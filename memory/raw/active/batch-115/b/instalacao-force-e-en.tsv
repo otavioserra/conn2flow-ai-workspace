@@ -1,0 +1,17 @@
+instalador	shell	cenario	exit	memoria	sentinelas	regra_local_sobrescrita
+private-project-claude-kit	sh	force	0	sdd	intactas	sim
+private-project-claude-kit	ps1	force	0	sdd	intactas	sim
+private-project-copilot-kit	sh	force	0	sdd	intactas	sim
+private-project-copilot-kit	ps1	force	0	sdd	intactas	sim
+spec-driven-claude-kit	sh	force	0	sdd	intactas	sim
+spec-driven-claude-kit	ps1	force	0	sdd	intactas	sim
+spec-driven-codex-kit	sh	force	0	sdd	intactas	sim
+spec-driven-codex-kit	ps1	force	0	sdd	intactas	sim
+spec-driven-copilot-kit	sh	force	0	sdd	intactas	sim
+spec-driven-copilot-kit	ps1	force	0	sdd	intactas	sim
+spec-driven-cursor-kit	sh	force	0	sdd	intactas	sim
+spec-driven-cursor-kit	ps1	force	0	sdd	intactas	sim
+spec-driven-gemini-kit	sh	force	0	sdd	intactas	sim
+spec-driven-gemini-kit	ps1	force	0	sdd	intactas	sim
+private-project-claude-kit	sh	nova-en	0	.claude CLAUDE.md docs sdd 	-	-
+private-project-copilot-kit	sh	nova-en	0	.github docs scripts sdd 	-	-

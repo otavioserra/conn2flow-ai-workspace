@@ -1,0 +1,8 @@
+6b95509c87772b79f6b98d9deda36834f61e05c25ae060e7ffc712782653deab *scripts/install-private-project-claude-kit.ps1
+5fb1694b01de4ea80f86489271726d1e14aae52dd2c4b10e3ccf7f59f7720dd3 *scripts/install-private-project-copilot-kit.ps1
+c8d77005ea8e0f3f4a942ed63dd413abb756d17fe8afbb17980775d2956bc89c *scripts/install-spec-driven-claude-kit.ps1
+4dcf884e7329a08764d228ed4d444b3d34b8facafb6a71484ff8b87b10620042 *scripts/install-spec-driven-codex-kit.ps1
+db30daa2c0743eb3ed8840343e249ad5882bf19f06af797d454c3f391063ad70 *scripts/install-spec-driven-copilot-kit.ps1
+9fa297a0d89738dbeca267b028d0470248d2c9a738efc58daaa705f1163047d6 *scripts/install-spec-driven-cursor-kit.ps1
+2052f70d8d480106c95b4474551c2efa45311f26110d6a989e182496c45868fc *scripts/install-spec-driven-gemini-kit.ps1
+f8d4f00a9e6ed0a56ac87e4e4165c7b65fb5462316923fa32824310b9aa9bd73 *scripts/lib/mdd-memory.ps1

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1"
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1"
           }
         ]
       }
@@ -14,7 +14,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "powershell -NoProfile -Command \"Write-Host 'Verificando checklist SDD antes do encerramento...'\""
+        "command": "echo 'Antes de encerrar: confira memory/validation/VALIDATION-CHECKLIST.md e memory/human-requests/CURRENT.md.'"
       }
     ]
   }

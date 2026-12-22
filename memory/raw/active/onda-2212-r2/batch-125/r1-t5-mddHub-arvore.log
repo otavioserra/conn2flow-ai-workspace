@@ -1,0 +1,20 @@
+✔ mdd runs in Python UTF-8 mode without dropping the inherited environment (1.0329ms)
+✔ UTF-8 env makes a real piped Python print accents intact (58.3773ms)
+✔ external conn2flow-hub processes are detected from the process listing (1.0439ms)
+✔ external hub shows RUNNING (external) and exposes no Start/Stop/Restart (0.4825ms)
+✔ triage is reachable from the right-click menu as well as inline (0.1587ms)
+✔ Refresh and Toggle GitHub report progress and completion (0.3281ms)
+✔ .vscode/mcp.json keeps only the VS Code "servers" key (0.3002ms)
+✔ conn2flow.projectDomain is an open string (default auto), never a closed enum (0.1975ms)
+✔ Initialize MDD builds bootstrap argv and a dynamic picker from --list-domains (0.8506ms)
+✔ Initialize MDD is declared, registered, localized and hides Conn2Flow sections for other domains (0.5844ms)
+✔ real mdd bootstrap --list-domains feeds the picker (matrix catalog) (332.5411ms)
+✔ release version is consistent in the manifest, lockfile and changelog (0.5222ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475.7491

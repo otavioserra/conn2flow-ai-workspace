@@ -1,0 +1,42 @@
+# Antes da fase 2 (verificador da fase 1) · 2026-12-14T09:39:51-03:00
+$ node scripts/tests/check-agent-rules.cjs templates/en/templates/private-project-claude-kit
+TOTAL alvo templates/en/templates/private-project-claude-kit [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo templates/en/templates/private-project-claude-kit: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs templates/pt-br/templates/private-project-claude-kit
+TOTAL alvo templates/pt-br/templates/private-project-claude-kit [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo templates/pt-br/templates/private-project-claude-kit: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs templates/en/templates/private-project-copilot-kit
+TOTAL alvo templates/en/templates/private-project-copilot-kit [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .github/copilot-instructions.md=1
+exit=0
+$ node scripts/tests/check-agent-rules.cjs templates/pt-br/templates/private-project-copilot-kit
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .github/copilot-instructions.md=1
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-ok
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-ok [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo scripts/tests/fixtures/agent-rules/private-kits/claude-ok: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .github/copilot-instructions.md=1
+exit=0
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule
+FAIL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule/.github/copilot-instructions.md
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule [raiz de projeto]: 1 examinado(s), 1 divergente(s), 4 achado(s), 0 ilegível(is) · fontes: .github/copilot-instructions.md=1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file [raiz de projeto]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is) · fontes: .claude/rules=0
+ERRO alvo scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2
+$ node scripts/tests/check-agent-rules.cjs scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file
+TOTAL alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file [pasta]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is)
+ERRO alvo scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file: nenhum arquivo de regra examinado (alvo vazio; fontes conhecidas: .gemini/rules, .claude/rules, .cursor/rules, .codex/rules, .github/copilot-instructions.md, AGENTS.md; em pasta, /^(0[1-3]-.*\.md|sdd\.mdc?)$/)
+exit=2

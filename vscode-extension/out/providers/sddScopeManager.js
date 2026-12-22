@@ -4,12 +4,16 @@ exports.SddScopeManager = void 0;
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
+const crypto_1 = require("crypto");
 const projectsManager_1 = require("./projectsManager");
 const repositoryLocator_1 = require("../repositoryLocator");
+const memoryScopePolicy_1 = require("../memoryScopePolicy");
 const localizationManager_1 = require("./localizationManager");
 const workspacePreferencesPolicy_1 = require("../workspacePreferencesPolicy");
 class SddScopeManager {
     static _currentScopeId = 'core';
+    /** `false` enquanto o escopo é só inferido, sem escolha do operador. */
+    static _explicit = false;
     static storage;
     static storageKey = 'conn2flow.sdd.scopeId';
     /**
@@ -20,9 +24,12 @@ class SddScopeManager {
     static initialize(context) {
         this.storage = context.workspaceState;
         const workspacePaths = vscode.workspace.workspaceFolders?.map(folder => folder.uri.fsPath) || [];
+        const settings = vscode.workspace.getConfiguration(workspacePreferencesPolicy_1.PREFERENCE_SECTION).get(workspacePreferencesPolicy_1.PREFERENCE_KEYS.scopeId);
+        const workspaceState = this.storage.get(this.storageKey);
+        this._explicit = [settings, workspaceState].some(value => (0, workspacePreferencesPolicy_1.recognizeScopeId)(value) !== undefined);
         this._currentScopeId = (0, workspacePreferencesPolicy_1.resolvePersistedPreference)({
-            settings: vscode.workspace.getConfiguration(workspacePreferencesPolicy_1.PREFERENCE_SECTION).get(workspacePreferencesPolicy_1.PREFERENCE_KEYS.scopeId),
-            workspaceState: this.storage.get(this.storageKey),
+            settings,
+            workspaceState,
             inferred: (0, repositoryLocator_1.inferScopeIdFromWorkspace)(workspacePaths)
         }, workspacePreferencesPolicy_1.recognizeScopeId, workspacePreferencesPolicy_1.DEFAULT_SCOPE_ID);
     }
@@ -30,87 +37,96 @@ class SddScopeManager {
         return this._currentScopeId;
     }
     static getScopeLabel() {
-        const scope = this.getCurrentScope();
-        return scope ? scope.label : '🏛️ Core (conn2flow)';
+        return this.getCurrentScope().label;
     }
+    /** Projetos sem `memory/` continuam listados, para receberem a orientação do seu estado. */
     static getAvailableScopes() {
-        const scopes = [];
-        // 1. Core (conn2flow)
-        const coreSdd = this.findRepoSdd('conn2flow');
-        scopes.push({
-            id: 'core',
-            label: '🏛️ Core (Sistema)',
-            description: `conn2flow/${coreSdd ? path.basename(coreSdd) : 'memory'}`,
-            sddPath: coreSdd || ''
-        });
-        // 2. Projetos Satélites do environment.json
-        const projects = projectsManager_1.ProjectsManager.getProjectsList();
-        for (const proj of projects) {
-            const projSdd = this.findProjectSdd(proj.id, proj.path);
-            if (projSdd && fs.existsSync(projSdd)) {
-                scopes.push({
-                    id: `project:${proj.id}`,
-                    label: `🚀 Projeto: ${proj.name}`,
-                    description: `${proj.id}/${path.basename(projSdd)}`,
-                    sddPath: projSdd
-                });
-            }
+        const scopes = [
+            this.buildScope('core', '🏛️ Core (Sistema)', 'conn2flow', this.findRepoRoot('conn2flow'))
+        ];
+        // Projetos Satélites do environment.json
+        for (const proj of projectsManager_1.ProjectsManager.getProjectsList()) {
+            const root = this.findProjectRoot(proj.id, proj.path);
+            if (root)
+                scopes.push(this.buildScope(`project:${proj.id}`, `🚀 Projeto: ${proj.name}`, proj.id, root));
         }
-        // 3. AI Workspace
-        const aiSdd = this.findRepoSdd('conn2flow-ai-workspace');
-        if (aiSdd && fs.existsSync(aiSdd)) {
-            scopes.push({
-                id: 'ai-workspace',
-                label: '📚 AI Workspace Hub',
-                description: `conn2flow-ai-workspace/${path.basename(aiSdd)}`,
-                sddPath: aiSdd
-            });
+        const aiRoot = this.findRepoRoot('conn2flow-ai-workspace');
+        if (aiRoot)
+            scopes.push(this.buildScope('ai-workspace', '📚 AI Workspace Hub', 'conn2flow-ai-workspace', aiRoot));
+        // Pastas abertas que nenhum escopo acima representa.
+        for (const folder of vscode.workspace.workspaceFolders || []) {
+            const root = folder.uri.fsPath;
+            if (scopes.some(scope => scope.root && (0, memoryScopePolicy_1.isSamePath)(scope.root, root)))
+                continue;
+            scopes.push(this.buildScope(this.folderScopeId(folder.name, root), `📁 ${folder.name}`, folder.name, root));
         }
         return scopes;
     }
+    /**
+     * A escolha do operador nunca é trocada: se o projeto não está acessível, o
+     * escopo é devolvido como indisponível. Só um escopo inferido cede lugar ao
+     * projeto que está de fato aberto.
+     */
     static getCurrentScope() {
         const scopes = this.getAvailableScopes();
         const found = scopes.find(s => s.id === this._currentScopeId);
-        if (found)
+        if (this._explicit) {
+            const name = this._currentScopeId.replace(/^folder:(.+)#[0-9a-f]{8}$/, '$1');
+            return found || this.buildScope(this._currentScopeId, name, name, undefined);
+        }
+        const open = (vscode.workspace.workspaceFolders || [])
+            .map(folder => scopes.find(scope => scope.root && (0, memoryScopePolicy_1.isSamePath)(scope.root, folder.uri.fsPath)))
+            .filter((scope) => !!scope);
+        if (found && open.some(scope => (0, memoryScopePolicy_1.isSamePath)(scope.root, found.root)))
             return found;
-        return scopes[0];
+        return open.find(scope => scope.state === 'ready') || open[0] || found || scopes[0];
     }
+    /** O hash impede que uma pasta homônima herde a escolha, sem gravar o caminho da máquina. */
+    static folderScopeId(name, root) {
+        const resolved = path.resolve(root);
+        const key = process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+        return `folder:${name}#${(0, crypto_1.createHash)('sha256').update(key).digest('hex').slice(0, 8)}`;
+    }
+    /** `memory/` do escopo ativo; `undefined` sem procurar em outro projeto. */
     static getActiveSddRoot() {
+        return this.getCurrentScope().sddPath || undefined;
+    }
+    /** Como `getActiveSddRoot`, orientando o operador quando a memória não está pronta. */
+    static requireActiveRoot() {
         const scope = this.getCurrentScope();
-        if (scope && scope.sddPath && fs.existsSync(scope.sddPath)) {
+        if (scope.state === 'ready')
             return scope.sddPath;
-        }
-        const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (workspaceFolders) {
-            for (const f of workspaceFolders) {
-                const memory = path.join(f.uri.fsPath, 'memory');
-                if (fs.existsSync(memory))
-                    return memory;
-            }
-            for (const f of workspaceFolders) {
-                const s = path.join(f.uri.fsPath, 'sdd');
-                if (fs.existsSync(s))
-                    return s;
-            }
-        }
+        this.warnState(scope.state, scope.label, scope.root);
         return undefined;
+    }
+    static warnState(state, scope, root) {
+        const key = state === 'legacy' ? 'sdd.legacyOnly' : state === 'missing' ? 'sdd.folderMissing' : 'sdd.scopeUnavailable';
+        vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t(key, { scope, root }));
     }
     static resolveSddFile(relativePathInSdd) {
-        const sddRoot = this.getActiveSddRoot();
-        if (sddRoot) {
-            const cleanRel = relativePathInSdd.replace(/^(?:sdd|memory)[/\\]/, '');
-            const full = path.join(sddRoot, cleanRel);
-            if (fs.existsSync(full)) {
-                return full;
-            }
-        }
-        return undefined;
+        const memoryRoot = this.getActiveSddRoot();
+        if (!memoryRoot)
+            return undefined;
+        const full = path.join(memoryRoot, (0, memoryScopePolicy_1.stripMemoryPrefix)(relativePathInSdd));
+        return fs.existsSync(full) ? full : undefined;
+    }
+    static buildScope(id, label, name, root) {
+        const state = (0, memoryScopePolicy_1.inspectMemoryState)(root);
+        return {
+            id,
+            label,
+            description: state === 'ready' ? `${name}/${memoryScopePolicy_1.MEMORY_DIRECTORY}` : `${name} · ${localizationManager_1.LocalizationManager.t(`sdd.state.${state}`)}`,
+            root: root || '',
+            state,
+            sddPath: root && state === 'ready' ? path.join(root, memoryScopePolicy_1.MEMORY_DIRECTORY) : ''
+        };
     }
     static async selectScope(onChanged) {
         const scopes = this.getAvailableScopes();
         const targetProject = projectsManager_1.ProjectsManager.getTargetProject();
+        const activeId = this.getCurrentScope().id;
         const items = scopes.map(s => {
-            const isActive = s.id === this._currentScopeId;
+            const isActive = s.id === activeId;
             const isTarget = s.id === `project:${targetProject}`;
             let extra = '';
             if (isActive)
@@ -128,6 +144,7 @@ class SddScopeManager {
         });
         if (sel && sel.detail) {
             this._currentScopeId = sel.detail;
+            this._explicit = true;
             await this.storage?.update(this.storageKey, this._currentScopeId);
             await this.persistScopeSetting(this._currentScopeId);
             const chosen = scopes.find(s => s.id === sel.detail);
@@ -150,53 +167,25 @@ class SddScopeManager {
             // workspaceState permanece como fallback
         }
     }
-    static findRepoSdd(repoName) {
-        const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (!workspaceFolders)
-            return undefined;
-        const candidates = (0, repositoryLocator_1.buildRepositorySddCandidates)(workspaceFolders.map(folder => folder.uri.fsPath), repoName);
-        // Prefer canonical MDD memory directories; preserve legacy SDD discovery.
-        {
-            for (const candidate of candidates) {
-                const memory = path.join(path.dirname(candidate), 'memory');
-                if (fs.existsSync(memory))
-                    return memory;
-            }
-        }
-        for (const candidate of candidates) {
-            if (fs.existsSync(candidate)) {
-                return candidate;
-            }
-        }
-        return undefined;
+    /** Primeira raiz candidata existente; o estado da memória é avaliado depois. */
+    static findRepoRoot(repoName) {
+        const folders = vscode.workspace.workspaceFolders || [];
+        return (0, repositoryLocator_1.buildRepositoryRootCandidates)(folders.map(folder => folder.uri.fsPath), repoName).find(memoryScopePolicy_1.isDirectory);
     }
-    static findProjectSdd(projectId, projPathConfig) {
+    static findProjectRoot(projectId, projPathConfig) {
         const candidates = [];
         if (projPathConfig) {
             let clean = projPathConfig;
             clean = clean.replace(/^\/([a-zA-Z])\//, '$1:/');
-            clean = clean.replace(/[/\\]gestor\/?$/, '');
-            candidates.push(path.join(clean, 'sdd'));
+            clean = clean.replace(/[/\\]gestor(?:-distribuido)?[/\\]?$/, '');
+            candidates.push(path.resolve(clean));
         }
-        const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (workspaceFolders) {
-            for (const f of workspaceFolders) {
-                candidates.push(path.join(f.uri.fsPath, '..', projectId, 'sdd'));
-                candidates.push(path.join(f.uri.fsPath, 'projects', projectId, 'sdd'));
-                candidates.push(path.join(f.uri.fsPath, projectId, 'sdd'));
-            }
+        for (const folder of vscode.workspace.workspaceFolders || []) {
+            candidates.push(path.join(folder.uri.fsPath, '..', projectId));
+            candidates.push(path.join(folder.uri.fsPath, 'projects', projectId));
+            candidates.push(path.join(folder.uri.fsPath, projectId));
         }
-        for (const c of candidates) {
-            const memory = path.join(path.dirname(c), 'memory');
-            if (fs.existsSync(memory))
-                return memory;
-        }
-        for (const c of candidates) {
-            if (fs.existsSync(c)) {
-                return c;
-            }
-        }
-        return undefined;
+        return candidates.find(memoryScopePolicy_1.isDirectory);
     }
 }
 exports.SddScopeManager = SddScopeManager;

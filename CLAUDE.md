@@ -1,5 +1,16 @@
 # Projeto Memory Driven Development (MDD)
 
+## Escolha da persona MDD
+
+O Engenheiro Chefe é sempre o humano. A qualquer momento, siga a última escolha explícita do humano, inclusive no meio da conversa. A escolha independe do aplicativo, do modelo e da persona anterior. Carregue o SKILL.md correspondente no kit local ou em `.gemini/skills/` e preserve o lote, as pendências e as autorizações. Citar um papel não o ativa.
+
+- “Assuma a persona Arquiteto Master” ativa `c2f-persona-architect` para escopo, decisões e critérios de aceite.
+- “Assuma a persona Arquiteto de Execução” ativa `c2f-persona-execution-architect` para o plano técnico, a delegação e a integração.
+- “Assuma a persona Implementador” ou “Assuma a persona Executor” ativa `c2f-persona-executor` para implementação, testes e evidências.
+- Revisor, Curador e Otimizador ativam respectivamente `c2f-persona-reviewer`, `c2f-persona-curator` e `c2f-persona-optimizer`.
+
+Aceite também “assuma o persona” e variações de caixa e acentuação. Se ainda não houver persona definida, use a tarefa e o contexto MDD para identificar o papel. Na dúvida entre planejar e executar, confirme a intenção antes de alterar arquivos.
+
 ## 📋 Checklist Vivo (Live Todo List) — prioridade de saída
 
 - Toda tarefa com 2+ passos mostra a checklist `- [ ]` antes da primeira edição e a re-exibe após cada etapa relevante com `[x]` e `⏳ [EM ANDAMENTO]`; nunca marque `[x]` no que não foi feito.
@@ -7,14 +18,15 @@
 
 ## Fonte normativa e leitura inicial
 
-- Trate `memory/README.md` e os sdd numerados como fonte normativa.
-- Antes de editar código ou sdd, leia `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, o batch atual, `memory/validation/VALIDATION-CHECKLIST.md` e `memory/decisions/DECISION-LOG.md`.
+- Trate `memory/README.md` e os documentos numerados de `memory/` como fonte normativa.
+- `memory/` é a única memória operacional. Se o projeto só tiver a pasta legada `sdd/`, pare e oriente a migração pelo instalador (`--dry-run` e, com autorização, `--migrate-sdd`). Sem nenhuma memória, oriente a inicialização.
+- Antes de editar código ou documentos numerados, leia `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, o batch atual, `memory/validation/VALIDATION-CHECKLIST.md` e `memory/decisions/DECISION-LOG.md`.
 - Use `memory/human-requests/` apenas como intake humano não normativo. Se a demanda vier como caminho de arquivo Markdown ou como a própria pasta, leia esse material primeiro e depois classifique a demanda no artefato MDD correto.
 - **Memórias de Engenharia**: No início de cada sessão, leia obrigatoriamente `memory/03-memory-engineering-chief.md` e `memory/04-memory-engineering-execution.md` para alinhar contexto antes de qualquer alteração.
 - **Manutenção da Memória de Execução**: Ao término de cada tarefa, atualize `memory/04-memory-engineering-execution.md` com novos aprendizados, bugs resolvidos e particularidades do ambiente. Nunca modifique `memory/03-memory-engineering-chief.md` sem instrução explícita do usuário humano.
 - Classifique a demanda cedo: change request, implementação de batch, review ou validação.
-- Não reescreva os sdd numerados para comentários pequenos de review.
-- Edite sdd numerados apenas quando requisito, contrato, critério de aceite ou decisão aprovada realmente mudar.
+- Não reescreva os documentos numerados de `memory/` para comentários pequenos de review.
+- Edite os documentos numerados de `memory/` apenas quando requisito, contrato, critério de aceite ou decisão aprovada realmente mudar.
 - Mantenha o trabalho em batches pequenos com alvo de validação explícito.
 
 ## Skills OBRIGATÓRIAS por Marco de Fluxo
@@ -45,10 +57,7 @@ Invoque explicitamente a skill correspondente ANTES de editar código ou fechar 
 Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
 1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
 2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
-3. **Ativação Automática por Papel**:
-   - **No VS Code / Claude Code (Executor Tático)**: Ativa `c2f-persona-executor`, renderiza de imediato a **Live Todo List (`[ ]` ➔ `[x]`)** a partir da requisição ativa e inicia a implementação do menor slice aprovado.
-   - **No Antigravity (Arquiteto Master)**: Ativa `c2f-persona-architect`, lê `memory/03-memory-engineering-chief.md` e propõe o próximo plano.
-   - **No Revisor**: Ativa `c2f-persona-reviewer`, audita diffs e valida contratos de segurança/skills.
+3. Aplique a escolha da persona MDD definida no início deste documento.
 4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
 
 ## 🛡️ Espectro de 3 Níveis de Autonomia de IA
@@ -82,7 +91,7 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 
 ## Trava Tripla MDD — REQ-072 / ARCH-015
 
-Leia `c2f-mdd-indexing-and-handoffs` antes de criar metadados, regenerar índices ou transferir o lote. Novos artefatos usam YAML frontmatter; `memory:index/set/get` no core e `mdd index/meta set/meta get` no Client mantêm o índice derivado. A fonte canônica contém **48 skills** (5 personas `c2f-persona-*`, 34 de core e 9 de governança), catalogadas em `.gemini/skills/index.md`.
+Leia `c2f-mdd-indexing-and-handoffs` antes de criar metadados, regenerar índices ou transferir o lote. Novos artefatos usam YAML frontmatter; `memory:index/set/get` no core e `mdd index/meta set/meta get` no Client mantêm o índice derivado. A fonte canônica contém **50 skills** (6 personas `c2f-persona-*`, 34 de core e 10 de governança), catalogadas em `.gemini/skills/index.md`.
 
 Handoffs incluem projeto, raiz absoluta, REQ, BATCH, escopo, evidências, pendências, topologia e autonomia. `solo`: auto-revisão; `dupla`: retorno ao Macro-Arquiteto; `triade`: recibo e Revisor Independente com ficha em memory/human-reviews/. `supervisionado`: aguardar input humano em cada transição; `autonomo_monitorado`: Live Todo e acionamento autorizado; `autonomo_headless`: despacho/recibos persistentes. Somente humano assina homologação. Detalhes em memory/02-policy.md; dez fichas ativas, arquivos duais compacted/original.
 

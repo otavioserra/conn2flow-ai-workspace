@@ -53,7 +53,18 @@ O padrão é auditoria sem escrita. Aplicar uma skill nomeada escreve nos kits c
 .\scripts\install-spec-driven-codex-kit.ps1 -TargetRepoPath "C:\projects\my-project" -Language pt-br
 ```
 
-Esse instalador ainda provisiona sdd/ e preserva uma pasta SDD existente. Ele não implementa mdd init nem comprova que um satélite migrou.
+Os sete instaladores (Shell e PowerShell) usam `memory/` como única memória operacional; o SDD segue como fundamento conceitual do MDD. Eles aceitam duas opções novas: `--dry-run` (`-DryRun`) mostra o plano sem escrever nada, e `--migrate-sdd` (`-MigrateSdd`) autoriza incorporar uma pasta `sdd` legada em `memory/` e retirá-la da raiz após prova por SHA-256. `--force` vale só para arquivos do kit e nunca decide conflito de memória.
+
+| Código | Significado |
+| --- | --- |
+| 0 | Sucesso (ou `--dry-run` com plano viável) |
+| 1 | Erro de uso ou argumento |
+| 2 | Destino inseguro (`memory` ou `sdd` é arquivo, link simbólico ou junção, caminho que escapa da raiz), trava `.mdd-migration/.lock` presente (confira que nenhum instalador roda e remova a trava órfã recursivamente: no Shell `.mdd-migration/.lock` é uma pasta com o arquivo `owner`, no PowerShell é um arquivo; o PID do Git Bash é o do MSYS e pode não aparecer no Gerenciador de Tarefas) ou caminho acima de 260 caracteres no Windows PowerShell 5.1 (use caminho curto ou `pwsh`) |
+| 3 | Pasta `sdd` sem `--migrate-sdd`: plano impresso, nada escrito |
+| 4 | Conflito (conteúdo, caixa do nome, identificador, `CURRENT.md`): nada escrito; resolva movendo ou renomeando um lado |
+| 5 | Falha na migração: destino restaurado |
+
+Cada migração grava a recuperação em `.mdd-migration/<AAAAMMDDTHHMMSSZ>/` (cópia de `sdd`, `memory-before/`, manifestos TSV, `state`). Uma execução interrompida é restaurada pela execução seguinte, e repetir a instalação após o sucesso não altera a memória. Esse instalador não implementa `mdd init` nem comprova que um satélite migrou.
 
 ## MDD Client
 

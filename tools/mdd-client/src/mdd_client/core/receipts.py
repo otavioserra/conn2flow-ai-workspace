@@ -1,0 +1,227 @@
+"""Index of the documentation receipts in memory/raw/inbox.
+
+The MDD Hub (mdd_hub.evolution) owns this folder: it stores ``*.json`` receipts
+and rewrites ``index.md`` as a plain list. Any other generated layout would
+alternate with it, so the Client emits the same bytes for the same folder and
+only adds what the producer lacks: escaping of names that would break Markdown
+and preservation of handwritten content. Receipts are listed by name, never read.
+"""
+
+import os
+import re
+from pathlib import Path
+from urllib.parse import quote, unquote_to_bytes
+
+TITLE = "# Review inbox"
+SAFE = re.compile(r"[\w.~-]+")  # Same characters stay literal in a label and in a bare link target.
+HEADING = re.compile(r" {0,3}#{1,6}(?:[ \t]|\r?\n|$)")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+ITEM = re.compile(r" ?[-*+][ \t]")
+PRODUCED = re.compile(r"- \[(?P<stem>[^/\\:]*)\]\((?P=stem)\.(?i:json)\)")
+ESCAPED = re.compile(r"- \[[^\]]*\]\(<(?P<target>[^<>/\\]*)>\)")
+LISTED = re.compile(
+    r" ?[-*+][ \t]+(?:\[[ xX]\][ \t]+)?\[.*?\]\("
+    r"(?:<(?P<angle>[^<>&]*)>|(?P<bare>[^()\s&]*))(?:[ \t]+\"[^\"]*\")?\)"
+)
+UNDERLINE = re.compile(r" {0,3}(?:=+|-+)")
+# Leftovers of the generic renderers (indexer.render and memory.update_index).
+START, END = "<!-- mdd:index:start -->", "<!-- mdd:index:end -->"
+TABLE = ["| ID | Title | Executive summary | Relative link | Status |", "| --- | --- | --- | --- | --- |"]
+ROW = re.compile(
+    r"\| (?P<label>.*) \| (?P=label) \| See source \| \[source\]\(<[^<>]*>\) \| indexed \|"
+    r"|\| [^|]* \| [^|]* \| [^|]* \| \[source\]\(<[^<>/]*\.md>\) \| [^|]* \|", re.I
+)
+DIRECTORIES = re.compile(r"## Directories\r?\n\r?\n(?:- \[[^\n]*\]\(<[^<>/\n]*/index\.md>\)\s*)+")
+GENERIC_TITLE = "# index — inbox"
+
+
+def applies(repo: Path, directory: Path) -> bool:
+    """Only the repository's own memory/raw/inbox; other inbox or JSON folders keep the table."""
+    return directory.resolve() == repo.resolve() / "memory/raw/inbox"
+
+
+def receipts(directory: Path) -> list[Path]:
+    """Same selection and order as the producer."""
+    return sorted(directory.glob("*.json"))
+
+
+def _entry(name: str) -> str:
+    stem = Path(name).stem
+    if SAFE.fullmatch(name):
+        return f"- [{stem}]({name})"
+    label = " ".join(stem.encode("utf-8", "replace").decode("utf-8").split())
+    label = re.sub(r"[^\w\s.,~()-]", lambda match: f"&#{ord(match[0])};", label)
+    return f"- [{label}](<{quote(os.fsencode(name), safe='-._~')}>)"
+
+
+def _decode(target: str) -> str:
+    return os.fsdecode(unquote_to_bytes(target.removeprefix("./")))
+
+
+def _generated(line: str) -> str | None:
+    """Receipt name when the line carries nothing beyond a generated entry."""
+    line = line.rstrip()
+    if match := PRODUCED.fullmatch(line):
+        return line[len(match["stem"]) + 5:-1]
+    if match := ESCAPED.fullmatch(line):
+        try:
+            name = _decode(match["target"])
+        except UnicodeDecodeError:
+            return None
+        return name if _entry(name) == line else None
+    return None
+
+
+def _listed(line: str, names: list[str]) -> str | None:
+    match = LISTED.match(line)
+    if not match:
+        return None
+    try:
+        name = _decode(match["angle"] if match["angle"] is not None else match["bare"])
+    except UnicodeDecodeError:
+        return None
+    return name if name in names else None
+
+
+def _opaque(lines: list[str]) -> list[bool]:
+    """Mark fenced code and HTML comments: neither headings nor entries live there."""
+    result, fence, comment = [], "", False
+    for line in lines:
+        mark = FENCE.match(line)
+        if fence:
+            result.append(True)
+            if mark and mark[1][0] == fence[0] and len(mark[1]) >= len(fence) and not line[mark.end():].strip():
+                fence = ""
+        elif comment:
+            result.append(True)
+            comment = "-->" not in line
+        elif line.rstrip() in (START, END):
+            result.append(False)
+        elif mark:
+            result.append(True)
+            fence = mark[1]
+        elif line.lstrip().startswith("<!--"):
+            result.append(True)
+            comment = "-->" not in line
+        else:
+            result.append(False)
+    return result
+
+
+def _section_end(lines: list[str], opaque: list[bool], title: int) -> int:
+    """First ATX or setext heading after the title."""
+    for n in range(title + 1, len(lines)):
+        if opaque[n]:
+            continue
+        if HEADING.match(lines[n]):
+            return n
+        if n + 1 < len(lines) and lines[n].strip() and not ITEM.match(lines[n]) and UNDERLINE.fullmatch(lines[n + 1].rstrip()):
+            return n
+    return len(lines)
+
+
+def _without_table(lines: list[str], opaque: list[bool]) -> list[str]:
+    """Drop generated rows, and the header once no other row depends on it."""
+    result, i = [], 0
+    while i < len(lines):
+        if opaque[i] or [line.rstrip() for line in lines[i:i + 2]] != TABLE:
+            result.append(lines[i])
+            i += 1
+            continue
+        end = next((n for n in range(i + 2, len(lines)) if not lines[n].startswith("|")), len(lines))
+        rows = [line for line in lines[i + 2:end] if not ROW.fullmatch(line.rstrip())]
+        result += [*lines[i:i + 2], *rows] if rows else []
+        i = end
+    return result
+
+
+def _repair(lines: list[str], opaque: list[bool], title: int) -> list[str]:
+    """Undo the generic layouts: whole marked regions anywhere, loose tables only under the title."""
+    end = _section_end(lines, opaque, title)
+    result = lines[:title + 1]
+    i = title + 1
+    while i < len(lines):
+        if lines[i].rstrip() != START:
+            stop = next((n for n in range(i + 1, len(lines)) if not opaque[n] and lines[n].rstrip() == START), len(lines))
+            limit = max(i, min(stop, end))
+            loose = _without_table(lines[i:limit], opaque[i:limit])
+            if limit == end and len(loose) < limit - i and DIRECTORIES.fullmatch("".join(lines[end:])):
+                return result + loose
+            result += loose + lines[limit:stop]
+            i = stop
+            continue
+        close = next((n for n in range(i + 1, len(lines)) if not opaque[n] and lines[n].rstrip() in (START, END)), None)
+        if close is None or lines[close].rstrip() == START:
+            result.append(lines[i])
+            i += 1
+            continue
+        inner = _without_table(lines[i + 1:close], opaque[i + 1:close])
+        if "".join(inner).strip():
+            result += [lines[i], *inner, lines[close]]
+        i = close + 1
+    return result
+
+
+def _run(section: list[str]) -> tuple[int, int]:
+    """The generated list: entries right after the title, up to the first line of any other kind.
+
+    Two blank lines under the title are the empty list, so nothing below them is generated.
+    """
+    first = next((n for n, line in enumerate(section) if line.strip()), len(section))
+    n = first
+    while first < 2 and n < len(section) and _generated(section[n]) is not None:
+        after = next((line for line in section[n + 1:] if line.strip()), "")
+        adjacent = section[n + 1] if n + 1 < len(section) else ""
+        if after.startswith(("  ", "\t")) or (adjacent.strip() and not ITEM.match(adjacent)):
+            break  # A remark hangs from this entry.
+        n += 1
+    return first, n
+
+
+def render(directory: Path, current: str | None) -> str:
+    """Producer's list for the folder, followed by the handwritten content of ``current``.
+
+    Only the generated list right under the title is rewritten. Everything after
+    the first handwritten line stays, even if it links to a receipt that left.
+    """
+    names = [path.name for path in receipts(directory)]
+    text = current or ""
+    bom = "\ufeff" if text.startswith("\ufeff") else ""
+    text = text[len(bom):]
+    newline = "\r\n" if text.partition("\n")[0].endswith("\r") else "\n"
+
+    lines = re.findall(r"[^\n]*\n|[^\n]+", text)
+    front = re.match(r"---\r?\n.*?\r?\n---(?:\r?\n|\Z)", text, re.S)
+    first = len(re.findall(r"[^\n]+|\n\n", front[0])) if front else 0
+    if front and not front[0].endswith("\n"):
+        lines[first - 1] += newline
+
+    def scan() -> list[bool]:
+        return [True] * first + _opaque(lines[first:])
+
+    opaque = scan()
+    titles = [n for n, line in enumerate(lines) if not opaque[n] and line.rstrip() == TITLE]
+    generic = [n for n, line in enumerate(lines) if not opaque[n] and line.rstrip().lower() == GENERIC_TITLE]
+    if titles or generic:
+        title = (titles or generic)[0]
+        lines[title] = TITLE + newline
+    else:  # Handwritten index without the producer's title: it goes on top.
+        title = first
+        lines[title:title] = [TITLE + newline, newline]
+    while (repaired := _repair(lines, opaque := scan(), title)) != lines:  # A leftover may hide another.
+        lines = repaired
+
+    end = _section_end(lines, opaque, title)
+    before, section, rest = "".join(lines[:title]), lines[title + 1:end], "".join(lines[end:])
+    start, stop = _run(section)
+    notes = section[stop:]
+    listed = {_listed(line, names) for line, hidden in zip(notes, opaque[title + 1 + stop:end], strict=True) if not hidden}
+    listed -= {_generated(line) for line in section[start:stop]}  # The list never shrinks because of a remark below it.
+    entries = [_entry(name) for name in names if name not in listed]
+    head = bom + before + TITLE + newline * 2
+    if not "".join(notes).strip():
+        return head + newline.join(entries) + newline + (newline + rest if rest and entries else rest)
+    if entries:
+        glued = start < stop or (ITEM.match(notes[0]) and _generated(notes[0]) is None)
+        return head + "".join(entry + newline for entry in entries) + ("" if glued else newline) + "".join(notes) + rest
+    return head + newline + "".join(notes).lstrip("\r\n") + rest if start < stop else bom + before + "".join(lines[title:])

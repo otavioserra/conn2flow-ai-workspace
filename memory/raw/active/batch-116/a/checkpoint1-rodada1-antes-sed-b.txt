@@ -1,0 +1,74 @@
+PASS nova exit 0 (rc=0)
+PASS nova memory/ criada e sdd/ ausente
+PASS nova CURRENT e req-000 presentes
+PASS nova memory/ igual ao mdd-boilerplate (hash)
+PASS nova sem .mdd-migration
+PASS nova-repeticao exit 0 e memory/ inalterada
+PASS nova-dry exit 0 e alvo nao criado
+PASS so-memory exit 0, memory/ intacta, sem sdd/
+PASS so-memory-vazia exit 0, memory/ continua vazia, aviso de incompleta
+PASS so-sdd-dry exit 0 e arvore identica (hash d0ad48465619565b)
+PASS so-sdd-dry-migrate exit 0 e arvore identica
+PASS so-sdd-recusa exit 3 e arvore identica
+PASS so-sdd-recusa-force --force nao autoriza: exit 3 e arvore identica
+PASS so-sdd-migra exit 0 (rc=0)
+PASS so-sdd-migra sdd/ ausente na raiz
+PASS so-sdd-migra cada arquivo do sdd/ em memory/ com o mesmo hash
+PASS so-sdd-migra state completed
+PASS so-sdd-migra recuperacao com sdd/, manifestos e entrypoints
+PASS so-sdd-migra cabecalho do manifesto
+PASS so-sdd-migra manifesto sem CR e ordenado por dest (C)
+PASS so-sdd-migra CLAUDE.md: token trocado, nomes e prosa preservados
+FAIL so-sdd-migra CLAUDE.md manteve CRLF
+PASS so-sdd-migra README.md CRLF e binario intactos
+PASS so-sdd-migra oculto, espaco, acento e pasta vazia migrados
+PASS so-sdd-migra hooks do kit instalados nao dependem de sdd/
+PASS so-sdd-repeticao exit 0, memory/ e CLAUDE.md inalterados, sem sdd/
+PASS so-sdd-repeticao sem nova recuperacao
+PASS ambas-conteudo-dry exit 4 e arvore identica
+PASS ambas-conteudo exit 4 e arvore identica
+PASS ambas-conteudo mensagem: Conflict (content): raw/dados.bin
+PASS ambas-current-dry exit 4 e arvore identica
+PASS ambas-current exit 4 e arvore identica
+PASS ambas-current mensagem: Conflict (CURRENT)
+PASS ambas-caixa-dry exit 4 e arvore identica
+PASS ambas-caixa exit 4 e arvore identica
+PASS ambas-caixa mensagem: Conflict (case)
+PASS ambas-id-dry exit 4 e arvore identica
+PASS ambas-id exit 4 e arvore identica
+PASS ambas-id mensagem: Conflict (id): id "REQ-001"
+PASS ambas-id-crlf-dry exit 4 e arvore identica
+PASS ambas-id-crlf exit 4 e arvore identica
+PASS ambas-id-crlf mensagem: Conflict (id): id "REQ-001"
+PASS ambas-ok-recusa exit 3 e arvore identica
+PASS ambas-ok exit 0, sdd/ ausente, exclusivo de memory preservado
+PASS ambas-ok duplicata registrada como sdd+memory
+PASS ambas-ok memory-before preservado na recuperacao
+PASS falha-planned exit 5 e state planned gravado
+PASS falha-planned-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-planned-recupera state restored e mensagem
+PASS falha-planned-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-backed-up exit 5 e state backed-up gravado
+PASS falha-backed-up-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-backed-up-recupera state restored e mensagem
+PASS falha-backed-up-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-merged exit 5 e state merged gravado
+PASS falha-merged-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-merged-recupera state restored e mensagem
+PASS falha-merged-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-verified exit 5 e state verified gravado
+PASS falha-verified-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-verified-recupera state restored e mensagem
+PASS falha-verified-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-retired exit 5 e state retired gravado
+PASS falha-retired-recupera restaura e cai na recusa (exit 3): arvore igual a antes (sem .mdd-migration)
+PASS falha-retired-recupera state restored e mensagem
+PASS falha-retired-retoma nova migracao conclui (exit 0, sdd/ ausente)
+PASS falha-merged-direto recupera e conclui na mesma execucao (exit 0)
+PASS inseguro-arquivo memory como arquivo: exit 2 e arvore identica
+PASS inseguro-juncao juncao criada (pre-condicao)
+PASS inseguro-juncao juncao dentro de sdd/: exit 2 e arvore identica
+PASS inseguro-juncao-dry dry-run tambem exit 2
+PASS inseguro-mig .mdd-migration como arquivo: exit 2
+PASS uso argumento desconhecido: exit 1 e nada criado
+TOTAL_FAILS=1

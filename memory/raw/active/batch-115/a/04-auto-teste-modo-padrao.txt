@@ -1,0 +1,46 @@
+# Auto-teste (modo padrão) · 2026-12-14T09:30:10-03:00
+$ node scripts/tests/check-agent-rules.cjs
+OK   auto-teste: fixture legada 01-sdd-governance.md detectada como divergente (7 achados)
+OK   auto-teste: fixture legada 03-resources-tailwind.md detectada como divergente (3 achados)
+OK   auto-teste: fixture legada sdd.md detectada como divergente (15 achados)
+OK   auto-teste: fixture legada sdd.mdc detectada como divergente (10 achados)
+OK   auto-teste: fixture legada copilot-instructions.md detectada como divergente (1 achados)
+OK   auto-teste: fixture legada sdd.md detectada como divergente (3 achados)
+OK   auto-teste: projeto legado compatível 01-sdd-governance.md aceito
+OK   auto-teste: projeto legado compatível sdd.md aceito
+OK   auto-teste: pasta legado compatível (saída 0)
+OK   auto-teste: arquivo individual legado compatível (saída 0)
+OK   auto-teste: pasta com regras antigas (saída 1)
+OK   auto-teste: arquivo individual divergente (saída 1)
+OK   auto-teste: raiz de projeto conforme (sem vendor/docs) (saída 0)
+OK   auto-teste: raiz de projeto com regra antiga (kit legado) (saída 1)
+OK   auto-teste: raiz sem regras examináveis (alvo vazio) (saída 2)
+OK   auto-teste: pasta sem regras (alvo vazio) (saída 2)
+OK   auto-teste: alvo inexistente (saída 2)
+OK   auto-teste: misto: válido + inexistente (saída 2)
+OK   auto-teste: misto: válido + vazio (saída 2)
+OK   auto-teste: misto: divergente + inexistente (erro prevalece) (saída 2)
+OK   auto-teste: raiz não varre node_modules/vendor/.git (saída 0)
+OK   auto-teste: raiz com fonte ilegível (AGENTS.md é pasta) (saída 2)
+OK   auto-teste: misto: válido + ilegível (saída 2)
+OK   auto-teste: raiz não segue link/junction para fora do alvo (saída 2)
+PASS matriz .gemini/rules/01-sdd-governance.md
+PASS matriz .gemini/rules/02-core-crud-v2.md
+PASS matriz .gemini/rules/03-resources-tailwind.md
+PASS matriz .claude/rules/sdd.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/02-core-crud-v2.md
+PASS kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/03-resources-tailwind.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/02-core-crud-v2.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/03-resources-tailwind.md
+PASS kit-en templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+PASS kit-en templates/en/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+PASS kit-en templates/en/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+PASS kit-en templates/en/templates/spec-driven-project-codex-kit/AGENTS.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+PASS kit-pt-br templates/pt-br/templates/spec-driven-project-codex-kit/AGENTS.md
+Todas as regras verificadas estão conformes.
+exit=0

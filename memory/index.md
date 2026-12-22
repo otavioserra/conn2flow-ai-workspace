@@ -6,7 +6,7 @@
 | 01-GENERAL-MEMORY | Memory Mechanics &amp; Lifecycle | MDD (Memory Driven Development) organiza memória persistente em quatro camadas. Uma especificação continua normativa;... | [source](<01-general-memory.md>) | indexed |
 | 02-POLICY | MDD Policy — Governance, Folders &amp; Agent SLAs | Vigência: 2026-10-09, REQ-067 / BATCH-069. Nomes novos de pastas e arquivos estruturais em inglês; conteúdo pode ser ... | [source](<02-policy.md>) | indexed |
 | 03-MEMORY-ENGINEERING-CHIEF | Engineering Memory - Chief |  | [source](<03-memory-engineering-chief.md>) | indexed |
-| 04-MEMORY-ENGINEERING-EXECUTION | Engineering Memory - Execution |  | [source](<04-memory-engineering-execution.md>) | indexed |
+| 04-MEMORY-ENGINEERING-EXECUTION | Engineering Memory - Execution | O executor registrou 45 testes do quadro e 263 do cliente, 95% de cobertura. O alerta external_link_not_followed está... | [source](<04-memory-engineering-execution.md>) | indexed |
 | SPEC | SPEC.md: Especificação Normativa dos Kits e Instaladores | Este documento reúne a especificação técnica e de arquitetura dos templates e scripts contidos no repositório `conn2f... | [source](<SPEC.md>) | indexed |
 
 ## Directories
@@ -36,8 +36,20 @@
 | [decisions](<decisions/index.md>) | Index — decisions |
 | [handoffs](<handoffs/index.md>) | Index — handoffs |
 | [human-requests](<human-requests/README.md>) | Human Requests |
+| [human-requests/devtools](<human-requests/devtools/README.md>) | Home Developer — human-requests |
+| [human-requests/infra-agentes](<human-requests/infra-agentes/README.md>) | Infraestrutura dos agentes · requisições |
+| [human-requests/kanban](<human-requests/kanban/README.md>) | Kanban — human-requests |
+| [human-requests/onda-2212](<human-requests/onda-2212/README.md>) | Infraestrutura dos agentes · onda de 22/12/2026 |
+| [human-requests/onda-2212-r2](<human-requests/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · painel, índices e instruções |
+| [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
 | [human-reviews](<human-reviews/README.md>) | Human Reviews |
 | [implementation](<implementation/index.md>) | Index — implementation |
+| [implementation/devtools](<implementation/devtools/README.md>) | Home Developer — implementation |
+| [implementation/infra-agentes](<implementation/infra-agentes/README.md>) | Infraestrutura dos agentes · execução |
+| [implementation/kanban](<implementation/kanban/README.md>) | Kanban — implementation |
+| [implementation/onda-2212](<implementation/onda-2212/README.md>) | Execução da onda de 22/12/2026 |
+| [implementation/onda-2212-r2](<implementation/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · evidências |
+| [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |
 | [inbox](<inbox/index.md>) | Index — inbox |
 | [inbox/feedback](<inbox/feedback/README.md>) | Inbox de Feedback de Skills (ARCH-018 Fase 2) |
 | [learnings](<learnings/README.md>) | Memória Evolutiva de Aprendizados (`memory/learnings/`) |
@@ -45,6 +57,14 @@
 | [proxies](<proxies/index.md>) | Index — proxies |
 | [raw](<raw/index.md>) | Index — raw |
 | [raw/active](<raw/active/index.md>) | Index — active |
+| [raw/active/batch-114](<raw/active/batch-114/README.md>) | BATCH-114 · Frente B · evidências executáveis (FEAT-020 / FEAT-028) |
+| [raw/active/batch-115](<raw/active/batch-115/index.md>) | Index — batch-115 |
+| [raw/active/batch-115/a](<raw/active/batch-115/a/README.md>) | BATCH-115 · Frente A · evidências do verificador |
+| [raw/active/batch-115/b](<raw/active/batch-115/b/README.md>) | BATCH-115 · Frente B · Evidências (kits privados e instalação isolada) |
+| [raw/active/batch-116/a](<raw/active/batch-116/a/README.md>) | BATCH-116 · Frente A · Shell (mecanismo de memória única) |
+| [raw/active/batch-116/b](<raw/active/batch-116/b/README.md>) | BATCH-116 · Frente B · PowerShell (memória única nos sete instaladores) |
+| [raw/active/batch-116/c](<raw/active/batch-116/c/README.md>) | BATCH-116 · Frente C · Evidências finais (regressão e instruções) |
+| [raw/inbox](<raw/inbox/index.md>) | Review inbox |
 | [reports](<reports/index.md>) | Index — reports |
-| [sessions](<sessions/README.md>) | Sessões Compartilhadas da Tríade SDD (sdd/sessions/) |
+| [sessions](<sessions/README.md>) | Sessões Compartilhadas da Tríade SDD (memory/sessions/) |
 | [validation](<validation/index.md>) | Index — validation |

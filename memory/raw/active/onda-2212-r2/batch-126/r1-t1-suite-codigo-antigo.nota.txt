@@ -1,0 +1,1 @@
+[nota B] execucao cortada por timeout 590 s (codigo 124), sem resumo; repetida em r1-t2-suite-codigo-antigo.log

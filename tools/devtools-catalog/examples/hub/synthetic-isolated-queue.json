@@ -1,0 +1,70 @@
+{
+  "description": "Fotografias sintéticas da fila isolada do MCP Hub (C2F_HUB_QUEUE_DIR, mcp-hub/src/tools/taskQueue.ts). Caminhos relativos ao diretório da fila; o mesmo arquivo aparece em várias fotografias porque o Hub o regrava a cada transição. Nenhum dado real; nenhuma fila consultada.",
+  "files": [
+    {
+      "snapshot": "1 despacho",
+      "path": "tasks/demo__REQ-910__BATCH-910__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "repo": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "dispatched", "createdAt": "2026-12-13T12:00:00.000Z", "approval": null, "claim": null, "completedAt": null, "receiptIds": [], "history": [{ "at": "2026-12-13T12:00:00.000Z", "event": "dispatched", "by": null }] }
+    },
+    {
+      "snapshot": "2 aprovação humana",
+      "path": "tasks/demo__REQ-910__BATCH-910__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "repo": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "approved", "createdAt": "2026-12-13T12:00:00.000Z", "approval": { "by": "humano-sintetico", "at": "2026-12-13T12:05:00.000Z", "note": "" }, "claim": null, "completedAt": null, "receiptIds": [], "history": [{ "at": "2026-12-13T12:00:00.000Z", "event": "dispatched", "by": null }, { "at": "2026-12-13T12:05:00.000Z", "event": "approved", "by": "humano-sintetico" }] }
+    },
+    {
+      "snapshot": "3 reivindicação pelo executor",
+      "path": "tasks/demo__REQ-910__BATCH-910__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "repo": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "claimed", "createdAt": "2026-12-13T12:00:00.000Z", "approval": { "by": "humano-sintetico", "at": "2026-12-13T12:05:00.000Z", "note": "" }, "claim": { "by": "executor-sintetico", "at": "2026-12-13T12:06:00.000Z", "token": "clm_sintetico" }, "completedAt": null, "receiptIds": [], "history": [{ "at": "2026-12-13T12:00:00.000Z", "event": "dispatched", "by": null }, { "at": "2026-12-13T12:05:00.000Z", "event": "approved", "by": "humano-sintetico" }, { "at": "2026-12-13T12:06:00.000Z", "event": "claimed", "by": "executor-sintetico" }] }
+    },
+    {
+      "snapshot": "4 recibo do executor",
+      "path": "receipts/demo__REQ-910__BATCH-910__a1/rec_1765703600000_0a1b2c3d4e5f.json",
+      "payload": { "schema": "c2f-hub-receipt/1", "receiptId": "rec_1765703600000_0a1b2c3d4e5f", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "role": "executor", "status": "success", "timestamp": "2026-12-13T13:00:00.000Z", "logSize": 12, "summary": "", "logs": "sintetico ok", "acknowledgement": "demo REQ-910 BATCH-910 attempt 1: executor receipt SUCCESS recorded by MCP Hub." }
+    },
+    {
+      "snapshot": "5 tarefa concluída",
+      "path": "tasks/demo__REQ-910__BATCH-910__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "repo": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "completed", "createdAt": "2026-12-13T12:00:00.000Z", "approval": { "by": "humano-sintetico", "at": "2026-12-13T12:05:00.000Z", "note": "" }, "claim": { "by": "executor-sintetico", "at": "2026-12-13T12:06:00.000Z", "token": "clm_sintetico" }, "completedAt": "2026-12-13T13:00:00.000Z", "receiptIds": ["rec_1765703600000_0a1b2c3d4e5f"], "history": [{ "at": "2026-12-13T12:00:00.000Z", "event": "dispatched", "by": null }, { "at": "2026-12-13T12:05:00.000Z", "event": "approved", "by": "humano-sintetico" }, { "at": "2026-12-13T12:06:00.000Z", "event": "claimed", "by": "executor-sintetico" }, { "at": "2026-12-13T13:00:00.000Z", "event": "receipt", "by": "executor", "detail": "rec_1765703600000_0a1b2c3d4e5f success" }, { "at": "2026-12-13T13:00:00.000Z", "event": "completed", "by": "executor-sintetico" }] }
+    },
+    {
+      "snapshot": "6 recibo do revisor",
+      "path": "receipts/demo__REQ-910__BATCH-910__a1/rec_1765707200000_1b2c3d4e5f60.json",
+      "payload": { "schema": "c2f-hub-receipt/1", "receiptId": "rec_1765707200000_1b2c3d4e5f60", "taskId": "task-1765700000000-a1b2c3d4e5f6", "taskKey": "demo__REQ-910__BATCH-910__a1", "project": "demo", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "role": "reviewer", "status": "success", "timestamp": "2026-12-13T14:00:00.000Z", "logSize": 0, "summary": "", "logs": "", "acknowledgement": "demo REQ-910 BATCH-910 attempt 1: reviewer receipt SUCCESS recorded by MCP Hub." }
+    },
+    {
+      "snapshot": "7 mesma REQ em outro projeto",
+      "path": "tasks/outro__REQ-910__BATCH-910__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765710800000-c3d4e5f6a7b8", "taskKey": "outro__REQ-910__BATCH-910__a1", "project": "outro", "repo": "outro", "reqId": "REQ-910", "batchId": "BATCH-910", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "dispatched", "createdAt": "2026-12-13T15:00:00.000Z", "approval": null, "claim": null, "completedAt": null, "receiptIds": [], "history": [{ "at": "2026-12-13T15:00:00.000Z", "event": "dispatched", "by": null }] }
+    },
+    {
+      "snapshot": "8 recibo de falha do executor",
+      "path": "receipts/demo__REQ-911__BATCH-911__a1/rec_1765714400000_2c3d4e5f6a7b.json",
+      "payload": { "schema": "c2f-hub-receipt/1", "receiptId": "rec_1765714400000_2c3d4e5f6a7b", "taskId": "task-1765712000000-d4e5f6a7b8c9", "taskKey": "demo__REQ-911__BATCH-911__a1", "project": "demo", "reqId": "REQ-911", "batchId": "BATCH-911", "attempt": 1, "role": "executor", "status": "failed", "timestamp": "2026-12-13T16:00:00.000Z", "logSize": 5, "summary": "", "logs": "falha", "acknowledgement": "demo REQ-911 BATCH-911 attempt 1: executor receipt FAILED recorded by MCP Hub." }
+    },
+    {
+      "snapshot": "9 tentativa 1 falhou",
+      "path": "tasks/demo__REQ-911__BATCH-911__a1.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765712000000-d4e5f6a7b8c9", "taskKey": "demo__REQ-911__BATCH-911__a1", "project": "demo", "repo": "demo", "reqId": "REQ-911", "batchId": "BATCH-911", "attempt": 1, "previousTaskId": null, "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "failed", "createdAt": "2026-12-13T15:20:00.000Z", "approval": { "by": "humano-sintetico", "at": "2026-12-13T15:25:00.000Z", "note": "" }, "claim": { "by": "executor-sintetico", "at": "2026-12-13T15:30:00.000Z", "token": "clm_sintetico" }, "completedAt": "2026-12-13T16:00:00.000Z", "receiptIds": ["rec_1765714400000_2c3d4e5f6a7b"], "history": [{ "at": "2026-12-13T15:20:00.000Z", "event": "dispatched", "by": null }, { "at": "2026-12-13T15:25:00.000Z", "event": "approved", "by": "humano-sintetico" }, { "at": "2026-12-13T15:30:00.000Z", "event": "claimed", "by": "executor-sintetico" }, { "at": "2026-12-13T16:00:00.000Z", "event": "receipt", "by": "executor", "detail": "rec_1765714400000_2c3d4e5f6a7b failed" }, { "at": "2026-12-13T16:00:00.000Z", "event": "failed", "by": "executor-sintetico" }] }
+    },
+    {
+      "snapshot": "10 tentativa 2 despachada",
+      "path": "tasks/demo__REQ-911__BATCH-911__a2.json",
+      "payload": { "schema": "c2f-hub-task/1", "taskId": "task-1765718000000-e5f6a7b8c9d0", "taskKey": "demo__REQ-911__BATCH-911__a2", "project": "demo", "repo": "demo", "reqId": "REQ-911", "batchId": "BATCH-911", "attempt": 2, "previousTaskId": "task-1765712000000-d4e5f6a7b8c9", "mode": "supervised", "priority": "normal", "prompt": "Exemplo sintético.", "status": "dispatched", "createdAt": "2026-12-13T17:00:00.000Z", "approval": null, "claim": null, "completedAt": null, "receiptIds": [], "history": [{ "at": "2026-12-13T17:00:00.000Z", "event": "dispatched", "by": null }] }
+    },
+    {
+      "snapshot": "11 trava de mutação",
+      "path": "locks/demo__REQ-910__BATCH-910__a1.lock",
+      "payload": null
+    },
+    {
+      "snapshot": "12 arquivo temporário de gravação atômica",
+      "path": "tasks/demo__REQ-910__BATCH-910__a1.json.4242.a1b2c3d4e5f6.tmp",
+      "payload": null
+    },
+    {
+      "snapshot": "13 arquivo alheio na pasta de tarefas",
+      "path": "tasks/notas.json",
+      "payload": { "reqId": "REQ-999", "status": "dispatched" }
+    }
+  ]
+}

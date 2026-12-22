@@ -13,7 +13,7 @@ const nlsEn = require('../package.nls.json');
 const nlsPt = require('../package.nls.pt-br.json');
 
 const REPO_ROOT = path.resolve('C:/repos/conn2flow-ai-workspace');
-const SDD_ROOT = path.join(REPO_ROOT, 'sdd');
+const SDD_ROOT = path.join(REPO_ROOT, 'memory');
 const CURRENT_PATH = path.join(SDD_ROOT, 'human-requests', 'CURRENT.md');
 const REQ_PATH = path.join(SDD_ROOT, 'human-requests', 'req-044.md');
 

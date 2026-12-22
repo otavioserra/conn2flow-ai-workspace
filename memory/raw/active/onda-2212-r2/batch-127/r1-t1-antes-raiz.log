@@ -1,0 +1,6 @@
+$ node /tmp/c2f-req125-KwaySW/antes/scripts/tests/check-agent-rules.cjs /tmp/c2f-req125-KwaySW/antes
+PASS alvo .gemini/rules/01-sdd-governance.md
+PASS alvo CLAUDE.md
+TOTAL alvo C:/Users/otavi/AppData/Local/Temp/c2f-req125-KwaySW/antes [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .gemini/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0

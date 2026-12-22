@@ -1,5 +1,9 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { withSessionLock } from './sessionLock.js';
+
+/** Hub process setting: absolute root of the workspace whose memory/sessions/ receives the events. */
+export const WORKSPACE_ROOT_ENV = 'C2F_HUB_WORKSPACE_ROOT';
 
 export type SessionRole = 'architect' | 'executor' | 'reviewer' | 'human';
 
@@ -20,14 +24,135 @@ export interface SessionEventRecord {
   details?: string;
   timestamp: string;
   sessionFile: string;
+  /** Only when the event was recorded but its lock could not be removed. */
+  warning?: string;
+}
+
+/** lstat that treats only a missing entry as absent; dangling links are still reported. */
+function entryAt(target: string): fs.Stats | null {
+  try {
+    return fs.lstatSync(target);
+  } catch (err: any) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+/** Links below the root are refused even when internal: memory/ -> sdd/ would revive the legacy tree. */
+function requireEntry(stat: fs.Stats, label: string, kind: 'directory' | 'file'): void {
+  if (stat.isSymbolicLink()) {
+    throw new Error(`Unsafe session destination: ${label} is a symbolic link or junction. Nothing was written.`);
+  }
+  if (kind === 'directory' && !stat.isDirectory()) {
+    throw new Error(`Unsafe session destination: ${label} is not a directory. Nothing was written.`);
+  }
+  if (kind === 'file' && !stat.isFile()) {
+    throw new Error(`Unsafe session destination: ${label} is not a regular file. Nothing was written.`);
+  }
+  if (kind === 'file' && stat.nlink > 1) {
+    throw new Error(`Unsafe session destination: ${label} is a hard link shared with another path. Nothing was written.`);
+  }
+}
+
+/** Resolve memory/sessions of an initialized workspace; never creates memory/ itself. */
+function resolveSessionsDir(workspaceRoot: string): string {
+  const memoryDir = path.join(workspaceRoot, 'memory');
+  const memory = entryAt(memoryDir);
+  if (!memory) {
+    throw new Error(entryAt(path.join(workspaceRoot, 'sdd'))
+      ? 'This workspace has only the legacy sdd/ tree: migrate it to memory/ with the MDD installer before logging sessions. Nothing was written.'
+      : 'This workspace has no memory/ directory: initialize MDD before logging sessions. Nothing was written.');
+  }
+  requireEntry(memory, 'memory/', 'directory');
+
+  const sessionsDir = path.join(memoryDir, 'sessions');
+  const sessions = entryAt(sessionsDir);
+  if (sessions) requireEntry(sessions, 'memory/sessions/', 'directory');
+  return sessionsDir;
 }
 
 /**
- * Append a structured event to the shared batch session timeline in sdd/sessions/
+ * Check the root configured by the operator. It must be the real directory: a link anywhere in the
+ * path could point the sessions at another project, so it is refused instead of followed.
+ */
+function requireConfiguredRoot(value: string): string {
+  if (value.trim() === '') {
+    throw new Error('it is empty. Set the absolute workspace root or remove the variable. Nothing was written.');
+  }
+  // On Windows '/x' and '\\x' count as absolute but depend on the current drive.
+  const driveRelative = process.platform === 'win32' && /^[\\/]$/.test(path.parse(value).root);
+  if (!path.isAbsolute(value) || driveRelative) {
+    throw new Error('it must be an absolute path. Nothing was written.');
+  }
+  const root = path.resolve(value);
+  if (root === path.parse(root).root) {
+    throw new Error('it is the filesystem root, not a workspace. Nothing was written.');
+  }
+  let stat: fs.Stats;
+  let real: string;
+  try {
+    stat = fs.lstatSync(root);
+    real = fs.realpathSync(root);
+  } catch (err: any) {
+    throw new Error(err.code === 'ENOENT' || err.code === 'ENOTDIR'
+      ? 'the directory does not exist; check the path or the mount. Nothing was written.'
+      : `the directory cannot be read (${err.code}). Nothing was written.`);
+  }
+  if (stat.isSymbolicLink() || real !== root) {
+    throw new Error('the path goes through a symbolic link or junction; use the real path. Nothing was written.');
+  }
+  if (!stat.isDirectory()) {
+    throw new Error('it is not a directory. Nothing was written.');
+  }
+  return root;
+}
+
+/**
+ * Sessions directory by precedence: internal argument, C2F_HUB_WORKSPACE_ROOT, workspace that
+ * contains the compiled Hub. A setting that is present but invalid fails; it never falls through.
+ */
+function locateSessionsDir(workspaceRoot: string | undefined): string {
+  if (workspaceRoot !== undefined) return resolveSessionsDir(workspaceRoot);
+
+  const configured = process.env[WORKSPACE_ROOT_ENV];
+  if (configured !== undefined) {
+    try {
+      return resolveSessionsDir(requireConfiguredRoot(configured));
+    } catch (err: any) {
+      throw new Error(`Invalid ${WORKSPACE_ROOT_ENV} (${JSON.stringify(configured)}): ${err.message}`);
+    }
+  }
+
+  const hubWorkspace = path.resolve(__dirname, '../../../');
+  try {
+    return resolveSessionsDir(hubWorkspace);
+  } catch (err: any) {
+    // Typical of the container image, where the Hub is not inside the mounted workspace.
+    if (hubWorkspace !== path.parse(hubWorkspace).root) throw err;
+    throw new Error(`${err.message} The Hub runs outside a workspace: set ${WORKSPACE_ROOT_ENV} to the mounted one.`);
+  }
+}
+
+/**
+ * Entry adjusted to an existing file: separated when the last line is open, and in the file's
+ * line ending. The first line break decides, so a mixed file always gets the same answer.
+ */
+function continueSession(sessionFile: string, entry: string): string {
+  const history = fs.readFileSync(sessionFile, 'utf-8');
+  const text = history.endsWith('\n') ? entry : `\n\n${entry}`;
+  return /^[^\n]*\r\n/.test(history) ? text.replace(/\r?\n/g, '\r\n') : text;
+}
+
+/**
+ * Append a structured event to the shared batch session timeline in memory/sessions/.
+ *
+ * The workspace must already have memory/. Without workspaceRoot (internal, never exposed to the
+ * agent) the root comes from C2F_HUB_WORKSPACE_ROOT or, when unset, from the workspace that
+ * contains the compiled Hub; never from the caller's working directory.
  */
 export async function logSessionEvent(
   args: LogSessionEventArgs,
-  workspaceRoot = path.resolve(__dirname, '../../../')
+  workspaceRoot?: string
 ): Promise<SessionEventRecord> {
   if (!args.batch_id || !/^BATCH-\d+$/i.test(args.batch_id)) {
     throw new Error(`Invalid batch_id: '${args.batch_id}'`);
@@ -43,19 +168,13 @@ export async function logSessionEvent(
   }
 
   const batchNormalized = args.batch_id.toUpperCase();
-  const sessionsDir = path.join(workspaceRoot, 'sdd', 'sessions');
-  if (!fs.existsSync(sessionsDir)) {
-    fs.mkdirSync(sessionsDir, { recursive: true });
-  }
-
+  const sessionsDir = locateSessionsDir(workspaceRoot);
   const fileName = `${batchNormalized.toLowerCase()}-stream.md`;
   const sessionFile = path.join(sessionsDir, fileName);
   const now = args.timestamp || new Date().toISOString();
 
-  if (!fs.existsSync(sessionFile)) {
-    const initialHeader = `# Sessão Compartilhada — ${batchNormalized}\n\n* **Início**: ${now}\n* **Lote**: ${batchNormalized}\n\n## Timeline da Sessão\n\n`;
-    fs.writeFileSync(sessionFile, initialHeader, 'utf-8');
-  }
+  const relativeFile = `memory/sessions/${fileName}`;
+  const initialHeader = `# Sessão Compartilhada — ${batchNormalized}\n\n* **Início**: ${now}\n* **Lote**: ${batchNormalized}\n\n## Timeline da Sessão\n\n`;
 
   let entry = `### [${now}] ${args.agent_id} (${args.role})\n\n- **Resumo**: ${args.summary}\n`;
   if (args.details && args.details.trim().length > 0) {
@@ -63,7 +182,45 @@ export async function logSessionEvent(
   }
   entry += '\n';
 
-  fs.appendFileSync(sessionFile, entry, 'utf-8');
+  // Repeated under the lock: the destination may change while this call waits for its turn.
+  const guard = () => {
+    if (locateSessionsDir(workspaceRoot) !== sessionsDir) throw new Error('The workspace root changed. Nothing was written.');
+    const existing = entryAt(sessionFile);
+    if (existing) requireEntry(existing, relativeFile, 'file');
+  };
+  guard();
+
+  let writing = false;
+  const appendEvent = () => withSessionLock(sessionFile.replace(/\.md$/, '.lock'), guard, stillOwner => {
+    // Reading may be slow (file still in the cloud), so the checks come after it.
+    const isNew = !entryAt(sessionFile);
+    if (!isNew) guard();
+    const text = isNew || fs.statSync(sessionFile).size === 0 ? initialHeader + entry : continueSession(sessionFile, entry);
+    guard();
+    if (!stillOwner()) return null;
+    writing = true;
+    // 'ax' fails when the file exists: a Hub without this lock may have just created it.
+    try {
+      fs.writeFileSync(sessionFile, text, { encoding: 'utf-8', flag: isNew ? 'ax' : 'a' });
+    } catch (err: any) {
+      if (err.syscall === 'open') writing = false;
+      if (isNew && err.code === 'EEXIST') return null;
+      throw err;
+    }
+    return true;
+  });
+
+  let warning: string | undefined;
+  try {
+    fs.mkdirSync(sessionsDir, { recursive: true });
+    ({ warning } = await appendEvent());
+  } catch (err: any) {
+    // System errors carry absolute paths of this machine.
+    if (!err.syscall) throw err;
+    throw new Error(`${relativeFile} could not be written (${err.code}, ${err.syscall}). ${writing
+      ? 'The event may be incomplete: check the end of the file before repeating it.'
+      : 'Nothing was written.'}`);
+  }
 
   return {
     batchId: batchNormalized,
@@ -72,6 +229,7 @@ export async function logSessionEvent(
     summary: args.summary,
     details: args.details,
     timestamp: now,
-    sessionFile: path.relative(workspaceRoot, sessionFile).replace(/\\/g, '/')
+    sessionFile: relativeFile,
+    ...(warning ? { warning } : {})
   };
 }

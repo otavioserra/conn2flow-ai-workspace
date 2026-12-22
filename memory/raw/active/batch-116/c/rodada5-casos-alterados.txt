@@ -1,0 +1,35 @@
+inicio 16:12:55
+## Complementares (kits spec-driven-claude-kit, spec-driven-cursor-kit, private-project-copilot-kit; pt-br; 6 casos)
+caso	kit	shell	resultado
+archive-excluido-do-id	spec-driven-claude-kit	sh	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+archive-excluido-do-id	spec-driven-cursor-kit	sh	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+archive-excluido-do-id	private-project-copilot-kit	sh	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+archive-excluido-do-id	spec-driven-claude-kit	ps1	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+archive-excluido-do-id	spec-driven-cursor-kit	ps1	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+archive-excluido-do-id	private-project-copilot-kit	ps1	APROVADO	mesmo id sob archive/ e Archive/ não conflita
+## Resumo
+complementares: 6 casos · APROVADO 6 · FALHOU 0 · PULADO 0
+RESULTADO: APROVADO
+## Complementares (kits spec-driven-claude-kit, spec-driven-cursor-kit, private-project-copilot-kit; pt-br; 6 casos)
+caso	kit	shell	resultado
+caixa-de-pasta	spec-driven-claude-kit	sh	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+caixa-de-pasta	spec-driven-cursor-kit	sh	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+caixa-de-pasta	private-project-copilot-kit	sh	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+caixa-de-pasta	spec-driven-claude-kit	ps1	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+caixa-de-pasta	spec-driven-cursor-kit	ps1	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+caixa-de-pasta	private-project-copilot-kit	ps1	APROVADO	sdd/Docs/a.md contra memory/docs/b.md: pastas que diferem só na caixa são conflito (exit 4, sem escrita)
+## Resumo
+complementares: 6 casos · APROVADO 6 · FALHOU 0 · PULADO 0
+RESULTADO: APROVADO
+## Complementares (kits spec-driven-claude-kit, spec-driven-cursor-kit, private-project-copilot-kit; pt-br; 6 casos)
+caso	kit	shell	resultado
+i3-pasta-do-kit-como-juncao	spec-driven-claude-kit	sh	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+i3-pasta-do-kit-como-juncao	spec-driven-cursor-kit	sh	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+i3-pasta-do-kit-como-juncao	private-project-copilot-kit	sh	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+i3-pasta-do-kit-como-juncao	spec-driven-claude-kit	ps1	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+i3-pasta-do-kit-como-juncao	spec-driven-cursor-kit	ps1	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+i3-pasta-do-kit-como-juncao	private-project-copilot-kit	ps1	APROVADO	pasta do kit (.claude/.cursor/.github/...) é junção para fora: exit 2 e arquivo externo intacto
+## Resumo
+complementares: 6 casos · APROVADO 6 · FALHOU 0 · PULADO 0
+RESULTADO: APROVADO
+fim 16:13:19

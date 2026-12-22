@@ -9,6 +9,8 @@ services:
     tty: true
     environment:
       - NODE_ENV=production
+      # Workspace root for log_session_event; must match the matrix mount below.
+      - C2F_HUB_WORKSPACE_ROOT=/workspace/conn2flow-ai-workspace
     volumes:
       - ../../conn2flow:/workspace/conn2flow
       - ../:/workspace/conn2flow-ai-workspace

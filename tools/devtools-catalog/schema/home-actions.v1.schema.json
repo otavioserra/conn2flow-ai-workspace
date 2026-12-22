@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "home-actions/1",
+  "title": "Catálogo portátil de ações do Conn2Flow Dev Tools",
+  "description": "Contrato mínimo REQ-111. Campos adicionais são opcionais para o consumidor. available nunca concede autorização.",
+  "type": "object",
+  "required": ["schema", "version", "actions"],
+  "properties": {
+    "schema": { "const": "home-actions/1" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+].+)?$" },
+    "generator": { "type": "object" },
+    "source": { "type": "object" },
+    "notice": { "type": "string" },
+    "summary": { "type": "object" },
+    "policies": { "type": "array", "items": { "$ref": "#/$defs/policy" } },
+    "diagnostics": { "type": "object" },
+    "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } }
+  },
+  "$defs": {
+    "action": {
+      "type": "object",
+      "required": ["id", "label", "area", "effect", "editorRequired", "confirmation", "available"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^conn2flow\\.[A-Za-z0-9.]+$" },
+        "label": { "type": "string", "minLength": 1 },
+        "area": { "type": "string", "minLength": 1 },
+        "effect": { "enum": ["read", "local", "remote", "unknown"] },
+        "editorRequired": { "type": "boolean" },
+        "confirmation": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+        "reuse": { "enum": ["portable", "adaptable", "editor-only"] },
+        "reuseBasis": { "enum": ["data-read", "editor-ui", "future-adapter"], "description": "data-read: o resultado útil é leitura de dados reproduzível fora do editor; editor-ui: o resultado é o próprio efeito de interface do VS Code; future-adapter: exige adaptador com parâmetro explícito antes de existir equivalente." },
+        "mechanism": { "type": "string" },
+        "certainty": { "enum": ["high", "medium", "low"] },
+        "extensionConfirms": { "type": "string" },
+        "destructive": { "type": "boolean" },
+        "unavailableBecause": { "type": "array", "items": { "type": "string" } },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "declaredIndex": { "type": "integer", "minimum": 0 },
+            "titleKey": { "type": ["string", "null"] },
+            "category": { "type": ["string", "null"] },
+            "enablementKeys": { "type": "array", "items": { "type": "string" } },
+            "surfaces": { "type": "array", "items": { "type": "string" } },
+            "registeredAt": { "type": "array", "items": { "type": "string", "pattern": "^src/.+:\\d+$" } }
+          }
+        },
+        "evidence": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["module", "file", "vscodeFree", "exports"],
+      "properties": {
+        "module": { "type": "string" },
+        "file": { "type": "string" },
+        "vscodeFree": { "type": "boolean" },
+        "runtimeImports": { "type": "array", "items": { "type": "string" } },
+        "exports": { "type": "array", "items": { "type": "string" } },
+        "reuse": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

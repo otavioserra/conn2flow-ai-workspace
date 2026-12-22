@@ -1,0 +1,17 @@
+MDD_TEST_NO_PHP=1
+-rw-r--r-- 1 otavi 197609 3539 2026-12-22 11:27:33.792615900 -0300 /c/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/raw/active/onda-2212-r2/batch-126/r1-t1-novos-codigo-novo.log
+-rw-r--r-- 1 otavi 197609  458 2026-12-22 11:27:09.111759500 -0300 C:\Users\otavi\AppData\Local\Temp/c2f-req124-B/env.sh
+export GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never MDD_TEST_NO_PHP=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost
+export RUFF_NO_CACHE=true COVERAGE_FILE=$T/.coverage
+R=/c/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace; PY=$R/.venv-mdd/Scripts/python.exe; L=$R/memory/raw/active/onda-2212-r2/batch-126
+HAS_PHP = False | php() devolve sem executar: ''
+outros usos de php/c2f.php nos testes e no codigo:
+src/mdd_client/bootstrap.py:35:    ("php", "PHP", ("composer.json",)),
+src/mdd_client/bootstrap.py:153:    if "php" in ids and any(name.startswith("phpunit") for name in tests):
+src/mdd_client/req_preflight.py:30:    "php", "js", "mjs", "cjs", "ts", "tsx", "json", "md", "py", "css", "html", "htm", "yml", "yaml",
+tests/test_bootstrap.py:80:    (project / "artisan").write_text("php", encoding="utf-8")
+tests/test_indexer.py:85:PHP_CLI = MATRIX.parent / "conn2flow/cli/c2f.php"
+tests/test_indexer.py:86:HAS_PHP = PHP_CLI.is_file() and bool(shutil.which("php")) and not os.environ.get("MDD_TEST_NO_PHP")
+tests/test_indexer.py:93:        ["php", str(PHP_CLI), command, *args, f"--repo={root}"], capture_output=True, text=True, encoding="utf-8"
+tests/test_indexer.py:101:    roots = [tmp_path / name / "project" for name in ("py", "php")]

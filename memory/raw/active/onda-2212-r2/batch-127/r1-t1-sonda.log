@@ -1,0 +1,7 @@
+$ node sonda.cjs scripts/tests/check-agent-rules.cjs
+ruins: 11/12
+  errada: - Legacy: keep `sdd/` as the source of truth.
+legítimas: 8/10
+  errada: - Migre `sdd/` para `memory/` somente com autorização do operador.
+  errada: - O relatório antigo citava `sdd/validation/` (histórico).
+exit=0

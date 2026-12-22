@@ -1,0 +1,3 @@
+$ node C:/Users/otavi/AppData/Local/Temp/onda2212r2-revisor-D/roteiros/r125-frases.cjs scripts/tests/check-agent-rules.cjs
+ruins: novo pega 24/24, antigo 16/24, regressões 0 · legítimas: novo aceita 20/20, antigo 3/20
+exit=0

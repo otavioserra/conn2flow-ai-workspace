@@ -1,0 +1,59 @@
+# Rodada 3 · casos rev115 depois da correção · 2026-12-14T09:51:23-03:00
+# a8 do revisor não tem mais a junction no scratch (pasta .claude vazia); o caso equivalente roda no auto-teste (pasta temporária).
+$ node scripts/tests/check-agent-rules.cjs rev115/a1
+ERRO alvo rev115/a1/02-vazio.md: arquivo vazio (0 bytes ou só espaços)
+TOTAL alvo rev115/a1 [pasta]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 1 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 1 erro(s) de entrada/leitura → saída 2
+exit=2
+$ node scripts/tests/check-agent-rules.cjs rev115/a1/02-vazio.md
+ERRO alvo rev115/a1/02-vazio.md: arquivo vazio (0 bytes ou só espaços)
+TOTAL alvo rev115/a1/02-vazio.md [arquivo]: 0 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 1 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 1 erro(s) de entrada/leitura → saída 2
+exit=2
+$ node scripts/tests/check-agent-rules.cjs rev115/a2
+FAIL alvo rev115/a2/.claude/rules/sub/x.md
+     - x.md:1 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - x.md:2 recomenda project:update-all como rotina (padrão é project:deploy <id>)
+PASS alvo rev115/a2/CLAUDE.md
+TOTAL alvo rev115/a2 [raiz de projeto]: 2 examinado(s), 1 divergente(s), 2 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs rev115/a3.json
+ERRO alvo rev115/a3.json: arquivo não suportado (use .md ou .mdc)
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 1 erro(s) de entrada/leitura → saída 2
+exit=2
+$ node scripts/tests/check-agent-rules.cjs rev115/a4
+FAIL alvo rev115/a4/.claude/rules/bad.MD
+     - bad.MD:1 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+PASS alvo rev115/a4/CLAUDE.md
+TOTAL alvo rev115/a4 [raiz de projeto]: 2 examinado(s), 1 divergente(s), 1 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs rev115/a5
+FAIL alvo rev115/a5/01-x.md
+     - 01-x.md:2 recomenda project:update-all como rotina (padrão é project:deploy <id>)
+     - 01-x.md:3 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+TOTAL alvo rev115/a5 [pasta]: 1 examinado(s), 1 divergente(s), 2 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs rev115/a6
+FAIL alvo rev115/a6/.claude/rules/01-a.md
+     - 01-a.md:1 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - 01-a.md não menciona project:deploy
+     - 01-a.md não menciona DEC-136
+     - 01-a.md não menciona memory/
+AUSENTE alvo rev115/a6: arquivo esperado ausente: CLAUDE.md (kit Claude detectado por .claude/rules)
+TOTAL alvo rev115/a6 [raiz de projeto]: 1 examinado(s), 1 divergente(s), 4 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 1 esperado(s) ausente(s) · fontes: .claude/rules=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 1 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1
+$ node scripts/tests/check-agent-rules.cjs rev115/a8
+PASS alvo rev115/a8/CLAUDE.md
+TOTAL alvo rev115/a8 [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
+exit=0
+$ node scripts/tests/check-agent-rules.cjs rev115/fp
+FAIL alvo rev115/fp/CLAUDE.md
+     - CLAUDE.md:2 referencia `mdd-implementer`, que o kit não instala (skills/prompts/agentes em fp)
+TOTAL alvo rev115/fp [raiz de projeto]: 1 examinado(s), 1 divergente(s), 1 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: CLAUDE.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

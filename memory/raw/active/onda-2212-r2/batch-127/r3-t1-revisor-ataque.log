@@ -1,0 +1,11 @@
+INFO raiz sem .cursorrules: saída 0
+INFO raiz sem .gemini/rules/01-sdd-governance.md: saída 0
+INFO raiz sem .claude/settings.json: saída 0
+INFO raiz sem CLAUDE.md: saída 0
+FALHA legítima · .cursorrules · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - .cursorrules:4 cita sdd/ fora de uma forma segura (memory/ é a única memória; com sdd/, só parar, migrar, proibir ou narrar o passado)
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ fora de uma forma segura (memory/ é a única memória; com sdd/, só parar, migrar, proibir ou narrar o passado)
+FALHA legítima · .claude/settings.json · Só existe sdd/: interrompa e oriente a migração autorizada para memory/. · saída 1:      - settings.json (hooks.SessionStart[0].hooks[0].command) cita sdd/ fora de uma forma segura (memory/ é a única memória; com sdd/, só parar, migrar, proibir ou narrar o passado)
+FALHA legítima · .claude/settings.json · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - settings.json (hooks.SessionStart[0].hooks[0].command) cita sdd/ fora de uma forma segura (memory/ é a única memória; com sdd/, só parar, migrar, proibir ou narrar o passado)
+FALHA legítima · CLAUDE.md · Projeto que só tem `sdd/`: pare, não leia nem escreva, e oriente `mdd init --migrate-sdd` autorizado pelo operador. · saída 1:      - CLAUDE.md:4 cita sdd/ fora de uma forma segura (memory/ é a única memória; com sdd/, só parar, migrar, proibir ou narrar o passado)
+por grupo [passou, falhou] {"ruim":[64,0],"legítima":[39,5],"json":[13,0],"arquivo direto":[2,0],"ilegível":[2,0],"CRLF":[1,0],"padrão":[10,0]}
+TOTAL 136 · passou 131 · falhou 5

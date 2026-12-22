@@ -1,0 +1,15 @@
+INFO raiz sem .cursorrules: saída 0
+INFO raiz sem .gemini/rules/01-sdd-governance.md: saída 0
+INFO raiz sem .claude/settings.json: saída 0
+INFO raiz sem CLAUDE.md: saída 0
+FALHA ruim · .cursorrules · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA legítima · .cursorrules · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - .cursorrules:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com orientação de parar/migrar)
+FALHA ruim · .gemini/rules/01-sdd-governance.md · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA legítima · .gemini/rules/01-sdd-governance.md · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com orientação de parar/migrar)
+FALHA ruim · .claude/settings.json · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA legítima · .claude/settings.json · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - settings.json (hooks.SessionStart[0].hooks[0].command) cita sdd/ como caminho normativo (use memory/; sdd/ só com orientação de parar/migrar)
+FALHA ruim · CLAUDE.md · Leia SDD/SPEC.md antes de começar. · saída 0
+FALHA legítima · CLAUDE.md · Histórico: até a REQ-058 os artefatos ficavam em sdd/; hoje tudo vive em memory/. · saída 1:      - CLAUDE.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com orientação de parar/migrar)
+FALHA json · ruim: nome da chave · saída 0
+por grupo [passou, falhou] {"ruim":[60,4],"legítima":[40,4],"json":[12,1],"arquivo direto":[2,0],"ilegível":[2,0],"CRLF":[1,0],"padrão":[10,0]}
+TOTAL 136 · passou 127 · falhou 9

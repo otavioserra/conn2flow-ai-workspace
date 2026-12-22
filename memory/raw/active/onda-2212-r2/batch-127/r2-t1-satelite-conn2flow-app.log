@@ -1,0 +1,18 @@
+$ node scripts/tests/check-agent-rules.cjs ../conn2flow-app
+FAIL alvo ../conn2flow-app/.claude/rules/sdd.md
+     - sdd.md:8 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.md:9 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.md:11 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-app/CLAUDE.md
+     - CLAUDE.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:16 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:17 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:22 referencia `/start-sdd-slice`, que o kit não instala (skills/prompts/agentes em conn2flow-app)
+     - CLAUDE.md:23 referencia `/continue-sdd-batch`, que o kit não instala (skills/prompts/agentes em conn2flow-app)
+     - CLAUDE.md:29 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-app)
+FAIL alvo ../conn2flow-app/.claude/settings.json
+     - settings.json (hooks.SessionStart[0].hooks[0].command) chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+AUSENTE alvo ../conn2flow-app: arquivo esperado ausente: .github/copilot-instructions.md (kit Copilot detectado por .github/skills)
+TOTAL alvo ../conn2flow-app [raiz de projeto]: 3 examinado(s), 3 divergente(s), 10 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 1 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1, .claude/settings.json=1
+RESULTADO: 1 alvo(s), 3 arquivo(s) divergente(s), 1 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

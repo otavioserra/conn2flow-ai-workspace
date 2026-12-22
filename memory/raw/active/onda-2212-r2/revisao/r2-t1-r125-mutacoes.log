@@ -1,0 +1,28 @@
+controle sem mutação: exit 0
+morta      raiz sem .cursorrules
+morta      raiz sem settings.json
+morta      padrao sem entradas
+morta      padrao ignora ausencia
+morta      padrao ignora divergencia das entradas
+morta      padrao ignora erros das entradas
+morta      JSON sem array
+morta      chave JSON ignorada
+morta      BOM nao removido
+morta      legado isenta
+morta      proibicao solta
+morta      proibicao ignorada
+morta      ate migrar isenta
+morta      verbo de uso nao anula
+morta      passado nao isenta
+morta      substituida nao isenta
+SOBREVIVEU pare negado isenta
+morta      nome sem barra ignorado
+morta      so a primeira oracao
+morta      vocabulario desligado
+morta      vocabulario em kit falha
+morta      vocabulario sempre aviso
+morta      .cursorrules sem memory/
+morta      contrabarra nao casa
+SOBREVIVEU caixa sensivel
+SOBREVIVEU contagem de avisos zerada
+sobreviventes: 3 de 26

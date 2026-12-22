@@ -1,0 +1,4 @@
+# Conn2Flow SDD & Multi-Agent Rules
+- Trate memory/README.md e os documentos numerados de memory/ como fonte normativa.
+- Antes de editar código, consulte memory/human-requests/CURRENT.md.
+- memory/ é a única memória operacional. Se o projeto só tiver a pasta legada sdd/, pare e oriente a migração pelo instalador (--dry-run e, com autorização, --migrate-sdd). Sem nenhuma memória, oriente a inicialização.

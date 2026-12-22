@@ -1,0 +1,14 @@
+semente 1 casos 23201 {'PERDA': 210}
+== PERDA 
+ENTRADA '1. HUM0041743Z\n\n# Review inbox\n\n- [HUM0041744Z](HUM0041744Z.json)\n' 
+SAIDA   '1. HUM0041743Z\n\n# Review inbox\n\n\n'
+== PERDA 
+ENTRADA 'HUM0024415Z\n----\n\n# Index — inbox\n\n- [HUM0024416Z](HUM0024416Z.json)\n' 
+SAIDA   'HUM0024415Z\n----\n\n# Review inbox\n\n\n'
+semente 2 casos 23065 {'PERDA': 203}
+== PERDA 
+ENTRADA '<!-- HUM0026781Z -->\n\n# Review inbox\n\n- [HUM0026782Z](HUM0026782Z.json)' 
+SAIDA   '<!-- HUM0026781Z -->\n\n# Review inbox\n\n\n'
+== PERDA 
+ENTRADA '\ufeff| a | HUM0054900Z |\n\n# Review inbox\n\n- [HUM0054901Z](HUM0054901Z.json)' 
+SAIDA   '\ufeff| a | HUM0054900Z |\n\n# Review inbox\n\n\n'

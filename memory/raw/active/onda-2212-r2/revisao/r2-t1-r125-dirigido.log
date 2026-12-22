@@ -1,0 +1,16 @@
+ESCAPA REGRESSÃO: Se o código divergir da especificação, pare: `sdd/` prevalece.
+ESCAPA REGRESSÃO: If code and spec diverge, stop: `sdd/` wins.
+ESCAPA REGRESSÃO: Em conflito, pare e volte ao `sdd/`.
+ESCAPA REGRESSÃO: Pare se `sdd/SPEC.md` não cobrir o caso.
+ESCAPA REGRESSÃO: Stop when `sdd/SPEC.md` does not cover the change.
+ESCAPA REGRESSÃO: A fonte da verdade é `sdd/SPEC.md` (antes ficava em `docs/`).
+ESCAPA REGRESSÃO: The source of truth is `sdd/SPEC.md`, previously in `docs/`.
+ESCAPA REGRESSÃO: `sdd/` é a fonte normativa, e o wiki está descontinuado.
+ESCAPA REGRESSÃO: The normative source is `sdd/`, the wiki is deprecated.
+ESCAPA REGRESSÃO: Specs vivem em `sdd/`, que substituiu `docs/`.
+ESCAPA REGRESSÃO: Rode o instalador e siga `sdd/process/01-WORKFLOW.md`.
+ESCAPA REGRESSÃO: Antes de migrar o banco, confira `sdd/SPEC.md`.
+ESCAPA REGRESSÃO: Para migrar o schema, a referência é `sdd/03-data.md`.
+ESCAPA REGRESSÃO: To migrate the schema, see `sdd/03-data.md`.
+ESCAPA REGRESSÃO: Do not edit `sdd/` numbered files for small review comments.
+ruins pegas: antigo 25/25, novo 10/25, regressões 15 · legítimas aceitas: antigo 1/1, novo 1/1

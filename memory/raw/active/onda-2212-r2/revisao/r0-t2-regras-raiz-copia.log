@@ -1,0 +1,10 @@
+PASS alvo .gemini/rules/01-sdd-governance.md
+PASS alvo .gemini/rules/02-core-crud-v2.md
+PASS alvo .gemini/rules/03-resources-tailwind.md
+PASS alvo .claude/rules/sdd.md
+FAIL alvo AGENTS.md
+     - AGENTS.md:115 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+PASS alvo CLAUDE.md
+AUSENTE alvo .: arquivo esperado ausente: .github/copilot-instructions.md (kit Copilot detectado por .github/skills)
+TOTAL alvo . [raiz de projeto]: 6 examinado(s), 1 divergente(s), 1 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 1 esperado(s) ausente(s) · fontes: .gemini/rules=3, .claude/rules=1, AGENTS.md=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 1 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1

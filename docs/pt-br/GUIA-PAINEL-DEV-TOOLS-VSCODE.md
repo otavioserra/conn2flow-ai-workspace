@@ -45,7 +45,7 @@ A árvore usa progressive disclosure e persiste expansão. Tooltips nativos expl
 
 ## Escopo do repositório, idioma e autonomia
 
-A descoberta de repositório prefere `memory/` e usa `sdd/` como fallback legado. Um documento ausente não cai silenciosamente na governança de outro repositório. Documentos suportam prévia, fonte ou exibição lado a lado. A navegação do backlog lê BACKLOG-INDEX e relata divergência índice/arquivo; promoção prepara contexto sem autorizar execução.
+O painel lê e grava somente em `memory/`, na raiz do escopo selecionado. Se a raiz só tiver `sdd/`, ele orienta a migração (`--migrate-sdd`); se não tiver nenhuma das duas, orienta a usar **Inicializar MDD neste Projeto**. Nos dois casos nada é lido de `sdd/` nem criado. Um documento ausente não cai silenciosamente na governança de outro repositório. Documentos suportam prévia, fonte ou exibição lado a lado. A navegação do backlog lê BACKLOG-INDEX e relata divergência índice/arquivo; promoção prepara contexto sem autorizar execução.
 
 conn2flow.language suporta auto, pt-BR e en. Rótulos da interface atualizam imediatamente; os da paleta podem exigir Reload Window. O painel suporta topologia solo/dupla/tríade e escolha de workflow supervisionado/monitorado/headless. São distintos dos modos de evolução do Hub Python.
 
@@ -55,11 +55,15 @@ Selecione um projeto configurado e abra seus choques de entrega. O painel lista 
 
 Quando mesclar está disponível, abra e edite o arquivo mesclado, salve, confirme a continuação e escolha aplicação na entrega no ar ou no ambiente de teste local (--local). Choques de arquivo retirado podem mostrar somente o arquivo no ar; choques de registro de banco podem prosseguir sem arquivos. Se nenhuma ação estiver disponível, o painel alerta e não inventa resolução. JSON CLI inválido, arquivos ausentes e falhas do CLI são apresentados ao usuário.
 
+## Clonagem de repositórios ausentes
+
+**Clonar Repositórios Ausentes** exige workspace confiável e Git no PATH. A clonagem roda o Git diretamente, sem terminal, mostra o andamento em uma notificação e pode ser cancelada. No fim, o painel lista o que foi clonado, o que não foi e o motivo. Um destino que já existe nunca é alterado, e uma clonagem interrompida não deixa repositório pela metade. O Git não pede senha no terminal: repositórios privados dependem do gerenciador de credenciais. Sem nenhuma saída do Git por 5 minutos, a clonagem é encerrada.
+
 ## Tarefas, watcher e releases
 
 Tarefas dedicadas rodam em diretório explícito e só têm sucesso com exit code 0. Operações exclusivas são protegidas contra execução concorrente. Ações remotas/destrutivas mostram formulário de revisão; ações de projeto exigem alvo válido e a verificação de confiança aplicável.
 
-HubTaskWatcher observa tasks/*.json e completions/*.json e exibe estado de despacho/recibo; não executa trabalho enfileirado nem raspa documentação. A preparação de release Core guarda rascunho, verifica permissão GitHub e preflight, e só então habilita a fase separada de execução.
+HubTaskWatcher observa tasks/*.json e completions/*.json e exibe estado de despacho/recibo; não executa trabalho enfileirado nem raspa documentação. A preparação de release Core guarda rascunho, verifica permissão GitHub e preflight, e só então habilita a fase separada de execução. O release chama o PHP diretamente, sem shell, e exige PHP no PATH. As mensagens da tag e do commit chegam íntegras ao CLI do Core, mas no Windows ele ainda troca aspas duplas, `%` e `!` por espaço antes de criar a tag e o commit. O painel recusa mensagem vazia, com mais de uma linha, com caracteres de controle ou iniciada por `-`, porque o modo escolhido se perderia.
 
 ## MDD Hub & Skills Control
 

@@ -4,7 +4,7 @@ exports.buildAgentPromptIdentity = buildAgentPromptIdentity;
 exports.resolvePromptModeKeys = resolvePromptModeKeys;
 exports.findOrphanPlaceholders = findOrphanPlaceholders;
 const path = require("path");
-const SDD_DIRECTORY = 'sdd';
+const memoryScopePolicy_1 = require("./memoryScopePolicy");
 const CURRENT_RELATIVE = ['human-requests', 'CURRENT.md'];
 function normalize(value) {
     const trimmed = (value || '').trim();
@@ -15,17 +15,17 @@ function resolveSddRoot(input) {
     if (explicit)
         return explicit;
     const workspaceRoot = normalize(input.workspaceRoot);
-    return workspaceRoot ? path.join(workspaceRoot, SDD_DIRECTORY) : '';
+    return workspaceRoot ? path.join(workspaceRoot, memoryScopePolicy_1.MEMORY_DIRECTORY) : '';
 }
 function resolveRepositoryRoot(sddRoot, input) {
-    if (sddRoot && ['memory', SDD_DIRECTORY].includes(path.basename(sddRoot).toLocaleLowerCase('en-US'))) {
+    if (sddRoot && path.basename(sddRoot).toLocaleLowerCase('en-US') === memoryScopePolicy_1.MEMORY_DIRECTORY) {
         return path.dirname(sddRoot);
     }
     return normalize(input.workspaceRoot);
 }
 /**
  * Resolve `{ repo, root, sddRoot, currentPath, reqPath, request }` a partir do
- * escopo SDD ativo, degradando para `fallbackLabel` apenas quando um dado não
+ * escopo MDD ativo, degradando para `fallbackLabel` apenas quando um dado não
  * puder ser derivado — nunca deixando o prompt sair com o campo vazio.
  */
 function buildAgentPromptIdentity(input = {}, fallbackLabel = 'unknown') {
@@ -39,6 +39,7 @@ function buildAgentPromptIdentity(input = {}, fallbackLabel = 'unknown') {
         root: root || fallbackLabel,
         sddRoot: sddRoot || fallbackLabel,
         currentPath: currentPath || fallbackLabel,
+        currentLink: /[\s()]/.test(currentPath) ? `<${currentPath}>` : currentPath || fallbackLabel,
         reqPath: reqPath || fallbackLabel,
         request: (input.request || '').trim() || 'CURRENT.md'
     };

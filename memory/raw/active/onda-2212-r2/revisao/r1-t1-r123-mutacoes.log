@@ -1,0 +1,30 @@
+controle sem mutação: exit 0
+morta      deployWithSelect vira update-all
+morta      deployTarget vira update-all
+morta      updateAll do Core vira resources:sync
+morta      perde --confirmar-remoto no alvo
+morta      perde --confirmar-remoto na seleção
+morta      deploy recebe --confirmar-remoto
+morta      deploy alvo com risco mutating
+morta      deploy sem confirmação
+morta      sync-files não exclusivo
+morta      cssRebuild sem progresso
+morta      cssAudit sem prefixo
+morta      rótulo do sync-core trocado
+morta      despacha duas vezes
+morta      volta ao shell
+morta      identificador sem validação (não compila)
+morta      aceita hífen inicial
+morta      aceita espaço interno
+morta      argumentos colados
+morta      cli relativo
+morta      php relativo
+morta      sem env do Git
+morta      aceita ambíguo
+morta      CLI ausente em silêncio
+morta      vizinho vale tanto quanto a pasta aberta
+morta      sem deduplicar por caminho real
+morta      runner ignora env
+morta      saída não zero vira sucesso
+morta      PATH do Git no fim
+sobreviventes: 0 de 28

@@ -1,0 +1,140 @@
+..........................F...............F...............F............. [ 69%]
+..F..............F.............                                          [100%]
+================================== FAILURES ===================================
+___ test_every_handwritten_line_is_kept[-\n-present receipt under a remark] ___
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is3/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is3/project/memory/raw/inbox')
+case = 'present receipt under a remark', newline = '\n', bom = ''
+
+    @pytest.mark.parametrize("case", HANDWRITTEN)
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])  # The BOM touches "# Review inbox" here.
+    def test_every_handwritten_line_is_kept(repo, inbox, case, newline, bom):
+        mine = HANDWRITTEN[case].replace("\n", newline)
+        (inbox / "index.md").write_bytes((bom + produced(inbox).replace("\n", newline) + mine).encode())
+        for _ in range(2):
+            indexer.index(repo)
+            result = read(inbox)
+            assert result.endswith(mine) and result.startswith(bom + "# Review inbox" + newline * 2 + "- [")
+            assert result.count("# Review inbox") == 1
+>           assert result.removesuffix(mine).strip() == (bom + produced(inbox).replace("\n", newline)).strip()
+E           AssertionError: assert '# Review inb...56789ab.json)' == '# Review inb...56789ab.json)'
+E             
+E             Skipping 124 identical leading characters in diff, use -v to show
+E             - 789ab.json)
+E             ?            -
+E             + 789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:265: AssertionError
+__ test_every_handwritten_line_is_kept[-\r\n-present receipt under a remark] __
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is19/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is19/project/memory/raw/inbox')
+case = 'present receipt under a remark', newline = '\r\n', bom = ''
+
+    @pytest.mark.parametrize("case", HANDWRITTEN)
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])  # The BOM touches "# Review inbox" here.
+    def test_every_handwritten_line_is_kept(repo, inbox, case, newline, bom):
+        mine = HANDWRITTEN[case].replace("\n", newline)
+        (inbox / "index.md").write_bytes((bom + produced(inbox).replace("\n", newline) + mine).encode())
+        for _ in range(2):
+            indexer.index(repo)
+            result = read(inbox)
+            assert result.endswith(mine) and result.startswith(bom + "# Review inbox" + newline * 2 + "- [")
+            assert result.count("# Review inbox") == 1
+>           assert result.removesuffix(mine).strip() == (bom + produced(inbox).replace("\n", newline)).strip()
+E           AssertionError: assert '# Review inb...56789ab.json)' == '# Review inb...56789ab.json)'
+E             
+E             Skipping 127 identical leading characters in diff, use -v to show
+E             - 789ab.json)
+E             ?            --
+E             + 789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:265: AssertionError
+_ test_every_handwritten_line_is_kept[\ufeff-\n-present receipt under a remark] _
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is35/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is35/project/memory/raw/inbox')
+case = 'present receipt under a remark', newline = '\n', bom = '\ufeff'
+
+    @pytest.mark.parametrize("case", HANDWRITTEN)
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])  # The BOM touches "# Review inbox" here.
+    def test_every_handwritten_line_is_kept(repo, inbox, case, newline, bom):
+        mine = HANDWRITTEN[case].replace("\n", newline)
+        (inbox / "index.md").write_bytes((bom + produced(inbox).replace("\n", newline) + mine).encode())
+        for _ in range(2):
+            indexer.index(repo)
+            result = read(inbox)
+            assert result.endswith(mine) and result.startswith(bom + "# Review inbox" + newline * 2 + "- [")
+            assert result.count("# Review inbox") == 1
+>           assert result.removesuffix(mine).strip() == (bom + produced(inbox).replace("\n", newline)).strip()
+E           AssertionError: assert '\ufeff# Revi...56789ab.json)' == '\ufeff# Revi...56789ab.json)'
+E             
+E             Skipping 125 identical leading characters in diff, use -v to show
+E             - 789ab.json)
+E             ?            -
+E             + 789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:265: AssertionError
+_ test_every_handwritten_line_is_kept[\ufeff-\r\n-present receipt under a remark] _
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is51/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_every_handwritten_line_is51/project/memory/raw/inbox')
+case = 'present receipt under a remark', newline = '\r\n', bom = '\ufeff'
+
+    @pytest.mark.parametrize("case", HANDWRITTEN)
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])  # The BOM touches "# Review inbox" here.
+    def test_every_handwritten_line_is_kept(repo, inbox, case, newline, bom):
+        mine = HANDWRITTEN[case].replace("\n", newline)
+        (inbox / "index.md").write_bytes((bom + produced(inbox).replace("\n", newline) + mine).encode())
+        for _ in range(2):
+            indexer.index(repo)
+            result = read(inbox)
+            assert result.endswith(mine) and result.startswith(bom + "# Review inbox" + newline * 2 + "- [")
+            assert result.count("# Review inbox") == 1
+>           assert result.removesuffix(mine).strip() == (bom + produced(inbox).replace("\n", newline)).strip()
+E           AssertionError: assert '\ufeff# Revi...56789ab.json)' == '\ufeff# Revi...56789ab.json)'
+E             
+E             Skipping 128 identical leading characters in diff, use -v to show
+E             - 789ab.json)
+E             ?            --
+E             + 789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:265: AssertionError
+_____________ test_index_that_never_settles_warns_without_failing _____________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_index_that_never_settles_0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B2/b1/test_index_that_never_settles_0/project/memory/raw/inbox')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E0FD6B05F0>
+capsys = <_pytest.capture.CaptureFixture object at 0x000001E0FD6B0740>
+
+    def test_index_that_never_settles_warns_without_failing(repo, inbox, monkeypatch, capsys):
+        original, count = indexer.write, iter(range(100))
+    
+        def busy(root, path, content):
+            original(root, path, content)
+            (inbox / f"new-{next(count):03}.json").write_text("{}", encoding="utf-8")
+    
+        monkeypatch.setattr(indexer, "write", busy)
+        indexer.index(repo, "memory/raw/inbox")
+        streams = capsys.readouterr()
+>       assert "[INDEX-WARNING]" in streams.err and streams.out == ""
+E       AssertionError: assert ('[INDEX-WARNING]' in '')
+E        +  where '' = CaptureResult(out='', err='').err
+
+tests\test_receipts_index.py:294: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\n-present receipt under a remark]
+FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[-\r\n-present receipt under a remark]
+FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[\ufeff-\n-present receipt under a remark]
+FAILED tests/test_receipts_index.py::test_every_handwritten_line_is_kept[\ufeff-\r\n-present receipt under a remark]
+FAILED tests/test_receipts_index.py::test_index_that_never_settles_warns_without_failing
+5 failed, 98 passed in 9.29s

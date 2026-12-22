@@ -30,3 +30,6 @@ summary_medium: "Item de backlog criado no fechamento homologado da REQ-116 / BA
 5. **Ajustes finos nos kits novos de `conn2flow-mkt` e `conn2flow-nexus`**:
    - Avaliar espelhar as skills locais `mkt-*` e `home-*` de `conn2flow-mkt/.gemini/skills/` para os demais kits novos (`.claude`, `.cursor`, `.codex`, `.github`), caso esses clientes sejam usados no `mkt`.
    - Alinhar a instrução local do `conn2flow-nexus` à decisão de manter os 5 kits uniformizados.
+6. **Atualizar validadores e docs legados de 49 → 50 skills** (achado do `BATCH-119`):
+   - Atualizar `scripts/docs/validate-public-docs.cjs:92` e `scripts/skills/req103-final-gates.py:25` (hoje exigem 49 skills e falham com 50).
+   - Alinhar eventuais menções residuais a "49 skills" em `AGENTS.md`, `GEMINI.md` e catálogos de documentação.

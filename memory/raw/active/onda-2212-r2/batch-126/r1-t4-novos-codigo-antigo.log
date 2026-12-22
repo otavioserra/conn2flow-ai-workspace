@@ -1,0 +1,863 @@
+FFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFF                                     [100%]
+================================== FAILURES ===================================
+_______ test_every_regeneration_route_keeps_the_producer_bytes[global] ________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_0/project/memory/raw/inbox')
+route = 'global'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E             
+E             - # Review inbox
+E             + # Index — inbox
+E               
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |
+E             - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E             - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:87: AssertionError
+______ test_every_regeneration_route_keeps_the_producer_bytes[explicit] _______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_1/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_1/project/memory/raw/inbox')
+route = 'explicit'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E             
+E             - # Review inbox
+E             + # Index — inbox
+E               
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |
+E             - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E             - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:87: AssertionError
+______ test_every_regeneration_route_keeps_the_producer_bytes[absolute] _______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_2/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_2/project/memory/raw/inbox')
+route = 'absolute'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E             
+E             - # Review inbox
+E             + # Index — inbox
+E               
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |
+E             - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E             - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:87: AssertionError
+_________ test_every_regeneration_route_keeps_the_producer_bytes[cli] _________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_3/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_3/project/memory/raw/inbox')
+route = 'cli'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E             
+E             - # Review inbox
+E             + # Index — inbox
+E               
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |
+E             - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E             - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:87: AssertionError
+_________ test_every_regeneration_route_keeps_the_producer_bytes[mcp] _________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_4/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_4/project/memory/raw/inbox')
+route = 'mcp'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E             
+E             - # Review inbox
+E             + # Index — inbox
+E               
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |
+E             - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E             - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E             - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:87: AssertionError
+________ test_every_regeneration_route_keeps_the_producer_bytes[init] _________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_5/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_5/project/memory/raw/inbox')
+route = 'init'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Review inb...dex:end -->\n' == '# Review inb...789ab.json)\n'
+E             
+E             Skipping 173 identical leading characters in diff, use -v to show
+E               89ab.json)
+E             + 
+E             + <!-- mdd:index:start -->
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |...
+E             
+E             ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:87: AssertionError
+_______ test_every_regeneration_route_keeps_the_producer_bytes[compact] _______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_6/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_6/project/memory/raw/inbox')
+route = 'compact'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Review inb...dex:end -->\n' == '# Review inb...789ab.json)\n'
+E             
+E             Skipping 173 identical leading characters in diff, use -v to show
+E               89ab.json)
+E             + 
+E             + <!-- mdd:index:start -->
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |...
+E             
+E             ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:87: AssertionError
+____ test_every_regeneration_route_keeps_the_producer_bytes[update_index] _____
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_7/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_every_regeneration_route_7/project/memory/raw/inbox')
+route = 'update_index'
+
+    @pytest.mark.parametrize("route", ROUTES)
+    def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+        if route == "compact":
+            memory.init(repo)
+        expected, before = produced(inbox), digests(inbox)
+        for _ in range(2):
+            ROUTES[route](repo)
+>           assert read(inbox) == expected
+E           AssertionError: assert '# Review inb...dex:end -->\n' == '# Review inb...789ab.json)\n'
+E             
+E             Skipping 173 identical leading characters in diff, use -v to show
+E               89ab.json)
+E             + 
+E             + <!-- mdd:index:start -->
+E             + | ID | Title | Executive summary | Relative link | Status |
+E             + | --- | --- | --- | --- | --- |...
+E             
+E             ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:87: AssertionError
+________________ test_meta_set_inside_the_inbox_keeps_the_list ________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_meta_set_inside_the_inbox0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_meta_set_inside_the_inbox0/project/memory/raw/inbox')
+
+    def test_meta_set_inside_the_inbox_keeps_the_list(repo, inbox):
+        (inbox / "note.md").write_text("# NOTE-001 — Remark\n\nText.\n", encoding="utf-8")
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "REVIEWED"})
+>       assert read(inbox) == produced(inbox)  # The producer does not list .md; doing so would alternate.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert '# Index — in... REVIEWED |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:95: AssertionError
+______________________ test_new_missing_and_no_receipts _______________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_new_missing_and_no_receip0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_new_missing_and_no_receip0/project/memory/raw/inbox')
+
+    def test_new_missing_and_no_receipts(repo, inbox):
+        (inbox / "b-new.json").write_text("not json at all", encoding="utf-8")
+        (inbox / NAMES[0]).unlink()
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox) and "b-new" in read(inbox) and NAMES[0] not in read(inbox)
+E       AssertionError: assert ('# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [b-new](b-new.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json))
+
+tests\test_receipts_index.py:103: AssertionError
+________________ test_index_absent_is_created_only_on_request _________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_absent_is_created_o0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_absent_is_created_o0/project/memory/raw/inbox')
+
+    def test_index_absent_is_created_only_on_request(repo, inbox):
+        (inbox / "index.md").unlink()
+        indexer.index(repo)
+        assert not (inbox / "index.md").exists()
+        indexer.index(repo, "memory/raw/inbox")
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:119: AssertionError
+_______ test_index_damaged_by_the_previous_renderers_is_repaired[table] _______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev0/project/memory/raw/inbox')
+damage = 'table'
+
+    @pytest.mark.parametrize("damage", ["table", "region", "appended", "documents"])
+    def test_index_damaged_by_the_previous_renderers_is_repaired(repo, inbox, damage):
+        region = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->"
+        text = {
+            "table": f"# Index — inbox\n\n{TABLE_HEAD}",
+            "region": f"# Index — inbox\n\n\n\n{region}\n",
+            "appended": produced(inbox).rstrip() + f"\n\n{region}\n",
+            "documents": f"# Index — inbox\n\n{TABLE_HEAD}| N | N | s | [source](<n.md>) | indexed |\n"
+                         "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+        }[damage]
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:134: AssertionError
+______ test_index_damaged_by_the_previous_renderers_is_repaired[region] _______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev1/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev1/project/memory/raw/inbox')
+damage = 'region'
+
+    @pytest.mark.parametrize("damage", ["table", "region", "appended", "documents"])
+    def test_index_damaged_by_the_previous_renderers_is_repaired(repo, inbox, damage):
+        region = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->"
+        text = {
+            "table": f"# Index — inbox\n\n{TABLE_HEAD}",
+            "region": f"# Index — inbox\n\n\n\n{region}\n",
+            "appended": produced(inbox).rstrip() + f"\n\n{region}\n",
+            "documents": f"# Index — inbox\n\n{TABLE_HEAD}| N | N | s | [source](<n.md>) | indexed |\n"
+                         "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+        }[damage]
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:134: AssertionError
+_____ test_index_damaged_by_the_previous_renderers_is_repaired[appended] ______
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev2/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev2/project/memory/raw/inbox')
+damage = 'appended'
+
+    @pytest.mark.parametrize("damage", ["table", "region", "appended", "documents"])
+    def test_index_damaged_by_the_previous_renderers_is_repaired(repo, inbox, damage):
+        region = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->"
+        text = {
+            "table": f"# Index — inbox\n\n{TABLE_HEAD}",
+            "region": f"# Index — inbox\n\n\n\n{region}\n",
+            "appended": produced(inbox).rstrip() + f"\n\n{region}\n",
+            "documents": f"# Index — inbox\n\n{TABLE_HEAD}| N | N | s | [source](<n.md>) | indexed |\n"
+                         "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+        }[damage]
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:134: AssertionError
+_____ test_index_damaged_by_the_previous_renderers_is_repaired[documents] _____
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev3/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_damaged_by_the_prev3/project/memory/raw/inbox')
+damage = 'documents'
+
+    @pytest.mark.parametrize("damage", ["table", "region", "appended", "documents"])
+    def test_index_damaged_by_the_previous_renderers_is_repaired(repo, inbox, damage):
+        region = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->"
+        text = {
+            "table": f"# Index — inbox\n\n{TABLE_HEAD}",
+            "region": f"# Index — inbox\n\n\n\n{region}\n",
+            "appended": produced(inbox).rstrip() + f"\n\n{region}\n",
+            "documents": f"# Index — inbox\n\n{TABLE_HEAD}| N | N | s | [source](<n.md>) | indexed |\n"
+                         "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+        }[damage]
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...789ab.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)
+E         - - [claude-code-0123456789ab](claude-code-0123456789ab.json)
+E         - - [codex-0123456789ab](codex-0123456789ab.json)
+
+tests\test_receipts_index.py:134: AssertionError
+___________________ test_handwritten_content_survives[-\n] ____________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi0/project/memory/raw/inbox')
+newline = '\n', bom = ''
+
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])
+    def test_handwritten_content_survives(repo, inbox, newline, bom):
+        source = (bom + ANNOTATED).replace("\n", newline)
+        (inbox / "index.md").write_bytes(source.encode())
+        indexer.index(repo)
+        result = read(inbox)
+        expected = source.replace("- [gone-000000000000](gone-000000000000.json)" + newline,
+                                  "").replace("- [codex-0123456789ab]", "- [claude-code-0123456789ab](claude-code-0123456789ab.json)"
+                                              + newline + "- [codex-0123456789ab]")
+>       assert result == expected
+E       assert '# Index — in...--- | --- |\n' == '---\nowner: ...\n| a | b |\n'
+E         
+E         + # Index — inbox
+E         - ---
+E         - owner: "Otávio"
+E         - ---
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |...
+E         
+E         ...Full output truncated (27 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:184: AssertionError
+__________________ test_handwritten_content_survives[-\r\n] ___________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi1/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi1/project/memory/raw/inbox')
+newline = '\r\n', bom = ''
+
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])
+    def test_handwritten_content_survives(repo, inbox, newline, bom):
+        source = (bom + ANNOTATED).replace("\n", newline)
+        (inbox / "index.md").write_bytes(source.encode())
+        indexer.index(repo)
+        result = read(inbox)
+        expected = source.replace("- [gone-000000000000](gone-000000000000.json)" + newline,
+                                  "").replace("- [codex-0123456789ab]", "- [claude-code-0123456789ab](claude-code-0123456789ab.json)"
+                                              + newline + "- [codex-0123456789ab]")
+>       assert result == expected
+E       assert '# Index — in...--- | --- |\n' == '---\r\nowner...| a | b |\r\n'
+E         
+E         + # Index — inbox
+E         + 
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - ---
+E         - owner: "Otávio"...
+E         
+E         ...Full output truncated (28 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:184: AssertionError
+________________ test_handwritten_content_survives[\ufeff-\n] _________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi2/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi2/project/memory/raw/inbox')
+newline = '\n', bom = '\ufeff'
+
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])
+    def test_handwritten_content_survives(repo, inbox, newline, bom):
+        source = (bom + ANNOTATED).replace("\n", newline)
+        (inbox / "index.md").write_bytes(source.encode())
+        indexer.index(repo)
+        result = read(inbox)
+        expected = source.replace("- [gone-000000000000](gone-000000000000.json)" + newline,
+                                  "").replace("- [codex-0123456789ab]", "- [claude-code-0123456789ab](claude-code-0123456789ab.json)"
+                                              + newline + "- [codex-0123456789ab]")
+>       assert result == expected
+E       assert '# Index — in...--- | --- |\n' == '\ufeff---\no...\n| a | b |\n'
+E         
+E         + # Index — inbox
+E         - ﻿---
+E         - owner: "Otávio"
+E         - ---
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |...
+E         
+E         ...Full output truncated (27 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:184: AssertionError
+_______________ test_handwritten_content_survives[\ufeff-\r\n] ________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi3/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_handwritten_content_survi3/project/memory/raw/inbox')
+newline = '\r\n', bom = '\ufeff'
+
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"])
+    @pytest.mark.parametrize("bom", ["", "\ufeff"])
+    def test_handwritten_content_survives(repo, inbox, newline, bom):
+        source = (bom + ANNOTATED).replace("\n", newline)
+        (inbox / "index.md").write_bytes(source.encode())
+        indexer.index(repo)
+        result = read(inbox)
+        expected = source.replace("- [gone-000000000000](gone-000000000000.json)" + newline,
+                                  "").replace("- [codex-0123456789ab]", "- [claude-code-0123456789ab](claude-code-0123456789ab.json)"
+                                              + newline + "- [codex-0123456789ab]")
+>       assert result == expected
+E       assert '# Index — in...--- | --- |\n' == '\ufeff---\r\...| a | b |\r\n'
+E         
+E         + # Index — inbox
+E         + 
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - ﻿---
+E         - owner: "Otávio"...
+E         
+E         ...Full output truncated (28 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:184: AssertionError
+________________ test_sections_and_foreign_title_are_untouched ________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_sections_and_foreign_titl0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_sections_and_foreign_titl0/project/memory/raw/inbox')
+
+    def test_sections_and_foreign_title_are_untouched(repo, inbox):
+        tail = "## Reviewed\n\n- [codex-0123456789ab](codex-0123456789ab.json)\n\n\nend without newline"
+        (inbox / "index.md").write_text(produced(inbox) + "\n" + tail, encoding="utf-8", newline="\n")
+        (inbox / "zz.json").write_text("{}", encoding="utf-8")
+        indexer.index(repo)
+>       assert read(inbox) == produced(inbox) + "\n" + tail
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...thout newline'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)...
+E         
+E         ...Full output truncated (10 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:195: AssertionError
+_______ test_index_without_any_heading_is_stable_from_the_first_pass[] ________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_without_any_heading0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_without_any_heading0/project/memory/raw/inbox')
+front = ''
+
+    @pytest.mark.parametrize("front", ["", "---\nowner: x\nsample: |\n```\n---\n"])
+    def test_index_without_any_heading_is_stable_from_the_first_pass(repo, inbox, front):
+        text = front + "Loose remark.\n\n- [gone](gone.json)\n- [codex-0123456789ab](codex-0123456789ab.json) — read"
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+        first = read(inbox)
+>       assert first == front + ("# Review inbox\n\nLoose remark.\n\n"
+                                 "- [antigravity-0123456789ab](antigravity-0123456789ab.json)\n"
+                                 "- [claude-code-0123456789ab](claude-code-0123456789ab.json)\n"
+                                 "- [codex-0123456789ab](codex-0123456789ab.json) — read")
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb....json) — read'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - Loose remark....
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:209: AssertionError
+_ test_index_without_any_heading_is_stable_from_the_first_pass[---\nowner: x\nsample: |\n```\n---\n] _
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_without_any_heading1/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_index_without_any_heading1/project/memory/raw/inbox')
+front = '---\nowner: x\nsample: |\n```\n---\n'
+
+    @pytest.mark.parametrize("front", ["", "---\nowner: x\nsample: |\n```\n---\n"])
+    def test_index_without_any_heading_is_stable_from_the_first_pass(repo, inbox, front):
+        text = front + "Loose remark.\n\n- [gone](gone.json)\n- [codex-0123456789ab](codex-0123456789ab.json) — read"
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+        first = read(inbox)
+>       assert first == front + ("# Review inbox\n\nLoose remark.\n\n"
+                                 "- [antigravity-0123456789ab](antigravity-0123456789ab.json)\n"
+                                 "- [claude-code-0123456789ab](claude-code-0123456789ab.json)\n"
+                                 "- [codex-0123456789ab](codex-0123456789ab.json) — read")
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '---\nowner: ....json) — read'
+E         
+E         + # Index — inbox
+E         - ---
+E         - owner: x
+E         - sample: |
+E         - ```
+E         - ---...
+E         
+E         ...Full output truncated (9 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:209: AssertionError
+___________ test_code_comments_duplicates_and_ambiguous_annotations ___________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_code_comments_duplicates_0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_code_comments_duplicates_0/project/memory/raw/inbox')
+
+    def test_code_comments_duplicates_and_ambiguous_annotations(repo, inbox):
+        (inbox / "j&amp;.json").write_text("{}", encoding="utf-8")
+        code = "```md\n# Review inbox\n- [old](old.json)\n```\n"
+        lines = "- [codex-0123456789ab](codex-0123456789ab.json)\n"
+        text = (code + "\n# Review inbox\n\n```md\n- [old](old.json)\n```\n\n<!--\n- [old](old.json)\n-->\n\n"
+                + "- [j&amp;](j&amp;.json) — entity\n" + lines * 2)
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        indexer.index(repo)
+        result = read(inbox)
+>       assert result.startswith(code) and result.count("- [old](old.json)") == 3 and result.count(lines) == 1
+E       AssertionError: assert (False)
+E        +  where False = <built-in method startswith of str object at 0x0000015605EAC150>('```md\n# Review inbox\n- [old](old.json)\n```\n')
+E        +    where <built-in method startswith of str object at 0x0000015605EAC150> = '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n'.startswith
+
+tests\test_receipts_index.py:226: AssertionError
+____________ test_note_after_the_last_entry_without_final_newline _____________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_note_after_the_last_entry0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_note_after_the_last_entry0/project/memory/raw/inbox')
+
+    def test_note_after_the_last_entry_without_final_newline(repo, inbox):
+        text = produced(inbox).rstrip("\n") + " — keep"
+        (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+        (inbox / "zz.json").write_text("{}", encoding="utf-8")
+        indexer.index(repo)
+>       assert read(inbox) == text + "\n- [zz](zz.json)\n"
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...z](zz.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:237: AssertionError
+________________ test_hostile_names_make_one_valid_entry_each _________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_hostile_names_make_one_va0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_hostile_names_make_one_va0/project/memory/raw/inbox')
+
+    def test_hostile_names_make_one_valid_entry_each(repo, inbox):
+        for name in HOSTILE:
+            (inbox / name).write_text("{}", encoding="utf-8")
+        # The producer writes these names raw; the entries must be replaced, not duplicated.
+        (inbox / "index.md").write_bytes(produced(inbox).encode())
+        indexer.index(repo)
+        text = read(inbox)
+        if os.name == "nt":  # A raw name with a line break cannot be told from handwritten lines.
+>           assert text.count("\n") == len(NAMES) + len(HOSTILE) + 2
+E           AssertionError: assert 4 == ((3 + 11) + 2)
+E            +  where 4 = <built-in method count of str object at 0x0000015605EAC390>('\n')
+E            +    where <built-in method count of str object at 0x0000015605EAC390> = '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n'.count
+E            +  and   3 = len(('codex-0123456789ab.json', 'antigravity-0123456789ab.json', 'claude-code-0123456789ab.json'))
+E            +  and   11 = len(['a b.json', 'a [b](c).json', 'a](evil.example) x.json', '100%25 & co.json', '`code` #1.json', 'emoji 🐙.json', ...])
+
+tests\test_receipts_index.py:254: AssertionError
+____________________ test_receipt_content_is_never_opened _____________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_content_is_never_0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_content_is_never_0/project/memory/raw/inbox')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015605E411F0>
+
+    def test_receipt_content_is_never_opened(repo, inbox, monkeypatch):
+        original = Path.read_bytes
+    
+        def guarded(path, *args, **kwargs):
+            assert path.suffix != ".json", path
+            return original(path, *args, **kwargs)
+    
+        monkeypatch.setattr(Path, "read_bytes", guarded)
+        monkeypatch.setattr(Path, "read_text", lambda *a, **k: pytest.fail("receipt read"))
+        indexer.index(repo, "memory/raw/inbox")
+>       memory.update_index(repo, inbox)
+
+tests\test_receipts_index.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\otavi\AppData\Local\Temp\c2f-req124-B\base-src\mdd_client\memory.py:78: in update_index
+    old = target.read_text(encoding="utf-8") if target.exists() else f"# Index — {directory.name}\n\n"
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+a = (WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_content_is_never_0/project/memory/raw/inbox/index.md'),)
+k = {'encoding': 'utf-8'}
+
+>   monkeypatch.setattr(Path, "read_text", lambda *a, **k: pytest.fail("receipt read"))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: receipt read
+
+tests\test_receipts_index.py:288: Failed
+________ test_lock_undecodable_index_and_links_refuse_without_writing _________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_lock_undecodable_index_an0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_lock_undecodable_index_an0/project/memory/raw/inbox')
+tmp_path = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_lock_undecodable_index_an0')
+
+    def test_lock_undecodable_index_and_links_refuse_without_writing(repo, inbox, tmp_path):
+        before = read(inbox)
+        with lock(repo), pytest.raises(ValueError, match="mdd.lock"):
+            indexer.index(repo, "memory/raw/inbox")
+        (inbox / "index.md").write_bytes(b"# Review inbox\n\n\xff note\n")
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_receipts_index.py:298: Failed
+___________ test_receipt_stored_during_the_write_is_not_lost[index] ___________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the0/project/memory/raw/inbox')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000156048D0F80>
+route = 'index'
+
+    @pytest.mark.parametrize("route", ["index", "meta"])
+    def test_receipt_stored_during_the_write_is_not_lost(repo, inbox, monkeypatch, route):
+        original, raced = indexer.write, []
+    
+        def racing(root, path, content):
+            if path == inbox / "index.md" and not raced:
+                raced.append(1)  # The producer finishes a whole cycle between our render and our write.
+                (inbox / "late-0123456789ab.json").write_text("{}", encoding="utf-8")
+                (inbox / "index.md").write_bytes(produced(inbox).encode())
+            original(root, path, content)
+    
+        (inbox / "early-0123456789ab.json").write_text("{}", encoding="utf-8")
+        (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+        monkeypatch.setattr(indexer, "write", racing)
+        if route == "meta":
+            indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+        else:
+            indexer.index(repo, "memory/raw/inbox")
+>       assert raced and "late-0123456789ab" in read(inbox) and read(inbox) == produced(inbox)
+E       AssertionError: assert ([1] and 'late-0123456789ab' in '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| NOTE | Note |  | [source](<note.md>) | indexed |\n')
+E        +  where '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| NOTE | Note |  | [source](<note.md>) | indexed |\n' = read(WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the0/project/memory/raw/inbox'))
+
+tests\test_receipts_index.py:337: AssertionError
+___________ test_receipt_stored_during_the_write_is_not_lost[meta] ____________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the1/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the1/project/memory/raw/inbox')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015605E3DB80>
+route = 'meta'
+
+    @pytest.mark.parametrize("route", ["index", "meta"])
+    def test_receipt_stored_during_the_write_is_not_lost(repo, inbox, monkeypatch, route):
+        original, raced = indexer.write, []
+    
+        def racing(root, path, content):
+            if path == inbox / "index.md" and not raced:
+                raced.append(1)  # The producer finishes a whole cycle between our render and our write.
+                (inbox / "late-0123456789ab.json").write_text("{}", encoding="utf-8")
+                (inbox / "index.md").write_bytes(produced(inbox).encode())
+            original(root, path, content)
+    
+        (inbox / "early-0123456789ab.json").write_text("{}", encoding="utf-8")
+        (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+        monkeypatch.setattr(indexer, "write", racing)
+        if route == "meta":
+            indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+        else:
+            indexer.index(repo, "memory/raw/inbox")
+>       assert raced and "late-0123456789ab" in read(inbox) and read(inbox) == produced(inbox)
+E       AssertionError: assert ([1] and 'late-0123456789ab' in '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| NOTE | Note |  | [source](<note.md>) | READ |\n')
+E        +  where '# Index — inbox\n\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| NOTE | Note |  | [source](<note.md>) | READ |\n' = read(WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_receipt_stored_during_the1/project/memory/raw/inbox'))
+
+tests\test_receipts_index.py:337: AssertionError
+_____________________ test_real_producer_and_client_agree _____________________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_real_producer_and_client_0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_real_producer_and_client_0/project/memory/raw/inbox')
+evolution = <class 'mdd_hub.evolution.Evolution'>
+
+    def test_real_producer_and_client_agree(repo, inbox, evolution):
+        producer = evolution(repo)
+        for n in range(4):
+            producer.handle({"source": f"source-{n}", "digest": f"{n:064x}"})
+            written = (inbox / "index.md").read_bytes()
+            assert written == produced(inbox).encode()
+            indexer.index(repo)
+            memory.update_index(repo, inbox)
+>           assert (inbox / "index.md").read_bytes() == written
+E           AssertionError: assert b'# Index \xe...dex:end -->\n' == b'# Review in...00000.json)\n'
+E             
+E             At index 2 diff: b'I' != b'R'
+E             Use -v to get more diff
+
+tests\test_receipts_index.py:358: AssertionError
+____________ test_concurrent_producer_converges_with_every_receipt ____________
+
+repo = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_concurrent_producer_conve0/project')
+inbox = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt10/test_concurrent_producer_conve0/project/memory/raw/inbox')
+evolution = <class 'mdd_hub.evolution.Evolution'>
+
+    def test_concurrent_producer_converges_with_every_receipt(repo, inbox, evolution):
+        producer, failures = evolution(repo), []
+    
+        def attempt(call):
+            for _ in range(200):
+                try:
+                    return call()
+                except PermissionError:  # Windows sharing violation: neither side retries on its own.
+                    continue
+            failures.append(call)
+    
+        def produce():
+            for n in range(40):
+                attempt(lambda n=n: producer.handle({"source": f"race-{n}", "digest": f"{n:064x}"}))
+    
+        worker = threading.Thread(target=produce)
+        worker.start()
+        while worker.is_alive():
+            attempt(lambda: indexer.index(repo, "memory/raw/inbox"))
+        worker.join()
+        assert not failures
+        assert len(list(inbox.glob("race-*.json"))) == 40
+>       assert read(inbox) == produced(inbox)
+E       AssertionError: assert '# Index — in...--- | --- |\n' == '# Review inb...00000.json)\n'
+E         
+E         - # Review inbox
+E         + # Index — inbox
+E           
+E         + | ID | Title | Executive summary | Relative link | Status |
+E         + | --- | --- | --- | --- | --- |
+E         - - [antigravity-0123456789ab](antigravity-0123456789ab.json)...
+E         
+E         ...Full output truncated (42 lines hidden), use '-vv' to show
+
+tests\test_receipts_index.py:383: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[global]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[explicit]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[absolute]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[cli]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[mcp]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[init]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[compact]
+FAILED tests/test_receipts_index.py::test_every_regeneration_route_keeps_the_producer_bytes[update_index]
+FAILED tests/test_receipts_index.py::test_meta_set_inside_the_inbox_keeps_the_list
+FAILED tests/test_receipts_index.py::test_new_missing_and_no_receipts - Asser...
+FAILED tests/test_receipts_index.py::test_index_absent_is_created_only_on_request
+FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[table]
+FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[region]
+FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[appended]
+FAILED tests/test_receipts_index.py::test_index_damaged_by_the_previous_renderers_is_repaired[documents]
+FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\n]
+FAILED tests/test_receipts_index.py::test_handwritten_content_survives[-\r\n]
+FAILED tests/test_receipts_index.py::test_handwritten_content_survives[\ufeff-\n]
+FAILED tests/test_receipts_index.py::test_handwritten_content_survives[\ufeff-\r\n]
+FAILED tests/test_receipts_index.py::test_sections_and_foreign_title_are_untouched
+FAILED tests/test_receipts_index.py::test_index_without_any_heading_is_stable_from_the_first_pass[]
+FAILED tests/test_receipts_index.py::test_index_without_any_heading_is_stable_from_the_first_pass[---\nowner: x\nsample: |\n```\n---\n]
+FAILED tests/test_receipts_index.py::test_code_comments_duplicates_and_ambiguous_annotations
+FAILED tests/test_receipts_index.py::test_note_after_the_last_entry_without_final_newline
+FAILED tests/test_receipts_index.py::test_hostile_names_make_one_valid_entry_each
+FAILED tests/test_receipts_index.py::test_receipt_content_is_never_opened - F...
+FAILED tests/test_receipts_index.py::test_lock_undecodable_index_and_links_refuse_without_writing
+FAILED tests/test_receipts_index.py::test_receipt_stored_during_the_write_is_not_lost[index]
+FAILED tests/test_receipts_index.py::test_receipt_stored_during_the_write_is_not_lost[meta]
+FAILED tests/test_receipts_index.py::test_real_producer_and_client_agree - As...
+FAILED tests/test_receipts_index.py::test_concurrent_producer_converges_with_every_receipt
+31 failed, 5 passed in 5.25s

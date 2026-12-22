@@ -1,0 +1,9 @@
+PASS alvo templates/en/templates/private-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/en/templates/private-project-claude-kit/CLAUDE.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is)
+PASS alvo templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/pt-br/templates/private-project-claude-kit/CLAUDE.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is)
+PASS alvo templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is)
+PASS alvo templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is)
+RESULTADO: 4 alvo(s), 0 arquivo(s) divergente(s), 0 erro(s) de entrada/leitura → saída 0

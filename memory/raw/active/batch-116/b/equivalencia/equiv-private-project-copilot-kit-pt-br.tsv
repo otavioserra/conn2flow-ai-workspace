@@ -1,0 +1,15 @@
+case	sh_rc	ps1_rc	rc_equal	manifest_before	manifest_after	entrypoints
+none	0	0	yes	-	-	-
+memory	0	0	yes	-	-	-
+sdd-dry	0	0	yes	-	-	-
+sdd-refuse	3	3	yes	-	-	-
+both-migrate	0	0	yes	equal	equal	equal
+conflict-current	4	4	yes	-	-	-
+unsafe-junction	2	2	yes	-	-	-
+fail-merged	5	5	yes	equal	-	-
+both-migrate-rerun	0	0	yes	-	-	-
+fail-merged-rerun	0	0	yes	-	-	-
+tree-none	-	-	NO	f47e4ce7d3b70bed	1a8d2100fb47eb89	-
+tree-memory	-	-	NO	932be4be53f00899	a2bfc35bcb1fee2d	-
+tree-both-migrate	-	-	NO	b112d272645ad898	3d57500d4ffdb9a1	-
+tree-fail-merged	-	-	NO	b112d272645ad898	3d57500d4ffdb9a1	-

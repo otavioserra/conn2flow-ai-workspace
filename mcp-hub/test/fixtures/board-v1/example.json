@@ -1,0 +1,825 @@
+{
+  "schema": "mdd-board/v1",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "read_only": true,
+  "columns": [
+    "DISCOVERY",
+    "READY",
+    "APPROVED",
+    "IN_PROGRESS",
+    "REVIEW_HOMOLOGATION",
+    "DONE"
+  ],
+  "projects": [
+    {
+      "id": "alpha",
+      "name": "alpha",
+      "revision": null,
+      "documents": 27,
+      "ignored": 1,
+      "alerts": []
+    },
+    {
+      "id": "beta",
+      "name": "beta",
+      "revision": null,
+      "documents": 2,
+      "ignored": 0,
+      "alerts": []
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "alpha:BL-002",
+      "project_id": "alpha",
+      "kind": "backlog",
+      "id": "BL-002",
+      "title": "Em discussão",
+      "summary": "",
+      "column": "DISCOVERY",
+      "raw_status": "Em discussão (aguardando)",
+      "status_key": "em-discussao",
+      "reason": "status_alias",
+      "alerts": [],
+      "source": {
+        "path": "backlog/BL-002-discussao.md",
+        "sha256": "a034c2ba4a9bca2d",
+        "archived": false
+      },
+      "links": {
+        "request": null,
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BL-001",
+      "project_id": "alpha",
+      "kind": "backlog",
+      "id": "BL-001",
+      "title": "Pronto",
+      "summary": "",
+      "column": "READY",
+      "raw_status": "READY",
+      "status_key": "ready",
+      "reason": "status_alias",
+      "alerts": [],
+      "source": {
+        "path": "backlog/BL-001-pronto.md",
+        "sha256": "7d39a40c71f642ad",
+        "archived": false
+      },
+      "links": {
+        "request": null,
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-103",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-103",
+      "title": "Órfão",
+      "summary": "",
+      "column": "APPROVED",
+      "raw_status": "planned",
+      "status_key": "planned",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "orphan_request_link",
+          "detail": "REQ-999"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-103.md",
+        "sha256": "279b90a3790a8aa6",
+        "archived": false
+      },
+      "links": {
+        "request": null,
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-111",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-111",
+      "title": "Subpasta",
+      "summary": "",
+      "column": "APPROVED",
+      "raw_status": "planned",
+      "status_key": "planned",
+      "reason": "status_alias",
+      "alerts": [],
+      "source": {
+        "path": "implementation/kanban/batch-111.md",
+        "sha256": "b95c1bb5b5da10ec",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-111",
+          "kind": "request",
+          "raw_status": "APPROVED",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/kanban/req-111.md",
+            "sha256": "bf5712e4ecc0ec8f",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:REQ-110",
+      "project_id": "alpha",
+      "kind": "request",
+      "id": "REQ-110",
+      "title": "Aprovada sem lote criado",
+      "summary": "Token: [redacted] em [path]",
+      "column": "APPROVED",
+      "raw_status": "ready-for-execution",
+      "status_key": "ready-for-execution",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "missing_batch",
+          "detail": "BATCH-120"
+        }
+      ],
+      "source": {
+        "path": "human-requests/req-110.md",
+        "sha256": "32655f81bd4f8c5d",
+        "archived": false
+      },
+      "links": {
+        "request": null,
+        "batches": [
+          "BATCH-120"
+        ],
+        "backlog": [
+          {
+            "id": "ARCH-020",
+            "kind": "backlog",
+            "raw_status": "PROMOTED para REQ-110",
+            "column": "APPROVED",
+            "source": {
+              "path": "backlog/ARCH-020-kanban.md",
+              "sha256": "cfc9a372ad01bf46",
+              "archived": false
+            }
+          }
+        ],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-104",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-104",
+      "title": "Tentativa reaberta",
+      "summary": "Otávio homologou a rodada 1.",
+      "column": "IN_PROGRESS",
+      "raw_status": "IN-PROGRESS",
+      "status_key": "in-progress",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "reopened_after_homologation",
+          "detail": "BATCH-104"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-104.md",
+        "sha256": "d067916e2421fd14",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-102",
+          "kind": "request",
+          "raw_status": "in progress",
+          "column": "IN_PROGRESS",
+          "source": {
+            "path": "human-requests/req-102.md",
+            "sha256": "53464829d94ee4ba",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [
+        {
+          "id": "BATCH-104",
+          "kind": "batch",
+          "raw_status": "homologated",
+          "column": "DONE",
+          "source": {
+            "path": "implementation/archive/batch-104.md",
+            "sha256": "1982178779a6247d",
+            "archived": true
+          },
+          "homologation_evidence": [
+            "homologated_by_human"
+          ]
+        }
+      ],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [
+          2
+        ],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-109",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-109",
+      "title": "Devolvido para correção após sucesso",
+      "summary": "Rodada 1 entregue; correção solicitada pelo Master.",
+      "column": "IN_PROGRESS",
+      "raw_status": "changes-requested",
+      "status_key": "changes-requested",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "receipt_success_not_homologation"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-109.md",
+        "sha256": "7febd9e52ef5d9b6",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-107",
+          "kind": "request",
+          "raw_status": "APPROVED",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/req-107.md",
+            "sha256": "c46778c4ae03393a",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [
+          {
+            "id": "ARCH-016",
+            "kind": "backlog",
+            "raw_status": "PROMOTED",
+            "column": "APPROVED",
+            "source": {
+              "path": "backlog/ARCH-016-hub.md",
+              "sha256": "04f0ed79fc1401fa",
+              "archived": false
+            }
+          }
+        ],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [
+          1
+        ],
+        "hub_attempts": [
+          1
+        ],
+        "tasks": [
+          "task-1797162065632-b4bc889561bc"
+        ],
+        "receipts": [
+          "rec_1797162627544_83046821cfbf"
+        ],
+        "receipt_success": true,
+        "ack_mentions": 1
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-105",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-105",
+      "title": "Sem evidência humana",
+      "summary": "ACK confirmado. Recibo success rec_1797100000000_bbbbbbbbbbbb. Homologada pelo Arquiteto.",
+      "column": "REVIEW_HOMOLOGATION",
+      "raw_status": "HOMOLOGATED",
+      "status_key": "homologated",
+      "reason": "homologation_evidence_missing",
+      "alerts": [
+        {
+          "code": "homologation_evidence_missing",
+          "detail": "BATCH-105"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-105.md",
+        "sha256": "fe264ff492d1bac3",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-105",
+          "kind": "request",
+          "raw_status": "Approved_For_Execution",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/req-105.md",
+            "sha256": "317f5b37802e6552",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [
+          "rec_1797100000000_bbbbbbbbbbbb"
+        ],
+        "receipt_success": true,
+        "ack_mentions": 1
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-106",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-106",
+      "title": "Concluído sem homologação",
+      "summary": "Tarefa completed.",
+      "column": "REVIEW_HOMOLOGATION",
+      "raw_status": "Completed",
+      "status_key": "completed",
+      "reason": "completed_awaiting_homologation",
+      "alerts": [],
+      "source": {
+        "path": "implementation/batch-106.md",
+        "sha256": "8901428441ac46a9",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-105",
+          "kind": "request",
+          "raw_status": "Approved_For_Execution",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/req-105.md",
+            "sha256": "317f5b37802e6552",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-107",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-107",
+      "title": "Resumo diverge",
+      "summary": "Homologado por Otávio em reunião.",
+      "column": "REVIEW_HOMOLOGATION",
+      "raw_status": "Ready_For_Review",
+      "status_key": "ready-for-review",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "summary_divergence",
+          "detail": "summary_claims_homologation"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-107.md",
+        "sha256": "45d4b20ac2847b2a",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-105",
+          "kind": "request",
+          "raw_status": "Approved_For_Execution",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/req-105.md",
+            "sha256": "317f5b37802e6552",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-110",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-110",
+      "title": "Aguardando decisão",
+      "summary": "Tarefa completed, tentativa 1, recibo success rec_1797163727566_32812c64404a.",
+      "column": "REVIEW_HOMOLOGATION",
+      "raw_status": "ready-for-review",
+      "status_key": "ready-for-review",
+      "reason": "status_alias",
+      "alerts": [
+        {
+          "code": "receipt_success_not_homologation"
+        },
+        {
+          "code": "external_link_not_followed",
+          "detail": "2"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-110.md",
+        "sha256": "426f9203b3334026",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-108",
+          "kind": "request",
+          "raw_status": "APPROVED` — execução supervisionada",
+          "column": "APPROVED",
+          "source": {
+            "path": "human-requests/req-108.md",
+            "sha256": "f3943008a58f0990",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [
+          "rec_1797163727566_32812c64404a"
+        ],
+        "receipt_success": true,
+        "ack_mentions": 0
+      },
+      "external_refs": [
+        {
+          "type": "url",
+          "host": "example.com"
+        },
+        {
+          "type": "repo",
+          "repo": "other-repo",
+          "ref": "BL-089"
+        }
+      ]
+    },
+    {
+      "card_id": "alpha:BATCH-101",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-101",
+      "title": "Homologado só no registro",
+      "summary": "Lote entregue.",
+      "column": "DONE",
+      "raw_status": "HOMOLOGATED",
+      "status_key": "homologated",
+      "reason": "homologated_with_human_evidence",
+      "alerts": [],
+      "source": {
+        "path": "implementation/batch-101.md",
+        "sha256": "e27cd81c02a726e4",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-099",
+          "kind": "request",
+          "raw_status": "HOMOLOGATED",
+          "column": "DONE",
+          "source": {
+            "path": "human-requests/req-099.md",
+            "sha256": "a759a0366fa75070",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [
+        "registry:human-requests/CURRENT.md"
+      ],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-108",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-108",
+      "title": "Lote homologado",
+      "summary": "Homologado por Otávio.",
+      "column": "DONE",
+      "raw_status": "HOMOLOGATED",
+      "status_key": "homologated",
+      "reason": "homologated_with_human_evidence",
+      "alerts": [],
+      "source": {
+        "path": "implementation/batch-108.md",
+        "sha256": "c9df0990cb905e79",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-106",
+          "kind": "request",
+          "raw_status": "HOMOLOGATED",
+          "column": "DONE",
+          "source": {
+            "path": "human-requests/req-106.md",
+            "sha256": "9e060463ad3bb5ae",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": [
+          {
+            "id": "REV-108",
+            "kind": "review",
+            "raw_status": "RECOMMEND-APPROVAL",
+            "column": "REVIEW_HOMOLOGATION",
+            "source": {
+              "path": "human-reviews/rev-108.md",
+              "sha256": "db3005b9ee685405",
+              "archived": false
+            }
+          }
+        ]
+      },
+      "attempts": [],
+      "homologation_evidence": [
+        "homologated_by_human",
+        "human_decision_section",
+        "registry:human-requests/CURRENT.md"
+      ],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [
+          "rec_1797160000000_aaaaaaaaaaaa"
+        ],
+        "receipt_success": true,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "alpha:BATCH-102",
+      "project_id": "alpha",
+      "kind": "batch",
+      "id": "BATCH-102",
+      "title": "Desconhecido",
+      "summary": "",
+      "column": null,
+      "raw_status": "Etapas 1 a 5 validadas; tenant x",
+      "status_key": "etapas-1-a-5-validadas",
+      "reason": "unknown_status",
+      "alerts": [
+        {
+          "code": "unknown_status",
+          "detail": "etapas-1-a-5-validadas"
+        },
+        {
+          "code": "missing_request_link"
+        }
+      ],
+      "source": {
+        "path": "implementation/batch-102.md",
+        "sha256": "240bab813b28910e",
+        "archived": false
+      },
+      "links": {
+        "request": null,
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    },
+    {
+      "card_id": "beta:BATCH-109",
+      "project_id": "beta",
+      "kind": "batch",
+      "id": "BATCH-109",
+      "title": "Outro projeto homologado",
+      "summary": "",
+      "column": "DONE",
+      "raw_status": "Homologado",
+      "status_key": "homologado",
+      "reason": "homologated_with_human_evidence",
+      "alerts": [],
+      "source": {
+        "path": "implementation/batch-109.md",
+        "sha256": "88176aa2cb81729f",
+        "archived": false
+      },
+      "links": {
+        "request": {
+          "id": "REQ-107",
+          "kind": "request",
+          "raw_status": "homologated",
+          "column": "DONE",
+          "source": {
+            "path": "human-requests/req-107.md",
+            "sha256": "ca5058d73f2de5c5",
+            "archived": false
+          }
+        },
+        "batches": [],
+        "backlog": [],
+        "reviews": []
+      },
+      "attempts": [],
+      "homologation_evidence": [
+        "checked_homologation_item",
+        "homologated_by_human"
+      ],
+      "timeline": {
+        "rounds": [],
+        "hub_attempts": [],
+        "tasks": [],
+        "receipts": [],
+        "receipt_success": false,
+        "ack_mentions": 0
+      },
+      "external_refs": []
+    }
+  ],
+  "excluded": [
+    {
+      "project_id": "alpha",
+      "kind": "backlog",
+      "id": "BL-003",
+      "raw_status": "cancelled",
+      "reason": "terminal_status",
+      "source": "backlog/BL-003-cancelado.md"
+    }
+  ],
+  "orphans": [
+    {
+      "project_id": "alpha",
+      "kind": "review",
+      "id": "REV-777",
+      "reason": "review_without_batch",
+      "refs": [
+        "BATCH-777"
+      ],
+      "source": "human-reviews/rev-777.md"
+    }
+  ],
+  "totals": {
+    "DISCOVERY": 1,
+    "READY": 1,
+    "APPROVED": 3,
+    "IN_PROGRESS": 2,
+    "REVIEW_HOMOLOGATION": 4,
+    "DONE": 3,
+    "PENDING": 1,
+    "excluded": 1,
+    "orphans": 1,
+    "archived_skipped": 0
+  }
+}

@@ -1,0 +1,33 @@
+php [
+  'C:\\Users\\otavi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.5_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe'
+]
+git [ 'C:\\Program Files\\Git\\cmd\\git.exe' ]
+bash [
+  'C:\\Users\\otavi\\AppData\\Local\\Microsoft\\WindowsApps\\bash.exe'
+]
+bash com Git\bin [
+  'C:\\Program Files\\Git\\bin\\bash.exe',
+  'C:\\Users\\otavi\\AppData\\Local\\Microsoft\\WindowsApps\\bash.exe'
+]
+bin 1 MINGW64
+/mingw64/bin:/usr/bin
+jq is /c/Users/otavi/AppData/Local/Microsoft/WinGet/Packages/jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe/jq
+rsync is /c/ProgramData/chocolatey/bin/rsync
+ssh is /usr/bin/ssh
+curl is /mingw64/bin/curl
+sed is /usr/bin/sed
+find is /usr/bin/find
+tar is /usr/bin/tar
+ /usr/bin/bash: line 1: type: zip: not found
+
+usr/bin 1 
+/c/Python314/Scripts
+jq is /c/Users/otavi/AppData/Local/Microsoft/WinGet/Packages/jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe/jq
+rsync is /c/ProgramData/chocolatey/bin/rsync
+ssh is /c/Windows/System32/OpenSSH/ssh
+curl is /c/Windows/system32/curl
+find is /c/Windows/system32/find
+tar is /c/Windows/system32/tar
+ /usr/bin/bash: line 1: type: sed: not found
+/usr/bin/bash: line 1: type: zip: not found
+

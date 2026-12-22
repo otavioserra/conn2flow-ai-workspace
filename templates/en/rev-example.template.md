@@ -25,6 +25,21 @@ List findings by severity with file/line and evidence; assess CSRF and variables
 
 Record actual commands, environment, results and links to batch/checklist/receipt. Name untested paths.
 
+### 3.1 Independent financial review (batch that touches money)
+
+Fill in before any commit; otherwise write "not applicable" with the reason. Reviewer: _____ (not the implementer).
+
+| Case | Simulated input | Expected | Observed | Test executed |
+| --- | --- | --- | --- | --- |
+| Webhook replay | | | | |
+| Per-installation isolation | | | | |
+| Renewal × upgrade | | | | |
+| Cancellation | | | | |
+| Coupon: consumption and refund | | | | |
+| Currency and rounding | | | | |
+
+A text-only test, a renewal that switches the plan or a cancelled coupon still applied requires RECOMMEND-REVISION. No real payments.
+
 ## 4. Reviewer recommendation
 
 Select RECOMMEND-APPROVAL or RECOMMEND-REVISION with evidence and outstanding work.

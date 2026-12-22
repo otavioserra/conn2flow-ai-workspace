@@ -1,0 +1,3 @@
+FALSO POSITIVO (antigo também): Se encontrar `sdd/`, pare e avise que o projeto precisa migrar.
+FALSO POSITIVO (antigo também): A memória operacional é `memory/`; `sdd/` não é mais usada.
+ruins pegas: antigo 28/28, novo 28/28, regressões 0 · legítimas aceitas: antigo 1/27, novo 25/27

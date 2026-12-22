@@ -1,16 +1,23 @@
 # Agentes SDD — Configuração Multi-Agente OpenAI Codex & Antigravity
 
+## MDD persona selection
+
+Only the human is Chief Engineer. Follow the human's latest explicit role selection at any time, regardless of model or client. Read the corresponding local SKILL.md and preserve pending work and approval boundaries. Role mentions and quoted prompts do not switch roles.
+
+- Master Architect (Arquiteto Master) uses `c2f-persona-architect` for scope and acceptance criteria.
+- Execution Architect (Arquiteto de Execução) uses `c2f-persona-execution-architect` for technical planning and delegation.
+- Implementer or Executor (Implementador or Executor) uses `c2f-persona-executor` for implementation and validation.
+- Reviewer, Curator and Optimizer use `c2f-persona-reviewer`, `c2f-persona-curator` and `c2f-persona-optimizer` respectively.
+
 ## 👥 Papéis de Agente Duplo
 
 ### 🏛️ Arquiteto (Macro-Orquestrador)
-- **Responsabilidade**: Traduzir necessidades humanas e briefings em especificações normativas (`sdd/SPEC.md`), registros de decisão (`sdd/decisions/`) e requisições formais (`sdd/human-requests/req-XXX.md`).
-- **Ferramentas**: Antigravity / Gemini / GPT no modo planejamento.
+- **Responsabilidade**: Traduzir necessidades humanas e briefings em especificações normativas (`memory/SPEC.md`), registros de decisão (`memory/decisions/`) e requisições formais (`memory/human-requests/req-XXX.md`).
 - **Regra**: Nunca realiza commits ou push de código diretamente no core ou módulos.
 
 ### ⚙️ Executor (Micro-Operador)
-- **Responsabilidade**: Implementar código, compilar recursos, rodar testes e registrar evidências no lote em `sdd/implementation/batch-YYY.md` e `sdd/validation/VALIDATION-CHECKLIST.md`.
-- **Ferramentas**: OpenAI Codex / GPT no VS Code / Claude Code.
-- **Regra**: Lê o briefing em `sdd/human-requests/CURRENT.md` antes de iniciar qualquer alteração e atualiza a Live Todo List (`[ ]` ➔ `[x]`).
+- **Responsabilidade**: Implementar código, compilar recursos, rodar testes e registrar evidências no lote em `memory/implementation/batch-YYY.md` e `memory/validation/VALIDATION-CHECKLIST.md`.
+- **Regra**: Lê o briefing em `memory/human-requests/CURRENT.md` antes de iniciar qualquer alteração e atualiza a Live Todo List (`[ ]` ➔ `[x]`).
 
 ### 👨‍💻 Humano-no-Loop (Você)
 - **Responsabilidade**: Direcionar o Arquiteto e revisar diffs de código antes da consolidação final.
@@ -22,8 +29,8 @@
 Todas as **49 skills** do framework estão disponíveis em `.claude/skills/` e `.gemini/skills/` (com espelhamento nos demais clientes) e seguem o padrão aberto de progressive disclosure (`SKILL.md`):
 
 ### 1. Skills de Papéis da Tríade SDD (3 Skills):
-> Consulte [sdd/process/STARTER-PROMPTS.md](sdd/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar.
-- `c2f-persona-architect`: Arquiteto Master / Engenheiro Chefe (governança macro, documentação viva, backlog e restrição de edição direta).
+> Consulte [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar.
+- `c2f-persona-architect`: Arquiteto Master (governança macro, documentação viva, backlog e restrição de edição direta).
 - `c2f-persona-executor`: Micro-Executor Tático (Live Todo List `[ ]` ➔ `[x]`, compilação oficial e obediência a contratos).
 - `c2f-persona-reviewer`: Revisor Técnico / Auditor de Qualidade (inspeção findings-first de `git diff`, CSRF, `variables.json`).
 
@@ -73,11 +80,8 @@ Todas as **49 skills** do framework estão disponíveis em `.claude/skills/` e `
 
 Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
 1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
-2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `sdd/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
-3. **Ativação Automática por Papel**:
-   - **No Antigravity (Arquiteto Master / Engenheiro Chefe)**: Ativa `c2f-persona-architect`, lê `sdd/03-memory-engineering-chief.md`, verifica pendências e propõe o próximo plano estratégico ao usuário.
-   - **No VS Code / Claude Code / Codex (Executor Tático)**: Ativa `c2f-persona-executor`, renderiza de imediato a **Live Todo List (`[ ]` ➔ `[x]`)** a partir da requisição ativa e inicia a implementação do menor slice aprovado.
-   - **No Revisor (Auditor de Qualidade)**: Ativa `c2f-persona-reviewer`, audita diffs e valida contratos de segurança/skills.
+2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
+3. Aplique a escolha da persona MDD definida no início deste documento.
 4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
 
 ---
@@ -113,3 +117,5 @@ The Rule of 10 Active Files applies recursively to every canonical and thematic 
 
 
 - `c2f-infra-health-check`: persistent infrastructure state (REQ-103).
+
+- A legacy project that still keeps the `sdd` folder (pending MDD migration): run the installer with `--migrate-sdd` (`-MigrateSdd`); until then, no agent operates on the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.

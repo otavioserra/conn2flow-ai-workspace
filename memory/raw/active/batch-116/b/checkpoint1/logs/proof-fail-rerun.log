@@ -1,0 +1,26 @@
+State: only sdd/ exists at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\link para sdd
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\link para sdd
+  sdd/ files: 7; memory/ files: 0
+  copy from sdd/ to memory/: 7
+  identical in both, one copy kept (origin sdd+memory): 0
+  kept from memory/: 0
+  conflicts: 0
+  entry points to update (sdd/ -> memory/): 6
+    .claude/rules/custom.md
+    .codex/hooks.json
+    .cursorrules
+    .github/hooks/session.json
+    CLAUDE.md
+    CODEX.md
+  active links to prove: 3
+Warning: skill keeps the sdd/ path token (skills are not rewritten): .claude/skills/local-skill/SKILL.md
+powershell.exe : sdd/ found at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com 
+espacos\link para sdd\sdd. The legacy installation was interrupted and nothing was written.
+No C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\checkpoint1.ps1:31 caractere:5
++     & powershell.exe @argList *> $log
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (sdd/ found at C...ng was written.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Run again with -MigrateSdd to merge sdd/ into memory/ and retire sdd/ after proof (a recovery copy is kept in 
+.mdd-migration/).

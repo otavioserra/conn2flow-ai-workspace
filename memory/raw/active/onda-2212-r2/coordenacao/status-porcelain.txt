@@ -1,0 +1,1102 @@
+ D .claude/agents/sdd-coordinator.md
+ D .claude/agents/sdd-implementer.md
+ D .claude/agents/sdd-reviewer.md
+ M .claude/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M .claude/skills/c2f-payment-gateways/SKILL.md
+ M .claude/skills/c2f-persona-architect/SKILL.md
+ M .claude/skills/c2f-persona-executor/SKILL.md
+ M .claude/skills/c2f-persona-reviewer/SKILL.md
+ M .claude/skills/review-current-batch/SKILL.md
+ M .claude/skills/start-mdd-slice/SKILL.md
+ M .codex/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M .codex/skills/c2f-payment-gateways/SKILL.md
+ M .codex/skills/c2f-persona-architect/SKILL.md
+ M .codex/skills/c2f-persona-executor/SKILL.md
+ M .codex/skills/c2f-persona-reviewer/SKILL.md
+ M .codex/skills/review-current-batch/SKILL.md
+ M .codex/skills/start-mdd-slice/SKILL.md
+ M .cursor/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M .gemini/agents/c2f_reviewer.json
+ M .gemini/rules/01-sdd-governance.md
+ M .gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M .gemini/skills/c2f-payment-gateways/SKILL.md
+ M .gemini/skills/c2f-persona-architect/SKILL.md
+ M .gemini/skills/c2f-persona-executor/SKILL.md
+ M .gemini/skills/c2f-persona-reviewer/SKILL.md
+ M .gemini/skills/index.md
+ M .gemini/skills/review-current-batch/SKILL.md
+ M .gemini/skills/start-mdd-slice/SKILL.md
+ M .github/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M .github/skills/c2f-payment-gateways/SKILL.md
+ M .github/skills/c2f-persona-architect/SKILL.md
+ M .github/skills/c2f-persona-executor/SKILL.md
+ M .github/skills/c2f-persona-reviewer/SKILL.md
+ M .github/skills/review-current-batch/SKILL.md
+ M .github/skills/start-mdd-slice/SKILL.md
+ M .mcp.json
+ M AGENTS.md
+ M CLAUDE.md
+ M GEMINI.md
+ M README-PT-BR.md
+ M README.md
+ M completions/skills-audit.json
+ M docs/en/QUICKSTART-CLI-AND-MCP.md
+ M docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md
+ M docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md
+ M docs/pt-br/GUIA-RAPIDO-CLI-E-MCP.md
+ M mcp-hub/README.md
+ M mcp-hub/dist/server.d.ts
+ M mcp-hub/dist/server.js
+ M mcp-hub/dist/tools/dispatchTask.d.ts
+ M mcp-hub/dist/tools/dispatchTask.js
+ M mcp-hub/dist/tools/logSessionEvent.d.ts
+ M mcp-hub/dist/tools/logSessionEvent.js
+ M mcp-hub/dist/tools/reportCompletion.d.ts
+ M mcp-hub/dist/tools/reportCompletion.js
+ M mcp-hub/docker-compose.yml
+ M mcp-hub/src/server.ts
+ M mcp-hub/src/tools/dispatchTask.ts
+ M mcp-hub/src/tools/logSessionEvent.ts
+ M mcp-hub/src/tools/reportCompletion.ts
+ M mcp-hub/test/sessionTimeline.test.cjs
+ M mcp-hub/test/skillFeedback.test.cjs
+ M memory/00-baseline-architecture.md
+ M memory/04-memory-engineering-execution.md
+ M memory/SPEC.md
+ M memory/backlog/ARCH-011-mdd-hub-and-documentation-watcher.md
+ M memory/backlog/ARCH-014-vscode-extension-mdd-client-hub-integration.md
+ M memory/backlog/ARCH-016-mcp-hub-dual-dispatch-channels-headless.md
+ M memory/backlog/ARCH-019-framework-agnostic-mdd-universal-installer.md
+ M memory/backlog/BACKLOG-INDEX.md
+ M memory/backlog/FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md
+ M memory/backlog/index.md
+ M memory/change-requests/index.md
+ M memory/human-requests/CURRENT.md
+ M memory/human-requests/index.md
+ M memory/human-requests/infra-agentes/index.md
+ M memory/human-requests/infra-agentes/req-117.md
+ M memory/implementation/BATCH-INDEX.md
+ M memory/implementation/index.md
+ M memory/implementation/infra-agentes/batch-119.md
+ M memory/implementation/infra-agentes/index.md
+ M memory/inbox/feedback/FB-012-documentar-fallback-para-curl-nativo-do-windows.md
+ M memory/inbox/feedback/index.md
+ M memory/index.md
+ M memory/process/STARTER-PROMPTS.md
+ M memory/process/index.md
+ M memory/raw/active/index.md
+ M memory/raw/index.md
+ M memory/reports/index.md
+ M memory/sessions/README.md
+ M memory/validation/VALIDATION-CHECKLIST.md
+ M scripts/install-private-project-claude-kit.ps1
+ M scripts/install-private-project-claude-kit.sh
+ M scripts/install-private-project-copilot-kit.ps1
+ M scripts/install-private-project-copilot-kit.sh
+ M scripts/install-spec-driven-claude-kit.ps1
+ M scripts/install-spec-driven-claude-kit.sh
+ M scripts/install-spec-driven-codex-kit.ps1
+ M scripts/install-spec-driven-codex-kit.sh
+ M scripts/install-spec-driven-copilot-kit.ps1
+ M scripts/install-spec-driven-copilot-kit.sh
+ M scripts/install-spec-driven-cursor-kit.ps1
+ M scripts/install-spec-driven-cursor-kit.sh
+ M scripts/install-spec-driven-gemini-kit.ps1
+ M scripts/install-spec-driven-gemini-kit.sh
+ M scripts/skills/translated.json
+ M scripts/sync-back-template.ps1
+ M scripts/sync-back-template.sh
+ M templates/README.md
+ M templates/en/mdd-boilerplate/memory/human-requests/req-000.md
+ M templates/en/mdd-boilerplate/memory/implementation/index.md
+ M templates/en/rev-example.template.md
+ M templates/en/templates/private-project-claude-kit/.claude/settings.json
+ M templates/en/templates/private-project-claude-kit/.claude/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/review-current-batch/SKILL.md
+ M templates/en/templates/private-project-claude-kit/.claude/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/private-project-claude-kit/CLAUDE.md
+ M templates/en/templates/private-project-claude-kit/README.md
+ M templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md
+ M templates/en/templates/private-project-copilot-kit/.github/hooks/private-project-session-start.json
+ M templates/en/templates/private-project-copilot-kit/.github/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/review-current-batch/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/.github/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/private-project-copilot-kit/README.md
+ M templates/en/templates/private-project-copilot-kit/docs/hooks-e-handoffs.md
+ D templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-coordinator.md
+ D templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-implementer.md
+ D templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-reviewer.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/settings.json
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/review-current-batch/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/.claude/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/spec-driven-project-claude-kit/CLAUDE.md
+ M templates/en/templates/spec-driven-project-claude-kit/README.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/hooks.json
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/review-current-batch/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/.codex/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/spec-driven-project-codex-kit/AGENTS.md
+ M templates/en/templates/spec-driven-project-codex-kit/CODEX.md
+ M templates/en/templates/spec-driven-project-codex-kit/README.md
+ D templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-coordinator.agent.md
+ D templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-implementer.agent.md
+ D templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-reviewer.agent.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/hooks/sdd-session-start.json
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/instructions/sdd.instructions.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/prompts/continue-sdd-batch.prompt.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/prompts/raise-spec-change.prompt.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/prompts/review-current-batch.prompt.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/prompts/start-sdd-slice.prompt.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/review-current-batch/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/.github/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/spec-driven-project-copilot-kit/README.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/review-current-batch/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursor/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/spec-driven-project-cursor-kit/.cursorrules
+ M templates/en/templates/spec-driven-project-cursor-kit/README.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/agents/c2f_reviewer.json
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/hooks.json
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-payment-gateways/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-architect/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-executor/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-reviewer/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/review-current-batch/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/skills/start-mdd-slice/SKILL.md
+ M templates/en/templates/spec-driven-project-gemini-kit/.gemini/styleguide.md
+ M templates/en/templates/spec-driven-project-gemini-kit/GEMINI.md
+ M templates/en/templates/spec-driven-project-gemini-kit/README.md
+ M templates/pt-br/mdd-boilerplate/memory/human-requests/req-000.md
+ M templates/pt-br/mdd-boilerplate/memory/implementation/index.md
+ M templates/pt-br/rev-example.template.md
+ M templates/pt-br/templates/private-project-claude-kit/.claude/settings.json
+ M templates/pt-br/templates/private-project-claude-kit/.claude/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/private-project-claude-kit/.claude/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/private-project-claude-kit/.claude/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/private-project-claude-kit/.claude/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+ M templates/pt-br/templates/private-project-claude-kit/README.md
+ M templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+ M templates/pt-br/templates/private-project-copilot-kit/.github/hooks/private-project-session-start.json
+ M templates/pt-br/templates/private-project-copilot-kit/.github/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/private-project-copilot-kit/.github/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/private-project-copilot-kit/.github/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/private-project-copilot-kit/.github/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/private-project-copilot-kit/README.md
+ M templates/pt-br/templates/private-project-copilot-kit/docs/hooks-e-handoffs.md
+ D templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-coordinator.md
+ D templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-implementer.md
+ D templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-reviewer.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/settings.json
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-architect/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-executor/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/.claude/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+ M templates/pt-br/templates/spec-driven-project-claude-kit/README.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/hooks.json
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-architect/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-executor/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/.codex/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/AGENTS.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/CODEX.md
+ M templates/pt-br/templates/spec-driven-project-codex-kit/README.md
+ D templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-coordinator.agent.md
+ D templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-implementer.agent.md
+ D templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-reviewer.agent.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/copilot-instructions.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/hooks/sdd-session-start.json
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/instructions/sdd.instructions.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/prompts/continue-sdd-batch.prompt.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/prompts/raise-spec-change.prompt.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/prompts/review-current-batch.prompt.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/prompts/start-sdd-slice.prompt.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-architect/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-executor/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/.github/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-copilot-kit/README.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.mdc
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-architect/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-executor/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursor/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/.cursorrules
+ M templates/pt-br/templates/spec-driven-project-cursor-kit/README.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/agents/c2f_reviewer.json
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/hooks.json
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-payment-gateways/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-architect/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-executor/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/c2f-persona-reviewer/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/review-current-batch/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/skills/start-mdd-slice/SKILL.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/styleguide.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/GEMINI.md
+ M templates/pt-br/templates/spec-driven-project-gemini-kit/README.md
+ M templates/rev-example.template.md
+ M tools/README.md
+ M tools/mdd-client/src/mdd_client/cli.py
+ M tools/mdd-client/src/mdd_client/mcp_server.py
+ M vscode-extension/CHANGELOG.md
+ M vscode-extension/README.md
+ M vscode-extension/out/agentPromptPolicy.js
+ M vscode-extension/out/agentPromptPolicy.js.map
+ M vscode-extension/out/extension.js
+ M vscode-extension/out/extension.js.map
+ M vscode-extension/out/localizationCatalog.js
+ M vscode-extension/out/localizationCatalog.js.map
+ M vscode-extension/out/providers/agentBridgeManager.js
+ M vscode-extension/out/providers/agentBridgeManager.js.map
+ M vscode-extension/out/providers/backlogManager.js
+ M vscode-extension/out/providers/backlogManager.js.map
+ M vscode-extension/out/providers/commandRunner.js
+ M vscode-extension/out/providers/commandRunner.js.map
+ M vscode-extension/out/providers/gardeningManager.js
+ M vscode-extension/out/providers/gardeningManager.js.map
+ M vscode-extension/out/providers/mddBootstrapManager.js
+ M vscode-extension/out/providers/mddBootstrapManager.js.map
+ M vscode-extension/out/providers/mddConflictsManager.js
+ M vscode-extension/out/providers/mddConflictsManager.js.map
+ M vscode-extension/out/providers/mddHubManager.js
+ M vscode-extension/out/providers/mddHubManager.js.map
+ M vscode-extension/out/providers/modesManager.js
+ M vscode-extension/out/providers/modesManager.js.map
+ M vscode-extension/out/providers/projectsManager.js
+ M vscode-extension/out/providers/projectsManager.js.map
+ M vscode-extension/out/providers/releaseManager.js
+ M vscode-extension/out/providers/releaseManager.js.map
+ M vscode-extension/out/providers/sddBrowserManager.js
+ M vscode-extension/out/providers/sddBrowserManager.js.map
+ M vscode-extension/out/providers/sddScopeManager.js
+ M vscode-extension/out/providers/sddScopeManager.js.map
+ M vscode-extension/out/providers/shellHelper.js
+ M vscode-extension/out/providers/shellHelper.js.map
+ M vscode-extension/out/releasePolicy.js
+ M vscode-extension/out/releasePolicy.js.map
+ M vscode-extension/out/repositoryLocator.js
+ M vscode-extension/out/repositoryLocator.js.map
+ M vscode-extension/out/workspacePreferencesPolicy.js
+ M vscode-extension/out/workspacePreferencesPolicy.js.map
+ M vscode-extension/package.nls.json
+ M vscode-extension/package.nls.pt-br.json
+ M vscode-extension/src/agentPromptPolicy.ts
+ M vscode-extension/src/extension.ts
+ M vscode-extension/src/localizationCatalog.ts
+ M vscode-extension/src/providers/agentBridgeManager.ts
+ M vscode-extension/src/providers/backlogManager.ts
+ M vscode-extension/src/providers/commandRunner.ts
+ M vscode-extension/src/providers/gardeningManager.ts
+ M vscode-extension/src/providers/mddBootstrapManager.ts
+ M vscode-extension/src/providers/mddConflictsManager.ts
+ M vscode-extension/src/providers/mddHubManager.ts
+ M vscode-extension/src/providers/modesManager.ts
+ M vscode-extension/src/providers/projectsManager.ts
+ M vscode-extension/src/providers/releaseManager.ts
+ M vscode-extension/src/providers/sddBrowserManager.ts
+ M vscode-extension/src/providers/sddScopeManager.ts
+ M vscode-extension/src/providers/shellHelper.ts
+ M vscode-extension/src/releasePolicy.ts
+ M vscode-extension/src/repositoryLocator.ts
+ M vscode-extension/src/workspacePreferencesPolicy.ts
+ M vscode-extension/test/agentPromptPolicy.test.cjs
+ M vscode-extension/test/mddBacklog.test.cjs
+ M vscode-extension/test/mddConflictUi.test.cjs
+ M vscode-extension/test/mddHubPolicy.test.cjs
+ M vscode-extension/test/repositoryLocator.test.cjs
+?? .claude/agents/mdd-coordinator.md
+?? .claude/agents/mdd-implementer.md
+?? .claude/agents/mdd-reviewer.md
+?? .gemini/c2f-infra-state.json
+?? mcp-hub/dist/challengeHook.d.ts
+?? mcp-hub/dist/challengeHook.js
+?? mcp-hub/dist/channel.d.ts
+?? mcp-hub/dist/channel.js
+?? mcp-hub/dist/codexBridge.d.ts
+?? mcp-hub/dist/codexBridge.js
+?? mcp-hub/dist/hubMonitor.d.ts
+?? mcp-hub/dist/hubMonitor.js
+?? mcp-hub/dist/signalListener.d.ts
+?? mcp-hub/dist/signalListener.js
+?? mcp-hub/dist/tools/boardQuery.d.ts
+?? mcp-hub/dist/tools/boardQuery.js
+?? mcp-hub/dist/tools/challengeNonces.d.ts
+?? mcp-hub/dist/tools/challengeNonces.js
+?? mcp-hub/dist/tools/challenges.d.ts
+?? mcp-hub/dist/tools/challenges.js
+?? mcp-hub/dist/tools/publicSignals.d.ts
+?? mcp-hub/dist/tools/publicSignals.js
+?? mcp-hub/dist/tools/sessionLock.d.ts
+?? mcp-hub/dist/tools/sessionLock.js
+?? mcp-hub/dist/tools/signals.d.ts
+?? mcp-hub/dist/tools/signals.js
+?? mcp-hub/dist/tools/taskQueue.d.ts
+?? mcp-hub/dist/tools/taskQueue.js
+?? mcp-hub/src/challengeHook.ts
+?? mcp-hub/src/channel.ts
+?? mcp-hub/src/codexBridge.ts
+?? mcp-hub/src/hubMonitor.ts
+?? mcp-hub/src/signalListener.ts
+?? mcp-hub/src/tools/boardQuery.ts
+?? mcp-hub/src/tools/challengeNonces.ts
+?? mcp-hub/src/tools/challenges.ts
+?? mcp-hub/src/tools/publicSignals.ts
+?? mcp-hub/src/tools/sessionLock.ts
+?? mcp-hub/src/tools/signals.ts
+?? mcp-hub/src/tools/taskQueue.ts
+?? mcp-hub/test/boardQuery.realCli.test.cjs
+?? mcp-hub/test/boardQuery.test.cjs
+?? mcp-hub/test/challengeHook.test.cjs
+?? mcp-hub/test/challenges.test.cjs
+?? mcp-hub/test/channel.test.cjs
+?? mcp-hub/test/codexBridge.test.cjs
+?? mcp-hub/test/fakeAppServer.cjs
+?? mcp-hub/test/fixtures/board-v1/example.json
+?? mcp-hub/test/flow108c.test.cjs
+?? mcp-hub/test/hubMonitor.test.cjs
+?? mcp-hub/test/noticeChallengeCollision.test.cjs
+?? mcp-hub/test/publicSignals.test.cjs
+?? mcp-hub/test/signalListener.test.cjs
+?? mcp-hub/test/signals.test.cjs
+?? mcp-hub/test/signalsBidirectional.test.cjs
+?? mcp-hub/test/taskQueue.test.cjs
+?? memory/backlog/ARCH-020-mdd-visual-kanban-crm-memory-board-and-batch-dispatch.md
+?? memory/backlog/ARCH-021-evolucao-skills-locais.md
+?? memory/backlog/ARCH-022-portabilidade-agentes-mdd.md
+?? memory/backlog/ARCH-023-home-vscode-ponte.md
+?? memory/change-requests/CR-002-memoria-unica-instaladores.md
+?? memory/human-requests/devtools/README.md
+?? memory/human-requests/devtools/index.md
+?? memory/human-requests/devtools/req-111.md
+?? memory/human-requests/infra-agentes/README.md
+?? memory/human-requests/infra-agentes/req-112.md
+?? memory/human-requests/infra-agentes/req-113.md
+?? memory/human-requests/infra-agentes/req-114.md
+?? memory/human-requests/infra-agentes/req-115.md
+?? memory/human-requests/infra-agentes/req-118.md
+?? memory/human-requests/infra-agentes/req-119.md
+?? memory/human-requests/kanban/README.md
+?? memory/human-requests/kanban/index.md
+?? memory/human-requests/kanban/req-109.md
+?? memory/human-requests/kanban/req-110.md
+?? memory/human-requests/onda-2212-r2/README.md
+?? memory/human-requests/onda-2212-r2/core-release.md
+?? memory/human-requests/onda-2212-r2/index.md
+?? memory/human-requests/onda-2212-r2/req-123.md
+?? memory/human-requests/onda-2212-r2/req-124.md
+?? memory/human-requests/onda-2212-r2/req-125.md
+?? memory/human-requests/onda-2212/README.md
+?? memory/human-requests/onda-2212/index.md
+?? memory/human-requests/onda-2212/req-120.md
+?? memory/human-requests/onda-2212/req-121.md
+?? memory/human-requests/onda-2212/req-122.md
+?? memory/human-requests/req-105.md
+?? memory/human-requests/req-106.md
+?? memory/human-requests/req-107.md
+?? memory/human-requests/req-108.md
+?? memory/implementation/batch-107.md
+?? memory/implementation/batch-108.md
+?? memory/implementation/batch-109.md
+?? memory/implementation/batch-110.md
+?? memory/implementation/devtools/README.md
+?? memory/implementation/devtools/batch-113.md
+?? memory/implementation/devtools/index.md
+?? memory/implementation/infra-agentes/README.md
+?? memory/implementation/infra-agentes/batch-114.md
+?? memory/implementation/infra-agentes/batch-115.md
+?? memory/implementation/infra-agentes/batch-116.md
+?? memory/implementation/infra-agentes/batch-117.md
+?? memory/implementation/infra-agentes/batch-120.md
+?? memory/implementation/infra-agentes/batch-121.md
+?? memory/implementation/kanban/README.md
+?? memory/implementation/kanban/batch-111.md
+?? memory/implementation/kanban/batch-112.md
+?? memory/implementation/kanban/index.md
+?? memory/implementation/onda-2212-r2/README.md
+?? memory/implementation/onda-2212-r2/batch-125.md
+?? memory/implementation/onda-2212-r2/batch-126.md
+?? memory/implementation/onda-2212-r2/batch-127.md
+?? memory/implementation/onda-2212-r2/index.md
+?? memory/implementation/onda-2212/README.md
+?? memory/implementation/onda-2212/batch-122.md
+?? memory/implementation/onda-2212/batch-123.md
+?? memory/implementation/onda-2212/batch-124.md
+?? memory/implementation/onda-2212/index.md
+?? memory/inbox/feedback/FB-016-css-audit-url-is-documented-but-cssauditcommand.md
+?? memory/inbox/feedback/FB-017-inherited-sync-resources-tables-need-project-see.md
+?? memory/inbox/feedback/FB-018-chaves-de-idempotencia-precisam-de-namespace-por.md
+?? memory/inbox/feedback/FB-019-preflight-do-deploy-no-windows-deve-verificar-7z.md
+?? memory/inbox/feedback/FB-020-pagina-tailwind-em-layout-sem-css-fomantic-perde.md
+?? memory/inbox/feedback/FB-021-data-c2f-dica-pos-so-vale-no-hover-com-foco-por.md
+?? memory/inbox/feedback/FB-022-project-deploy-a-partir-de-worktree-de-site-rege.md
+?? memory/inbox/feedback/FB-023-prova-de-regra-financeira-em-lab-sem-efeito-pers.md
+?? memory/raw/active/ai-watch/parecer-20261212-152103.md
+?? memory/raw/active/ai-watch/parecer-validado-20261212-152229.md
+?? memory/raw/active/ai-watch/parecer-validado-20261213-064202.md
+?? memory/raw/active/ai-watch/parecer-validado-20261214-151504.md
+?? memory/raw/active/ai-watch/parecer-validado-20261215-083555.md
+?? memory/raw/active/ai-watch/parecer-validado-20261216-073058.md
+?? memory/raw/active/ai-watch/parecer-validado-20261217-105820.md
+?? memory/raw/active/ai-watch/parecer-validado-20261218-144038.md
+?? memory/raw/active/ai-watch/parecer-validado-20261221-074357.md
+?? memory/raw/active/ai-watch/parecer-validado-20261222-111730.md
+?? memory/raw/active/ai-watch/sources.yml
+?? memory/raw/active/batch-107-hub-queue/challenges/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/ch-1797160207699-8f679d1cbe7262e3.json
+?? memory/raw/active/batch-107-hub-queue/deliveries/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/475fa5ce0e1eb978ba9f88c25e80ccaa.json
+?? memory/raw/active/batch-107-hub-queue/monitor/monitor.log
+?? memory/raw/active/batch-107-hub-queue/monitor/status.json
+?? memory/raw/active/batch-107-hub-queue/receipts/conn2flow-ai-workspace__REQ-105__BATCH-107__a1/rec_1797118714302_d240526fba7c.json
+?? memory/raw/active/batch-107-hub-queue/receipts/conn2flow-ai-workspace__REQ-107__BATCH-109__a1/rec_1797162627544_83046821cfbf.json
+?? memory/raw/active/batch-107-hub-queue/receipts/conn2flow-ai-workspace__REQ-108__BATCH-110__a1/rec_1797163727566_32812c64404a.json
+?? memory/raw/active/batch-107-hub-queue/signals/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/475fa5ce0e1eb978ba9f88c25e80ccaa.json
+?? memory/raw/active/batch-107-hub-queue/signals/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/8785f3742b8f42d49563354f25f65c70.json
+?? memory/raw/active/batch-107-hub-queue/signals/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/f14fd1d20a9e58918443f56b2ef8ac84.json
+?? memory/raw/active/batch-107-hub-queue/signals/conn2flow-ai-workspace__REQ-108__BATCH-110__a1/58e30205cc944d40bb655e5c8d9c1af3.json
+?? memory/raw/active/batch-107-hub-queue/tasks/conn2flow-ai-workspace__REQ-105__BATCH-107__a1.json
+?? memory/raw/active/batch-107-hub-queue/tasks/conn2flow-ai-workspace__REQ-106__BATCH-108__a1.json
+?? memory/raw/active/batch-107-hub-queue/tasks/conn2flow-ai-workspace__REQ-107__BATCH-109__a1.json
+?? memory/raw/active/batch-107-hub-queue/tasks/conn2flow-ai-workspace__REQ-108__BATCH-110__a1.json
+?? memory/raw/active/batch-107-hub-queue/turns/conn2flow-ai-workspace__REQ-106__BATCH-108__a1/f14fd1d20a9e58918443f56b2ef8ac84.json
+?? memory/raw/active/batch-114/README.md
+?? memory/raw/active/batch-114/financial_fixture.py
+?? memory/raw/active/batch-114/index.md
+?? memory/raw/active/batch-114/mutation_eval.py
+?? memory/raw/active/batch-115/a/00-antes.txt
+?? memory/raw/active/batch-115/a/01-script-anterior-casos-novos.txt
+?? memory/raw/active/batch-115/a/02-comparacao-rodada-1.txt
+?? memory/raw/active/batch-115/a/03-comparacao-rodada-2.txt
+?? memory/raw/active/batch-115/a/04-auto-teste-modo-padrao.txt
+?? memory/raw/active/batch-115/a/05-antes-fase2-kits-privados.txt
+?? memory/raw/active/batch-115/a/06-fase2-kits-privados.txt
+?? memory/raw/active/batch-115/a/07-fase2-comparacao-rodada-1.txt
+?? memory/raw/active/batch-115/a/08-fase2-comparacao-rodada-2.txt
+?? memory/raw/active/batch-115/a/09-fase2-auto-teste-modo-padrao.txt
+?? memory/raw/active/batch-115/a/10-rodada3-antes-casos-rev115.txt
+?? memory/raw/active/batch-115/a/11-rodada3-depois-casos-rev115.txt
+?? memory/raw/active/batch-115/a/12-rodada3-comparacao-rodada-1.txt
+?? memory/raw/active/batch-115/a/13-rodada3-comparacao-rodada-2.txt
+?? memory/raw/active/batch-115/a/14-rodada3-modo-padrao.txt
+?? memory/raw/active/batch-115/a/15-rodada4.txt
+?? memory/raw/active/batch-115/a/README.md
+?? memory/raw/active/batch-115/b/README.md
+?? memory/raw/active/batch-115/b/antes/md5-antes.txt
+?? memory/raw/active/batch-115/b/instalacao-force-e-en.tsv
+?? memory/raw/active/batch-115/b/instalacao-logs-resumo.txt
+?? memory/raw/active/batch-115/b/instalacao-resultados.tsv
+?? memory/raw/active/batch-115/b/md5-depois.txt
+?? memory/raw/active/batch-115/b/rodada2-md5-antes.txt
+?? memory/raw/active/batch-115/b/rodada2-md5-depois.txt
+?? memory/raw/active/batch-115/b/rodada2-verificador-antes.txt
+?? memory/raw/active/batch-115/b/rodada2-verificador-depois-en.txt
+?? memory/raw/active/batch-115/b/rodada2-verificador-depois-pt.txt
+?? memory/raw/active/batch-115/b/scripts/run-force.sh
+?? memory/raw/active/batch-115/b/scripts/run-installers.sh
+?? memory/raw/active/batch-115/b/scripts/summarize-logs.sh
+?? memory/raw/active/batch-115/b/verificador-fixtures.txt
+?? memory/raw/active/batch-115/b/verificador-kits-depois.txt
+?? memory/raw/active/batch-115/b/verificador-regras-instaladas.txt
+?? memory/raw/active/batch-115/c/inventario-distribuicao.md
+?? memory/raw/active/batch-115/c/sync-audit-conn2flow-app.json
+?? memory/raw/active/batch-115/c/sync-audit-conn2flow-home.json
+?? memory/raw/active/batch-115/c/sync-audit-conn2flow-mkt.json
+?? memory/raw/active/batch-115/c/sync-audit-conn2flow-site.json
+?? memory/raw/active/batch-115/c/sync-audit-conn2flow.json
+?? memory/raw/active/batch-115/c/sync-audit-transformamp.json
+?? memory/raw/active/batch-115/c/triagem-feedbacks.md
+?? memory/raw/active/batch-115/coordenador/01-padrao.txt
+?? memory/raw/active/batch-115/coordenador/02-alvos.txt
+?? memory/raw/active/batch-115/coordenador/03-eval.txt
+?? memory/raw/active/batch-115/coordenador/04-index.txt
+?? memory/raw/active/batch-115/coordenador/05-preflight.txt
+?? memory/raw/active/batch-115/coordenador/final/01-padrao.txt
+?? memory/raw/active/batch-115/coordenador/final/02-alvos.txt
+?? memory/raw/active/batch-115/coordenador/final/03-eval.txt
+?? memory/raw/active/batch-115/coordenador/final/04-index.txt
+?? memory/raw/active/batch-115/coordenador/final/05-preflight.txt
+?? memory/raw/active/batch-115/coordenador/final/06-git-status-final.txt
+?? memory/raw/active/batch-115/coordenador/rodada2/01-padrao.txt
+?? memory/raw/active/batch-115/coordenador/rodada2/02-alvos.txt
+?? memory/raw/active/batch-115/coordenador/rodada2/03-eval.txt
+?? memory/raw/active/batch-115/coordenador/rodada2/04-index.txt
+?? memory/raw/active/batch-115/coordenador/rodada2/05-preflight.txt
+?? memory/raw/active/batch-115/estado-inicial-git-status.txt
+?? memory/raw/active/batch-115/estado-inicial-md5.txt
+?? memory/raw/active/batch-115/index.md
+?? memory/raw/active/batch-116/a/README.md
+?? memory/raw/active/batch-116/a/amostra-7kits-2idiomas.tsv
+?? memory/raw/active/batch-116/a/amostra-codex-gemini-rodada2b.tsv
+?? memory/raw/active/batch-116/a/amostra-rodada1-antes-secao8.tsv
+?? memory/raw/active/batch-116/a/amostra-rodada4-7kits-2idiomas.tsv
+?? memory/raw/active/batch-116/a/amostra-rodada5-7kits-2idiomas.tsv
+?? memory/raw/active/batch-116/a/checkpoint1-private-claude-pt-br.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada1-antes-sed-b.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada3-antes-secao8.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada4-antes-lib-rodada3.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada4-private-claude-pt-br.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada5-antes-lib-rodada4.txt
+?? memory/raw/active/batch-116/a/checkpoint1-rodada5-private-claude-pt-br.txt
+?? memory/raw/active/batch-116/a/desempenho-id-rodada5.txt
+?? memory/raw/active/batch-116/a/harness-c-sh-private-copilot-rodada2.txt
+?? memory/raw/active/batch-116/a/harness-c-sh-rodada1.txt
+?? memory/raw/active/batch-116/a/harness-c-sh-spec-driven-codex-kit-rodada2.txt
+?? memory/raw/active/batch-116/a/harness-c-sh-spec-driven-gemini-kit-rodada2.txt
+?? memory/raw/active/batch-116/a/mr1-codex-reproducao-rodada5.txt
+?? memory/raw/active/batch-116/a/scripts/amostra-kits.sh
+?? memory/raw/active/batch-116/a/scripts/checkpoint1.sh
+?? memory/raw/active/batch-116/b/README.md
+?? memory/raw/active/batch-116/b/checkpoint1/checkpoint1-results.tsv
+?? memory/raw/active/batch-116/b/checkpoint1/entrypoints.tsv
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-dryrun-migrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-migrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-refuse-force.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-refuse.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/both-rerun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-case-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-case.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-content-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-content.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-current-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-current.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-id-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/conflict-id.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/custom.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-backed-up-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-backed-up-remigrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-backed-up-resume-norun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-backed-up.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-completed-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-completed.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-merged-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-merged-remigrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-merged-restore-only.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-merged-resume-norun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-merged.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-planned-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-planned-remigrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-planned-resume-norun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-planned.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-retired-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-retired-remigrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-retired-resume-norun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-retired.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-verified-next.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-verified-remigrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-verified-resume-norun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/fail-verified.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/link-already-broken.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/memory-empty.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/memory-force.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/memory.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/none-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/none-rerun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/none.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/proof-fail-rerun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/proof-fail.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-dryrun-migrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-migrate.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-refuse-force.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-refuse.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/sdd-rerun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-junction-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-junction.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-memfile-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-memfile.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-migfile-dryrun.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/unsafe-migfile.log
+?? memory/raw/active/batch-116/b/checkpoint1/logs/usage.log
+?? memory/raw/active/batch-116/b/checkpoint1/manifest-after.tsv
+?? memory/raw/active/batch-116/b/checkpoint1/manifest-before.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-full-codex-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-private-project-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-private-project-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-private-project-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-private-project-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-codex-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-codex-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-cursor-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-cursor-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-gemini-kit-en.tsv
+?? memory/raw/active/batch-116/b/equivalencia/equiv-spec-driven-gemini-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/harness-c-ps1.txt
+?? memory/raw/active/batch-116/b/rodada3/equiv-private-project-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada3/equiv-private-project-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada3/harness-c-ps1-private-copilot.txt
+?? memory/raw/active/batch-116/b/rodada3/maxpath-260-caminho-com-espacos-ps1.log
+?? memory/raw/active/batch-116/b/rodada4/checkpoint1-results.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-private-project-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-private-project-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-private-project-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-private-project-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-codex-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-codex-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-cursor-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-cursor-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-gemini-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia-pastas/equiv-spec-driven-gemini-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-full-codex-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-private-project-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-private-project-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-private-project-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-private-project-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-codex-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-codex-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-cursor-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-cursor-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-gemini-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada4/equivalencia/equiv-spec-driven-gemini-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada4/harness-c-ps1-workdir-longo.txt
+?? memory/raw/active/batch-116/b/rodada4/harness-c-ps1.txt
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-Arq.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I1a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I1b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I1c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I2a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I2b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I3a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-I3b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-L260.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-L260k.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M1b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M2a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M2b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M2c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M2d.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M3a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M3b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-M3c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-N5.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-N6.log
+?? memory/raw/active/batch-116/b/rodada4/logs/antes-Nit3.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-Arq.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I1a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I1b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I1c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I2a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I2b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I3a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-I3b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-L260.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-L260k.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M1b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M2a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M2b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M2c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M2d.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M3a.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M3b.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-M3c.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-N5.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-N6.log
+?? memory/raw/active/batch-116/b/rodada4/logs/atual-Nit3.log
+?? memory/raw/active/batch-116/b/rodada4/logs/limite-195.log
+?? memory/raw/active/batch-116/b/rodada4/logs/limite-219.log
+?? memory/raw/active/batch-116/b/rodada4/logs/limite-243.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/acento-ps1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/acento-sh.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/controle-ps1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/controle-sh.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/harness-ps1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/harness-sh.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/raiz-ps1.log
+?? memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/raiz-sh.log
+?? memory/raw/active/batch-116/b/rodada4/pasta-caixa.sh
+?? memory/raw/active/batch-116/b/rodada4/pasta-caixa.tsv
+?? memory/raw/active/batch-116/b/rodada4/provas-atual-codigo-final.tsv
+?? memory/raw/active/batch-116/b/rodada4/provas.ps1
+?? memory/raw/active/batch-116/b/rodada4/provas.tsv
+?? memory/raw/active/batch-116/b/rodada5/checkpoint1-results.tsv
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R1a-dry-ps1.log
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R1a-dry-sh.log
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R1a-ps1.log
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R1a-sh.log
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R3a-ps1.log
+?? memory/raw/active/batch-116/b/rodada5/cruzamento/R3a-sh.log
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-private-project-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-private-project-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-private-project-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-private-project-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-claude-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-claude-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-codex-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-codex-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-copilot-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-copilot-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-cursor-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-cursor-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-gemini-kit-en.tsv
+?? memory/raw/active/batch-116/b/rodada5/equivalencia/equiv-spec-driven-gemini-kit-pt-br.tsv
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-L260e.log
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-R1a-dry.log
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-R1a.log
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-R1b.log
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-R3a.log
+?? memory/raw/active/batch-116/b/rodada5/logs/antes-R3c.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-L260e.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-R1a-dry.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-R1a.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-R1b.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-R3a.log
+?? memory/raw/active/batch-116/b/rodada5/logs/atual-R3c.log
+?? memory/raw/active/batch-116/b/rodada5/provas-rodada4-atual.tsv
+?? memory/raw/active/batch-116/b/rodada5/provas5.ps1
+?? memory/raw/active/batch-116/b/rodada5/provas5.tsv
+?? memory/raw/active/batch-116/b/scripts/checkpoint1.ps1
+?? memory/raw/active/batch-116/b/scripts/equiv.sh
+?? memory/raw/active/batch-116/b/scripts/make-fixture.ps1
+?? memory/raw/active/batch-116/b/scripts/patch_installers.py
+?? memory/raw/active/batch-116/b/scripts/patch_lib_r2.py
+?? memory/raw/active/batch-116/b/scripts/run-all.sh
+?? memory/raw/active/batch-116/b/scripts/treehash.ps1
+?? memory/raw/active/batch-116/b/sha256-ps1-antes.txt
+?? memory/raw/active/batch-116/b/sha256-ps1-depois.txt
+?? memory/raw/active/batch-116/c/00-antes.txt
+?? memory/raw/active/batch-116/c/README.md
+?? memory/raw/active/batch-116/c/casos-novos-a.txt
+?? memory/raw/active/batch-116/c/casos-novos-b.txt
+?? memory/raw/active/batch-116/c/casos-novos-c.txt
+?? memory/raw/active/batch-116/c/complementares-pre-r2.txt
+?? memory/raw/active/batch-116/c/complementares.txt
+?? memory/raw/active/batch-116/c/limite-caminho-ps1.txt
+?? memory/raw/active/batch-116/c/matriz-112-pre-d.txt
+?? memory/raw/active/batch-116/c/matriz-112-pre-r2.txt
+?? memory/raw/active/batch-116/c/matriz-112.txt
+?? memory/raw/active/batch-116/c/matriz-sh-rodada2.txt
+?? memory/raw/active/batch-116/c/rodada4-antes-correcoes.txt
+?? memory/raw/active/batch-116/c/rodada5-casos-alterados.txt
+?? memory/raw/active/batch-116/c/validacao-integrada-final.txt
+?? memory/raw/active/batch-116/c/validacao-integrada.txt
+?? memory/raw/active/batch-116/contrato-comum.md
+?? memory/raw/active/batch-116/d/parecer-rodada2.md
+?? memory/raw/active/batch-116/d/parecer-rodada3.md
+?? memory/raw/active/batch-116/d/parecer.md
+?? memory/raw/active/batch-116/inventario-sdd-remanescente.md
+?? memory/raw/archive/watcher-state/antigravity.json
+?? memory/raw/archive/watcher-state/claude-code.json
+?? memory/raw/archive/watcher-state/codex.json
+?? memory/raw/archive/watcher-state/cursor.json
+?? memory/raw/archive/watcher-state/gemini-docs.json
+?? memory/raw/archive/watcher-state/gemini.json
+?? memory/raw/archive/watcher-state/kimi.json
+?? memory/raw/archive/watcher-state/mcp-python.json
+?? memory/raw/archive/watcher-state/mcp-sdk.json
+?? memory/raw/inbox/antigravity-27fb9dfe8ade.json
+?? memory/raw/inbox/antigravity-56bdc8ac070c.json
+?? memory/raw/inbox/antigravity-6cfc5ec437b3.json
+?? memory/raw/inbox/antigravity-747d4f22d02b.json
+?? memory/raw/inbox/antigravity-79b34444d3d3.json
+?? memory/raw/inbox/antigravity-b867029c02f2.json
+?? memory/raw/inbox/antigravity-d55dc96a7e58.json
+?? memory/raw/inbox/antigravity-f58792564381.json
+?? memory/raw/inbox/claude-code-1a9b48e771d6.json
+?? memory/raw/inbox/claude-code-2afb14fb7296.json
+?? memory/raw/inbox/claude-code-309b14d97b81.json
+?? memory/raw/inbox/claude-code-64589056b72b.json
+?? memory/raw/inbox/claude-code-7488d411998b.json
+?? memory/raw/inbox/claude-code-a63cd84de263.json
+?? memory/raw/inbox/claude-code-d8828e4c9d87.json
+?? memory/raw/inbox/codex-05889f73cb25.json
+?? memory/raw/inbox/codex-1d292d427fe8.json
+?? memory/raw/inbox/codex-4c15a6c3ed9d.json
+?? memory/raw/inbox/codex-76b56ea0437f.json
+?? memory/raw/inbox/codex-841072079819.json
+?? memory/raw/inbox/codex-894ac3af2493.json
+?? memory/raw/inbox/codex-9751a598e70c.json
+?? memory/raw/inbox/codex-9b99aca198bf.json
+?? memory/raw/inbox/codex-9f0d997e6537.json
+?? memory/raw/inbox/codex-a1a637e45b1d.json
+?? memory/raw/inbox/codex-a5d4a6b04d4b.json
+?? memory/raw/inbox/codex-c4b2a723f1d4.json
+?? memory/raw/inbox/codex-fa9900ebb42e.json
+?? memory/raw/inbox/gemini-docs-23abccc59d63.json
+?? memory/raw/inbox/gemini-docs-6b3aa0d7bbf6.json
+?? memory/raw/inbox/gemini-docs-ab41893866ee.json
+?? memory/raw/inbox/gemini-docs-db54ba1b82f0.json
+?? memory/raw/inbox/gemini-docs-ec4f27939054.json
+?? memory/raw/inbox/index.md
+?? memory/raw/inbox/mcp-python-247009dc2698.json
+?? memory/raw/inbox/mcp-python-8dd6694943b7.json
+?? memory/reports/REP-023-batch109-hub-reserved-signals.md
+?? memory/reports/REP-024-batch111-kanban.md
+?? memory/reports/REP-025-batch112-kanban.md
+?? memory/reports/REP-026-home-painel-planejador.md
+?? memory/reports/REP-027-retomada-master-home.md
+?? memory/reports/REP-028-batch115-verificador-distribuicao.md
+?? memory/reports/REP-029-batch116-memoria-unica-instaladores.md
+?? memory/reports/REP-030-onda-2112-memoria-unica.md
+?? memory/reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md
+?? scripts/lib/mdd-memory.ps1
+?? scripts/lib/mdd-memory.sh
+?? scripts/tests/check-agent-rules.cjs
+?? scripts/tests/check-installers-memory.cjs
+?? scripts/tests/check-sync-back.cjs
+?? scripts/tests/fixtures/agent-rules/agents-root-ok/.claude/agents/mdd-implementer.md
+?? scripts/tests/fixtures/agent-rules/agents-root-ok/.claude/skills/mdd-workflow/SKILL.md
+?? scripts/tests/fixtures/agent-rules/agents-root-ok/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/empty-root/.gemini/rules/notas.txt
+?? scripts/tests/fixtures/agent-rules/legacy-kit/.claude/rules/sdd.md
+?? scripts/tests/fixtures/agent-rules/legacy-kit/.claude/skills/mdd-memory-gardening/SKILL.md
+?? scripts/tests/fixtures/agent-rules/legacy-kit/.claude/skills/mdd-workflow/SKILL.md
+?? scripts/tests/fixtures/agent-rules/legacy-kit/.claude/skills/start-mdd-slice/SKILL.md
+?? scripts/tests/fixtures/agent-rules/legacy-project-ok/01-sdd-governance.md
+?? scripts/tests/fixtures/agent-rules/legacy-project-ok/sdd.md
+?? scripts/tests/fixtures/agent-rules/legacy/01-sdd-governance.md
+?? scripts/tests/fixtures/agent-rules/legacy/03-resources-tailwind.md
+?? scripts/tests/fixtures/agent-rules/legacy/copilot-instructions.md
+?? scripts/tests/fixtures/agent-rules/legacy/sdd.md
+?? scripts/tests/fixtures/agent-rules/legacy/sdd.mdc
+?? scripts/tests/fixtures/agent-rules/nested-rules-root/.claude/rules/sub/nivel2/01-antiga.md
+?? scripts/tests/fixtures/agent-rules/nested-rules-root/.claude/rules/sub/por-path.md
+?? scripts/tests/fixtures/agent-rules/nested-rules-root/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/private-kits/README.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/.claude/rules/project-sdd.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/.claude/skills/private-project-kickoff/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule/.claude/rules/project-sdd.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule/.claude/skills/private-project-kickoff/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-rule/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file/.claude/rules/project-sdd.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-missing-file/.claude/skills/private-project-kickoff/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-ok/.claude/rules/project-sdd.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-ok/.claude/skills/mdd-workflow/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-ok/.claude/skills/private-project-kickoff/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/claude-ok/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule/.github/copilot-instructions.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule/.github/prompts/private-project-kickoff.prompt.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-legacy-rule/.github/skills/project-sdd-context/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file/.github/instructions/project-sdd.instructions.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-missing-file/.github/skills/project-sdd-context/SKILL.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/copilot-instructions.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/instructions/project-sdd.instructions.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/prompts/private-project-kickoff.prompt.md
+?? scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/skills/project-sdd-context/SKILL.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/.claude/rules/sdd.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/.claude/rules/specs-regras.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/.gemini/rules/01-governanca.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/AGENTS.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/CLAUDE.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/docs/01-fora-das-fontes.md
+?? scripts/tests/fixtures/agent-rules/project-root-ok/vendor/pacote/.claude/rules/01-dependencia.md
+?? scripts/tests/fixtures/installers-memory/custom/.claude/rules/99-regra-personalizada.md
+?? scripts/tests/fixtures/installers-memory/custom/.claude/skills/minha-skill-local/SKILL.md
+?? scripts/tests/fixtures/installers-memory/entrypoints/.github/copilot-instructions.md
+?? scripts/tests/fixtures/installers-memory/entrypoints/AGENTS.md
+?? scripts/tests/fixtures/installers-memory/entrypoints/CLAUDE.md
+?? scripts/tests/fixtures/installers-memory/entrypoints/GEMINI.md
+?? scripts/tests/fixtures/installers-memory/memory-base/README.md
+?? scripts/tests/fixtures/installers-memory/memory-base/human-requests/CURRENT.md
+?? scripts/tests/fixtures/installers-memory/memory-base/learnings/LRN-900.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/.oculto/nota.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/04-memory-engineering-execution.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/README.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/decisions/DECISION-LOG.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/human-requests/CURRENT.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/human-requests/req-900.md
+?? scripts/tests/fixtures/installers-memory/sdd-base/implementation/batch-900.md
+?? templates/en/mdd-boilerplate/memory/implementation/batch-template.md
+?? templates/en/templates/private-project-copilot-kit/.github/hooks/scripts/private-project-session-start.ps1
+?? templates/en/templates/private-project-copilot-kit/.github/hooks/scripts/private-project-session-start.sh
+?? templates/en/templates/spec-driven-project-claude-kit/.claude/agents/mdd-coordinator.md
+?? templates/en/templates/spec-driven-project-claude-kit/.claude/agents/mdd-implementer.md
+?? templates/en/templates/spec-driven-project-claude-kit/.claude/agents/mdd-reviewer.md
+?? templates/en/templates/spec-driven-project-codex-kit/.codex/hooks/pre-tool-guard.ps1
+?? templates/en/templates/spec-driven-project-codex-kit/.codex/hooks/pre-tool-guard.sh
+?? templates/en/templates/spec-driven-project-copilot-kit/.github/agents/mdd-coordinator.agent.md
+?? templates/en/templates/spec-driven-project-copilot-kit/.github/agents/mdd-implementer.agent.md
+?? templates/en/templates/spec-driven-project-copilot-kit/.github/agents/mdd-reviewer.agent.md
+?? templates/en/templates/spec-driven-project-copilot-kit/.github/hooks/scripts/sdd-session-start.ps1
+?? templates/en/templates/spec-driven-project-copilot-kit/.github/hooks/scripts/sdd-session-start.sh
+?? templates/en/templates/spec-driven-project-gemini-kit/.gemini/hooks/pre-tool-guard.ps1
+?? templates/en/templates/spec-driven-project-gemini-kit/.gemini/hooks/pre-tool-guard.sh
+?? templates/pt-br/mdd-boilerplate/memory/implementation/batch-template.md
+?? templates/pt-br/templates/private-project-copilot-kit/.github/hooks/scripts/private-project-session-start.ps1
+?? templates/pt-br/templates/private-project-copilot-kit/.github/hooks/scripts/private-project-session-start.sh
+?? templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/mdd-coordinator.md
+?? templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/mdd-implementer.md
+?? templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/mdd-reviewer.md
+?? templates/pt-br/templates/spec-driven-project-codex-kit/.codex/hooks/pre-tool-guard.ps1
+?? templates/pt-br/templates/spec-driven-project-codex-kit/.codex/hooks/pre-tool-guard.sh
+?? templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/mdd-coordinator.agent.md
+?? templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/mdd-implementer.agent.md
+?? templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/mdd-reviewer.agent.md
+?? templates/pt-br/templates/spec-driven-project-copilot-kit/.github/hooks/scripts/sdd-session-start.ps1
+?? templates/pt-br/templates/spec-driven-project-copilot-kit/.github/hooks/scripts/sdd-session-start.sh
+?? templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/hooks/pre-tool-guard.ps1
+?? templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/hooks/pre-tool-guard.sh
+?? tools/devtools-catalog/README.md
+?? tools/devtools-catalog/bin/generate.js
+?? tools/devtools-catalog/catalog/home-actions.v1.json
+?? tools/devtools-catalog/docs/POLITICAS.md
+?? tools/devtools-catalog/examples/home-actions.minimal.json
+?? tools/devtools-catalog/examples/hub/synthetic-events.json
+?? tools/devtools-catalog/examples/hub/synthetic-isolated-queue.json
+?? tools/devtools-catalog/package.json
+?? tools/devtools-catalog/rules/classification.v1.json
+?? tools/devtools-catalog/schema/home-actions.v1.schema.json
+?? tools/devtools-catalog/src/build.js
+?? tools/devtools-catalog/src/extract.js
+?? tools/devtools-catalog/src/hubContract.js
+?? tools/devtools-catalog/src/validate.js
+?? tools/devtools-catalog/test/generator.test.js
+?? tools/devtools-catalog/test/hubContract.test.js
+?? tools/mdd-client/contracts/board-v1/README.md
+?? tools/mdd-client/contracts/board-v1/example.json
+?? tools/mdd-client/contracts/board-v1/schema.json
+?? tools/mdd-client/evals/skills/eval-026-financial-behavioral-review.json
+?? tools/mdd-client/evals/skills/eval-027-block-size-preflight.json
+?? tools/mdd-client/evals/skills/eval-029-memoria-unica.json
+?? tools/mdd-client/src/mdd_client/board.py
+?? tools/mdd-client/src/mdd_client/req_preflight.py
+?? tools/mdd-client/tests/fixtures/board/.gitattributes
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/ARCH-016-hub.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/ARCH-020-kanban.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/BACKLOG-INDEX.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/BL-001-pronto.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/BL-002-discussao.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/backlog/BL-003-cancelado.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/CURRENT.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/index.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/kanban/req-111.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-099.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-102.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-105.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-106.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-107.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-108.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-requests/req-110.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-reviews/rev-108.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/human-reviews/rev-777.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/archive/batch-104.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-101.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-102.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-103.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-104.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-105.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-106.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-107.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-108.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-109.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/batch-110.md
+?? tools/mdd-client/tests/fixtures/board/alpha/memory/implementation/kanban/batch-111.md
+?? tools/mdd-client/tests/fixtures/board/beta/memory/human-requests/req-107.md
+?? tools/mdd-client/tests/fixtures/board/beta/memory/implementation/batch-109.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/human-requests/CURRENT.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/human-reviews/rev-206.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/human-reviews/rev-212.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-201.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-202.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-203.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-204.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-205.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-206.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-207.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-208.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-209.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-210.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-211.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-212.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-213.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-214.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-215.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-216.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-217.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-218.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-219.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-901.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-902.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-903.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-904.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-905.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-906.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-907.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-908.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-909.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-920.md
+?? tools/mdd-client/tests/fixtures/board/gamma/memory/implementation/batch-921.md
+?? tools/mdd-client/tests/fixtures/board/home/memory/backlog/ARCH-HOME-022-kanban-local.md
+?? tools/mdd-client/tests/fixtures/board/home/memory/backlog/FEAT-HOME-023-sincronia.md
+?? tools/mdd-client/tests/fixtures/board/home/memory/backlog/FEAT-HOME-024-avulso.md
+?? tools/mdd-client/tests/fixtures/board/home/memory/human-requests/req-031.md
+?? tools/mdd-client/tests/fixtures/board/home/memory/implementation/batch-031.md
+?? tools/mdd-client/tests/fixtures/board/twin/alpha/memory/implementation/batch-109.md
+?? tools/mdd-client/tests/fixtures/board/twin/home/memory/backlog/ARCH-HOME-022-kanban-local.md
+?? tools/mdd-client/tests/test_board.py
+?? tools/mdd-client/tests/test_memory_single_req122.py
+?? tools/mdd-client/tests/test_req_preflight.py
+?? vscode-extension/out/executableLocator.js
+?? vscode-extension/out/executableLocator.js.map
+?? vscode-extension/out/gitClone.js
+?? vscode-extension/out/gitClone.js.map
+?? vscode-extension/out/memoryScopePolicy.js
+?? vscode-extension/out/memoryScopePolicy.js.map
+?? vscode-extension/out/terminalTextPolicy.js
+?? vscode-extension/out/terminalTextPolicy.js.map
+?? vscode-extension/src/executableLocator.ts
+?? vscode-extension/src/gitClone.ts
+?? vscode-extension/src/memoryScopePolicy.ts
+?? vscode-extension/src/terminalTextPolicy.ts
+?? vscode-extension/test/cloneRepositories.test.cjs
+?? vscode-extension/test/memoryScope.test.cjs
+?? vscode-extension/test/releaseArguments.test.cjs

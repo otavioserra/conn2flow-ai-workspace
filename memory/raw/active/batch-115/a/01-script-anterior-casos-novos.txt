@@ -1,0 +1,16 @@
+# Versão anterior do modo com argumentos (reconstruída: arquivo é não rastreado, sem cópia no HEAD) nos casos do novo auto-teste
+$ node old.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow
+exit=0
+$ node old.cjs scripts/tests/fixtures/agent-rules/legacy-kit
+exit=0
+$ node old.cjs scripts/tests/fixtures/agent-rules/empty-root
+exit=0
+$ node old.cjs scripts/tests/fixtures/agent-rules/project-root-ok scripts/tests/fixtures/agent-rules/empty-root
+exit=0
+$ node old.cjs scripts/tests/fixtures/agent-rules/legacy-project-ok scripts/tests/fixtures/agent-rules/nao-existe
+node:fs:1794
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat 'C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\tests\fixtures\agent-rules\nao-existe'
+exit=1

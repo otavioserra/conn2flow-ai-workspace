@@ -40,4 +40,4 @@ Prompts start flows, skills load runbooks, agents shape behavior, and handoffs s
 
 ## Kit hook
 
-The file `.github/hooks/private-project-session-start.json` injects a short reminder at session start. The matching scripts live in `scripts/hooks/` so the kit can be installed by copy or by script without depending on external paths.
+The file `.github/hooks/private-project-session-start.json` injects a short reminder at session start. The matching scripts live in `.github/hooks/scripts/` so the kit can be installed by copy or by script without depending on external paths.

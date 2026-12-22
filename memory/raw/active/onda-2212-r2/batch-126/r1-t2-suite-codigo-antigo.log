@@ -1,0 +1,27 @@
+........................................................................ [ 17%]
+........................................................................ [ 35%]
+..............F......................................................... [ 53%]
+........................................................................ [ 71%]
+........................................................................ [ 89%]
+.............
+[preflight fixtures] run1=24.1 ms run2=21.7 ms false_positives=0
+.............................                               [100%]
+================================== FAILURES ===================================
+_________________________ test_cli_unhealthy_and_sync _________________________
+
+tmp_path = WindowsPath('C:/Users/otavi/AppData/Local/Temp/c2f-req124-B/bt6/test_cli_unhealthy_and_sync0')
+
+    def test_cli_unhealthy_and_sync(tmp_path):
+        init(tmp_path)
+        runner = CliRunner()
+        result = runner.invoke(app, ["sync", "--path", str(tmp_path)])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: [red]ValueError: Specify the matrix with --matrix or MDD_MATRIX[/red]
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests\test_edge_cases.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_edge_cases.py::test_cli_unhealthy_and_sync - AssertionError...
+1 failed, 401 passed in 216.91s (0:03:36)

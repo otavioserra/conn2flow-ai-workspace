@@ -164,9 +164,9 @@ export class MddHubManager {
       if (!fs.existsSync(spec.args[0])) return this.fail('mddHub.hubDistMissing', { path: spec.args[0] });
       return spec;
     }
-    const memoryRoot = SddScopeManager.getActiveSddRoot();
-    const projectRoot = memoryRoot && path.basename(memoryRoot).toLowerCase() === 'memory' ? path.dirname(memoryRoot) : aiRoot;
-    if (!projectRoot) return this.fail('mddHub.matrixMissing');
+    const memoryRoot = SddScopeManager.requireActiveRoot();
+    if (!memoryRoot) return undefined;
+    const projectRoot = path.dirname(memoryRoot);
     const config = vscode.workspace.getConfiguration('conn2flow');
     return buildMddClientSpec(resolveMddExecutable(aiRoot, config.get<string>('mddExecutable')), projectRoot,
       normalizePort(config.get<number>('mddHub.port')));

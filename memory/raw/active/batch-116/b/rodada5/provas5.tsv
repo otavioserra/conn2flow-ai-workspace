@@ -1,0 +1,13 @@
+caso	versao	rc	observado	ok
+R1a	antes	2	dry-run rc=2 externo='leia sdd/README.md'	nao
+R1b	antes	2	externo='leia sdd/README.md'	sim
+R3a	antes	2	fecho=False trava mantida=True	nao
+R3b	antes	0	conteudo='' liberada=True	nao
+R3c	antes	0	sem trava=True	sim
+L260e	antes	5	msg=False nada escrito=False raiz=140	nao
+R1a	atual	0	dry-run rc=0 externo='leia sdd/README.md'	sim
+R1b	atual	2	externo='leia sdd/README.md'	sim
+R3a	atual	2	fecho=True trava mantida=True	sim
+R3b	atual	0	conteudo='pid=688|time=2026-12-15T19:51:17Z|' liberada=True	sim
+R3c	atual	0	sem trava=True	sim
+L260e	atual	2	msg=True nada escrito=True raiz=140	sim

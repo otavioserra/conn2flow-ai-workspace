@@ -1,0 +1,105 @@
+
+sdd.runGardening · rótulo, risco, alvo e flags IGUAIS
+   {"label":"Conn2Flow","impact":"mutating","exclusive":false,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f ai:prune-memories cwd=conn2flow
+  antes Git Bash: ./c2f ai:prune-memories cwd=conn2flow
+  antes nenhum terminal: ./c2f ai:prune-memories cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","ai:prune-memories"] cwd=conn2flow
+
+manager.updateAll · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🔄 Atualizar Sistema Core","impact":"mutating","target":"Core","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f manager:update-all cwd=conn2flow
+  antes Git Bash: ./c2f manager:update-all cwd=conn2flow
+  antes nenhum terminal: ./c2f manager:update-all cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","manager:update-all"] cwd=conn2flow
+
+manager.syncResources · rótulo, risco, alvo e flags IGUAIS
+   {"label":"📦 Sincronizar Recursos","impact":"mutating","target":"Core","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f resources:sync cwd=conn2flow
+  antes Git Bash: ./c2f resources:sync cwd=conn2flow
+  antes nenhum terminal: ./c2f resources:sync cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","resources:sync"] cwd=conn2flow
+
+manager.cssRebuild · rótulo, risco, alvo e flags IGUAIS
+   {"label":"⚡ Reconstruir CSS de site_a.local","impact":"mutating","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f css:rebuild --project=site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f css:rebuild --project=site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f css:rebuild --project=site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","css:rebuild","--project=site_a.local"] cwd=conn2flow
+
+manager.cssAudit · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🔍 Auditar CSS de site_a.local","impact":"read-only","target":"site_a.local","exclusive":false,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f css:audit --project=site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f css:audit --project=site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f css:audit --project=site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","css:audit","--project=site_a.local"] cwd=conn2flow
+
+projects.deployTarget · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🚀 Deploy do Projeto Alvo [site_a.local]","impact":"remote","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f project:deploy site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:deploy","site_a.local"] cwd=conn2flow
+
+projects.syncCoreTarget · rótulo, risco, alvo e flags IGUAIS
+   {"label":"➡️ Sincronizar Core → Projeto [site_a.local]","impact":"mutating","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:sync-core site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f project:sync-core site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f project:sync-core site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:sync-core","site_a.local"] cwd=conn2flow
+
+projects.syncFilesTarget · rótulo, risco, alvo e flags IGUAIS
+   {"label":"☁️ Sincronizar Arquivos → Ambiente de Testes [site_a.local]","impact":"mutating","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f project:sync-files site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f project:sync-files site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f project:sync-files site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:sync-files","site_a.local"] cwd=conn2flow
+
+projects.deployWithSelect · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🚀 Deploy do Projeto Alvo [site_a.local]","impact":"remote","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f project:deploy site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:deploy","site_a.local"] cwd=conn2flow
+
+projects.updateAllTarget · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🔄 Atualizar Projeto Alvo [vm-local]","impact":"mutating","target":"vm-local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  antes Git Bash: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  antes nenhum terminal: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:update-all","vm-local","--confirmar-remoto"] cwd=conn2flow
+
+projects.updateAllWithSelect · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🔄 Atualizar Projeto Alvo [vm-local]","impact":"mutating","target":"vm-local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  antes Git Bash: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  antes nenhum terminal: ./c2f project:update-all vm-local --confirmar-remoto cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:update-all","vm-local","--confirmar-remoto"] cwd=conn2flow
+
+ai.sync · rótulo, risco, alvo e flags IGUAIS
+   {"label":"Conn2Flow","impact":"mutating","exclusive":false,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f ai:sync cwd=conn2flow
+  antes Git Bash: ./c2f ai:sync cwd=conn2flow
+  antes nenhum terminal: ./c2f ai:sync cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","ai:sync"] cwd=conn2flow
+
+ai.syncSkills · rótulo, risco, alvo e flags IGUAIS
+   {"label":"Conn2Flow","impact":"mutating","exclusive":false,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f ai:sync cwd=conn2flow
+  antes Git Bash: ./c2f ai:sync cwd=conn2flow
+  antes nenhum terminal: ./c2f ai:sync cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","ai:sync"] cwd=conn2flow
+
+ai.validateSkills · rótulo, risco, alvo e flags IGUAIS
+   {"label":"Conn2Flow","impact":"mutating","exclusive":false,"confirmationSatisfied":false,"progress":false}
+  antes Windows PowerShell: ./c2f ai:sync cwd=conn2flow
+  antes Git Bash: ./c2f ai:sync cwd=conn2flow
+  antes nenhum terminal: ./c2f ai:sync cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","ai:sync"] cwd=conn2flow
+
+projects.deployOther · rótulo, risco, alvo e flags IGUAIS
+   {"label":"🚀 Deploy do Projeto Alvo [site_a.local]","impact":"remote","target":"site_a.local","exclusive":true,"confirmationSatisfied":false,"progress":true}
+  antes Windows PowerShell: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes Git Bash: ./c2f project:deploy site_a.local cwd=conn2flow
+  antes nenhum terminal: ./c2f project:deploy site_a.local cwd=conn2flow
+  depois (1 variante): ["Program Files\\php\\php.exe","conn2flow\\cli\\c2f.php","project:deploy","site_a.local"] cwd=conn2flow

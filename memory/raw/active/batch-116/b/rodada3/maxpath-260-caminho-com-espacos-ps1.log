@@ -1,0 +1,22 @@
+--- migrar: --migrate-sdd => exit 5
+State: both memory/ and sdd/ exist at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x
+  sdd/ files: 8; memory/ files: 3
+  copy from sdd/ to memory/: 6
+  identical in both, one copy kept (origin sdd+memory): 2
+  kept from memory/: 1
+  conflicts: 0
+  entry points to update (sdd/ -> memory/): 4
+    .github/copilot-instructions.md
+    AGENTS.md
+    CLAUDE.md
+    GEMINI.md
+  active links to prove: 5
+Recovery folder: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x\.mdd-migration\20261215T182644Z
+MDD migration failed: Exce��o ao chamar "Copy" com "3" argumento(s): "N�o foi poss�vel localizar uma parte do caminho 'C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x\.mdd-migration\20261215T182644Z\entrypoints-before\.github\copilot-instructions.md'."
+Restored the destination from C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x\.mdd-migration\20261215T182644Z (state was: planned; now: restored).
+Destination restored to its previous state. Recovery kept at: C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\c-harness ps1 copilot-privado\complementares\caminho-com-espacos-ps1\destino com espacos\projeto x\.mdd-migration\20261215T182644Z
+
+
+== FALHAS ==
+saiu 5 (esperado 0)

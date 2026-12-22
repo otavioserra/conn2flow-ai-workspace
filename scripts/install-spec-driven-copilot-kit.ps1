@@ -7,7 +7,11 @@ param(
     [string]$AgentPrefix = '',
 
     [ValidateSet('pt-br', 'en')]
-    [string]$Language = 'pt-br'
+    [string]$Language = 'pt-br',
+
+    [switch]$DryRun,
+
+    [switch]$MigrateSdd
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,24 +19,49 @@ $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $languageRoot = (Resolve-Path (Join-Path $scriptDir "..\templates\$Language")).Path
 $templateRoot = (Resolve-Path (Join-Path $languageRoot 'templates\spec-driven-project-copilot-kit')).Path
-$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'sdd-boilerplate\sdd')).Path
+$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'mdd-boilerplate\memory')).Path
 
-if (-not (Test-Path $TargetRepoPath)) {
-    New-Item -ItemType Directory -Path $TargetRepoPath -Force | Out-Null
-}
-
-$targetRoot = (Resolve-Path $TargetRepoPath).Path
+# Memory selection (CR-002 R2): only memory/, sdd/ merged on explicit -MigrateSdd. See scripts/lib/mdd-memory.ps1.
+. (Join-Path $scriptDir 'lib\mdd-memory.ps1')
+$targetRoot = Resolve-MddTargetRoot -Path $TargetRepoPath
 
 $copyItems = @(
     @{ Source = '.github'; Destination = '.github' }
 )
 
-$coordinatorAgent = 'sdd-coordinator'
-$reviewerAgent = 'sdd-reviewer'
+# Agent profiles: 'mdd' is the current family, 'sdd' the legacy one.
+$agentRoles = @('coordinator', 'implementer', 'reviewer')
+$currentAgentFamily = 'mdd'
+$legacyAgentFamily = 'sdd'
+$agentExtension = '.agent.md'
+
+function Get-KitAgentFamily {
+    param([string]$AgentsSourceDir)
+
+    foreach ($family in @($currentAgentFamily, $legacyAgentFamily)) {
+        $complete = $true
+        foreach ($role in $agentRoles) {
+            if (-not (Test-Path -LiteralPath (Join-Path $AgentsSourceDir "$family-$role$agentExtension"))) {
+                $complete = $false
+                break
+            }
+        }
+        if ($complete) { return $family }
+    }
+
+    return ''
+}
+
+$kitAgentFamily = Get-KitAgentFamily -AgentsSourceDir (Join-Path $templateRoot '.github\agents')
+$agentFamilyForNames = $kitAgentFamily
+if ([string]::IsNullOrWhiteSpace($agentFamilyForNames)) { $agentFamilyForNames = $legacyAgentFamily }
+
+$coordinatorAgent = "$agentFamilyForNames-coordinator"
+$reviewerAgent = "$agentFamilyForNames-reviewer"
 
 if (-not [string]::IsNullOrWhiteSpace($AgentPrefix)) {
-    $coordinatorAgent = "$AgentPrefix-sdd-coordinator"
-    $reviewerAgent = "$AgentPrefix-sdd-reviewer"
+    $coordinatorAgent = "$AgentPrefix-$agentFamilyForNames-coordinator"
+    $reviewerAgent = "$AgentPrefix-$agentFamilyForNames-reviewer"
 }
 
 $promptAgentBindings = @{
@@ -49,6 +78,7 @@ foreach ($promptRelativePath in $promptAgentBindings.Keys) {
 
 $specializedMarkers = @(
     '.github\agents\nexus-sdd-coordinator.agent.md',
+    '.github\agents\nexus-mdd-coordinator.agent.md',
     '.github\skills\nexus-validation\SKILL.md',
     '.github\hooks\nexus-sdd-session-start.json'
 )
@@ -60,11 +90,120 @@ foreach ($marker in $specializedMarkers) {
     }
 }
 
+$mddExitCode = Invoke-MddMemorySetup -TargetRoot $targetRoot -BoilerplateRoot $boilerplateRoot -DryRun:$DryRun -MigrateSdd:$MigrateSdd -KitTemplateRoot $templateRoot -KitPaths @('.github')
+if ($mddExitCode -ne 0) { exit $mddExitCode }
+if ($DryRun) {
+    Write-Host 'Dry run finished: nothing was written (neither kit files nor memory).'
+    exit 0
+}
+[void][System.IO.Directory]::CreateDirectory($targetRoot)
+
+function Write-Utf8NoBom {
+    param([string]$Path, [string]$Content)
+
+    $encoding = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Path, $Content, $encoding)
+}
+
+function Rename-AgentFile {
+    param([string]$AgentsDir, [string]$OldName, [string]$NewName)
+
+    $oldPath = Join-Path $AgentsDir "$OldName$agentExtension"
+    $newPath = Join-Path $AgentsDir "$NewName$agentExtension"
+
+    if (-not (Test-Path -LiteralPath $oldPath)) { return '' }
+
+    if (Test-Path -LiteralPath $newPath) {
+        Write-Warning "Agent kept for human review, both files exist and nothing was removed: $oldPath and $newPath"
+        return ''
+    }
+
+    Move-Item -LiteralPath $oldPath -Destination $newPath
+    $content = [System.IO.File]::ReadAllText($newPath)
+    $pattern = '(?m)^name:[ \t]*' + [regex]::Escape($OldName) + '([ \t]*\r?)$'
+    $updated = [regex]::Replace($content, $pattern, ('name: ' + $NewName + '${1}'))
+    if ($updated -ne $content) {
+        Write-Utf8NoBom -Path $newPath -Content $updated
+    }
+    Write-Host "Renamed agent (local content preserved): $oldPath -> $newPath"
+    return $newPath
+}
+
+function Update-TextFile {
+    param([string]$Path, [string]$Pattern, [string]$Replacement)
+
+    $content = [System.IO.File]::ReadAllText($Path)
+    $updated = [regex]::Replace($content, $Pattern, $Replacement)
+    if ($updated -ne $content) {
+        Write-Utf8NoBom -Path $Path -Content $updated
+        Write-Host "Updated legacy agent reference: $Path"
+    }
+}
+
+# After a legacy migration, references to sdd-<role> (with or without prefix)
+# point to mdd-<role> (handoffs, bound prompts), and migrated profiles link
+# mdd-workflow when the kit ships it.
+function Update-LegacyAgentReferences {
+    param([string]$RepoRoot, [string[]]$MigratedFiles)
+
+    $rolePattern = '(?<![A-Za-z0-9_])' + $legacyAgentFamily + '-(' + ($agentRoles -join '|') + ')(?![A-Za-z0-9_-])'
+    $githubRoot = Join-Path $RepoRoot '.github'
+    if (Test-Path -LiteralPath $githubRoot) {
+        foreach ($file in Get-ChildItem -LiteralPath $githubRoot -Recurse -File) {
+            Update-TextFile -Path $file.FullName -Pattern $rolePattern -Replacement ($currentAgentFamily + '-$1')
+        }
+    }
+
+    if (Test-Path -LiteralPath (Join-Path $templateRoot '.github\skills\mdd-workflow')) {
+        foreach ($file in $MigratedFiles) {
+            Update-TextFile -Path $file -Pattern '(?<![A-Za-z0-9_-])sdd-workflow(?![A-Za-z0-9_-])' -Replacement 'mdd-workflow'
+        }
+    }
+}
+
+function Migrate-AgentNames {
+    param(
+        [string]$RepoRoot,
+        [string]$KitFamily,
+        [string]$Prefix
+    )
+
+    if ([string]::IsNullOrWhiteSpace($KitFamily)) { return }
+
+    $agentsDir = Join-Path $RepoRoot '.github\agents'
+    if (-not (Test-Path -LiteralPath $agentsDir)) { return }
+
+    $namePrefixes = @('')
+    if (-not [string]::IsNullOrWhiteSpace($Prefix)) { $namePrefixes += "$Prefix-" }
+
+    # Legacy sdd-* profiles become mdd-* only when the kit ships mdd-*.
+    if ($KitFamily -eq $currentAgentFamily) {
+        $migratedFiles = @()
+        foreach ($namePrefix in $namePrefixes) {
+            foreach ($role in $agentRoles) {
+                $migrated = Rename-AgentFile -AgentsDir $agentsDir -OldName "$namePrefix$legacyAgentFamily-$role" -NewName "$namePrefix$KitFamily-$role"
+                if ($migrated) { $migratedFiles += $migrated }
+            }
+        }
+        if ($migratedFiles.Count -gt 0) {
+            Update-LegacyAgentReferences -RepoRoot $RepoRoot -MigratedFiles $migratedFiles
+        }
+    }
+
+    # An unprefixed install receiving a prefix keeps its local content.
+    if (-not [string]::IsNullOrWhiteSpace($Prefix)) {
+        foreach ($role in $agentRoles) {
+            Rename-AgentFile -AgentsDir $agentsDir -OldName "$KitFamily-$role" -NewName "$Prefix-$KitFamily-$role" | Out-Null
+        }
+    }
+}
+
 function Copy-MergedTree {
     param(
         [string]$SourceRoot,
         [string]$DestinationRoot,
-        [bool]$Overwrite
+        [bool]$Overwrite,
+        [hashtable]$RenameMap = @{}
     )
 
     if (-not (Test-Path $DestinationRoot)) {
@@ -73,6 +212,9 @@ function Copy-MergedTree {
 
     foreach ($entry in Get-ChildItem -LiteralPath $SourceRoot -Recurse -Force) {
         $relativePath = $entry.FullName.Substring($SourceRoot.Length).TrimStart([char[]]@('\', '/'))
+        if ($RenameMap.ContainsKey($relativePath)) {
+            $relativePath = $RenameMap[$relativePath]
+        }
         $targetPath = Join-Path $DestinationRoot $relativePath
 
         if ($entry.PSIsContainer) {
@@ -97,47 +239,23 @@ function Copy-MergedTree {
     }
 }
 
-function Install-SddBoilerplate {
-    param(
-        [string]$SourceRoot,
-        [string]$RepoRoot
-    )
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    if (Test-Path $targetSdd) {
-        Write-Host "Preserving existing SDD directory: $targetSdd"
-        return
-    }
-
-    Copy-MergedTree -SourceRoot $SourceRoot -DestinationRoot $targetSdd -Overwrite $true
-}
-
 function Rebind-AgentPrefix {
     param(
         [string]$RepoRoot,
-        [string]$Prefix
+        [string]$Prefix,
+        [string]$KitFamily
     )
 
-    if ([string]::IsNullOrWhiteSpace($Prefix)) {
+    if ([string]::IsNullOrWhiteSpace($Prefix) -or [string]::IsNullOrWhiteSpace($KitFamily)) {
         return
     }
 
-    $mappings = @(
-        @{ Old = 'sdd-coordinator'; New = "$Prefix-sdd-coordinator" },
-        @{ Old = 'sdd-implementer'; New = "$Prefix-sdd-implementer" },
-        @{ Old = 'sdd-reviewer'; New = "$Prefix-sdd-reviewer" }
-    )
-
-    $agentsDir = Join-Path $RepoRoot '.github\agents'
-
-    foreach ($mapping in $mappings) {
-        $oldPath = Join-Path $agentsDir ($mapping.Old + '.agent.md')
-        $newFileName = $mapping.New + '.agent.md'
-
-        if (Test-Path $oldPath) {
-            Rename-Item -LiteralPath $oldPath -NewName $newFileName -Force
-            Write-Host "Renamed agent: $oldPath -> $(Join-Path $agentsDir $newFileName)"
-        }
+    # Agent files were already renamed before the copy (Migrate-AgentNames and the
+    # copy rename map). Only references are rebound here, idempotently: a name
+    # preceded by a letter, digit, '_' or '-' is already prefixed and is skipped.
+    $mappings = @()
+    foreach ($role in $agentRoles) {
+        $mappings += @{ Old = "$KitFamily-$role"; New = "$Prefix-$KitFamily-$role" }
     }
 
     $githubRoot = Join-Path $RepoRoot '.github'
@@ -146,153 +264,25 @@ function Rebind-AgentPrefix {
     }
 
     foreach ($file in Get-ChildItem -Path $githubRoot -Recurse -File) {
-        $content = Get-Content -LiteralPath $file.FullName -Raw
+        $content = [System.IO.File]::ReadAllText($file.FullName)
         $updated = $content
 
         foreach ($mapping in $mappings) {
-            $updated = $updated.Replace($mapping.Old, $mapping.New)
+            $pattern = '(?<![A-Za-z0-9_-])' + [regex]::Escape($mapping.Old)
+            $updated = [regex]::Replace($updated, $pattern, $mapping.New.Replace('$', '$$'))
         }
 
         if ($updated -ne $content) {
-            Set-Content -LiteralPath $file.FullName -Value $updated -NoNewline -Encoding utf8
+            Write-Utf8NoBom -Path $file.FullName -Content $updated
         }
     }
 }
 
-function Migrate-LegacySdd {
-    param(
-        [string]$RepoRoot
-    )
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    $projectDir = Join-Path $RepoRoot 'project'
-
-    if (-not (Test-Path $projectDir)) {
-        return
-    }
-    if (Test-Path $targetSdd) {
-        Write-Host "SDD directory already exists at $targetSdd - skipping legacy migration."
-        return
-    }
-
-    $legacyFront = $null
-    foreach ($subDir in Get-ChildItem -LiteralPath $projectDir -Directory) {
-        $markers = @('00-START-HERE.md', 'README.md', 'SPEC.md')
-        foreach ($marker in $markers) {
-            if (Test-Path (Join-Path $subDir.FullName $marker)) {
-                $legacyFront = $subDir
-                break
-            }
-        }
-        if ($legacyFront) { break }
-    }
-
-    if (-not $legacyFront) {
-        return
-    }
-
-    $legacyRelative = "project/$($legacyFront.Name)"
-    Write-Host "Legacy SDD structure detected: $($legacyFront.FullName)"
-    Move-Item -LiteralPath $legacyFront.FullName -Destination $targetSdd -Force
-    Write-Host "Migrated: $($legacyFront.FullName) -> $targetSdd"
-
-    $remainingItems = Get-ChildItem -LiteralPath $projectDir -Force -ErrorAction SilentlyContinue
-    if (-not $remainingItems) {
-        Remove-Item -LiteralPath $projectDir -Force
-        Write-Host "Removed empty legacy directory: $projectDir"
-    }
-
-    $configDirs = @('.github', '.claude')
-    foreach ($configDir in $configDirs) {
-        $configPath = Join-Path $RepoRoot $configDir
-        if (-not (Test-Path $configPath)) { continue }
-        foreach ($file in Get-ChildItem -Path $configPath -Recurse -File) {
-            $content = Get-Content -LiteralPath $file.FullName -Raw
-            if ($content -match [regex]::Escape($legacyRelative)) {
-                $updated = $content.Replace($legacyRelative, 'sdd')
-                Set-Content -LiteralPath $file.FullName -Value $updated -NoNewline -Encoding utf8
-                Write-Host "Updated reference in: $($file.FullName)"
-            }
-        }
-    }
-
-    $claudePath = Join-Path $RepoRoot 'CLAUDE.md'
-    if (Test-Path $claudePath) {
-        $content = Get-Content -LiteralPath $claudePath -Raw
-        if ($content -match [regex]::Escape($legacyRelative)) {
-            $updated = $content.Replace($legacyRelative, 'sdd')
-            Set-Content -LiteralPath $claudePath -Value $updated -NoNewline -Encoding utf8
-            Write-Host "Updated reference in: $claudePath"
-        }
-    }
-}
-
-function Install-EngineeringMemories {
-    param(
-        [string]$BoilerplateRoot,
-        [string]$RepoRoot
-    )
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    if (-not (Test-Path $targetSdd)) {
-        return
-    }
-
-    $memoryFiles = Get-ChildItem -LiteralPath $BoilerplateRoot -File | Where-Object {
-        $_.Name -match '^(03-memory-engineering-chief|04-memory-engineering-execution)\.md$'
-    }
-
-    foreach ($file in $memoryFiles) {
-        $targetPath = Join-Path $targetSdd $file.Name
-        if (Test-Path $targetPath) {
-            Write-Host "Preserving existing memory file: $targetPath"
-            continue
-        }
-        Copy-Item $file.FullName $targetPath -Force
-        Write-Host "Installed memory: $targetPath"
-    }
-}
-
-function Install-SddArchiveGovernance {
-    param(
-        [string]$BoilerplateRoot,
-        [string]$RepoRoot
-    )
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    if (-not (Test-Path $targetSdd)) {
-        return
-    }
-
-    $archiveSections = @('decisions', 'human-requests', 'implementation', 'validation')
-    foreach ($section in $archiveSections) {
-        $sourceReadme = Join-Path $BoilerplateRoot "$section\archive\README.md"
-        $targetArchive = Join-Path $targetSdd "$section\archive"
-        $targetReadme = Join-Path $targetArchive 'README.md'
-
-        New-Item -ItemType Directory -Force -Path $targetArchive | Out-Null
-
-        if ((Test-Path $sourceReadme) -and -not (Test-Path $targetReadme)) {
-            Copy-Item $sourceReadme $targetReadme -Force
-            Write-Host "Installed archive README: $targetReadme"
-        }
-    }
-}
-
-function Install-SddBacklogGovernance {
-    param([string]$BoilerplateRoot, [string]$RepoRoot)
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    if (-not (Test-Path -LiteralPath $targetSdd)) { return }
-
-    foreach ($relativePath in @('README.md', 'BACKLOG-INDEX.md', 'archive\README.md')) {
-        $sourcePath = Join-Path $BoilerplateRoot "backlog\$relativePath"
-        $targetPath = Join-Path $targetSdd "backlog\$relativePath"
-        if ((Test-Path -LiteralPath $sourcePath) -and -not (Test-Path -LiteralPath $targetPath)) {
-            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $targetPath) | Out-Null
-            Copy-Item -LiteralPath $sourcePath -Destination $targetPath -Force
-            Write-Host "Installed backlog governance: $targetPath"
-        }
+Migrate-AgentNames -RepoRoot $targetRoot -KitFamily $kitAgentFamily -Prefix $AgentPrefix
+$agentRenameMap = @{}
+if (-not [string]::IsNullOrWhiteSpace($AgentPrefix) -and -not [string]::IsNullOrWhiteSpace($kitAgentFamily)) {
+    foreach ($role in $agentRoles) {
+        $agentRenameMap["agents\$kitAgentFamily-$role$agentExtension"] = "agents\$AgentPrefix-$kitAgentFamily-$role$agentExtension"
     }
 }
 
@@ -300,16 +290,12 @@ foreach ($item in $copyItems) {
     $sourcePath = Join-Path $templateRoot $item.Source
     $destinationPath = Join-Path $targetRoot $item.Destination
 
-    Copy-MergedTree -SourceRoot $sourcePath -DestinationRoot $destinationPath -Overwrite ([bool]$Force)
+    Copy-MergedTree -SourceRoot $sourcePath -DestinationRoot $destinationPath -Overwrite ([bool]$Force) -RenameMap $agentRenameMap
 }
 
-Migrate-LegacySdd -RepoRoot $targetRoot
-Install-SddBoilerplate -SourceRoot $boilerplateRoot -RepoRoot $targetRoot
-Install-EngineeringMemories -BoilerplateRoot $boilerplateRoot -RepoRoot $targetRoot
-Install-SddArchiveGovernance -BoilerplateRoot $boilerplateRoot -RepoRoot $targetRoot
-Install-SddBacklogGovernance -BoilerplateRoot $boilerplateRoot -RepoRoot $targetRoot
-Copy-MergedTree -SourceRoot (Join-Path $templateRoot 'sdd\scripts\hooks') -DestinationRoot (Join-Path $targetRoot 'sdd\scripts\hooks') -Overwrite ([bool]$Force)
-Rebind-AgentPrefix -RepoRoot $targetRoot -Prefix $AgentPrefix
+# The old project/<front> layout is reported, never moved into sdd/.
+Write-MddLegacyProjectWarning -TargetRoot $targetRoot
+Rebind-AgentPrefix -RepoRoot $targetRoot -Prefix $AgentPrefix -KitFamily $kitAgentFamily
 
 foreach ($binding in $promptAgentBindings.GetEnumerator()) {
     if (-not $Force -and $promptExisted[$binding.Key]) {
@@ -321,12 +307,17 @@ foreach ($binding in $promptAgentBindings.GetEnumerator()) {
         continue
     }
 
-    $content = Get-Content -LiteralPath $promptPath -Raw
+    $content = [System.IO.File]::ReadAllText($promptPath)
     $updatedContent = $content -replace 'agent:\s*agent', "agent: $($binding.Value)"
     if ($updatedContent -ne $content) {
-        Set-Content -LiteralPath $promptPath -Value $updatedContent -NoNewline -Encoding utf8
+        Write-Utf8NoBom -Path $promptPath -Content $updatedContent
         Write-Host "Bound prompt to agent: $promptPath -> $($binding.Value)"
     }
 }
+
+Write-MddHookTargetWarnings -TargetRoot $targetRoot -JsonFiles @(Get-ChildItem -LiteralPath (Join-Path $targetRoot '.github\hooks') -Filter '*.json' -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) | Out-Null
+
+# Final check after the kit copy (section 9, I2): warning only.
+Write-MddFinalEntrypointCheck -TargetRoot $targetRoot
 
 Write-Host 'Spec-Driven Copilot Kit installation finished.'

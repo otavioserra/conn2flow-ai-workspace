@@ -1,0 +1,32 @@
+case	sh_rc	ps1_rc	rc_equal	manifest_before	manifest_after	entrypoints
+none-dry	0	0	yes	-	-	-
+none	0	0	yes	-	-	-
+memory	0	0	yes	-	-	-
+memory-empty	0	0	yes	-	-	-
+sdd-dry	0	0	yes	-	-	-
+sdd-refuse	3	3	yes	-	-	-
+sdd-refuse-force	3	3	yes	-	-	-
+sdd-migrate	0	0	yes	equal	equal	equal
+both-migrate	0	0	yes	equal	equal	equal
+conflict-content	4	4	yes	-	-	-
+conflict-case	4	4	yes	-	-	-
+conflict-id	4	4	yes	-	-	-
+conflict-current	4	4	yes	-	-	-
+unsafe-junction	2	2	yes	-	-	-
+unsafe-memfile	2	2	yes	-	-	-
+unsafe-migfile	2	2	yes	-	-	-
+link-already-broken	0	0	yes	equal	equal	equal
+proof-fail	5	5	yes	equal	equal	equal
+fail-planned	5	5	yes	-	-	-
+fail-backed-up	5	5	yes	equal	-	-
+fail-merged	5	5	yes	equal	-	-
+fail-verified	5	5	yes	equal	equal	equal
+fail-retired	5	5	yes	equal	equal	equal
+fail-completed	5	5	yes	equal	equal	equal
+usage	1	1	yes	-	-	-
+sdd-migrate-rerun	0	0	yes	equal	equal	states sh=completed, ps1=completed,
+both-migrate-rerun	0	0	yes	equal	equal	states sh=completed, ps1=completed,
+fail-planned-rerun	0	0	yes	equal	equal	states sh=restored,completed, ps1=restored,completed,
+fail-merged-rerun	0	0	yes	equal	equal	states sh=restored,completed, ps1=restored,completed,
+fail-retired-rerun	0	0	yes	equal	equal	states sh=restored,completed, ps1=restored,completed,
+fail-completed-rerun	0	0	yes	equal	equal	states sh=completed, ps1=completed,

@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { queueDispatch, resolveQueueDir, type QueueDispatchResult } from './taskQueue.js';
 
 export interface DispatchTaskArgs {
   repo: string;
@@ -7,6 +8,12 @@ export interface DispatchTaskArgs {
   prompt: string;
   mode?: 'supervised' | 'live_autonomous' | 'headless_autonomous';
   priority?: 'normal' | 'high';
+  /** Isolated queue only (C2F_HUB_QUEUE_DIR): project of the correlation key; defaults to repo. */
+  project?: string;
+  /** Isolated queue only: batch of the correlation key (required there). */
+  batch_id?: string;
+  /** Isolated queue only: attempt number, default 1; N > 1 needs attempt N - 1 failed. */
+  attempt?: number;
 }
 
 export interface TaskRecord {
@@ -24,11 +31,18 @@ export interface TaskRecord {
 
 /**
  * Dispatch a new task to the orchestration queue with 3-tier autonomy support.
+ * With C2F_HUB_QUEUE_DIR set, the task goes to the isolated correlated queue and
+ * <workspaceRoot>/tasks is never touched.
  */
 export async function dispatchTask(
   args: DispatchTaskArgs,
   workspaceRoot = path.resolve(__dirname, '../../../')
-): Promise<TaskRecord> {
+): Promise<TaskRecord | QueueDispatchResult> {
+  const queueDir = resolveQueueDir();
+  if (queueDir) {
+    return queueDispatch(args, queueDir);
+  }
+
   const mode = args.mode || 'supervised';
   const priority = args.priority || 'normal';
   const now = new Date().toISOString();

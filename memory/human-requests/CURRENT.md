@@ -1,17 +1,71 @@
 # CURRENT ACTIVE REQUEST
 
-## Infraestrutura dos agentes · 17/12/2026 · consolidação Git ativa e frente homologada
+## Terceira onda de 22/12/2026 · aprovada por Otávio em 22/12/2026, em execução
 
-[REQ-117](infra-agentes/req-117.md) / [BATCH-119](../implementation/infra-agentes/batch-119.md) · Commit seletivo e push na nuvem das entregas homologadas da `REQ-116` (+ Adendo 1) na matriz `conn2flow-ai-workspace` e nos 8 satélites, `main` (sem trocar de branch nos satélites), dupla supervisionada, categoria B. Aprovada por Otávio em 17/12/2026 para execução imediata pelo Arquiteto de Execução. Preservar integralmente `BATCH-114/115/116` e alterações alheias.
+[Guia](onda-2212-r3/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [REQ-126](onda-2212-r3/req-126.md) / BATCH-128 (painel), [REQ-127](onda-2212-r3/req-127.md) / BATCH-129 (recibos), [REQ-128](onda-2212-r3/req-128.md) / BATCH-130 (retenção, [CR-003](../change-requests/CR-003-retencao-segura.md)) e [REQ-129](onda-2212-r3/req-129.md) / BATCH-131 (kits). Sem arquivamento real. [Pendências do Core](onda-2212-r3/core-indice.md) ficam fora da onda. Testes manuais e homologação de Otávio ao fim.
+
+## Segunda onda de 22/12/2026 · executada, aguarda testes manuais e homologação
+
+[Guia](onda-2212-r2/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [REQ-123](onda-2212-r2/req-123.md) / BATCH-125 (painel), [REQ-124](onda-2212-r2/req-124.md) / BATCH-126 (inbox e diagnóstico) e [REQ-125](onda-2212-r2/req-125.md) / BATCH-127 (regras). Aprovada por Otávio em 22/12/2026 e executada no mesmo dia, com revisão independente: REQ-123 e REQ-124 favoráveis, REQ-125 favorável com ressalvas. Aguarda testes manuais e homologação de Otávio; nada homologado. Retorno único: [REP-032](../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md). A REQ-124 corrige o Client, mas `c2f memory:index` do Core ainda apaga a lista da inbox na matriz; o Core tem encaminhamento separado, sem despacho.
+
+## Onda de 22/12/2026 · executada, aguarda homologação
+
+[Guia conjunto](onda-2212/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. Aprovada por Otávio em 22/12/2026 e executada em onda única, com revisão independente: três pareceres favoráveis (REQ-120 com ressalvas). Aguarda homologação de Otávio. Retorno único: [REP-031](../reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md). O bloco de Otávio ativou [REQ-120](onda-2212/req-120.md) / BATCH-122 (extensão), [REQ-121](onda-2212/req-121.md) / BATCH-123 (Hub Docker) e [REQ-122](onda-2212/req-122.md) / BATCH-124 (skills e Gemini). Não reabrir a onda de 21/12, que recebeu parecer favorável com ressalvas do Master e aguarda homologação humana.
+
+## Onda de 21/12/2026 · memória única
+
+[Guia conjunto](infra-agentes/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. Aprovadas por Otávio em 21/12/2026 e executadas em uma única onda, com pareceres favoráveis com ressalvas. Aguarda homologação de Otávio. Retorno único: [REP-030](../reports/REP-030-onda-2112-memoria-unica.md). Requisições: [REQ-115](infra-agentes/req-115.md) / BATCH-117, [REQ-118](infra-agentes/req-118.md) / BATCH-120 e [REQ-119](infra-agentes/req-119.md) / BATCH-121. Substitui o bloco isolado da REQ-115. Não reabrir REQ-116 e REQ-117.
+
+## Infraestrutura dos agentes · 17/12/2026 · concluídas e homologadas
+
+[REQ-117](infra-agentes/req-117.md) / [BATCH-119](../implementation/infra-agentes/batch-119.md) · Commit seletivo e push na nuvem das entregas homologadas da `REQ-116` (+ Adendo 1) na matriz `conn2flow-ai-workspace` e nos 8 satélites. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`origin/main` em `b33b93d`, CI verde 4/4; 8/9 repositórios na nuvem; `conn2flow-mkt` commit local `20acac1` sem remote). Ressalvas de `BATCH-114`/`BATCH-107` seguem com a frente de consolidação do outro Arquiteto Master.
 
 [REQ-116](infra-agentes/req-116.md) / [BATCH-118](../implementation/infra-agentes/batch-118.md) · Doutrina do Arquiteto de Execução ([FEAT-030](../backlog/FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md)) + Adendo 1 no `conn2flow-ai-workspace`, `main`, dupla supervisionada, categoria B. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`ruff` 0 erros, `sync-skills.cjs` global PASS em 59 alvos / 0 divergências, `mdd eval` 28/28, `pytest` 375/375; 11 kits novos mantidos nos satélites; pendências residuais registradas em [FEAT-031](../backlog/FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md)). Sem commit/push automático; preserva alterações pré-existentes.
 
-* **Ponteiro Ativo**: Nenhum (última requisição concluída e homologada: [req-104.md](req-104.md) / `BATCH-106`)
-* **Status**: `IDLE` — pronto para abertura da próxima requisição
-* **Lote Relacionado**: `BATCH-106` ([batch-106.md](../implementation/batch-106.md), `HOMOLOGATED` em 2026-12-10; Hotfix CI `MDD Python` `ruff` + `test_eval.py`)
+## Infraestrutura dos agentes · 15/12/2026 · acionamento separado
+
+[REQ-115](infra-agentes/req-115.md) / [BATCH-117](../implementation/infra-agentes/batch-117.md) · MCP Hub no conn2flow-ai-workspace, main, dupla supervisionada, categoria B. Só iniciar pelo bloco humano desta REQ. Preservar a onda Home independente.
+
+[REQ-114 R2](infra-agentes/req-114.md) / [BATCH-116](../implementation/infra-agentes/batch-116.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. CR-002 R2 e REQ-114 R2 aprovadas por Otávio em 15/12/2026. Executado: [REP-029](../reports/REP-029-batch116-memoria-unica-instaladores.md), 112/112 e 436/436, revisão independente favorável. Aguarda homologação humana. Parecer favorável do Master ao escopo testado. Não repetir o despacho.
+
+[REQ-113](infra-agentes/req-113.md) / [BATCH-115](../implementation/infra-agentes/batch-115.md) · [REP-028](../reports/REP-028-batch115-verificador-distribuicao.md). Parecer favorável do Master com ressalvas de distribuição. Aguarda homologação humana.
+
+[REQ-112](infra-agentes/req-112.md) / [BATCH-114](../implementation/infra-agentes/batch-114.md) · Parecer favorável com ressalva de cobertura do verificador. Aguarda homologação humana. Não redistribuir tarefas.
+
+## Onda ativa de 14/12/2026 · conn2flow-home
+
+[Guia da onda](../../../conn2flow-home/memory/human-requests/onda-14/README.md). H2.1 liberou integração offline. O prompt único de Otávio ao Arquiteto de Execução autoriza coordenar A, B e C com dois a quatro subagentes diretos e um relatório consolidado. Um bloco manual de executor autoriza apenas sua fila. Conferir atribuições antes de iniciar, sem duplicar trabalho. Main, dupla supervisionada, categoria B. Este guia prevalece sobre as instruções históricas de uma conversa por lote.
+
+- A · [REQ-034](../../../conn2flow-home/memory/human-requests/onda-14/req-034.md) a 036 · BATCH-032 a 034 · F3, instalação simulada e recuperação.
+- B · [REQ-037](../../../conn2flow-home/memory/human-requests/onda-14/req-037.md) a 039 · BATCH-035 a 037 · Kanban e sincronização simulada.
+- C · [REQ-040](../../../conn2flow-home/memory/human-requests/onda-14/req-040.md) a 042 · BATCH-038 a 040 · prévias de release e estação Developer.
+
+## Histórico anterior à onda · 14/12/2026
+
+[REP-027 · continuidade do Master](../reports/REP-027-retomada-master-home.md). Home REQ-025 / BATCH-023 F3 R2 com parecer favorável à leitura offline e ressalva de preservação. Home REQ-023 / BATCH-021 H2.1 já tem alterações locais, aguarda retorno manual. Não duplicar acionamento. Integração F3 após parecer H2.1 e novo bloco. Home 033 R2 em avaliação humana. K0 favorável, integração planejada. Sem provisionamento.
+
+## Onda de 13/12/2026 — início manual
+
+Otávio prefere uma conversa nova por lote e por rodada de correção. O bloco manual identifica uma única frente. Ler a REQ completa, seu adendo mais recente e o BATCH correspondente antes de atuar. Preservar a implementação e evidências anteriores mesmo que o chat tenha sido arquivado. Não assumir outras frentes. D e E receberam parecer favorável na rodada 2. A frente F mantém escopo independente. Retorno manual ao Master com evidências, limitações e próxima decisão.
+
+Topologia dupla, autonomia supervisionado, main. Cada bloco autoriza somente sua frente APPROVED. Retorno manual ao Master. Os demais lotes são rascunhos no [plano](../implementation/BATCH-INDEX.md).
+
+- **Frente C** · [REQ-109](kanban/req-109.md) / [BATCH-111](../implementation/kanban/batch-111.md) · Parecer favorável, aguarda homologação de Otávio.
+
+- **Frente D** · Parecer favorável, aguarda homologação de Otávio · [REQ-111](devtools/req-111.md) / [BATCH-113](../implementation/devtools/batch-113.md) · Catálogo portátil dos comandos DevTools · `tools/devtools-catalog/`
+
+- **Frente G** · [REQ-110](kanban/req-110.md) / [BATCH-112](../implementation/kanban/batch-112.md) · Parecer favorável, aguarda homologação de Otávio.
+
+## Histórico — BATCH-110 homologado por Otávio
+
+* **Ponteiro anterior**: [req-108.md](req-108.md) — acionamento do Opus e levantamento do Kanban
+* **Status**: `HOMOLOGATED` em 13/12/2026
+* **Lote Relacionado**: [BATCH-110](../implementation/batch-110.md) homologado por Otávio em 13/12/2026, Opus 5.5 em início assistido.
+* **Histórico**: [REQ-107](req-107.md) / [BATCH-109](../implementation/batch-109.md) em 13/12/2026 por Otávio ao autorizar avançar.
+* **Anterior**: [REQ-106](req-106.md) / [BATCH-108](../implementation/batch-108.md) homologado.
 * **Topologia de Agentes**: `dupla`
 * **Nível de Autonomia**: `supervisionado`
-* **Data de Entrada**: 2026-12-10
+* **Data de Entrada**: 2026-12-13
 * **Frentes Anteriores Concluídas Aguardando Homologação Final Unificada**:
   - [req-079.md](req-079.md) / [BATCH-081](../implementation/batch-081.md): Motor de Banco de Dados MDD (`SQLite3 + FTS5` Local e Multi-Driver SQL) no `mdd-client` (`ready-for-review`).
   - [req-078.md](req-078.md) / [BATCH-080](../implementation/batch-080.md): Internacionalização das 46 skills e detecção de drift por SHA-256; [REV-080](../human-reviews/rev-080.md) `RECOMMEND-APPROVAL`.
@@ -51,7 +105,15 @@
 
 ---
 
-## Objetivo operacional — REQ-103 / BATCH-105
+## Histórico — REQ-108 / BATCH-110
+
+Seguir a [Live Todo](req-108.md).
+
+## Histórico — REQ-107 / BATCH-109
+
+Seguir a [Live Todo](req-107.md). O início pode ser manual. Despacho, consulta e recibo passam pelo Hub MCP.
+
+## Histórico — REQ-103 / BATCH-105
 
 1. **Frente 1 (Nova Skill `#49` `c2f-infra-health-check`)**: criar skill PT-BR + EN (`<= 200` linhas) baseada no arquivo persistente `.gemini/c2f-infra-state.json` (caminho feliz zero-custo; caminho degradado avisa pendências de `mdd`, `conn2flow-hub`, `learnings/`, personas e canal nuvem `--github` e oferece auto-reparo guiado).
 2. **Frente 2 (Pastas Temáticas + `memory/index.md` + `raw/` vs `validation/`)**: atualizar `02-policy.md`, skills pertinentes e `AGENTS.md`/`GEMINI.md` (PT-BR + EN) formalizando criação livre de pastas temáticas com catálogo em `memory/index.md`, Regra dos 10 recursiva dual (`original`/`compacted` via Core `REQ-341`) e política de `raw/active/` ➔ limpeza com rastro compactado em `raw/archive/compacted/`.

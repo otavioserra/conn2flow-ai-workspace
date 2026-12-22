@@ -1,0 +1,907 @@
+HEAD igual True | branch True | stage True | stash True
+excluidos 15 iguais True nenhum no disco True
+manifesto 3530 ausentes []
+
+== MODIFICADOS: 54
+A                      memory/implementation/onda-2212-r2/batch-125.md
+A                      vscode-extension/CHANGELOG.md
+A                      vscode-extension/out/executableLocator.js
+A                      vscode-extension/out/executableLocator.js.map
+A                      vscode-extension/out/extension.js
+A                      vscode-extension/out/extension.js.map
+A                      vscode-extension/out/localizationCatalog.js
+A                      vscode-extension/out/localizationCatalog.js.map
+A                      vscode-extension/out/providers/commandRunner.js
+A                      vscode-extension/out/providers/commandRunner.js.map
+A                      vscode-extension/out/providers/releaseManager.js
+A                      vscode-extension/out/providers/releaseManager.js.map
+A                      vscode-extension/out/providers/shellHelper.js
+A                      vscode-extension/out/providers/shellHelper.js.map
+A                      vscode-extension/out/providers/workspaceLocator.js
+A                      vscode-extension/out/providers/workspaceLocator.js.map
+A                      vscode-extension/out/terminalTextPolicy.js
+A                      vscode-extension/out/terminalTextPolicy.js.map
+A                      vscode-extension/src/executableLocator.ts
+A                      vscode-extension/src/extension.ts
+A                      vscode-extension/src/localizationCatalog.ts
+A                      vscode-extension/src/providers/commandRunner.ts
+A                      vscode-extension/src/providers/releaseManager.ts
+A                      vscode-extension/src/providers/shellHelper.ts
+A                      vscode-extension/src/providers/workspaceLocator.ts
+A                      vscode-extension/src/terminalTextPolicy.ts
+A                      vscode-extension/test/loadingProgress.test.cjs
+A                      vscode-extension/test/memoryScope.test.cjs
+A                      vscode-extension/test/releaseArguments.test.cjs
+B                      memory/implementation/onda-2212-r2/batch-126.md
+B                      tools/mdd-client/src/mdd_client/core/indexer.py
+B                      tools/mdd-client/src/mdd_client/memory.py
+C                      .claude/settings.json
+C                      .cursorrules
+C                      .gemini/rules/01-sdd-governance.md
+C                      CLAUDE.md
+C                      memory/implementation/onda-2212-r2/batch-127.md
+C                      scripts/tests/check-agent-rules.cjs
+C                      scripts/tests/fixtures/agent-rules/legacy-project-ok/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/legacy-project-ok/sdd.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/README.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/claude-ok/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/copilot-instructions.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/.claude/rules/sdd.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/.gemini/rules/01-governanca.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/CLAUDE.md
+COORD (presumido)      memory/human-requests/CURRENT.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/README.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/index.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-123.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-124.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-125.md
+COORD (presumido)      memory/implementation/onda-2212-r2/index.md
+
+== NOVOS: 299
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-ambiente-bash.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-meta-set.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-mutacao.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-suite-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-suite.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-tabela-antes-depois.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-mutacao-release.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-suite-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-suite.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-tabela-antes-depois.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-suite-copia-sem-core.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-testes-novos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t4-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t4-suite-copia-sem-core.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t5-mddHub-arvore-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t5-mddHub-arvore.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-A-antes.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-A-r1.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-meta-set.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-mutacao.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-suite-copia.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-workspaces-reais.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t2-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t2-suite-copia.log
+A                      vscode-extension/out/providers/coreCli.js
+A                      vscode-extension/out/providers/coreCli.js.map
+A                      vscode-extension/src/providers/coreCli.ts
+A                      vscode-extension/test/coreCli.test.cjs
+B                      memory/raw/active/onda-2212-r2/batch-126/diagnostico-janela.md
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-diagnostico-complementar.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-inbox-render-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-mdd-status.json
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-novos-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-prova-sem-php.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-simulacao-compact.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-antigo.nota.txt
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-suite-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-suite-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-codigo-antigo-com-matriz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-novos-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t5-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-suite-parte1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-suite-parte2.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-fuzz-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-suite-parte1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-suite-parte2.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-ruff.log
+B                      tools/mdd-client/src/mdd_client/core/receipts.py
+B                      tools/mdd-client/tests/test_receipts_index.py
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-4arquivos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-cursorrules.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-raiz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-settings.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-mdd-eval.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-modo-padrao-negativos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-json-invalido.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t3-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t3-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-antigo-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-antigo-textos-novos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-novo-textos-antigos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-app-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-app-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-home-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-home-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-mkt-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-mkt-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-nexus-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-nexus-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-site-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-site-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-lumix-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-lumix-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-transformamp-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-transformamp-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t5-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-app.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-home.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-mkt.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-nexus.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-site.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-lumix.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-transformamp.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-mutacoes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-app.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-home.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-mkt.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-nexus.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-site.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-lumix.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-transformamp.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-perdas-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-satelites.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-mutacoes-antes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-mutacoes-depois.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t2-mutacoes-depois.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-mutacoes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-cego.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t3-frases.log
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.claude/settings.json
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.cursorrules
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.gemini/rules/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/req125/antes/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.claude/settings.json
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.cursorrules
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.gemini/rules/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/req125/depois/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/req125/frases.json
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/branch.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/diff-cached-names.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/diff-stat.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/excluidos.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/head.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/inbox-sha256.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/modificados-30min.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-123-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-124-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-125-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/stash-list.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/status-porcelain.txt
+COORD (presumido)      memory/reports/REP-032-onda-2212-r2-painel-indices-e-regras.md
+D                      memory/raw/active/onda-2212-r2/revisao/final-integridade.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-baseline-vs-manifesto.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-client-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-client-baseline-copia.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-extensao-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r124-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r125-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-regras-padrao-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-extensao-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-extensao-baseline-copia.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-regras-raiz-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t3-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t3-regras-por-arquivo-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t4-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-ataque-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-core.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-mddhub121-causa.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-suite-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-suite-entregaA.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-compact.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-diagnostico.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-inbox-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-links.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-notas.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-plano-nao-executado.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte1.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte1.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte2.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-ataque-entregaC.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-frases-reais.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-regressao-texto-real.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-satelites-antes-depois.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-regras-padrao-entregaC.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r123-ataque-antes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r123-ataque-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r124-compact.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-core.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-mutacoes.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-out.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-suite.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-suite.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-mcp-aviso.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-notas.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte1.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte1.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte2.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-cego.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-dirigido.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-frases.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-padrao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-regressao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t2-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-cego.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-cego2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-dirigido.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-dirigido2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-frases.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-padrao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-regressao-atual.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-regressao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t2-r125-mutacoes.log
+
+== IGNORADOS PELO GIT, alterados depois do manifesto
+B                      tools/mdd-client/src/mdd_client/__pycache__/memory.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/__pycache__/memory.cpython-314.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/indexer.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/indexer.cpython-314.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/receipts.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/receipts.cpython-314.pyc
+
+== CORE
+ M gestor/db/data/AlvosIaData.json
+ M gestor/db/data/ComponentesData.json
+ M gestor/db/data/LayoutsData.json
+ M gestor/db/data/schema-metadata.json
+ M gestor/modulos/dashboard/resources/en/pages/dashboard/dashboard.precompiled.css
+ M gestor/modulos/dashboard/resources/pt-br/pages/dashboard/dashboard.precompiled.css
+ M gestor/modulos/equipe/resources/en/pages/equipe/equipe.precompiled.css
+ M gestor/modulos/equipe/resources/pt-br/pages/equipe/equipe.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-adicionar/forms-adicionar.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-clonar/forms-clonar.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-editar/forms-editar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-adicionar/forms-adicionar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-clonar/forms-clonar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-editar/forms-editar.precompiled.css
+ M gestor/modulos/perfil-usuario/resources/en/pages/perfil-usuario/perfil-usuario.precompiled.css
+ M gestor/modulos/perfil-usuario/resources/pt-br/pages/perfil-usuario/perfil-usuario.precompiled.css
+ M memory/04-memory-engineering-execution.md
+ M memory/backlog/BACKLOG-INDEX.md
+ M memory/backlog/index.md
+ M memory/human-requests/CURRENT.md
+ M memory/human-requests/index.md
+ M memory/implementation/BATCH-INDEX.md
+ M memory/validation/VALIDATION-CHECKLIST.md
+?? memory/backlog/BL-094-pos-lancamento-ui3-e-higiene-operacional.md
+?? memory/backlog/sistema/
+?? memory/backlog/temas/
+?? memory/human-requests/req-372.md
+?? memory/human-requests/req-386.md
+?? memory/human-requests/sistema/
+?? memory/human-requests/temas/
+?? memory/implementation/BATCH-396.md
+?? memory/implementation/BATCH-401.md
+?? memory/implementation/BATCH-412.md
+?? memory/raw/active/req372/
+
+HEAD a847cd636 2026-12-17 15:07:23 -0300 docs(req-372): recibo do lote e memória de execução
+arquivos sujos do Core com data posterior ao manifesto: []
+
+== LOGS CITADOS
+125 r1-t1 OK
+125 r1-t1-coreCli-novo.log OK
+125 r1-t1-suite OK
+125 r1-t1-suite.log OK
+125 r1-t1-tabela-antes-depois.log OK
+125 r1-t2-bash-real-cli-falso.log OK
+125 r1-t2-suite OK
+125 r1-t3-bash-real-cli-falso.log OK
+125 r1-t3-suite-copia-sem-core.log OK
+125 r1-t4 OK
+125 r1-t5 OK
+125 r2-t1-suite-copia.log OK
+125 r2-t1-workspaces-reais.log OK
+125 r2-t2 OK
+126 r1-t1 OK
+126 r1-t2 OK
+126 r1-t3 OK
+126 r1-t4 OK
+126 r2-t1 OK
+126 r2-t2 OK
+126 r2-t3 OK
+127 r1-t1-sonda.log OK
+127 r1-t2-default.log OK
+127 r1-t2-json-invalido.log OK
+127 r1-t3-default.log OK
+127 r1-t3-sonda.log OK
+127 r1-t6-default.log OK
+127 r1-t6-raiz-matriz.log OK
+127 r2-t1-autoataque.log OK
+127 r2-t1-mutacoes.log OK
+127 r2-t2-default.log OK
+127 r2-t2-revisor-ataque.log OK
+127 r2-t3-perdas-frases.log OK
+127 r3-t1-frases.log OK
+127 r3-t1-r125-dirigido2.log NÃO ACHADO
+127 r3-t1-revisor-ataque.log OK
+127 r3-t2-revisor-ataque.log OK
+
+== check-agent-rules
+TOTAL alvo templates/pt-br/templates/private-project-copilot-kit [raiz de projeto]: 3 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .github/instructions=2, .github/copilot-instructions.md=1
+Todas as regras verificadas estão conformes.
+Avisos (kits em templates/, não reprovam): 14
+exit 0
+
+######## SEGUNDA CONFERÊNCIA, antes do retorno
+Tue Dec 22 12:48:08     2026
+HEAD igual True | branch True | stage True | stash True
+excluidos 15 iguais True nenhum no disco True
+manifesto 3530 ausentes []
+
+== MODIFICADOS: 54
+A                      memory/implementation/onda-2212-r2/batch-125.md
+A                      vscode-extension/CHANGELOG.md
+A                      vscode-extension/out/executableLocator.js
+A                      vscode-extension/out/executableLocator.js.map
+A                      vscode-extension/out/extension.js
+A                      vscode-extension/out/extension.js.map
+A                      vscode-extension/out/localizationCatalog.js
+A                      vscode-extension/out/localizationCatalog.js.map
+A                      vscode-extension/out/providers/commandRunner.js
+A                      vscode-extension/out/providers/commandRunner.js.map
+A                      vscode-extension/out/providers/releaseManager.js
+A                      vscode-extension/out/providers/releaseManager.js.map
+A                      vscode-extension/out/providers/shellHelper.js
+A                      vscode-extension/out/providers/shellHelper.js.map
+A                      vscode-extension/out/providers/workspaceLocator.js
+A                      vscode-extension/out/providers/workspaceLocator.js.map
+A                      vscode-extension/out/terminalTextPolicy.js
+A                      vscode-extension/out/terminalTextPolicy.js.map
+A                      vscode-extension/src/executableLocator.ts
+A                      vscode-extension/src/extension.ts
+A                      vscode-extension/src/localizationCatalog.ts
+A                      vscode-extension/src/providers/commandRunner.ts
+A                      vscode-extension/src/providers/releaseManager.ts
+A                      vscode-extension/src/providers/shellHelper.ts
+A                      vscode-extension/src/providers/workspaceLocator.ts
+A                      vscode-extension/src/terminalTextPolicy.ts
+A                      vscode-extension/test/loadingProgress.test.cjs
+A                      vscode-extension/test/memoryScope.test.cjs
+A                      vscode-extension/test/releaseArguments.test.cjs
+B                      memory/implementation/onda-2212-r2/batch-126.md
+B                      tools/mdd-client/src/mdd_client/core/indexer.py
+B                      tools/mdd-client/src/mdd_client/memory.py
+C                      .claude/settings.json
+C                      .cursorrules
+C                      .gemini/rules/01-sdd-governance.md
+C                      CLAUDE.md
+C                      memory/implementation/onda-2212-r2/batch-127.md
+C                      scripts/tests/check-agent-rules.cjs
+C                      scripts/tests/fixtures/agent-rules/legacy-project-ok/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/legacy-project-ok/sdd.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/README.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/claude-legacy-project-ok/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/claude-ok/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/private-kits/copilot-ok-en/.github/copilot-instructions.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/.claude/rules/sdd.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/.gemini/rules/01-governanca.md
+C                      scripts/tests/fixtures/agent-rules/project-root-ok/CLAUDE.md
+COORD (presumido)      memory/human-requests/CURRENT.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/README.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/index.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-123.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-124.md
+COORD (presumido)      memory/human-requests/onda-2212-r2/req-125.md
+COORD (presumido)      memory/implementation/onda-2212-r2/index.md
+
+== NOVOS: 301
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-ambiente-bash.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-meta-set.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-mutacao.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-suite-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-suite.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t1-tabela-antes-depois.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-mutacao-release.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-suite-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-suite.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t2-tabela-antes-depois.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-bash-real-cli-falso.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-coreCli-antigo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-suite-copia-sem-core.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t3-testes-novos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t4-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t4-suite-copia-sem-core.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t5-mddHub-arvore-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r1-t5-mddHub-arvore.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-A-antes.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-A-r1.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-coreCli-novo.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-meta-set.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-mutacao.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-suite-copia.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t1-workspaces-reais.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t2-suite-copia-processos.log
+A                      memory/raw/active/onda-2212-r2/batch-125/r2-t2-suite-copia.log
+A                      vscode-extension/out/providers/coreCli.js
+A                      vscode-extension/out/providers/coreCli.js.map
+A                      vscode-extension/src/providers/coreCli.ts
+A                      vscode-extension/test/coreCli.test.cjs
+B                      memory/raw/active/onda-2212-r2/batch-126/diagnostico-janela.md
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-diagnostico-complementar.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-inbox-render-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-mdd-status.json
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-novos-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-prova-sem-php.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-simulacao-compact.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-antigo.nota.txt
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t1-suite-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-suite-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t2-suite-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-codigo-antigo-com-matriz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t3-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-novos-codigo-antigo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t4-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r1-t5-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-suite-parte1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t1-suite-parte2.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-fuzz-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-suite-parte1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t2-suite-parte2.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-mutacoes.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t3-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t4-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-fuzz.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t5-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t6-ruff.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-novos-codigo-novo.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-novos-codigo-rodada1.log
+B                      memory/raw/active/onda-2212-r2/batch-126/r2-t7-ruff.log
+B                      tools/mdd-client/src/mdd_client/core/receipts.py
+B                      tools/mdd-client/tests/test_receipts_index.py
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-4arquivos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-cursorrules.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-raiz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-antes-settings.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-mdd-eval.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-modo-padrao-negativos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t1-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-json-invalido.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t2-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t3-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t3-sonda.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-antigo-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-antigo-textos-novos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-novo-textos-antigos.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-app-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-app-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-home-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-home-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-mkt-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-mkt-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-nexus-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-nexus-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-site-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-conn2flow-site-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-lumix-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-lumix-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-transformamp-antigo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t4-satelite-transformamp-novo.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t5-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-app.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-home.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-mkt.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-nexus.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow-site.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-conn2flow.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-lumix.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r1-t6-satelite-transformamp.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-mutacoes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-app.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-home.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-mkt.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-nexus.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow-site.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-conn2flow.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-lumix.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t1-satelite-transformamp.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t2-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-autoataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-perdas-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r2-t3-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-satelites.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-mutacoes-antes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t1-mutacoes-depois.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-t2-mutacoes-depois.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-mutacoes.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-cego.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t1-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-default.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-engineering-memory.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-raiz-matriz.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-ataque.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-frases.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t2-revisor-regressao.log
+C                      memory/raw/active/onda-2212-r2/batch-127/r3-t3-frases.log
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.claude/settings.json
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.cursorrules
+C                      scripts/tests/fixtures/agent-rules/req125/antes/.gemini/rules/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/req125/antes/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.claude/settings.json
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.cursorrules
+C                      scripts/tests/fixtures/agent-rules/req125/depois/.gemini/rules/01-sdd-governance.md
+C                      scripts/tests/fixtures/agent-rules/req125/depois/CLAUDE.md
+C                      scripts/tests/fixtures/agent-rules/req125/frases.json
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/branch.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/diff-cached-names.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/diff-stat.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/excluidos.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/head.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/inbox-sha256.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/modificados-30min.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-123-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-124-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/preflight-req-125-r1-t1.log
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/stash-list.txt
+COORD                  memory/raw/active/onda-2212-r2/coordenacao/status-porcelain.txt
+COORD (presumido)      memory/reports/REP-032-onda-2212-r2-painel-indices-e-regras.md
+D                      memory/raw/active/onda-2212-r2/revisao/final-integridade.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-baseline-vs-manifesto.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-client-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-client-baseline-copia.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-extensao-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r124-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-r125-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t1-regras-padrao-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-extensao-baseline-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-extensao-baseline-copia.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t2-regras-raiz-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t3-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t3-regras-por-arquivo-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r0-t4-r123-ataque-baseline.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-ataque-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-core.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-mddhub121-causa.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-suite-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r123-suite-entregaA.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-compact.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-diagnostico.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-inbox-copia.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-links.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-notas.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-plano-nao-executado.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte1.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte1.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r124-suite-parte2.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-ataque-entregaC.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-frases-reais.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-regressao-texto-real.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-r125-satelites-antes-depois.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t1-regras-padrao-entregaC.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r123-ataque-antes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r123-ataque-entregaA.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r124-compact.log
+D                      memory/raw/active/onda-2212-r2/revisao/r1-t2-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-core.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-mutacoes.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-out.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-suite.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r123-suite.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-mcp-aviso.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-notas.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte1.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte1.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r124-suite-parte2.log.processos.jsonl
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-cego.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-dirigido.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-frases.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-padrao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t1-r125-regressao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t2-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t3-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r2-t4-r124-fuzz-D.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-ataque.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-cego.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-cego2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-dirigido.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-dirigido2.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-frases.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-mutacoes.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-padrao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-regressao-atual.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t1-r125-regressao.log
+D                      memory/raw/active/onda-2212-r2/revisao/r3-t2-r125-mutacoes.log
+
+== IGNORADOS PELO GIT, alterados depois do manifesto
+B                      tools/mdd-client/src/mdd_client/__pycache__/memory.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/__pycache__/memory.cpython-314.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/indexer.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/indexer.cpython-314.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/receipts.cpython-312.pyc
+B                      tools/mdd-client/src/mdd_client/core/__pycache__/receipts.cpython-314.pyc
+
+== CORE
+ M gestor/db/data/AlvosIaData.json
+ M gestor/db/data/ComponentesData.json
+ M gestor/db/data/LayoutsData.json
+ M gestor/db/data/schema-metadata.json
+ M gestor/modulos/dashboard/resources/en/pages/dashboard/dashboard.precompiled.css
+ M gestor/modulos/dashboard/resources/pt-br/pages/dashboard/dashboard.precompiled.css
+ M gestor/modulos/equipe/resources/en/pages/equipe/equipe.precompiled.css
+ M gestor/modulos/equipe/resources/pt-br/pages/equipe/equipe.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-adicionar/forms-adicionar.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-clonar/forms-clonar.precompiled.css
+ M gestor/modulos/forms/resources/en/pages/forms-editar/forms-editar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-adicionar/forms-adicionar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-clonar/forms-clonar.precompiled.css
+ M gestor/modulos/forms/resources/pt-br/pages/forms-editar/forms-editar.precompiled.css
+ M gestor/modulos/perfil-usuario/resources/en/pages/perfil-usuario/perfil-usuario.precompiled.css
+ M gestor/modulos/perfil-usuario/resources/pt-br/pages/perfil-usuario/perfil-usuario.precompiled.css
+ M memory/04-memory-engineering-execution.md
+ M memory/backlog/BACKLOG-INDEX.md
+ M memory/backlog/index.md
+ M memory/human-requests/CURRENT.md
+ M memory/human-requests/index.md
+ M memory/implementation/BATCH-INDEX.md
+ M memory/validation/VALIDATION-CHECKLIST.md
+?? memory/backlog/BL-094-pos-lancamento-ui3-e-higiene-operacional.md
+?? memory/backlog/sistema/
+?? memory/backlog/temas/
+?? memory/human-requests/req-372.md
+?? memory/human-requests/req-386.md
+?? memory/human-requests/sistema/
+?? memory/human-requests/temas/
+?? memory/implementation/BATCH-396.md
+?? memory/implementation/BATCH-401.md
+?? memory/implementation/BATCH-412.md
+?? memory/raw/active/req372/
+
+HEAD a847cd636 2026-12-17 15:07:23 -0300 docs(req-372): recibo do lote e memória de execução
+arquivos sujos do Core com data posterior ao manifesto: []
+
+== LOGS CITADOS
+125 r1-t1 OK
+125 r1-t1-coreCli-novo.log OK
+125 r1-t1-suite OK
+125 r1-t1-suite.log OK
+125 r1-t1-tabela-antes-depois.log OK
+125 r1-t2-bash-real-cli-falso.log OK
+125 r1-t2-suite OK
+125 r1-t3-bash-real-cli-falso.log OK
+125 r1-t3-suite-copia-sem-core.log OK
+125 r1-t4 OK
+125 r1-t5 OK
+125 r2-t1-suite-copia.log OK
+125 r2-t1-workspaces-reais.log OK
+125 r2-t2 OK
+126 r1-t1 OK
+126 r1-t2 OK
+126 r1-t3 OK
+126 r1-t4 OK
+126 r2-t1 OK
+126 r2-t2 OK
+126 r2-t3 OK
+127 r1-t1-sonda.log OK
+127 r1-t2-default.log OK
+127 r1-t2-json-invalido.log OK
+127 r1-t3-default.log OK
+127 r1-t3-sonda.log OK
+127 r1-t6-default.log OK
+127 r1-t6-raiz-matriz.log OK
+127 r2-t1-autoataque.log OK
+127 r2-t1-mutacoes.log OK
+127 r2-t2-default.log OK
+127 r2-t2-revisor-ataque.log OK
+127 r2-t3-perdas-frases.log OK
+127 r3-t1-frases.log OK
+127 r3-t1-r125-dirigido2.log NÃO ACHADO
+127 r3-t1-revisor-ataque.log OK
+127 r3-t2-revisor-ataque.log OK
+== check-agent-rules
+Todas as regras verificadas estão conformes.
+Avisos (kits em templates/, não reprovam): 14
+exit 0

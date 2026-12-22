@@ -1,0 +1,4 @@
+biblioteca=antes modo=--dry-run exit=2 Unsafe destination: symbolic link or junction on a path the installer writes: /tmp/claude/s/135199836280/scratchpad/batch-116-a/mr1-codex-antes/.claude (for .claude/settings.json)
+biblioteca=antes modo=real exit=2 Unsafe destination: symbolic link or junction on a path the installer writes: /tmp/claude/s/135199836280/scratchpad/batch-116-a/mr1-codex-antes/.claude (for .claude/settings.json)
+biblioteca=novo modo=--dry-run exit=0 
+biblioteca=novo modo=real exit=0 

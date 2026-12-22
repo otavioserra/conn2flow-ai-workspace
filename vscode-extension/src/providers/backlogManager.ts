@@ -13,12 +13,9 @@ import { SddScopeManager } from './sddScopeManager';
 
 export class BacklogManager {
   public static async browse(openFile: (relativePath: string) => Promise<void>): Promise<void> {
-    const root = SddScopeManager.getActiveSddRoot();
+    const root = SddScopeManager.requireActiveRoot();
     const scope = SddScopeManager.getScopeLabel();
-    if (!root) {
-      vscode.window.showWarningMessage(LocalizationManager.t('sdd.folderMissing', { scope }));
-      return;
-    }
+    if (!root) return;
 
     const backlogRoot = path.join(root, 'backlog');
     const indexPath = path.join(backlogRoot, 'BACKLOG-INDEX.md');

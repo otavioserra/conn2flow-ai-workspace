@@ -1,0 +1,9 @@
+caso	shell	rc	arvore_intacta	mensagem_pasta	ok
+raiz	sh	4	sim	Conflict (case): paths differ only by letter case: Archive/ archive/	sim
+raiz	ps1	4	sim	Conflict (case): paths differ only by letter case: Archive/ archive/	sim
+harness	sh	4	sim	Conflict (case): paths differ only by letter case: decisions/Archive/ decisions/archive/	sim
+harness	ps1	4	sim	Conflict (case): paths differ only by letter case: decisions/Archive/ decisions/archive/	sim
+acento	sh	4	sim	Conflict (case): paths differ only by letter case: A√á√ÉO/ A√ß√£o/	sim
+acento	ps1	4	sim	Conflict (case): paths differ only by letter case: AÄ«O/ Aá∆o/	sim
+controle	sh	0	nao	-	sim
+controle	ps1	0	nao	-	sim

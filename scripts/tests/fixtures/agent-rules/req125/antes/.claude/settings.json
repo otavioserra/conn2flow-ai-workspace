@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: numbered sdd artifacts remain normative; classify human-requests before editing sdd artifacts; keep batches small and validation explicit.'"
+          }
+        ]
+      }
+    ]
+  }
+}

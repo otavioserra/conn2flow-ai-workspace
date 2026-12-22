@@ -1,0 +1,31 @@
+PASS alvo templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+FAIL alvo templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+     - CLAUDE.md:14 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:15 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:16 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:17 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:18 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:34 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:35 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:36 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:42 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:44 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:79 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md não menciona memory/
+TOTAL alvo templates/pt-br/templates/spec-driven-project-claude-kit [raiz de projeto]: 2 examinado(s), 1 divergente(s), 12 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+PASS alvo templates/en/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+FAIL alvo templates/en/templates/spec-driven-project-claude-kit/CLAUDE.md
+     - CLAUDE.md:12 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:13 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:14 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:15 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:16 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:32 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:33 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:34 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:40 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:42 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md:77 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - CLAUDE.md não menciona memory/
+TOTAL alvo templates/en/templates/spec-driven-project-claude-kit [raiz de projeto]: 2 examinado(s), 1 divergente(s), 12 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 2 alvo(s), 2 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1

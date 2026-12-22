@@ -7,7 +7,11 @@ param(
     [string]$AgentPrefix,
 
     [ValidateSet('pt-br', 'en')]
-    [string]$Language = 'pt-br'
+    [string]$Language = 'pt-br',
+
+    [switch]$DryRun,
+
+    [switch]$MigrateSdd
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,18 +19,23 @@ $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $languageRoot = (Resolve-Path (Join-Path $scriptDir "..\templates\$Language")).Path
 $templateRoot = (Resolve-Path (Join-Path $languageRoot 'templates\private-project-copilot-kit')).Path
-$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'sdd-boilerplate\sdd')).Path
+$boilerplateRoot = (Resolve-Path (Join-Path $languageRoot 'mdd-boilerplate\memory')).Path
 
-if (-not (Test-Path $TargetRepoPath)) {
-    New-Item -ItemType Directory -Path $TargetRepoPath -Force | Out-Null
+# Memory selection (CR-002 R2): only memory/, sdd/ merged on explicit -MigrateSdd. See scripts/lib/mdd-memory.ps1.
+. (Join-Path $scriptDir 'lib\mdd-memory.ps1')
+$targetRoot = Resolve-MddTargetRoot -Path $TargetRepoPath
+$mddExitCode = Invoke-MddMemorySetup -TargetRoot $targetRoot -BoilerplateRoot $boilerplateRoot -DryRun:$DryRun -MigrateSdd:$MigrateSdd -KitTemplateRoot $templateRoot -KitPaths @('.github', 'docs')
+if ($mddExitCode -ne 0) { exit $mddExitCode }
+if ($DryRun) {
+    Write-Host 'Dry run finished: nothing was written (neither kit files nor memory).'
+    exit 0
 }
-
-$targetRoot = (Resolve-Path $TargetRepoPath).Path
+[void][System.IO.Directory]::CreateDirectory($targetRoot)
 
 $copyItems = @(
     @{ Source = '.github'; Destination = '.github' },
-    @{ Source = 'docs'; Destination = 'docs' },
-    @{ Source = 'scripts\hooks'; Destination = 'scripts\hooks' }
+    @{ Source = 'docs'; Destination = 'docs' }
+    # Hook scripts ship in .github/hooks/scripts/ (outside memory/); the legacy template scripts/hooks/ is no longer installed.
 )
 
 function Copy-MergedTree {
@@ -66,21 +75,6 @@ function Copy-MergedTree {
     }
 }
 
-function Install-SddBoilerplate {
-    param(
-        [string]$SourceRoot,
-        [string]$RepoRoot
-    )
-
-    $targetSdd = Join-Path $RepoRoot 'sdd'
-    if (Test-Path $targetSdd) {
-        Write-Host "Preserving existing SDD directory: $targetSdd"
-        return
-    }
-
-    Copy-MergedTree -SourceRoot $SourceRoot -DestinationRoot $targetSdd -Overwrite $true
-}
-
 foreach ($item in $copyItems) {
     $sourcePath = Join-Path $templateRoot $item.Source
     $destinationPath = Join-Path $targetRoot $item.Destination
@@ -88,7 +82,6 @@ foreach ($item in $copyItems) {
     Copy-MergedTree -SourceRoot $sourcePath -DestinationRoot $destinationPath -Overwrite ([bool]$Force)
 }
 
-Install-SddBoilerplate -SourceRoot $boilerplateRoot -RepoRoot $targetRoot
 
 function Bind-PromptAgents {
     param(
@@ -116,10 +109,10 @@ function Bind-PromptAgents {
             continue
         }
 
-        $content = Get-Content -LiteralPath $promptPath -Raw
-        $updated = $content -replace '^agent:\s*agent$', "agent: $($binding.Agent)"
+        $content = [System.IO.File]::ReadAllText($promptPath)
+        $updated = $content -replace '(?m)^agent:[ \t]*agent(?=\r?$)', "agent: $($binding.Agent)"
         if ($updated -ne $content) {
-            Set-Content -LiteralPath $promptPath -Value $updated -Encoding utf8
+            [System.IO.File]::WriteAllText($promptPath, $updated, (New-Object System.Text.UTF8Encoding($false)))
         }
     }
 }
@@ -172,5 +165,10 @@ function Rebind-AgentPrefix {
 
 Bind-PromptAgents -RepoRoot $targetRoot -Prefix $AgentPrefix
 Rebind-AgentPrefix -RepoRoot $targetRoot -Prefix $AgentPrefix
+
+Write-MddHookTargetWarnings -TargetRoot $targetRoot -JsonFiles @(Get-ChildItem -LiteralPath (Join-Path $targetRoot '.github\hooks') -Filter '*.json' -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) | Out-Null
+
+# Final check after the kit copy (section 9, I2): warning only.
+Write-MddFinalEntrypointCheck -TargetRoot $targetRoot
 
 Write-Host 'Private Project Copilot Kit installation finished.'

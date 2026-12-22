@@ -1,0 +1,9 @@
+sha256	size	origin	rel_path	dest_rel_path
+9d9544afac08c44601afc776fe557168d402b82b931627363c3c09e14355a39a	7	sdd	.hidden-note	memory/.hidden-note
+d1d89066405e482b311b69854532283c29cd477fb67641498bcb6ee8307923f6	32	sdd+memory	README.md	memory/README.md
+44649061b9ba7d6dade5c7285dd2fa6ab4bdc1d20c240e6d06ae2275a376fc93	19	sdd	SPEC.md	memory/SPEC.md
+613edbacf1869daf6773093a8b89b1abab94ab44c46d65e6c7c4772886f1ed23	45	sdd	human-requests/CURRENT.md	memory/human-requests/CURRENT.md
+e70c4d3551db28a4c1189e40256f44803d75a76becc80a61909a69af560e06fc	71	sdd	human-requests/req-001.md	memory/human-requests/req-001.md
+939799e08f9aaa2fc37479cfc70ea9ae5e868ead19adfc42aa561bec9b620795	29	sdd	implementation/batch-001.md	memory/implementation/batch-001.md
+b54ef86390f9c00241bc5d09126272a1e9578e1cbabd75a95b4e3a6f4e4a2158	13	memory	only-memory.md	memory/only-memory.md
+b4b09f02078d28a84153f9872bde9bc78b431adc9baa7fc5d7e274ee8a702957	10	sdd	raw/blob.bin	memory/raw/blob.bin

@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Reminder: keep batches small and validation explicit.'"
+            "command": "echo 'Reminder: project memory lives in memory/ (start at memory/README.md and memory/human-requests/CURRENT.md); keep batches small and validation explicit.'"
           }
         ]
       }

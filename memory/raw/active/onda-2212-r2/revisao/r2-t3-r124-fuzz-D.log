@@ -1,0 +1,14 @@
+semente 5 casos 26733 {'PERDA': 5}
+== PERDA 
+ENTRADA '---\nowner: HUM0008678Z\n---\n\n# Review inbox\n<!-- mdd:index:start -->\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->\n\n- [HUM0008679Z](HUM0008679Z.json)\n' 
+SAIDA   '---\nowner: HUM0008678Z\n---\n\n# Review inbox\n\n- [ação-255fb4](ação-255fb4.json)\n'
+== PERDA 
+ENTRADA '---\r\nowner: HUM0003583Z\r\n---\r\n\r\n# Review inbox\r\n- [x&y-4fbb68](x&y-4fbb68.json)\r\n<!-- mdd:index:start -->\r\n| ID | Title | Executive summary | Relative link | Status |\r\n| --- | --- | --- | --- | --- |\r\n| x | x | See source | [source](<x.json>) | indexed |\r\n<!-- mdd:index:end -->\r\n- [HUM0003584Z](HUM0003584Z.json)\r\n' 
+SAIDA   '---\r\nowner: HUM0003583Z\r\n---\r\n\r\n# Review inbox\r\n\r\n- [ação-f7cd1b](ação-f7cd1b.json)\r\n- [claude-760cc1](claude-760cc1.json)\r\n- [codex-a719d4](codex-a719d4.json)\r\n'
+semente 6 casos 26647 {'PERDA': 7}
+== PERDA 
+ENTRADA '---\nowner: HUM0032968Z\n---\n\n# Index — inbox\n\n- [ação-ac9870](ação-ac9870.json)\n- [claude-79785e](claude-79785e.json)\n<!-- mdd:index:start -->\n| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->\n- [HUM0032969Z](HUM0032969Z.json)\n- [HUM0032970Z](HUM0032970Z.json)\n\n1. HUM0032971Z\n' 
+SAIDA   '---\nowner: HUM0032968Z\n---\n\n# Review inbox\n\n- [a b-ea7ac8](<a%20b-ea7ac8.json>)\n- [ação-ac9870](ação-ac9870.json)\n\n1. HUM0032971Z\n'
+== PERDA 
+ENTRADA '- [codex-c2a6b6](codex-c2a6b6.json)\r\n  - HUM0041827Z\r\n\r\n# Review inbox\r\n- [claude-947bf0](claude-947bf0.json)\r\n- [a b-30c95d](a b-30c95d.json)\r\n<!-- mdd:index:start -->\r\n| ID | Title | Executive summary | Relative link | Status |\r\n| --- | --- | --- | --- | --- |\r\n| x | x | See source | [source](<x.json>) | indexed |\r\n<!-- mdd:index:end -->\r\n- [HUM0041828Z](HUM0041828Z.json)\r\n- [x](https://e.com/HUM0041829Z.json)\r\n' 
+SAIDA   '- [codex-c2a6b6](codex-c2a6b6.json)\r\n  - HUM0041827Z\r\n\r\n# Review inbox\r\n\r\n- [claude-947bf0](claude-947bf0.json)\r\n- [claude-ec5437](claude-ec5437.json)\r\n- [x](https://e.com/HUM0041829Z.json)\r\n'

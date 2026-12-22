@@ -4,6 +4,8 @@ exports.ShellHelper = void 0;
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
+const terminalTextPolicy_1 = require("../terminalTextPolicy");
+const localizationManager_1 = require("./localizationManager");
 class ShellHelper {
     static getActiveShellType() {
         const active = vscode.window.activeTerminal;
@@ -25,15 +27,6 @@ class ShellHelper {
             return 'powershell';
         }
         return 'bash';
-    }
-    static formatC2fCommand(subCommand) {
-        const shell = this.getActiveShellType();
-        if (shell === 'bash') {
-            return `./c2f ${subCommand}`;
-        }
-        else {
-            return `php cli/c2f.php ${subCommand}`;
-        }
     }
     static formatPowerShellScript(scriptRelativePath, args = '') {
         const shell = this.getActiveShellType();
@@ -60,6 +53,8 @@ class ShellHelper {
         if (!absolutePath) {
             absolutePath = scriptRelativePath;
         }
+        if (!(0, terminalTextPolicy_1.isSafeTerminalPath)(absolutePath))
+            throw new Error(localizationManager_1.LocalizationManager.t('command.unsafeText'));
         if (shell === 'bash') {
             const normalized = absolutePath.replace(/\\/g, '/');
             return `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${normalized}" ${args}`.trim();

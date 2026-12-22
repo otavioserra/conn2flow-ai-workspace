@@ -1,21 +1,21 @@
 # Instruções do Copilot — Spec-Driven Development
 
-- Trate `sdd/README.md` e especificações numeradas como fonte normativa.
-- Leia `sdd/README.md`, `sdd/process/00-START-HERE.md`, `sdd/process/01-WORKFLOW.md`, `sdd/implementation/BATCH-INDEX.md`, o batch ativo e `sdd/validation/VALIDATION-CHECKLIST.md` antes de editar código.
-- Memórias de Engenharia: leia `sdd/03-memory-engineering-chief.md` e `sdd/04-memory-engineering-execution.md` no início da sessão.
+- Trate `memory/README.md` e especificações numeradas como fonte normativa.
+- Leia `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, o batch ativo e `memory/validation/VALIDATION-CHECKLIST.md` antes de editar código.
+- Memórias de Engenharia: leia `memory/03-memory-engineering-chief.md` e `memory/04-memory-engineering-execution.md` no início da sessão.
 
 ## Skills OBRIGATÓRIAS por Marco de Fluxo
 
 Invoque explicitamente a skill correspondente ANTES de editar código ou fechar lotes:
-- **Início de Tarefa**: `start-sdd-slice`, `continue-sdd-batch`, `sdd-workflow`.
+- **Início de Tarefa**: `start-sdd-slice`, `continue-sdd-batch`, `mdd-workflow`.
 - **Durante a Edição**: invoque as Core Skills (`c2f-*`) relevantes para a stack tocada.
-- **Fechamento e Validação**: `project-validation`, `review-current-batch`, `sdd-memory-gardening`.
+- **Fechamento e Validação**: `project-validation`, `review-current-batch`, `mdd-memory-gardening`.
 - **Mudança Normativa**: `raise-spec-change`.
 
 ## Intake Gate do backlog
 
-- `sdd/backlog/` é incubadora de rascunhos. É proibido implementar itens diretamente dali.
-- Um item só se torna executável após promoção humana para `sdd/human-requests/req-XXX.md` e associação a um batch.
+- `memory/backlog/` é incubadora de rascunhos. É proibido implementar itens diretamente dali.
+- Um item só se torna executável após promoção humana para `memory/human-requests/req-XXX.md` e associação a um batch.
 
 
 ## 📋 Protocolo de Transparência & Checklist Vivo (Live Todo List)
@@ -50,7 +50,7 @@ Invoque explicitamente a skill correspondente ANTES de editar código ou fechar 
 1. **Proibição Absoluta de `git add -A` e `git commit -a`**:
    - O agente DEVE executar `git add <caminho-1> <caminho-2>` listando estritamente os arquivos tocados no seu lote aprovado, prevenindo que commits arrastem código concorrente ou arquivos de outros agentes.
 2. **Reserva e Releitura Atômica de Numeração de `req-XXX.md`**:
-   - O agente deve reler o diretório `sdd/human-requests/` imediatamente antes de criar arquivos para evitar colisão e sobrescrita de números de requisição.
+   - O agente deve reler o diretório `memory/human-requests/` imediatamente antes de criar arquivos para evitar colisão e sobrescrita de números de requisição.
 
 ## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
 
@@ -58,3 +58,5 @@ Invoque explicitamente a skill correspondente ANTES de editar código ou fechar 
 - Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
 - Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
+
+- Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.

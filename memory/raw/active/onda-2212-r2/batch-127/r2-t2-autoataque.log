@@ -1,0 +1,4 @@
+$ node C:/Users/otavi/AppData/Local/Temp/claude/s/338929634685/scratchpad/req125r2/ataque.cjs scripts/tests/check-agent-rules.cjs C:/Users/otavi/AppData/Local/Temp/claude/s/338929634685/scratchpad/req125r2/ataque.json
+ruins: 12/12
+legitimas: 5/5
+exit=0

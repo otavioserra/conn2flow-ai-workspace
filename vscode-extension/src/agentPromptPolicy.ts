@@ -1,5 +1,6 @@
 import * as path from 'path';
 import type { TranslationKey } from './localizationCatalog';
+import { MEMORY_DIRECTORY } from './memoryScopePolicy';
 
 /**
  * Identificação obrigatória do repositório alvo injetada em todos os prompts
@@ -9,15 +10,15 @@ import type { TranslationKey } from './localizationCatalog';
  * unitários diretos sobre `out/agentPromptPolicy.js`.
  */
 export interface AgentPromptIdentityInput {
-  /** Raiz absoluta do `sdd/` do escopo ativo (SddScopeManager.getActiveSddRoot). */
+  /** Raiz absoluta do `memory/` do escopo ativo (SddScopeManager.getActiveSddRoot). */
   sddRoot?: string;
-  /** Raiz absoluta do workspace, usada como fallback quando o SDD não resolve. */
+  /** Raiz absoluta do projeto do escopo ativo, usada quando a memória não resolve. */
   workspaceRoot?: string;
-  /** Caminho absoluto de `sdd/human-requests/CURRENT.md`. */
+  /** Caminho absoluto de `memory/human-requests/CURRENT.md`. */
   currentPath?: string;
   /** Caminho absoluto da requisição ativa (`req-XXX.md`). */
   reqPath?: string;
-  /** Ponteiro da requisição ativa (ex.: `req-044.md`). */
+  /** Ponteiro da requisição ativa (ex.: `infra/req-044.md`) ou aviso de várias ativas. */
   request?: string;
 }
 
@@ -26,11 +27,12 @@ export interface AgentPromptIdentity {
   root: string;
   sddRoot: string;
   currentPath: string;
+  /** `currentPath` como destino de link markdown, com `<>` quando há espaços. */
+  currentLink: string;
   reqPath: string;
   request: string;
 }
 
-const SDD_DIRECTORY = 'sdd';
 const CURRENT_RELATIVE = ['human-requests', 'CURRENT.md'];
 
 function normalize(value: string | undefined): string {
@@ -43,11 +45,11 @@ function resolveSddRoot(input: AgentPromptIdentityInput): string {
   if (explicit) return explicit;
 
   const workspaceRoot = normalize(input.workspaceRoot);
-  return workspaceRoot ? path.join(workspaceRoot, SDD_DIRECTORY) : '';
+  return workspaceRoot ? path.join(workspaceRoot, MEMORY_DIRECTORY) : '';
 }
 
 function resolveRepositoryRoot(sddRoot: string, input: AgentPromptIdentityInput): string {
-  if (sddRoot && ['memory', SDD_DIRECTORY].includes(path.basename(sddRoot).toLocaleLowerCase('en-US'))) {
+  if (sddRoot && path.basename(sddRoot).toLocaleLowerCase('en-US') === MEMORY_DIRECTORY) {
     return path.dirname(sddRoot);
   }
   return normalize(input.workspaceRoot);
@@ -55,7 +57,7 @@ function resolveRepositoryRoot(sddRoot: string, input: AgentPromptIdentityInput)
 
 /**
  * Resolve `{ repo, root, sddRoot, currentPath, reqPath, request }` a partir do
- * escopo SDD ativo, degradando para `fallbackLabel` apenas quando um dado não
+ * escopo MDD ativo, degradando para `fallbackLabel` apenas quando um dado não
  * puder ser derivado — nunca deixando o prompt sair com o campo vazio.
  */
 export function buildAgentPromptIdentity(
@@ -75,6 +77,7 @@ export function buildAgentPromptIdentity(
     root: root || fallbackLabel,
     sddRoot: sddRoot || fallbackLabel,
     currentPath: currentPath || fallbackLabel,
+    currentLink: /[\s()]/.test(currentPath) ? `<${currentPath}>` : currentPath || fallbackLabel,
     reqPath: reqPath || fallbackLabel,
     request: (input.request || '').trim() || 'CURRENT.md'
   };

@@ -1,15 +1,24 @@
 # Agentes MDD — Configuração Multi-Agente OpenAI Codex & Antigravity
 
+## Escolha da persona MDD
+
+O Engenheiro Chefe é sempre o humano. A qualquer momento, siga a última escolha explícita do humano, inclusive no meio da conversa. A escolha independe do aplicativo, do modelo e da persona anterior. Carregue o SKILL.md correspondente no kit local ou em `.gemini/skills/` e preserve o lote, as pendências e as autorizações. Citar um papel não o ativa.
+
+- “Assuma a persona Arquiteto Master” ativa `c2f-persona-architect` para escopo, decisões e critérios de aceite.
+- “Assuma a persona Arquiteto de Execução” ativa `c2f-persona-execution-architect` para o plano técnico, a delegação e a integração.
+- “Assuma a persona Implementador” ou “Assuma a persona Executor” ativa `c2f-persona-executor` para implementação, testes e evidências.
+- Revisor, Curador e Otimizador ativam respectivamente `c2f-persona-reviewer`, `c2f-persona-curator` e `c2f-persona-optimizer`.
+
+Aceite também “assuma o persona” e variações de caixa e acentuação. Se ainda não houver persona definida, use a tarefa e o contexto MDD para identificar o papel. Na dúvida entre planejar e executar, confirme a intenção antes de alterar arquivos.
+
 ## 👥 Papéis de Agente Duplo
 
 ### 🏛️ Arquiteto (Macro-Orquestrador)
 - **Responsabilidade**: Traduzir necessidades humanas e briefings em especificações normativas (`memory/SPEC.md`), registros de decisão (`memory/decisions/`) e requisições formais (`memory/human-requests/req-XXX.md`).
-- **Ferramentas**: Antigravity / Gemini / GPT no modo planejamento.
 - **Regra**: Nunca realiza commits ou push de código diretamente no core ou módulos.
 
 ### ⚙️ Executor (Micro-Operador)
 - **Responsabilidade**: Implementar código, compilar recursos, rodar testes e registrar evidências no lote em `memory/implementation/batch-YYY.md` e `memory/validation/VALIDATION-CHECKLIST.md`.
-- **Ferramentas**: OpenAI Codex / GPT no VS Code / Claude Code.
 - **Regra**: Lê o briefing em `memory/human-requests/CURRENT.md` antes de iniciar qualquer alteração e atualiza a Live Todo List (`[ ]` ➔ `[x]`).
 
 ### 👨‍💻 Humano-no-Loop (Você)
@@ -17,13 +26,14 @@
 
 ---
 
-## 📦 Configuração de Skills (49 Skills Oficiais)
+## 📦 Configuração de Skills (50 Skills Oficiais)
 
-Todas as **49 skills** do framework estão disponíveis em `.claude/skills/`, `.gemini/skills/`, `.cursor/skills/`, `.codex/skills/` e `.github/skills/` e seguem o padrão aberto de progressive disclosure (`SKILL.md`). O catálogo com tamanho, *budget* e `subskills/` de cada skill fica em [.gemini/skills/index.md](.gemini/skills/index.md), gerado por `node scripts/skills/generate-skills-index.cjs`.
+Todas as **50 skills** do framework estão disponíveis em `.claude/skills/`, `.gemini/skills/`, `.cursor/skills/`, `.codex/skills/` e `.github/skills/` e seguem o padrão aberto de progressive disclosure (`SKILL.md`). O catálogo com tamanho, *budget* e `subskills/` de cada skill fica em [.gemini/skills/index.md](.gemini/skills/index.md), gerado por `node scripts/skills/generate-skills-index.cjs`.
 
-### 1. Personas Canônicas MDD (5 Skills):
+### 1. Personas Canônicas MDD (6 Skills):
 > Consulte [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar. Os nomes legados `c2f-architect-master`, `c2f-executor-agent` e `c2f-reviewer-agent` são aliases migrados pelo `sync-skills.cjs`.
-- `c2f-persona-architect`: Arquiteto Master / Engenheiro Chefe (governança macro, documentação viva, backlog e restrição de edição direta).
+- `c2f-persona-architect`: Arquiteto Master (governança macro, documentação viva, backlog e restrição de edição direta).
+- `c2f-persona-execution-architect`: Arquiteto de Execução (planejamento técnico e coordenação).
 - `c2f-persona-executor`: Micro-Executor Tático (Live Todo List `[ ]` ➔ `[x]`, compilação oficial e obediência a contratos).
 - `c2f-persona-reviewer`: Revisor Técnico / Auditor de Qualidade (inspeção findings-first de `git diff`, CSRF, `variables.json`).
 - `c2f-persona-curator`: Curador de aprendizados e skills (escopo global na matriz com o Tribunal de 4 Filtros; escopo local em projetos com `memory/learnings/` e skills locais).
@@ -82,10 +92,7 @@ Todas as **49 skills** do framework estão disponíveis em `.claude/skills/`, `.
 Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
 1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
 2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
-3. **Ativação Automática por Papel**:
-   - **No Antigravity (Arquiteto Master / Engenheiro Chefe)**: Ativa `c2f-persona-architect`, lê `memory/03-memory-engineering-chief.md`, verifica pendências e propõe o próximo plano estratégico ao usuário.
-   - **No VS Code / Claude Code / Codex (Executor Tático)**: Ativa `c2f-persona-executor`, renderiza de imediato a **Live Todo List (`[ ]` ➔ `[x]`)** a partir da requisição ativa e inicia a implementação do menor slice aprovado.
-   - **No Revisor (Auditor de Qualidade)**: Ativa `c2f-persona-reviewer`, audita diffs e valida contratos de segurança/skills.
+3. Aplique a escolha da persona MDD definida no início deste documento.
 4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
 
 ---
@@ -109,7 +116,7 @@ Na matriz, leia memory/00-baseline-architecture.md, memory/01-general-memory.md 
 
 ## Trava Tripla MDD — REQ-072 / ARCH-015
 
-Leia `c2f-mdd-indexing-and-handoffs` antes de criar metadados, regenerar índices ou transferir o lote. Novos artefatos usam YAML frontmatter; `memory:index/set/get` no core e `mdd index/meta set/meta get` no Client mantêm o índice derivado. A fonte canônica contém **49 skills** (5 personas, 34 de core e 10 de governança).
+Leia `c2f-mdd-indexing-and-handoffs` antes de criar metadados, regenerar índices ou transferir o lote. Novos artefatos usam YAML frontmatter; `memory:index/set/get` no core e `mdd index/meta set/meta get` no Client mantêm o índice derivado. A fonte canônica contém **50 skills** (6 personas, 34 de core e 10 de governança).
 
 Handoffs incluem projeto, raiz absoluta, REQ, BATCH, escopo, evidências, pendências, topologia e autonomia. `solo`: auto-revisão; `dupla`: retorno ao Macro-Arquiteto; `triade`: recibo e Revisor Independente com ficha em memory/human-reviews/. `supervisionado`: aguardar input humano em cada transição; `autonomo_monitorado`: Live Todo e acionamento autorizado; `autonomo_headless`: despacho/recibos persistentes. Somente humano assina homologação. Detalhes em memory/02-policy.md; dez fichas ativas, arquivos duais compacted/original.
 

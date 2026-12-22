@@ -1,0 +1,14 @@
+{
+  "name": "devtools-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo portátil (home-actions/1) dos comandos do Conn2Flow Dev Tools, gerado por leitura estática da extensão.",
+  "license": "MIT",
+  "bin": { "devtools-catalog": "bin/generate.js" },
+  "scripts": {
+    "generate": "node bin/generate.js --strict",
+    "check": "node bin/generate.js --check --strict",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

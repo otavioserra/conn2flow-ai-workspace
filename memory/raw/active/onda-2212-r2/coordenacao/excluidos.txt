@@ -1,0 +1,15 @@
+.claude/agents/sdd-coordinator.md
+.claude/agents/sdd-implementer.md
+.claude/agents/sdd-reviewer.md
+templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-coordinator.md
+templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-implementer.md
+templates/en/templates/spec-driven-project-claude-kit/.claude/agents/sdd-reviewer.md
+templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-coordinator.agent.md
+templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-implementer.agent.md
+templates/en/templates/spec-driven-project-copilot-kit/.github/agents/sdd-reviewer.agent.md
+templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-coordinator.md
+templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-implementer.md
+templates/pt-br/templates/spec-driven-project-claude-kit/.claude/agents/sdd-reviewer.md
+templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-coordinator.agent.md
+templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-implementer.agent.md
+templates/pt-br/templates/spec-driven-project-copilot-kit/.github/agents/sdd-reviewer.agent.md

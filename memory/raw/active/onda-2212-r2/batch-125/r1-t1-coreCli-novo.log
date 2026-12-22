@@ -1,0 +1,2233 @@
+✖ sdd.runGardening · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (254.5374ms)
+✖ manager.updateAll · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (280.9747ms)
+✖ manager.syncResources · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (252.3302ms)
+✖ manager.cssRebuild · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (195.5454ms)
+✖ manager.cssAudit · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (232.67ms)
+✖ projects.deployTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (142.5876ms)
+✖ projects.syncCoreTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (160.055ms)
+✖ projects.syncFilesTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (186.4579ms)
+✖ projects.deployWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (236.5507ms)
+✖ projects.updateAllTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (243.9693ms)
+✖ projects.updateAllWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (202.3383ms)
+✖ ai.sync · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (174.4444ms)
+✖ ai.syncSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (113.8524ms)
+✖ ai.validateSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (68.0061ms)
+✖ projects.deployOther · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (66.0638ms)
+✖ sdd.runGardening · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (43.6318ms)
+✖ manager.updateAll · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (44.7378ms)
+✖ manager.syncResources · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (48.0699ms)
+✖ manager.cssRebuild · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (54.9214ms)
+✖ manager.cssAudit · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (62.5434ms)
+✖ projects.deployTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (92.1482ms)
+✖ projects.syncCoreTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (63.1154ms)
+✖ projects.syncFilesTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (58.1859ms)
+✖ projects.deployWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (42.011ms)
+✖ projects.updateAllTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (46.7492ms)
+✖ projects.updateAllWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (41.5048ms)
+✖ ai.sync · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (47.1291ms)
+✖ ai.syncSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (54.8724ms)
+✖ ai.validateSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (52.3752ms)
+✖ projects.deployOther · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (46.9879ms)
+✖ sdd.runGardening · Git Bash: PHP direto, argumentos separados e Core como cwd (35.618ms)
+✖ manager.updateAll · Git Bash: PHP direto, argumentos separados e Core como cwd (41.8854ms)
+✖ manager.syncResources · Git Bash: PHP direto, argumentos separados e Core como cwd (42.542ms)
+✖ manager.cssRebuild · Git Bash: PHP direto, argumentos separados e Core como cwd (41.733ms)
+✖ manager.cssAudit · Git Bash: PHP direto, argumentos separados e Core como cwd (53.6464ms)
+✖ projects.deployTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (75.2241ms)
+✖ projects.syncCoreTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (44.6234ms)
+✖ projects.syncFilesTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (63.6074ms)
+✖ projects.deployWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (44.2571ms)
+✖ projects.updateAllTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (45.5067ms)
+✖ projects.updateAllWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (49.0558ms)
+✖ ai.sync · Git Bash: PHP direto, argumentos separados e Core como cwd (58.9446ms)
+✖ ai.syncSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (42.386ms)
+✖ ai.validateSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (53.3991ms)
+✖ projects.deployOther · Git Bash: PHP direto, argumentos separados e Core como cwd (67.1209ms)
+✖ sdd.runGardening · cmd: PHP direto, argumentos separados e Core como cwd (54.8407ms)
+✖ manager.updateAll · cmd: PHP direto, argumentos separados e Core como cwd (111.9847ms)
+✖ manager.syncResources · cmd: PHP direto, argumentos separados e Core como cwd (47.0009ms)
+✖ manager.cssRebuild · cmd: PHP direto, argumentos separados e Core como cwd (42.5664ms)
+✖ manager.cssAudit · cmd: PHP direto, argumentos separados e Core como cwd (46.5239ms)
+✖ projects.deployTarget · cmd: PHP direto, argumentos separados e Core como cwd (246.8654ms)
+✖ projects.syncCoreTarget · cmd: PHP direto, argumentos separados e Core como cwd (295.3226ms)
+✖ projects.syncFilesTarget · cmd: PHP direto, argumentos separados e Core como cwd (249.1079ms)
+✖ projects.deployWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (296.3502ms)
+✖ projects.updateAllTarget · cmd: PHP direto, argumentos separados e Core como cwd (335.8043ms)
+✖ projects.updateAllWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (295.5306ms)
+✖ ai.sync · cmd: PHP direto, argumentos separados e Core como cwd (243.7263ms)
+✖ ai.syncSkills · cmd: PHP direto, argumentos separados e Core como cwd (200.1169ms)
+✖ ai.validateSkills · cmd: PHP direto, argumentos separados e Core como cwd (279.3269ms)
+✖ projects.deployOther · cmd: PHP direto, argumentos separados e Core como cwd (189.1271ms)
+✖ sdd.runGardening · nenhum terminal: PHP direto, argumentos separados e Core como cwd (223.5767ms)
+✖ manager.updateAll · nenhum terminal: PHP direto, argumentos separados e Core como cwd (274.883ms)
+✖ manager.syncResources · nenhum terminal: PHP direto, argumentos separados e Core como cwd (314.0411ms)
+✖ manager.cssRebuild · nenhum terminal: PHP direto, argumentos separados e Core como cwd (296.8052ms)
+✖ manager.cssAudit · nenhum terminal: PHP direto, argumentos separados e Core como cwd (192.3089ms)
+✖ projects.deployTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (229.0685ms)
+✖ projects.syncCoreTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (309.3998ms)
+✖ projects.syncFilesTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (223.9131ms)
+✖ projects.deployWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (356.5042ms)
+✖ projects.updateAllTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (239.9117ms)
+✖ projects.updateAllWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (249.096ms)
+✖ ai.sync · nenhum terminal: PHP direto, argumentos separados e Core como cwd (202.8217ms)
+✖ ai.syncSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (162.8688ms)
+✖ ai.validateSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (283.097ms)
+✖ projects.deployOther · nenhum terminal: PHP direto, argumentos separados e Core como cwd (263.9883ms)
+✖ todos os pontos: PHP ausente, CLI ausente e workspace não confiável não iniciam nada (141.4417ms)
+✔ todos os pontos: saída não zero é falha com o código e nunca sucesso (3726.9014ms)
+✔ tarefa encerrada pelo operador, sem código de saída, é falha (445.6227ms)
+✖ deploy: a confirmação mostra alvo e comando, e cancelar não inicia nada (233.0076ms)
+✖ seletor cancelado não inicia nada (271.1942ms)
+✖ identificador inválido é recusado antes da confirmação e do processo (367.5446ms)
+✔ ID digitado com espaço nas pontas chega limpo (405.0015ms)
+✔ --confirmar-remoto só acompanha project:update-all em VM local, como argumento próprio (9595.3892ms)
+✔ comando exclusivo em andamento bloqueia o seguinte e libera ao terminar (231.3822ms)
+✔ Core: a pasta aberta vence a vizinha do primeiro workspace, em qualquer ordem (617.786ms)
+✖ Core: aberto sem CLI não é trocado pelo vizinho, e dois possíveis são recusados (288.7872ms)
+✖ sem Core ao lado, o primeiro workspace não vira diretório de execução (347.8508ms)
+✔ Windows: o Bash do Git vem antes do Bash do WSL no PATH do comando (360.2729ms)
+✔ sem Git for Windows, o comando segue com o ambiente original (463.7944ms)
+✖ recusas existem em inglês (295.2803ms)
+✔ nenhum outro ponto do painel monta comando do CLI para um shell (0.8233ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 9
+ℹ fail 82
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32327.5847
+
+✖ failing tests:
+
+test at test\coreCli.test.cjs:197:5
+✖ sdd.runGardening · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (254.5374ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.updateAll · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (280.9747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.syncResources · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (252.3302ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssRebuild · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (195.5454ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssAudit · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (232.67ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (142.5876ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncCoreTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (160.055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncFilesTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (186.4579ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (236.5507ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllTarget · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (243.9693ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllWithSelect · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (202.3383ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.sync · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (174.4444ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.syncSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (113.8524ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.validateSkills · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (68.0061ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployOther · Windows PowerShell: PHP direto, argumentos separados e Core como cwd (66.0638ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ sdd.runGardening · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (43.6318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.updateAll · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (44.7378ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.syncResources · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (48.0699ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssRebuild · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (54.9214ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssAudit · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (62.5434ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (92.1482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncCoreTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (63.1154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncFilesTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (58.1859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (42.011ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllTarget · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (46.7492ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllWithSelect · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (41.5048ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.sync · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (47.1291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.syncSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (54.8724ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.validateSkills · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (52.3752ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployOther · PowerShell por perfil: PHP direto, argumentos separados e Core como cwd (46.9879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ sdd.runGardening · Git Bash: PHP direto, argumentos separados e Core como cwd (35.618ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.updateAll · Git Bash: PHP direto, argumentos separados e Core como cwd (41.8854ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.syncResources · Git Bash: PHP direto, argumentos separados e Core como cwd (42.542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssRebuild · Git Bash: PHP direto, argumentos separados e Core como cwd (41.733ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssAudit · Git Bash: PHP direto, argumentos separados e Core como cwd (53.6464ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (75.2241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncCoreTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (44.6234ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncFilesTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (63.6074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (44.2571ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllTarget · Git Bash: PHP direto, argumentos separados e Core como cwd (45.5067ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllWithSelect · Git Bash: PHP direto, argumentos separados e Core como cwd (49.0558ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.sync · Git Bash: PHP direto, argumentos separados e Core como cwd (58.9446ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.syncSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (42.386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.validateSkills · Git Bash: PHP direto, argumentos separados e Core como cwd (53.3991ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployOther · Git Bash: PHP direto, argumentos separados e Core como cwd (67.1209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ sdd.runGardening · cmd: PHP direto, argumentos separados e Core como cwd (54.8407ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.updateAll · cmd: PHP direto, argumentos separados e Core como cwd (111.9847ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.syncResources · cmd: PHP direto, argumentos separados e Core como cwd (47.0009ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssRebuild · cmd: PHP direto, argumentos separados e Core como cwd (42.5664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssAudit · cmd: PHP direto, argumentos separados e Core como cwd (46.5239ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployTarget · cmd: PHP direto, argumentos separados e Core como cwd (246.8654ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncCoreTarget · cmd: PHP direto, argumentos separados e Core como cwd (295.3226ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncFilesTarget · cmd: PHP direto, argumentos separados e Core como cwd (249.1079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (296.3502ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllTarget · cmd: PHP direto, argumentos separados e Core como cwd (335.8043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllWithSelect · cmd: PHP direto, argumentos separados e Core como cwd (295.5306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.sync · cmd: PHP direto, argumentos separados e Core como cwd (243.7263ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.syncSkills · cmd: PHP direto, argumentos separados e Core como cwd (200.1169ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.validateSkills · cmd: PHP direto, argumentos separados e Core como cwd (279.3269ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployOther · cmd: PHP direto, argumentos separados e Core como cwd (189.1271ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ sdd.runGardening · nenhum terminal: PHP direto, argumentos separados e Core como cwd (223.5767ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.updateAll · nenhum terminal: PHP direto, argumentos separados e Core como cwd (274.883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.syncResources · nenhum terminal: PHP direto, argumentos separados e Core como cwd (314.0411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssRebuild · nenhum terminal: PHP direto, argumentos separados e Core como cwd (296.8052ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ manager.cssAudit · nenhum terminal: PHP direto, argumentos separados e Core como cwd (192.3089ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (229.0685ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncCoreTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (309.3998ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.syncFilesTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (223.9131ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (356.5042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllTarget · nenhum terminal: PHP direto, argumentos separados e Core como cwd (239.9117ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.updateAllWithSelect · nenhum terminal: PHP direto, argumentos separados e Core como cwd (249.096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.sync · nenhum terminal: PHP direto, argumentos separados e Core como cwd (202.8217ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.syncSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (162.8688ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ ai.validateSkills · nenhum terminal: PHP direto, argumentos separados e Core como cwd (283.097ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:197:5
+✖ projects.deployOther · nenhum terminal: PHP direto, argumentos separados e Core como cwd (263.9883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      [],
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:218:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], [], [ 'powershell.exe' ], [] ],
+    expected: [ [], [], [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:224:1
+✖ todos os pontos: PHP ausente, CLI ausente e workspace não confiável não iniciam nada (141.4417ms)
+  AssertionError [ERR_ASSERTION]: sdd.runGardening
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:229:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:260:1
+✖ deploy: a confirmação mostra alvo e comando, e cancelar não inicia nada (233.0076ms)
+  AssertionError [ERR_ASSERTION]: projects.deployTarget
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:265:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:273:1
+✖ seletor cancelado não inicia nada (271.1942ms)
+  AssertionError [ERR_ASSERTION]: projects.deployWithSelect
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:278:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:286:1
+✖ identificador inválido é recusado antes da confirmação e do processo (367.5446ms)
+  AssertionError [ERR_ASSERTION]: manager.cssRebuild "a;INJ"
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:293:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:351:1
+✖ Core: aberto sem CLI não é trocado pelo vizinho, e dois possíveis são recusados (288.7872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:358:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:369:1
+✖ sem Core ao lado, o primeiro workspace não vira diretório de execução (347.8508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:375:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\coreCli.test.cjs:407:1
+✖ recusas existem em inglês (295.2803ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+  +   [
+  +     'powershell.exe'
+  +   ],
+      [],
+  -   []
+    ]
+  
+      at assertNothingStarted (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:192:10)
+      at TestContext.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension\test\coreCli.test.cjs:411:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, [ 'powershell.exe' ], [] ],
+    expected: [ 0, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

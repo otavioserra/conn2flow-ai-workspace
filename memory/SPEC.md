@@ -4,6 +4,12 @@ Este documento reúne a especificação técnica e de arquitetura dos templates 
 
 ---
 
+## Base metodológica do Conn2Flow
+
+**Memory-Driven Development (MDD)** governa os agentes, as decisões, as requisições, os lotes e a validação. Novos projetos usam `memory/` e os perfis da matriz usam o prefixo `mdd-`. Na comunicação pública, Spec-Driven Development (SDD) descreve as convenções de organização dos arquivos de especificação.
+
+Esta diretriz prevalece sobre as descrições históricas abaixo. Os caminhos e identificadores literais `sdd/` e `sdd-*` documentam compatibilidade com instalações anteriores. Em projetos migrados, preservar `memory/` como fonte canônica, sem criar uma segunda árvore.
+
 ## 1. Organização Semântica dos Idiomas em `templates/` e `docs/`
 
 O repositório adota a convenção de **Pastas Semânticas de Domínio** contendo as subpastas de idiomas (`pt-br/` e `en/`):
@@ -14,15 +20,16 @@ O repositório adota a convenção de **Pastas Semânticas de Domínio** contend
 
 Cada pasta de idioma possui a seguinte subestrutura interna:
 *   `templates/`:
-    - `spec-driven-project-claude-kit`: Configurações de IA do Claude Code para projetos SDD.
-    - `spec-driven-project-copilot-kit`: Configurações de IA do GitHub Copilot para projetos SDD.
-    - `spec-driven-project-cursor-kit`: Regras de projeto e skills do Cursor IDE para projetos SDD.
-    - `spec-driven-project-gemini-kit`: Contexto hierárquico e configurações do Gemini CLI/Code Assist para projetos SDD.
-    - `spec-driven-project-codex-kit`: Instruções, agentes e 33 skills do OpenAI Codex / GPT para projetos SDD no VS Code.
+    - `spec-driven-project-claude-kit`: Configurações de IA do Claude Code para projetos MDD.
+    - `spec-driven-project-copilot-kit`: Configurações de IA do GitHub Copilot para projetos MDD.
+    - `spec-driven-project-cursor-kit`: Regras de projeto e skills do Cursor IDE para projetos MDD.
+    - `spec-driven-project-gemini-kit`: Contexto hierárquico e configurações do Gemini CLI/Code Assist para projetos MDD.
+    - `spec-driven-project-codex-kit`: Instruções, agentes e 33 skills do OpenAI Codex / GPT para projetos MDD no VS Code.
     - `private-project-claude-kit`: Configurações de IA do Claude Code para repositórios privados sobrepostos a um core.
     - `private-project-copilot-kit`: Configurações de IA do GitHub Copilot para repositórios privados sobrepostos a um core.
+*   `mdd-boilerplate/memory/` fornece a memória inicial no idioma escolhido.
 *   `sdd-boilerplate/`:
-    - `sdd/`: A estrutura de pastas e arquivos markdown inicial padrão do SDD para novos projetos, completamente traduzidos no respectivo idioma.
+    - `sdd/`: A estrutura legada de pastas e arquivos Markdown para instalações anteriores, completamente traduzidos no respectivo idioma.
 
 ### B. Diretório `docs/` (Manuais Técnicos e Guias):
 *   `docs/pt-br/`: Documentação técnica completa em Português.
@@ -41,10 +48,11 @@ Os scripts instaladores devem ser disponibilizados em PowerShell (`.ps1`) para a
 3.  **Prefixo do Agente (`-AgentPrefix` / `--agent-prefix`)** - *Opcional*: Se fornecido, deve renomear os arquivos dos agentes leves e atualizar recursivamente todas as referências nos prompts e configurações de `CLAUDE.md` ou `.github/` para usar o prefixo (ex: `meuprojeto-coordinator`).
 4.  **Idioma (`-Language` / `--language`)** - *Opcional*: Permite definir a linguagem de origem dos templates. Os valores aceitos são `"en"` ou `"pt-br"`. O valor padrão, caso não seja especificado, é `"pt-br"`.
 
-### Comportamento de Cópia da Pasta `sdd/`:
-*   Se o diretório `sdd/` **não existir** no caminho alvo, o instalador deve copiar recursivamente todo o diretório `sdd/` contido em `..\<Language>\sdd-boilerplate\sdd` para o destino.
-*   Se o diretório `sdd/` **já existir** no destino, o instalador **não deve** copiar o boilerplate. Ele deve apenas copiar os recursos de suporte operacional (ex: hooks de início de sessão em `sdd/scripts/hooks/`), preservando totalmente todas as especificações e históricos do SDD do usuário.
-*   Em SDD preexistente, os instaladores Claude, Copilot, Cursor e Gemini devem criar de forma não destrutiva os arquivos ausentes de `sdd/backlog/`: `README.md`, `BACKLOG-INDEX.md` e `archive/README.md`.
+### Memória única nos sete instaladores
+
+A [CR-002 R2](change-requests/CR-002-memoria-unica-instaladores.md), aprovada em 15/12/2026, rege os sete pares Shell e PowerShell. Sem memória, criar apenas `memory/` pelo modelo MDD. Preservar memória existente, mesmo parcial. Manter os hooks do kit fora das árvores de memória.
+
+Detectada `sdd/`, oferecer simulação sem escrita e recusar a instalação sem autorização explícita de migração. Somente `--migrate-sdd` ou `-MigrateSdd` habilita consolidação com manifesto SHA-256, recuperação e conferência antes da retirada. Conflitos interrompem sem sobrescrever. A opção de força não substitui autorização de migração. A única árvore ativa após sucesso é `memory/`.
 
 ---
 
@@ -60,13 +68,13 @@ Criar utilitários na pasta `scripts/`:
 ---
 
 ## 4. Memórias de Engenharia (Chefia e Execução)
-Para evitar perda de contexto e necessidade de repetições lógicas entre sessões, a governança SDD conta com dois diários de bordo opcionais:
+Para evitar perda de contexto e necessidade de repetições lógicas entre sessões, a governança MDD conta com dois diários de bordo opcionais:
 
 ### Estrutura de Arquivos nos Boilerplates:
-*   **Em Português (`pt-br/sdd-boilerplate/sdd/`)**:
+*   **Em Português (`pt-br/mdd-boilerplate/memory/`)**:
     - `03-memory-engineering-chief.md`: Documenta orientações de estilo, convenções de código, restrições e notas de negócio ditadas pelo Engenheiro Chefe Humano. (Apenas leitura para os executores).
     - `04-memory-engineering-execution.md`: Documenta notas de dependências locais, aprendizados do compilador, hacks locais de banco de dados e bugs resolvidos. (Leitura e escrita para os executores).
-*   **Em Inglês (`en/sdd-boilerplate/sdd/`)**:
+*   **Em Inglês (`en/mdd-boilerplate/memory/`)**:
     - `03-memory-engineering-chief.md`: Correspondente à memória de Chefia em Inglês.
     - `04-memory-engineering-execution.md`: Correspondente à memória de Execução em Inglês.
 
@@ -84,17 +92,17 @@ Para evitar a degradação de atenção do agente devido à saturação do conte
 ### Regra do Limite de 25 Itens:
 *   Os arquivos principais de acompanhamento histórico e logs (`DECISION-LOG.md`, `BATCH-INDEX.md`, `VALIDATION-CHECKLIST.md` e similares) devem manter no máximo **25 itens ativos/correntes**.
 *   Itens antigos que excederem o limite de 25 registros devem ser movidos para subpastas `archive/` criadas dentro de seus respectivos diretórios:
-    - `sdd/decisions/archive/`
-    - `sdd/human-requests/archive/`
-    - `sdd/implementation/archive/`
-    - `sdd/validation/archive/`
+    - `memory/decisions/archive/`
+    - `memory/human-requests/archive/`
+    - `memory/implementation/archive/`
+    - `memory/validation/archive/`
 
 ### Estrutura de Arquivamento nos Boilerplates:
 *   Cada subpasta `archive/` possui um arquivo explicativo `README.md` (no idioma correspondente) detalhando como os registros arquivados devem ser referenciados e nomeados.
 *   Os arquivos de histórico ativo devem manter um link ou sumário resumido direcionando para os logs arquivados.
 
 ### Atualização via Instaladores:
-*   Caso o instalador detecte que o diretório `sdd/` já existe no repositório de destino, ele deve forçar a criação das quatro subpastas `archive/` e injetar os respectivos `README.md` ausentes, garantindo que repositórios herdados recebam a governança de otimização de forma automática e não destrutiva.
+*   O modelo inicial define as pastas de arquivamento. Uma atualização preserva a memória existente conforme a seção 2.
 
 ---
 
@@ -119,11 +127,11 @@ As memórias de execução são contexto operacional curto, não um arquivo hist
 
 ---
 
-## 7. Cursor Kit para Projetos SDD
+## 7. Cursor Kit para Projetos MDD
 
 Cada idioma deve fornecer `templates/spec-driven-project-cursor-kit/` com:
 
-*   `.cursor/rules/sdd.mdc`: regra de projeto principal, com frontmatter MDC, `globs: ["sdd/**/*"]` e `alwaysApply: false`, anexada automaticamente ao contexto SDD.
+*   `.cursor/rules/sdd.mdc`: regra de projeto principal, com frontmatter MDC, `globs: ["sdd/**/*"]` e `alwaysApply: false`, anexada automaticamente ao contexto MDD.
 *   `.cursor/skills/sdd-memory-gardening/SKILL.md`: procedimento carregado sob demanda.
 *   `.cursorrules`: camada de compatibilidade para versões/ambientes legados do Cursor; a regra MDC é a fonte principal.
 
@@ -132,8 +140,7 @@ Os instaladores `install-spec-driven-cursor-kit.ps1` e `.sh` devem:
 1. aceitar caminho alvo, `Force`, prefixo de agente e idioma `pt-br|en`;
 2. preservar arquivos existentes quando `Force` não for informado;
 3. resolver `{{AGENT_NAME}}` como `sdd-executor` ou `<prefixo>-sdd-executor` somente nos arquivos instalados;
-4. criar o boilerplate SDD apenas quando `sdd/` estiver ausente;
-5. preservar memórias existentes e criar os quatro diretórios `archive/`/README ausentes de forma não destrutiva.
+4. aplicar o contrato de memória única da seção 2, preservando o histórico.
 
 ---
 
@@ -151,7 +158,7 @@ Esta proteção deve constar em todos os arquivos de instruções principais dos
 
 ---
 
-## 9. Gemini Kit para Projetos SDD
+## 9. Gemini Kit para Projetos MDD
 
 Cada idioma deve fornecer `templates/spec-driven-project-gemini-kit/` com:
 
@@ -161,7 +168,7 @@ Cada idioma deve fornecer `templates/spec-driven-project-gemini-kit/` com:
 *   `.geminiignore`: exclusões de contexto do Gemini CLI.
 *   `.aiexclude`: compatibilidade de exclusões com Gemini Code Assist.
 
-Os instaladores `install-spec-driven-gemini-kit.ps1` e `.sh` devem aceitar target, `Force`, prefixo de agente e idioma `pt-br|en`, preservar arquivos existentes sem `Force`, resolver `{{AGENT_NAME}}`, criar o boilerplate somente quando `sdd/` estiver ausente e provisionar backlog/archives ausentes de forma não destrutiva.
+Os instaladores `install-spec-driven-gemini-kit.ps1` e `.sh` devem aceitar target, `Force`, prefixo de agente e idioma `pt-br|en`, preservar arquivos existentes sem `Force`, resolver `{{AGENT_NAME}}` e aplicar a seção 2.
 
 ---
 
@@ -190,16 +197,16 @@ Para equilibrar controle, velocidade e segurança operacional, o framework forma
 
 ---
 
-## 11. Codex Kit para Projetos SDD (OpenAI Codex / GPT no VS Code)
+## 11. Codex Kit para Projetos MDD (OpenAI Codex / GPT no VS Code)
 
 Cada idioma deve fornecer `templates/spec-driven-project-codex-kit/` com:
 
-*   `CODEX.md`: Instruções de projeto principais com governança SDD, skills obrigatórias por marco de fluxo, Intake Gate e 3 níveis de autonomia.
+*   `CODEX.md`: Instruções de projeto principais com governança MDD, skills obrigatórias por marco de fluxo, Intake Gate e 3 níveis de autonomia.
 *   `AGENTS.md`: Configuração multi-agente OpenAI com papéis de Arquiteto, Executor e Humano-no-Loop.
 *   `.codex/settings.json`: Configuração de contexto do Codex apontando para `CODEX.md`, `AGENTS.md` e `.codex/skills/`.
 *   `.codex/skills/`: Todas as 34 skills com blocos de contrato `# ⚡ Gatilho Obrigatório` / `# ⚡ Mandatory Trigger`.
 
-Os instaladores `install-spec-driven-codex-kit.ps1` e `.sh` devem aceitar target, `Force`, prefixo de agente e idioma `pt-br|en`, preservar arquivos existentes sem `Force`, resolver `{{AGENT_NAME}}`, criar o boilerplate somente quando `sdd/` estiver ausente e provisionar backlog/archives ausentes de forma não destrutiva.
+Os instaladores `install-spec-driven-codex-kit.ps1` e `.sh` devem aceitar target, `Force`, prefixo de agente e idioma `pt-br|en`, preservar arquivos existentes sem `Force`, resolver `{{AGENT_NAME}}` e aplicar a seção 2.
 
 ---
 

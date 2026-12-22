@@ -1,0 +1,25 @@
+controle sem mutação: exit 0
+morta      applies sempre falso
+morta      applies por nome
+morta      sem ordenar
+morta      sem escape
+SOBREVIVEU anotada tratada como gerada
+morta      PRODUCED casa prefixo
+SOBREVIVEU cercas ignoradas
+SOBREVIVEU comentario ignorado
+morta      mantem ausente
+morta      duplica
+morta      REGION desligada
+morta      TABLE desligada
+SOBREVIVEU BOM
+morta      CRLF
+morta      front matter
+morta      fim da secao
+morta      titulo generico
+morta      nota nao conta como listada
+morta      sem conferencia
+NÃO APLICADA render sem desvio
+NÃO APLICADA sem contained
+morta      set_metadata sem write_index
+morta      update_index sem desvio
+sobreviventes: 4 de 23

@@ -1,0 +1,18 @@
+✖ release usa o Bash do Git, e não o do WSL, nos scripts do Core (53.9006ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.4766
+
+✖ failing tests:
+
+test at test\releaseArguments.test.cjs:181:1
+✖ release usa o Bash do Git, e não o do WSL, nos scripts do Core (53.9006ms)
+  TypeError: Cannot read properties of undefined (reading 'PATH')
+      at TestContext.<anonymous> (C:\Users\otavi\AppData\Local\Temp\claude\s\338929634685\scratchpad\A-suite\conn2flow-ai-workspace\vscode-extension\test\releaseArguments.test.cjs:193:49)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

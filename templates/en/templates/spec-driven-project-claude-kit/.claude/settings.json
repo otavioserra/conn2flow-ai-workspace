@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Reminder: numbered SDD artifacts remain normative; classify human requests before editing SDD artifacts; keep batches small and validation explicit.'"
+            "command": "echo 'Reminder: numbered memory/ artifacts remain normative; classify memory/human-requests before editing memory/ artifacts; keep batches small and validation explicit.'"
           }
         ]
       }

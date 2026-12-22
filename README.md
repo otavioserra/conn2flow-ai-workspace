@@ -8,7 +8,7 @@
 
 Long-running AI projects lose context between sessions. **Memory-Driven Development (MDD)** keeps specifications, decisions, execution evidence and reusable procedures in Git so the next agent can resume from a small index and verified sources.
 
-**MDD builds on Spec-Driven Development (SDD)** by adding persistent memory to specifications and validation. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.4 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
+**MDD is the foundation of Conn2Flow.** The file layout follows Spec-Driven Development (SDD) conventions. Persistent memory connects specifications, decisions, implementation and validation across sessions. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.4 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
 
 ## How it fits together
 
@@ -31,9 +31,10 @@ flowchart TB
 
 Four layers separate episodes, approved knowledge, procedures and raw observations. Hierarchical indexes guide retrieval; dual archives preserve both a concise summary and the original evidence.
 
-Verified lessons live in [`memory/learnings/`](memory/learnings/index.md), and improvement proposals go to [`memory/inbox/feedback/`](memory/inbox/feedback/index.md). The [generated skills index](.gemini/skills/index.md) covers **48 skills**, shows the **Skill Budget** by category and points to detailed topics in `subskills/`. The five canonical personas are:
+Verified lessons live in [`memory/learnings/`](memory/learnings/index.md), and improvement proposals go to [`memory/inbox/feedback/`](memory/inbox/feedback/index.md). The [generated skills index](.gemini/skills/index.md) covers **50 skills**, shows the **Skill Budget** by category and points to detailed topics in `subskills/`. The six canonical personas are:
 
 - [`c2f-persona-architect`](.gemini/skills/c2f-persona-architect/SKILL.md)
+- [`c2f-persona-execution-architect`](.gemini/skills/c2f-persona-execution-architect/SKILL.md)
 - [`c2f-persona-executor`](.gemini/skills/c2f-persona-executor/SKILL.md)
 - [`c2f-persona-reviewer`](.gemini/skills/c2f-persona-reviewer/SKILL.md)
 - [`c2f-persona-curator`](.gemini/skills/c2f-persona-curator/SKILL.md)
@@ -73,6 +74,6 @@ Use the code and current configuration to check behavior. Documentation distingu
 
 ## Suggested GitHub description and topics
 
-**Description:** Memory-Driven Development for multi-agent engineering: persistent project memory, 48 skills, a VS Code panel and Python tooling.
+**Description:** Memory-Driven Development for multi-agent engineering: persistent project memory, 50 skills, a VS Code panel and Python tooling.
 
 **Topics:** `memory-driven-development`, `multi-agent`, `ai-engineering`, `agent-skills`, `mcp`, `vscode-extension`, `python`, `developer-tools`, `conn2flow`.

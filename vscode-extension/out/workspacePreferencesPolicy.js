@@ -91,10 +91,10 @@ function recognizeTopology(value) {
 function recognizeAutonomy(value) {
     return AUTONOMY_ALIASES[aliasKey(value)];
 }
-/** Escopos válidos: `core`, `ai-workspace` ou `project:<id>`. */
+/** Escopos válidos: `core`, `ai-workspace`, `project:<id>` ou `folder:<pasta aberta>#<hash>`. */
 function recognizeScopeId(value) {
     const raw = String(value ?? '').trim();
-    return /^(core|ai-workspace|project:[A-Za-z0-9._-]+)$/.test(raw) ? raw : undefined;
+    return /^(core|ai-workspace|project:[A-Za-z0-9._-]+|folder:.+)$/.test(raw) ? raw : undefined;
 }
 function recognizeProjectId(value) {
     const raw = String(value ?? '').trim();

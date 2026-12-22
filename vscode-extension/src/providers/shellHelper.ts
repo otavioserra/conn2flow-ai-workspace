@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
+import { isSafeTerminalPath } from '../terminalTextPolicy';
+import { LocalizationManager } from './localizationManager';
 
 export type ShellType = 'bash' | 'powershell' | 'cmd';
 
@@ -30,15 +32,6 @@ export class ShellHelper {
     return 'bash';
   }
 
-  public static formatC2fCommand(subCommand: string): string {
-    const shell = this.getActiveShellType();
-    if (shell === 'bash') {
-      return `./c2f ${subCommand}`;
-    } else {
-      return `php cli/c2f.php ${subCommand}`;
-    }
-  }
-
   public static formatPowerShellScript(scriptRelativePath: string, args: string = ''): string {
     const shell = this.getActiveShellType();
 
@@ -65,6 +58,7 @@ export class ShellHelper {
     if (!absolutePath) {
       absolutePath = scriptRelativePath;
     }
+    if (!isSafeTerminalPath(absolutePath)) throw new Error(LocalizationManager.t('command.unsafeText'));
 
     if (shell === 'bash') {
       const normalized = absolutePath.replace(/\\/g, '/');

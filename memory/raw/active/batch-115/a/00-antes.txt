@@ -1,0 +1,40 @@
+# Antes da correção (HEAD do script, 2026-12-14T09:27:25-03:00)
+$ node scripts/tests/check-agent-rules.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow
+exit=0
+$ node scripts/tests/check-agent-rules.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site
+exit=0
+$ node scripts/tests/check-agent-rules.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow/.gemini/rules C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow/.claude/rules
+FAIL alvo ../conn2flow/.gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+PASS alvo ../conn2flow/.gemini/rules/02-core-crud-v2.md
+PASS alvo ../conn2flow/.gemini/rules/03-resources-tailwind.md
+FAIL alvo ../conn2flow/.claude/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:4 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - 01-sdd-governance.md:5 cita sdd/ como caminho normativo (use memory/; sdd/ só com marca de projeto legado)
+     - 01-sdd-governance.md:13 recomenda project:update-all como rotina (padrão é project:deploy <id>)
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+     - 01-sdd-governance.md não menciona project:deploy
+     - 01-sdd-governance.md não menciona DEC-136
+     - 01-sdd-governance.md não menciona memory/
+exit=1
+$ node scripts/tests/check-agent-rules.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site/.gemini/rules C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site/.claude/rules
+FAIL alvo ../conn2flow-site/.gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+PASS alvo ../conn2flow-site/.gemini/rules/02-core-crud-v2.md
+PASS alvo ../conn2flow-site/.gemini/rules/03-resources-tailwind.md
+PASS alvo ../conn2flow-site/.claude/rules/sdd.md
+exit=1
+$ node scripts/tests/check-agent-rules.cjs C:/nao/existe
+node:fs:1794
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat 'C:\nao\existe'
+    at Object.statSync (node:fs:1794:25)
+    at collect (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\tests\check-agent-rules.cjs:98:17)
+    at C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\tests\check-agent-rules.cjs:121:33
+    at Array.flatMap (<anonymous>)
+    at Object.<anonymous> (C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\tests\check-agent-rules.cjs:121:20)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+exit=1

@@ -1,0 +1,4 @@
+1
+resposta {"jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "{\n  \"indexes\": [\n    \"C:\\\\Users\\\\otavi\\\\AppData\\\\Local\\\\Temp\\\\mcpD-czipxewx\\\\p\\\\memory\\\\raw\\\\inbox\\\\index.md\"\n  ]\n}"}], "structuredContent": {"indexes": ["C:\\Users\\otavi\\AppData\\Local\\Temp
+stdout restante ''
+aviso em stderr 1

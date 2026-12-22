@@ -4,16 +4,15 @@ const path = require('node:path');
 
 const {
   buildRepositoryRootCandidates,
-  buildRepositorySddCandidates,
   inferScopeIdFromWorkspace
 } = require('../out/repositoryLocator.js');
 
-test('não usa o SDD do Core como primeiro candidato do AI Workspace', () => {
+test('não usa a raiz do Core como primeiro candidato do AI Workspace', () => {
   const core = path.resolve('C:/repos/conn2flow');
-  const candidates = buildRepositorySddCandidates([core], 'conn2flow-ai-workspace');
+  const candidates = buildRepositoryRootCandidates([core], 'conn2flow-ai-workspace');
 
-  assert.equal(candidates[0], path.resolve('C:/repos/conn2flow-ai-workspace/sdd'));
-  assert.ok(!candidates.includes(path.resolve('C:/repos/conn2flow/sdd')));
+  assert.equal(candidates[0], path.resolve('C:/repos/conn2flow-ai-workspace'));
+  assert.ok(!candidates.includes(path.resolve('C:/repos/conn2flow')));
 });
 
 test('resolve raízes irmãs sem retornar o workspace de outro repositório', () => {
@@ -22,11 +21,11 @@ test('resolve raízes irmãs sem retornar o workspace de outro repositório', ()
   assert.ok(!roots.includes(path.resolve('C:/repos/conn2flow')));
 });
 
-test('usa o SDD do workspace atual somente quando o nome do repositório coincide', () => {
+test('usa a raiz do workspace atual somente quando o nome do repositório coincide', () => {
   const aiWorkspace = path.resolve('C:/repos/conn2flow-ai-workspace');
-  const candidates = buildRepositorySddCandidates([aiWorkspace], 'conn2flow-ai-workspace');
+  const candidates = buildRepositoryRootCandidates([aiWorkspace], 'conn2flow-ai-workspace');
 
-  assert.equal(candidates[0], path.resolve('C:/repos/conn2flow-ai-workspace/sdd'));
+  assert.equal(candidates[0], path.resolve('C:/repos/conn2flow-ai-workspace'));
 });
 
 test('infere o escopo inicial pelo repositório aberto', () => {

@@ -1,0 +1,516 @@
+"""REQ-124: regenerating indexes must keep the Hub's list of receipts in memory/raw/inbox."""
+
+import asyncio
+import hashlib
+import html
+import importlib
+import os
+import re
+import subprocess
+import sys
+import threading
+from pathlib import Path
+from urllib.parse import unquote
+
+import pytest
+from mdd_client import memory
+from mdd_client.cli import app
+from mdd_client.core import indexer
+from mdd_client.storage import lock
+from typer.testing import CliRunner
+
+HUB = Path(__file__).resolve().parents[2] / "mdd-hub/src"
+TABLE_HEAD = "| ID | Title | Executive summary | Relative link | Status |\n| --- | --- | --- | --- | --- |\n"
+NAMES = ("codex-0123456789ab.json", "antigravity-0123456789ab.json", "claude-code-0123456789ab.json")
+
+
+def produced(folder: Path) -> str:
+    """Literal copy of the producer's expression (mdd_hub.evolution.Evolution.handle)."""
+    return "# Review inbox\n\n" + "\n".join(f"- [{p.stem}]({p.name})" for p in sorted(folder.glob("*.json"))) + "\n"
+
+
+def digests(folder: Path) -> dict[str, str]:
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.name != "index.md"}
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root = tmp_path / "project"
+    inbox = root / "memory/raw/inbox"
+    inbox.mkdir(parents=True)
+    for name in NAMES:
+        (inbox / name).write_bytes(b'{"status": "awaiting-review", "title": "SECRET-CONTENT"}\r\n')
+    (inbox / "index.md").write_bytes(produced(inbox).encode())
+    (root / "memory/raw/index.md").write_text("# Raw\n", encoding="utf-8")
+    return root
+
+
+@pytest.fixture
+def inbox(repo):
+    return repo / "memory/raw/inbox"
+
+
+def read(inbox: Path) -> str:
+    return (inbox / "index.md").read_bytes().decode("utf-8")
+
+
+def by_cli(root):
+    result = CliRunner().invoke(app, ["index", "--path", str(root)])
+    assert result.exit_code == 0, result.output
+
+
+def by_mcp(root):
+    from mdd_client.mcp_server import create_server
+
+    asyncio.run(create_server(root).call_tool("mdd_index", {}))
+
+
+ROUTES = {
+    "global": lambda root: indexer.index(root),
+    "explicit": lambda root: indexer.index(root, "memory/raw/inbox"),
+    "absolute": lambda root: indexer.index(root, str(root / "memory/raw/../raw/inbox")),
+    "cli": by_cli,
+    "mcp": by_mcp,
+    "init": lambda root: memory.init(root),
+    "compact": lambda root: memory.compact(root, apply=True),
+    "update_index": lambda root: memory.update_index(root, root / "memory/raw/inbox"),
+}
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_every_regeneration_route_keeps_the_producer_bytes(repo, inbox, route):
+    if route == "compact":
+        memory.init(repo)
+    expected, before = produced(inbox), digests(inbox)
+    for _ in range(2):
+        ROUTES[route](repo)
+        assert read(inbox) == expected
+    assert digests(inbox) == before
+    assert "SECRET-CONTENT" not in "".join(p.read_text(encoding="utf-8") for p in repo.rglob("*.md"))
+
+
+def test_meta_set_inside_the_inbox_keeps_the_list(repo, inbox):
+    (inbox / "note.md").write_text("# NOTE-001 — Remark\n\nText.\n", encoding="utf-8")
+    indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "REVIEWED"})
+    assert read(inbox) == produced(inbox)  # The producer does not list .md; doing so would alternate.
+    assert indexer.get(repo, "memory/raw/inbox/note.md", "status") == "REVIEWED"
+
+
+def test_new_missing_and_no_receipts(repo, inbox):
+    (inbox / "b-new.json").write_text("not json at all", encoding="utf-8")
+    (inbox / NAMES[0]).unlink()
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) and "b-new" in read(inbox) and NAMES[0] not in read(inbox)
+    for path in inbox.glob("*.json"):
+        path.unlink()
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) == "# Review inbox\n\n\n"
+    assert "|" not in read(inbox)
+    (inbox / NAMES[0]).write_text("{}", encoding="utf-8")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox)
+
+
+def test_index_absent_is_created_only_on_request(repo, inbox):
+    (inbox / "index.md").unlink()
+    indexer.index(repo)
+    assert not (inbox / "index.md").exists()
+    indexer.index(repo, "memory/raw/inbox")
+    assert read(inbox) == produced(inbox)
+
+
+@pytest.mark.parametrize("damage", ["table", "region", "appended", "documents"])
+def test_index_damaged_by_the_previous_renderers_is_repaired(repo, inbox, damage):
+    region = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n<!-- mdd:index:end -->"
+    text = {
+        "table": f"# Index — inbox\n\n{TABLE_HEAD}",
+        "region": f"# Index — inbox\n\n\n\n{region}\n",
+        "appended": produced(inbox).rstrip() + f"\n\n{region}\n",
+        "documents": f"# Index — inbox\n\n{TABLE_HEAD}| N | N | s | [source](<n.md>) | indexed |\n"
+                     "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+    }[damage]
+    (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox)
+    (inbox / "index.md").write_text(text + "\nMy note.\n", encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert "My note." in read(inbox) and "|" not in read(inbox) and "mdd:index" not in read(inbox)
+    assert all(f"]({name})" in read(inbox) for name in NAMES)
+
+
+ANNOTATED = """---
+owner: "Otávio"
+---
+
+Preamble before the title.
+
+# Review inbox
+
+Triage every Monday, see [guide](https://example.com/a.json) and [site](../../README.md).
+
+- [antigravity-0123456789ab](antigravity-0123456789ab.json) — read, nothing to do
+  - nested remark
+
+  loose paragraph of the entry
+- [gone-000000000000](gone-000000000000.json)
+- [gone-111111111111](gone-111111111111.json) — decided on 20/12
+- [https://example.com/x](https://example.com/x.json)
+- [codex-0123456789ab](codex-0123456789ab.json)
+
+<!-- - [hidden](hidden.json) -->
+
+```text
+# Review inbox
+- [sample](sample.json)
+```
+
+## Reviewed
+
+- [gone-222222222222](gone-222222222222.json)
+| a | b |
+"""
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+@pytest.mark.parametrize("bom", ["", "\ufeff"])
+def test_handwritten_content_survives(repo, inbox, newline, bom):
+    source = (bom + ANNOTATED).replace("\n", newline)
+    (inbox / "index.md").write_bytes(source.encode())
+    indexer.index(repo)
+    result = read(inbox)
+    head = "# Review inbox" + newline * 2
+    entry = "- [claude-code-0123456789ab](claude-code-0123456789ab.json)" + newline * 2
+    expected = source.replace(head, head + entry, 1)  # The others are already listed below the remarks.
+    assert result == expected
+    indexer.index(repo)
+    memory.update_index(repo, inbox)
+    assert read(inbox) == result
+
+
+def test_sections_and_foreign_title_are_untouched(repo, inbox):
+    tail = "## Reviewed\n\n- [codex-0123456789ab](codex-0123456789ab.json)\n\n\nend without newline"
+    (inbox / "index.md").write_text(produced(inbox) + "\n" + tail, encoding="utf-8", newline="\n")
+    (inbox / "zz.json").write_text("{}", encoding="utf-8")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) + "\n" + tail
+    mine = "# Caixa de revisão\n\nNotas próprias.\n"
+    (inbox / "index.md").write_text(mine, encoding="utf-8", newline="\n")
+    for _ in range(2):
+        indexer.index(repo)
+        assert read(inbox) == produced(inbox) + "\n" + mine
+
+
+@pytest.mark.parametrize("front", ["", "---\nowner: x\nsample: |\n```\n---\n"])
+def test_index_without_any_heading_is_stable_from_the_first_pass(repo, inbox, front):
+    text = front + "Loose remark.\n\n- [gone](gone.json)\n- [codex-0123456789ab](codex-0123456789ab.json) — read"
+    (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    first = read(inbox)
+    assert first == front + ("# Review inbox\n\n"
+                             "- [antigravity-0123456789ab](antigravity-0123456789ab.json)\n"
+                             "- [claude-code-0123456789ab](claude-code-0123456789ab.json)\n\n" + text.removeprefix(front))
+    indexer.index(repo)
+    assert read(inbox) == first
+
+
+def test_code_comments_duplicates_and_ambiguous_annotations(repo, inbox):
+    (inbox / "j&amp;.json").write_text("{}", encoding="utf-8")
+    code = "```md\n# Review inbox\n- [old](old.json)\n```\n"
+    lines = "- [codex-0123456789ab](codex-0123456789ab.json)\n"
+    text = (code + "\n# Review inbox\n\n```md\n- [old](old.json)\n```\n\n<!--\n- [old](old.json)\n-->\n\n"
+            + "- [j&amp;](j&amp;.json) — entity\n" + lines * 2)
+    (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    result = read(inbox)
+    assert result.startswith(code) and result.count("- [old](old.json)") == 3
+    assert result.count(lines) == 2  # Both sit below a remark: they are the person's, not the list's.
+    # The renderer decodes the entity, so that note opens another file and cannot stand for the receipt.
+    assert "- [j&amp;](j&amp;.json) — entity\n" in result
+    assert "- [j&#38;amp&#59;](<j%26amp%3B.json>)\n" in result
+
+
+GONE = "- [gone-0123456789ab](gone-0123456789ab.json)\n"
+REGION = f"<!-- mdd:index:start -->\n{TABLE_HEAD}| x | x | See source | [source](<x.json>) | indexed |\n%s<!-- mdd:index:end -->\n"
+HANDWRITTEN = {
+    "missing receipt under a remark": f"\nHandled on 20/12:\n\n{GONE}",
+    "missing receipt under an item": f"- Handled on 20/12:\n{GONE}",
+    "missing receipt after a blank line": f"\n{GONE}",
+    "present receipt under a remark": "\nHandled:\n\n- [codex-0123456789ab](codex-0123456789ab.json)\n" * 2,
+    "setext section": f"\nHandled\n-------\n{GONE}",
+    "setext section glued to the list": f"Handled\n===\n{GONE}",
+    "missing receipt with a nested remark": GONE + "  - decided on 20/12\n",
+    "missing receipt with a remark after a blank line": GONE + "\n    decided on 20/12\n",
+    "missing receipt continued on the next line": GONE + "decided on 20/12\n",
+    "region inside a fence": f"\n```html\n{REGION % ''}```\n",
+    "table inside a fence": f"\n~~~\n{TABLE_HEAD}~~~\n",
+    "table inside a comment": f"\n<!--\n{TABLE_HEAD}-->\n",
+    "table in another section": f"\n## Mine\n\n{TABLE_HEAD}| N | N | mine | [source](<n.md>) | open |\n",
+    "markers quoted in prose": "\nFrom <!-- mdd:index:start --> on.\n\nMiddle.\n\nUp to <!-- mdd:index:end --> here.\n",
+    "directories written by hand": "\n## Directories\n\n- [archive](<archive/index.md>)\n",
+    "region without an end": f"\n<!-- mdd:index:start -->\n\nMiddle.\n\n{GONE}",
+}
+
+
+@pytest.mark.parametrize("case", HANDWRITTEN)
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+@pytest.mark.parametrize("bom", ["", "\ufeff"])  # The BOM touches "# Review inbox" here.
+def test_every_handwritten_line_is_kept(repo, inbox, case, newline, bom):
+    mine = HANDWRITTEN[case].replace("\n", newline)
+    (inbox / "index.md").write_bytes((bom + produced(inbox).replace("\n", newline) + mine).encode())
+    for _ in range(2):
+        indexer.index(repo)
+        result = read(inbox)
+        assert result.endswith(mine) and result.startswith(bom + "# Review inbox" + newline * 2 + "- [")
+        assert result.count("# Review inbox") == 1
+        assert result.removesuffix(mine).strip() == (bom + produced(inbox).replace("\n", newline)).strip()
+
+
+def test_remarks_typed_inside_a_generated_region_stay(repo, inbox):
+    noted = "| x | x | my remark | [source](<x.json>) | indexed |\n"
+    for extra, table in ((noted, TABLE_HEAD), ("\nLoose remark.\n", "")):
+        (inbox / "index.md").write_text(produced(inbox) + "\n" + REGION % extra, encoding="utf-8", newline="\n")
+        for _ in range(2):
+            indexer.index(repo)
+            assert read(inbox) == (produced(inbox) + "\n<!-- mdd:index:start -->\n" + table + extra + "<!-- mdd:index:end -->\n")
+
+
+def test_region_appended_below_other_sections_is_removed(repo, inbox):
+    mine = produced(inbox) + "\n## Mine\n\nText.\n"
+    (inbox / "index.md").write_text(mine + "\n" + REGION % "", encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == mine + "\n"
+
+
+def test_external_link_first_in_the_list_stays(repo, inbox):
+    mine = "- [https://example.com/x](https://example.com/x.json)\n"
+    (inbox / "index.md").write_text("# Review inbox\n\n" + mine, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) + mine
+
+
+@pytest.mark.parametrize("opening", ["```yaml\n---\n```", "<!-- remark\n---\n-->"])
+def test_opening_line_of_a_block_is_not_a_heading(repo, inbox, opening):
+    noted = "- [codex-0123456789ab](codex-0123456789ab.json) — read\n"
+    mine = f"Remark.\n\n{opening}\n\n{noted}"
+    (inbox / "index.md").write_text("# Review inbox\n\n" + mine, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox).endswith("\n\n" + mine) and read(inbox).count("codex-0123456789ab.json") == 1
+
+
+def test_setext_section_is_neither_repaired_nor_counted(repo, inbox):
+    mine = f"Handled\n-------\n\n- [codex-0123456789ab](codex-0123456789ab.json) — read\n\n{TABLE_HEAD}"
+    (inbox / "index.md").write_text("# Review inbox\n\n" + mine, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) + "\n" + mine
+
+
+def test_unclosed_marker_generic_title_and_fenced_sample_below_the_list(repo, inbox):
+    unclosed = "\n<!-- mdd:index:start -->\nMiddle.\n"
+    text = produced(inbox) + unclosed
+    (inbox / "index.md").write_text(text + REGION % "", encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == text
+    text = produced(inbox) + "\n# Index — inbox\n\nMine.\n"
+    (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == text
+    sample = "Remark.\n\n```\n- [codex-0123456789ab](codex-0123456789ab.json) — sample\n```\n"
+    (inbox / "index.md").write_text("# Review inbox\n\n" + sample, encoding="utf-8", newline="\n")
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox) + "\n" + sample
+
+
+def test_empty_list_does_not_adopt_the_lines_below_it(repo, inbox):
+    for path in inbox.glob("*.json"):
+        path.unlink()
+    (inbox / "index.md").write_text(f"# Review inbox\n\n- [a](a.json)\n\n{GONE}", encoding="utf-8", newline="\n")
+    for _ in range(2):
+        indexer.index(repo)
+        assert read(inbox) == "# Review inbox\n\n\n" + GONE
+    (inbox / NAMES[0]).write_text("{}", encoding="utf-8")
+    for _ in range(2):
+        indexer.index(repo)
+        assert read(inbox) == produced(inbox) + "\n" + GONE
+
+
+def test_leftovers_that_hide_each_other_leave_in_one_pass(repo, inbox):
+    loose = TABLE_HEAD + "| N | N | s | [source](<n.md>) | indexed |\n"
+    (inbox / "index.md").write_text("# Index — inbox\n\n" + loose + "\n" + REGION % "" + "---\n" + loose, encoding="utf-8", newline="\n")
+    assert indexer.render(repo, inbox) == produced(inbox) + "\n---\n"  # Without the retries of write_index.
+    indexer.index(repo)
+    first = read(inbox)
+    assert first == produced(inbox) + "\n---\n"
+    indexer.index(repo)
+    assert read(inbox) == first
+
+
+def test_index_that_never_settles_warns_without_failing(repo, inbox, monkeypatch, capsys):
+    original, count = indexer.write, iter(range(100))
+
+    def busy(root, path, content):
+        original(root, path, content)
+        (inbox / f"new-{next(count):03}.json").write_text("{}", encoding="utf-8")
+
+    (inbox / "first.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(indexer, "write", busy)
+    indexer.index(repo, "memory/raw/inbox")
+    streams = capsys.readouterr()
+    assert "[INDEX-WARNING]" in streams.err and streams.out == ""
+    monkeypatch.setattr(indexer, "write", original)
+    indexer.index(repo, "memory/raw/inbox")
+    assert capsys.readouterr().err == "" and read(inbox) == produced(inbox)
+
+
+def test_note_after_the_last_entry_without_final_newline(repo, inbox):
+    text = produced(inbox).rstrip("\n") + " — keep"
+    (inbox / "index.md").write_text(text, encoding="utf-8", newline="\n")
+    (inbox / "zz.json").write_text("{}", encoding="utf-8")
+    indexer.index(repo)
+    noted = text.rpartition("\n")[2]
+    assert read(inbox) == text.removesuffix(noted) + "- [zz](zz.json)\n" + noted
+
+
+HOSTILE = ["a b.json", "a [b](c).json", "a](evil.example) x.json", "100%25 & co.json", "`code` #1.json",
+           "emoji 🐙.json", "ação.json", "a'b;c.json", "x)y(.json", "a_b__c.json", "~~~.json"]
+if os.name != "nt":
+    HOSTILE += ["line\nbreak.json", "# title\n- [x](y).json", "<script>.json", "pipe|back\\slash.json", 'q"uote.json']
+
+
+def test_hostile_names_make_one_valid_entry_each(repo, inbox):
+    for name in HOSTILE:
+        (inbox / name).write_text("{}", encoding="utf-8")
+    # The producer writes these names raw; the entries must be replaced, not duplicated.
+    (inbox / "index.md").write_bytes(produced(inbox).encode())
+    indexer.index(repo)
+    text = read(inbox)
+    if os.name == "nt":  # A raw name with a line break cannot be told from handwritten lines.
+        assert text.count("\n") == len(NAMES) + len(HOSTILE) + 2
+    entries = re.findall(r"^- \[([^\[\]]*)\]\((?:<([^<>\s]*)>|([\w.~-]*))\)$", text, re.M)
+    found = {unquote(angle or bare): " ".join(html.unescape(label).split()) for label, angle, bare in entries}
+    assert set(found) == {*NAMES, *HOSTILE}
+    assert all(found[name] == " ".join(name.removesuffix(".json").split()) for name in found)
+    assert "- [ação](ação.json)\n" in text  # Harmless names keep the producer's form.
+    indexer.index(repo)
+    assert read(inbox) == text
+    for name in HOSTILE:
+        (inbox / name).unlink()
+    if os.name == "nt":
+        indexer.index(repo)
+        assert read(inbox) == produced(inbox)
+
+
+@pytest.mark.parametrize("folder", ["memory/inbox", "memory/inbox/feedback", "memory/raw/other", "memory/raw/active/raw/inbox",
+                                    "memory/raw/inbox/sub"])
+def test_other_folders_keep_the_generic_table(repo, folder):
+    target = repo / folder
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "x.json").write_text("{}", encoding="utf-8")
+    (target / "index.md").write_text("# Old\n\n- [x](x.json)\n", encoding="utf-8")
+    indexer.index(repo)
+    assert (target / "index.md").read_text(encoding="utf-8") == f"# Index — {target.name}\n\n{TABLE_HEAD}"
+
+
+def test_receipt_content_is_never_opened(repo, inbox, monkeypatch):
+    original = Path.read_bytes
+
+    def guarded(path, *args, **kwargs):
+        assert path.suffix != ".json", path
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_bytes", guarded)
+    monkeypatch.setattr(Path, "read_text", lambda *a, **k: pytest.fail("receipt read"))
+    indexer.index(repo, "memory/raw/inbox")
+    memory.update_index(repo, inbox)
+
+
+def test_lock_undecodable_index_and_links_refuse_without_writing(repo, inbox, tmp_path):
+    before = read(inbox)
+    with lock(repo), pytest.raises(ValueError, match="mdd.lock"):
+        indexer.index(repo, "memory/raw/inbox")
+    (inbox / "index.md").write_bytes(b"# Review inbox\n\n\xff note\n")
+    with pytest.raises(ValueError):
+        indexer.index(repo, "memory/raw/inbox")
+    assert (inbox / "index.md").read_bytes() == b"# Review inbox\n\n\xff note\n"
+    (inbox / "index.md").write_bytes(before.encode())
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    link = inbox / "linked.json"
+    try:
+        if os.name == "nt":
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
+        else:
+            link.symlink_to(outside, target_is_directory=True)
+    except (OSError, subprocess.CalledProcessError) as exc:  # pragma: no cover
+        pytest.skip(str(exc))
+    for call in (lambda: indexer.index(repo), lambda: memory.update_index(repo, inbox)):
+        with pytest.raises(ValueError):
+            call()
+    assert read(inbox) == before and not (repo / "memory/.mdd.lock").exists()
+    link.rmdir() if os.name == "nt" else link.unlink()
+
+
+@pytest.mark.parametrize("route", ["index", "meta"])
+def test_receipt_stored_during_the_write_is_not_lost(repo, inbox, monkeypatch, route):
+    original, raced = indexer.write, []
+
+    def racing(root, path, content):
+        if path == inbox / "index.md" and not raced:
+            raced.append(1)  # The producer finishes a whole cycle between our render and our write.
+            (inbox / "late-0123456789ab.json").write_text("{}", encoding="utf-8")
+            (inbox / "index.md").write_bytes(produced(inbox).encode())
+        original(root, path, content)
+
+    (inbox / "early-0123456789ab.json").write_text("{}", encoding="utf-8")
+    (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+    monkeypatch.setattr(indexer, "write", racing)
+    if route == "meta":
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    else:
+        indexer.index(repo, "memory/raw/inbox")
+    assert raced and "late-0123456789ab" in read(inbox) and read(inbox) == produced(inbox)
+
+
+@pytest.fixture
+def evolution(monkeypatch):
+    if not (HUB / "mdd_hub/evolution.py").is_file():
+        pytest.skip("mdd-hub source unavailable")
+    monkeypatch.syspath_prepend(str(HUB))
+    yield importlib.import_module("mdd_hub.evolution").Evolution
+    for name in [n for n in sys.modules if n.split(".")[0] == "mdd_hub"]:
+        monkeypatch.delitem(sys.modules, name, raising=False)
+
+
+def test_real_producer_and_client_agree(repo, inbox, evolution):
+    producer = evolution(repo)
+    for n in range(4):
+        producer.handle({"source": f"source-{n}", "digest": f"{n:064x}"})
+        written = (inbox / "index.md").read_bytes()
+        assert written == produced(inbox).encode()
+        indexer.index(repo)
+        memory.update_index(repo, inbox)
+        assert (inbox / "index.md").read_bytes() == written
+
+
+def test_concurrent_producer_converges_with_every_receipt(repo, inbox, evolution):
+    producer, failures = evolution(repo), []
+
+    def attempt(call):
+        for _ in range(200):
+            try:
+                return call()
+            except PermissionError:  # Windows sharing violation: neither side retries on its own.
+                continue
+        failures.append(call)
+
+    def produce():
+        for n in range(40):
+            attempt(lambda n=n: producer.handle({"source": f"race-{n}", "digest": f"{n:064x}"}))
+
+    worker = threading.Thread(target=produce)
+    worker.start()
+    while worker.is_alive():
+        attempt(lambda: indexer.index(repo, "memory/raw/inbox"))
+    worker.join()
+    assert not failures
+    assert len(list(inbox.glob("race-*.json"))) == 40
+    assert read(inbox) == produced(inbox)

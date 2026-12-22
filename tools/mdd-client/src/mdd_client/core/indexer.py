@@ -9,10 +9,12 @@ can be repaired with index(), without loss of document content.
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
 from ..storage import contained, lock, write
+from . import receipts
 
 FIELDS = ("id", "title", "status", "date", "author", "target_repo", "summary_short", "summary_medium")
 INFRA = {"index.md", "readme.md", "current.md", "batch-index.md", "decision-log.md", "validation-checklist.md"}
@@ -198,6 +200,8 @@ def _cell(value: str) -> str:
 
 
 def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None) -> str:
+    if receipts.applies(repo, directory):
+        return _render_receipts(repo, directory)
     rows = [f"# Index — {directory.name}", "", "| ID | Title | Executive summary | Relative link | Status |", "| --- | --- | --- | --- | --- |"]
     overrides = overrides or {}
     children = []
@@ -234,12 +238,39 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
     return "\n".join(rows) + "\n"
 
 
+def _render_receipts(repo: Path, directory: Path) -> str:
+    """Keep the generic guards: a linked entry aborts instead of being followed."""
+    visible = [path for path in directory.iterdir() if not path.name.startswith(".")]
+    for path in {*visible, *receipts.receipts(directory)}:
+        contained(repo, path)
+    current = contained(repo, directory / "index.md")
+    return receipts.render(directory, current.read_bytes().decode("utf-8") if current.exists() else None)
+
+
+def write_index(repo: Path, directory: Path, text: str) -> None:
+    """Write a rendered index. The Hub does not share memory/.mdd.lock, so the
+    receipts index is rendered again until it matches the folder: a receipt
+    stored meanwhile is not left out."""
+    target = directory / "index.md"
+    if not receipts.applies(repo, directory):
+        write(repo, target, text)
+        return
+    for _ in range(5):
+        if not target.exists() or target.read_bytes() != text.encode("utf-8"):
+            write(repo, target, text)
+        latest = render(repo, directory)
+        if latest == text:
+            return
+        text = latest
+    print(f"[INDEX-WARNING] {target} kept changing; run mdd index memory/raw/inbox again.", file=sys.stderr)
+
+
 def index(repo: Path, target: str | None = None) -> list[Path]:
     repo = repo.resolve()
     with lock(repo):
         directories = [resolve(repo, target, True)] if target else sorted({p.parent for p in _walk(repo) if p.name == "index.md"})
         for directory in directories:
-            write(repo, directory / "index.md", render(repo, directory))
+            write_index(repo, directory, render(repo, directory))
     return [d / "index.md" for d in directories]
 
 
@@ -290,7 +321,7 @@ def set_metadata(repo: Path, target: str, updates: dict[str, str]) -> Path:
         rendered = render(repo, path.parent, {path: after})
         write(repo, path, after)
         try:
-            write(repo, path.parent / "index.md", rendered)
+            write_index(repo, path.parent, rendered)
         except BaseException:
             write(repo, path, before)
             raise

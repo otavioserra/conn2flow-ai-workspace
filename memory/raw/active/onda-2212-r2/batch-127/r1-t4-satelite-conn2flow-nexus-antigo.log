@@ -1,0 +1,11 @@
+$ antigo conn2flow-nexus
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/.claude/rules/sdd.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/.github/instructions/sdd.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/.github/instructions/src-python.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/.github/instructions/tests-python.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/.github/copilot-instructions.md
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-nexus/CLAUDE.md
+     - CLAUDE.md:29 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-nexus)
+TOTAL alvo ../conn2flow-nexus [raiz de projeto]: 6 examinado(s), 1 divergente(s), 1 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, .github/instructions=3, .github/copilot-instructions.md=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 1 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

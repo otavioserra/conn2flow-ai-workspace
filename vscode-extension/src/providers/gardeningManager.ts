@@ -4,6 +4,7 @@ import * as fs from 'fs';
 import { SddScopeManager } from './sddScopeManager';
 import { ShellHelper } from './shellHelper';
 import { LocalizationManager } from './localizationManager';
+import { nextRequestNumber, prependRequestPointer } from '../memoryScopePolicy';
 import { classifyMemoryHealth } from '../gardeningPolicy';
 
 export interface MemoryHealth {
@@ -43,14 +44,14 @@ export class GardeningManager {
   public static getMemoryHealth(): MemoryHealth {
     const sddRoot = SddScopeManager.getActiveSddRoot();
     if (!sddRoot) {
-      return { sizeBytes: 0, lineCount: 0, status: 'notFound', label: 'Memória não encontrada' };
+      return { sizeBytes: 0, lineCount: 0, status: 'notFound', label: LocalizationManager.t('gardening.notFound') };
     }
 
     const memPath = ['04-memory-engineering-execution.md', 'MEMORIA-ENGENHARIA-EXECUCAO.md', 'ENGINEERING-MEMORY-EXECUTION.md']
       .map(name => path.join(sddRoot, name))
       .find(candidate => fs.existsSync(candidate));
     if (!memPath) {
-      return { sizeBytes: 0, lineCount: 0, status: 'notFound', label: 'Memória não encontrada' };
+      return { sizeBytes: 0, lineCount: 0, status: 'notFound', label: LocalizationManager.t('gardening.notFound') };
     }
 
     try {
@@ -114,43 +115,16 @@ export class GardeningManager {
     openFile: (relPath: string) => Promise<void>,
     refreshAll?: () => void
   ): Promise<void> {
-    const sddRoot = SddScopeManager.getActiveSddRoot();
+    const memoryRoot = SddScopeManager.requireActiveRoot();
+    if (!memoryRoot) return;
     const scopeLabel = SddScopeManager.getScopeLabel();
-
-    if (!sddRoot || !fs.existsSync(sddRoot)) {
-      vscode.window.showErrorMessage(LocalizationManager.t('sdd.folderMissing', { scope: scopeLabel }));
-      return;
-    }
-
-    const reqDir = path.join(sddRoot, 'human-requests');
-    if (!fs.existsSync(reqDir)) {
-      fs.mkdirSync(reqDir, { recursive: true });
-    }
-
-    // Calcula o próximo número de requisição
-    let nextNum = 1;
-    try {
-      const files = fs.readdirSync(reqDir);
-      for (const f of files) {
-        const m = f.match(/^req-(\d+)/i);
-        if (m) {
-          const num = parseInt(m[1], 10);
-          if (num >= nextNum) {
-            nextNum = num + 1;
-          }
-        }
-      }
-    } catch {
-      nextNum = 1;
-    }
-
-    const padNum = String(nextNum).padStart(3, '0');
-    const reqFileName = `req-${padNum}.md`;
-    const targetFile = path.join(reqDir, reqFileName);
 
     const health = this.getMemoryHealth();
     const sizeKb = (health.sizeBytes / 1024).toFixed(1);
-
+    if (health.status === 'notFound') {
+      vscode.window.showWarningMessage(health.label);
+      return;
+    }
     if (health.status === 'healthy') {
       vscode.window.setStatusBarMessage(
         LocalizationManager.t('gardening.noPruneHealthy', { sizeKb, lineCount: health.lineCount }),
@@ -159,10 +133,16 @@ export class GardeningManager {
       return;
     }
 
+    const reqDir = path.join(memoryRoot, 'human-requests');
+    fs.mkdirSync(reqDir, { recursive: true });
+    const padNum = String(nextRequestNumber(reqDir)).padStart(3, '0');
+    const reqFileName = `req-${padNum}.md`;
+    const targetFile = path.join(reqDir, reqFileName);
+
     const templateContent = `# Requisição Humana req-${padNum}: MDD Memory Gardening & Higienização
 
 ## 🎯 Objetivo
-Executar poda, destilação e higienização periódica da memória de execução (\`${health.filePath}\`) conforme as diretrizes da skill oficial \`sdd-memory-gardening\`.
+Executar poda, destilação e higienização periódica da memória de execução (\`${health.filePath}\`) conforme as diretrizes da skill oficial \`mdd-memory-gardening\`.
 - **Escopo**: ${scopeLabel}
 - **Status Atual da Memória**: ${health.sizeBytes} bytes (~${sizeKb} KB) / ${health.lineCount} linhas
 - **Faixa Saudável (Poda Proibida)**: abaixo de 50 KB / 200 linhas.
@@ -177,7 +157,7 @@ Executar poda, destilação e higienização periódica da memória de execuçã
 - [ ] 4. Nunca alterar ou remover diretrizes de governança da Chefia sem instrução humana explícita.
 - [ ] 5. Reescrever a memória visando cerca de 25 KB.
 - [ ] 6. Executar validação de conformidade com \`./c2f ai:prune-memories\`.
-- [ ] 7. Registrar evidências no checklist do lote em \`sdd/validation/VALIDATION-CHECKLIST.md\`.
+- [ ] 7. Registrar evidências no checklist do lote em \`memory/validation/VALIDATION-CHECKLIST.md\`.
 
 ## 🛡️ Critérios de Aceite
 - [ ] Memória de engenharia de execução reduzida para aproximadamente 25 KB.
@@ -206,17 +186,8 @@ Executar poda, destilação e higienização periódica da memória de execuçã
 
     if (updateCurrent && updateCurrent.value) {
       const currentPath = path.join(reqDir, 'CURRENT.md');
-      if (fs.existsSync(currentPath)) {
-        let cur = fs.readFileSync(currentPath, 'utf8');
-        if (/\[(req-[0-9a-zA-Z_-]+\.md)\]/.test(cur)) {
-          cur = cur.replace(/\[(req-[0-9a-zA-Z_-]+\.md)\]/, `[${reqFileName}]`);
-        } else {
-          cur = `# Requisição Ativa\n\nPonteiro: [${reqFileName}]\n\n` + cur;
-        }
-        fs.writeFileSync(currentPath, cur, 'utf8');
-      } else {
-        fs.writeFileSync(currentPath, `# Requisição Ativa\n\nRequisição em andamento: [${reqFileName}]\n`, 'utf8');
-      }
+      const current = fs.existsSync(currentPath) ? fs.readFileSync(currentPath, 'utf8') : '';
+      fs.writeFileSync(currentPath, prependRequestPointer(current, reqFileName), 'utf8');
       vscode.window.setStatusBarMessage(`CURRENT.md atualizado para [${reqFileName}]`, 2500);
     }
 
@@ -225,6 +196,6 @@ Executar poda, destilação e higienização periódica da memória de execuçã
     }
 
     // Abre o arquivo recém-criado
-    await openFile(`sdd/human-requests/${reqFileName}`);
+    await openFile(`memory/human-requests/${reqFileName}`);
   }
 }

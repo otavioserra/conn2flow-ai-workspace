@@ -6,7 +6,9 @@ const path = require("path");
 const vscode = require("vscode");
 const domainPolicy_1 = require("../domainPolicy");
 const localizationManager_1 = require("./localizationManager");
+const memoryScopePolicy_1 = require("../memoryScopePolicy");
 const mddHubManager_1 = require("./mddHubManager");
+const sddScopeManager_1 = require("./sddScopeManager");
 const workspaceLocator_1 = require("./workspaceLocator");
 /**
  * "Initialize MDD in this Project" (ARCH-019 Phase 1). The domain list and every write come from
@@ -23,6 +25,11 @@ class MddBootstrapManager {
             return false;
         const matrix = workspaceLocator_1.WorkspaceLocator.getAiWorkspaceRoot();
         const name = path.basename(folder);
+        // Inicializar sobre sdd/ isolada criaria uma segunda memória ao lado do histórico.
+        if ((0, memoryScopePolicy_1.inspectMemoryState)(folder) === 'legacy') {
+            sddScopeManager_1.SddScopeManager.warnState('legacy', name, folder);
+            return false;
+        }
         let catalog;
         try {
             catalog = (0, domainPolicy_1.parseDomainList)(await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: localizationManager_1.LocalizationManager.t('bootstrap.loadingDomains') }, () => mddHubManager_1.MddHubManager.runMdd((0, domainPolicy_1.buildListDomainsArgs)(folder, matrix), folder, 60000)));

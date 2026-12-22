@@ -1,0 +1,4 @@
+PASS alvo templates/pt-br/templates/spec-driven-project-claude-kit/.claude/rules/sdd.md
+PASS alvo templates/pt-br/templates/spec-driven-project-claude-kit/CLAUDE.md
+TOTAL alvo templates/pt-br/templates/spec-driven-project-claude-kit [raiz de projeto]: 2 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 esperado(s) ausente(s) · fontes: .claude/rules=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0

@@ -15,12 +15,12 @@ test('pipelines longos de Core e projetos ativam progresso', () => {
   const source = fs.readFileSync(require.resolve('../src/extension.ts'), 'utf8');
 
   for (const command of [
-    'manager:update-all',
-    'resources:sync',
-    'css:rebuild --project=',
-    'project:update-all ',
-    'project:deploy ',
-    'project:sync-core '
+    "command: 'manager:update-all'",
+    "command: 'resources:sync'",
+    "command: 'css:rebuild', project: target, projectPrefix: '--project='",
+    "command: 'project:update-all'",
+    "command: 'project:deploy'",
+    "command: 'project:sync-core'"
   ]) {
     const position = source.indexOf(command);
     assert.notEqual(position, -1, `${command} deve existir`);

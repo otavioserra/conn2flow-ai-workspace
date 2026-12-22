@@ -1,8 +1,9 @@
-# Governança SDD e Regras Invioláveis de Operação
+# Governança MDD e Regras Invioláveis de Operação
 
 ## 1. Fonte da Verdade Normativa
-- Os arquivos numerados em `sdd/` (`SPEC.md`, `0X-*.md`) e os registros de decisão em `sdd/decisions/` são a fonte única e soberana da verdade.
-- `sdd/human-requests/` é a área de intake. Antes de alterar qualquer arquivo, consulte `sdd/human-requests/CURRENT.md` para validar a requisição e lote autorizados.
+- Os arquivos numerados em `memory/` (`SPEC.md`, `0X-*.md`) e os registros de decisão em `memory/decisions/` são a fonte única e soberana da verdade.
+- `memory/human-requests/` é a área de intake. Antes de alterar qualquer arquivo, consulte `memory/human-requests/CURRENT.md` para validar a requisição e lote autorizados.
+- `memory/` é a única memória operacional. Se o projeto só tiver a pasta legada `sdd/`, pare e oriente a migração pelo instalador (`--dry-run` e, com autorização, `--migrate-sdd`); não leia nem grave artefatos operacionais nela. Sem nenhuma memória, oriente a inicialização.
 
 ## 2. Proibição Absoluta de `git add -A` e `git add .`
 - Commits devem SEMPRE listar caminhos específicos explicitamente (`git add <caminho1> <caminho2>`).
@@ -17,6 +18,7 @@
 
 ## 5. Eliminação do Estado Híbrido Pós-Deploy
 - Mudanças de HTML/classes/CSS/fontes de compilação exigem CSS derivado correspondente. Backend sem essas mudanças não exige rebuild de Tailwind; documentação/skills/testes/memória usam apenas checks locais, sem deploy. Respeite o pipeline aplicável e as flags realmente suportadas.
+- `manager:update-all` e `project:update-all` (este somente na exceção de lote misto Core + projeto) já executam a regeneração do CSS derivado (`css:rebuild`) como etapa própria, exceto com `--skip-css`. `project:deploy` não chama `css:rebuild`: o `update-resource-data.sh` compila o Tailwind por recurso antes de empacotar. Não rode `css:rebuild` por rotina após esses comandos; use-o para reparar o derivado de um projeto, tipo ou recurso específico (`--project`, `--tipo`, `--id`).
 
 ## 6. Gestão de Memórias de Engenharia
 - Respeite os tetos canônicos de memória: poda proibida abaixo de 50 KB / 200 linhas, alerta nesse patamar, teto mandatório em 75 KB / 300 linhas e alvo pós-poda de ~25 KB com 20 a 25 tarefas recentes.

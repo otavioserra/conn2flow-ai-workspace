@@ -4,11 +4,11 @@
 
 [English](README.md) · [Documentação](docs/pt-br/README.md)
 
-![48 skills canônicas](https://img.shields.io/badge/skills-48-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![Extensão VS Code](https://img.shields.io/badge/editor-VS%20Code-blue) ![Ecossistema multimodelo](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
+![50 skills canônicas](https://img.shields.io/badge/skills-48-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![Extensão VS Code](https://img.shields.io/badge/editor-VS%20Code-blue) ![Ecossistema multimodelo](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
 
 Projetos longos com IA perdem contexto entre sessões. **Memory-Driven Development (MDD)** mantém especificações, decisões, evidências de execução e procedimentos reutilizáveis no Git para que o próximo agente retome o trabalho por um índice pequeno e fontes verificadas.
 
-O **MDD evolui o Spec-Driven Development (SDD)**: preserva especificações e validação e acrescenta memória persistente. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.4 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
+**MDD é a base do Conn2Flow.** A estrutura de arquivos segue convenções do Spec-Driven Development (SDD). A memória persistente conecta especificações, decisões, execução e validação entre sessões. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.4 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
 
 ## Como as partes se conectam
 
@@ -31,9 +31,10 @@ flowchart TB
 
 Quatro camadas separam episódios, conhecimento aprovado, procedimentos e observações raw. Índices hierárquicos orientam a consulta; arquivos duais preservam uma síntese concisa e a evidência original.
 
-Aprendizados verificados ficam em [`memory/learnings/`](memory/learnings/index.md), e sugestões de melhoria seguem para [`memory/inbox/feedback/`](memory/inbox/feedback/index.md). O [índice determinístico](.gemini/skills/index.md) reúne **48 skills**, mostra o **Skill Budget** por categoria e aponta tópicos detalhados sob `subskills/`. As cinco personas canônicas são:
+Aprendizados verificados ficam em [`memory/learnings/`](memory/learnings/index.md), e sugestões de melhoria seguem para [`memory/inbox/feedback/`](memory/inbox/feedback/index.md). O [índice determinístico](.gemini/skills/index.md) reúne **50 skills**, mostra o **Skill Budget** por categoria e aponta tópicos detalhados sob `subskills/`. As seis personas canônicas são:
 
 - [`c2f-persona-architect`](.gemini/skills/c2f-persona-architect/SKILL.md)
+- [`c2f-persona-execution-architect`](.gemini/skills/c2f-persona-execution-architect/SKILL.md)
 - [`c2f-persona-executor`](.gemini/skills/c2f-persona-executor/SKILL.md)
 - [`c2f-persona-reviewer`](.gemini/skills/c2f-persona-reviewer/SKILL.md)
 - [`c2f-persona-curator`](.gemini/skills/c2f-persona-curator/SKILL.md)
@@ -58,7 +59,7 @@ Acrescente `--with-ci-sync` a `mdd bootstrap --path ./meu-projeto` para gerar o 
 | [Mecânica de memória e retenção](docs/pt-br/ESPECIFICACAO-FRAMEWORK-MDD.md) | Quatro camadas, 10 ativos, 50 KB e arquivos. |
 | [Client e Hub em Python](docs/pt-br/GUIA-ECOSSISTEMA-PYTHON-MDD.md) | Comandos do Client e modos de evolução do Hub. |
 | [Arquiteto, Executor, Revisor](docs/pt-br/ARQUITETURA-AGENTE-DUPLO.md) | Responsabilidades e revisão independente. |
-| [48 skills canônicas](docs/pt-br/CATALOGO-DE-SKILLS.md) | Quando carregar cada procedimento. |
+| [50 skills canônicas](docs/pt-br/CATALOGO-DE-SKILLS.md) | Quando carregar cada procedimento. |
 | [CLI Core e MCP](docs/pt-br/GUIA-RAPIDO-CLI-E-MCP.md) | Ferramentas disponíveis e configuração. |
 | [Painel VS Code](docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md) | Controles, choques e MDD Hub & Skills Control. |
 | [Fluxo multiagente](docs/pt-br/PLAYBOOK-ORQUESTRACAO-MULTI-AGENTES.md) | Do briefing ao recibo verificável. |
@@ -73,6 +74,6 @@ Confira comportamentos no código e na configuração vigente. A documentação 
 
 ## Sugestão de descrição e tópicos para o GitHub
 
-**Descrição:** Memory-Driven Development para engenharia multiagente: memória persistente de projeto, 48 skills, painel VS Code e ferramentas Python.
+**Descrição:** Memory-Driven Development para engenharia multiagente: memória persistente de projeto, 50 skills, painel VS Code e ferramentas Python.
 
 **Tópicos:** `memory-driven-development`, `multi-agent`, `ai-engineering`, `agent-skills`, `mcp`, `vscode-extension`, `python`, `developer-tools`, `conn2flow`.

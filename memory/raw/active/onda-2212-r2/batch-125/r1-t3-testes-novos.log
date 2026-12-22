@@ -1,0 +1,11 @@
+✔ Core: o mesmo repositório visto por uma junção conta uma vez só (73.6381ms)
+✔ Windows: o Bash do Git vem antes do Bash do WSL no PATH do comando (44.6822ms)
+✔ release usa o Bash do Git, e não o do WSL, nos scripts do Core (33.3077ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.5692

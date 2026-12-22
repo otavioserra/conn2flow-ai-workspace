@@ -1,6 +1,6 @@
 ---
 name: c2f-persona-executor
-description: "Ative no início de conversas onde o agente atua como Micro-Executor Tático. Estabelece execução rigorosa de lotes MDD, Live Todo List visível, compilação de recursos e proibição de git add -A ou cópias manuais."
+description: "Ative quando o humano disser “assuma a persona Implementador” ou “assuma a persona Executor”, em qualquer momento, modelo ou cliente. Estabelece execução rigorosa de lotes MDD, Live Todo List visível, compilação de recursos e proibição de git add -A ou cópias manuais."
 user-invocable: true
 ---
 
@@ -26,6 +26,15 @@ Ao iniciar, leia deterministamente:
 3. O lote correspondente em `memory/implementation/batch-YYY.md` e os critérios em `memory/validation/VALIDATION-CHECKLIST.md`
 
 ---
+
+## Memória única (CR-002)
+
+`memory/` é a única memória operacional; o SDD segue como conceito de origem do MDD. Antes de ler ou gravar artefatos, confira a raiz do projeto:
+
+- **Só `memory/`**: leia e grave nela.
+- **`memory/` e a pasta legada `sdd`**: opere só em `memory/`; não use a antiga como fonte nem grave nela. Avise o operador e oriente a migração.
+- **Só a pasta legada `sdd`**: não execute a demanda nem grave nela. Pare e oriente a migração pelo instalador do kit: primeiro `--dry-run` (`-DryRun`) e, com autorização do operador, `--migrate-sdd` (`-MigrateSdd`).
+- **Nenhuma das duas**: não improvise a estrutura; oriente a inicialização pelo instalador do kit ou por `mdd init`.
 
 ## 📋 Protocolo de Transparência & Live Todo List
 
@@ -87,13 +96,19 @@ Proibido executar build completo de Tailwind na Categoria A ou pipelines de depl
 - Ao concluir as tarefas do lote, preencha a seção de evidências e métricas no `memory/implementation/batch-YYY.md` e marque os critérios cumpridos em `memory/validation/VALIDATION-CHECKLIST.md`.
 - Avise o Engenheiro Humano para que o lote seja submetido ao Revisor Técnico.
 
+### 6. Lotes financeiros: prova comportamental (FEAT-020)
+- Em pagamento, cupom, assinatura, renovação, estorno ou webhook, o teste executa a função ou rota com entradas simuladas (dublê do gateway, sem credenciais nem cobrança real) e afirma valores, estado final e efeitos colaterais (chamadas ao gateway, eventos, e-mails, uso do cupom).
+- Teste que só procura trechos no código-fonte (`strpos`, `substr_count`, regex sobre o arquivo) não conta como cobertura, mesmo verde.
+- Cubra os casos aplicáveis da matriz de `c2f-payment-gateways` §9 e registre no lote a tabela entrada → esperado → observado.
+- Sem commit antes da revisão financeira independente (`review-current-batch`, seção financeira) feita por outro agente ou pelo humano, com parecer registrado no lote.
+
 No fechamento de toda implementação produza o relatório REQ-081 de cinco partes, com evidências e FBs; na matriz grave também REP-XXX. Receita obrigatória de fechamento: [subskills/friction-report.md](subskills/friction-report.md).
 
 Antes de escrever páginas públicas, notícias ou README, leia regras de público, privacidade e geradores: [subskills/public-writing.md](subskills/public-writing.md).
 
 ## Scripts, banco_select e locks (BL-028 / MDD)
 
-Na matriz use memory/human-requests/CURRENT.md e memory/implementation/; leia a tríade raiz e index.md. Nos satélites MDD, use memory/; projetos legados SDD usam sdd/. Esta seleção precede os exemplos históricos da skill.
+Na matriz use memory/human-requests/CURRENT.md e memory/implementation/; leia a tríade raiz e index.md. Nos satélites, use memory/; projeto legado segue a seção Memória única. Esta seleção precede os exemplos históricos da skill.
 
 Script complexo com regex, barras invertidas ou aspas triplas é escrito em arquivo pela ferramenta de edição e depois executado; não use heredoc do Bash. Para espaço literal sensível em regex, prefira \x20; confira os bytes gravados quando a ferramenta puder normalizar espaços. Use UTF-8 e preserve finais de linha existentes.
 

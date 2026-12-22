@@ -1,6 +1,6 @@
 ---
 name: c2f-persona-executor
-description: "Activate at the start of a Tactical Executor session. Requires visible Live Todo tracking, official resource pipelines, explicit Git paths and no manual copying to test mirrors."
+description: "Use when the human selects the Implementer or Executor persona at any time, on any model or client. Requires visible Live Todo tracking, official resource pipelines, explicit Git paths and no manual copying to test mirrors."
 user-invocable: true
 ---
 
@@ -26,6 +26,15 @@ When starting, read deterministically:
 3. The corresponding lot in `memory/implementation/batch-YYY.md` and the criteria in `memory/validation/VALIDATION-CHECKLIST.md`
 
 ---
+
+## Single memory (CR-002)
+
+`memory/` is the only operational memory; SDD remains the concept MDD comes from. Before reading or writing artifacts, check the project root:
+
+- **Only `memory/`**: read and write in it.
+- **`memory/` and the legacy `sdd` folder**: operate only in `memory/`; do not use the old one as a source or write to it. Warn the operator and point to the migration.
+- **Only the legacy `sdd` folder**: do not run the request or write in it. Stop and point to the migration through the kit installer: first `--dry-run` (`-DryRun`) and, with operator authorization, `--migrate-sdd` (`-MigrateSdd`).
+- **Neither folder**: do not improvise the structure; point to initialization through the kit installer or `mdd init`.
 
 ## 📋 Transparency Protocol & Live Todo List
 
@@ -87,13 +96,19 @@ Forbidden to Run Tailwind Full Build in Category A or deploy pipelines in Catego
 - When completing the batch tasks, fill out the evidence and metrics section in `memory/implementation/batch-YYY.md` and mark the criteria met in `memory/validation/VALIDATION-CHECKLIST.md`.
 - Tell the Human Engineer to have the lot submitted to the Technical Reviewer.
 
+### 6. Financial batches: behavioral proof (FEAT-020)
+- For payment, coupon, subscription, renewal, refund or webhook work, the test executes the function or route with simulated inputs (gateway double, no credentials and no real charge) and asserts amounts, final state and side effects (gateway calls, events, e-mails, coupon usage).
+- A test that only searches the source code (`strpos`, `substr_count`, regex over the file) does not count as coverage, even when green.
+- Cover the applicable cases of the `c2f-payment-gateways` §9 matrix and record the input → expected → observed table in the batch.
+- No commit before the independent financial review (`review-current-batch`, financial section) by another agent or by the human, with the verdict recorded in the batch.
+
 At every implementation closure produce the five-part REQ-081 report, including evidence and FB IDs; in the matrix also write REP-XXX. Required closure recipe: [subskills/friction-report.md](subskills/friction-report.md).
 
 Before writing public pages, news or README, read the audience, privacy and generator rules: [subskills/public-writing.md](subskills/public-writing.md).
 
 ## Scripts, banco_select and locks (BL-028 / MDD)
 
-In the matrix use memory/human-requests/CURRENT.md and memory/implementation/; read the root triad and index.md. In MDD satellites, use memory/; legacy SDD projects use sdd/. This selection precedes historical examples of skill.
+In the matrix use memory/human-requests/CURRENT.md and memory/implementation/; read the root triad and index.md. In satellites, use memory/; a legacy project follows the Single memory section. This selection precedes historical examples of skill.
 
 Complex script with regex, backslashes or triple quotes is written in file by editing tool and then executed; do not use Bash heredoc. For regex-sensitive literal space, prefer \x20; check the recorded bytes when the tool can normalize spaces. Use UTF-8 and preserve existing line endings.
 

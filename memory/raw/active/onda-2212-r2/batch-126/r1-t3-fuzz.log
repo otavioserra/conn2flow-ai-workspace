@@ -1,0 +1,14 @@
+C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\tools\mdd-client\src\mdd_client\__init__.py
+0 ['perdeu - [g%20h](g%20h.json)'] '- [a](a.json)\r\n- [d[e](f)](d[e](f).json)\r\n- [g%20h](g%20h.json)\r\n- [a](a.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n' 
+ -> '# Review inbox\r\n\r\n- [a](a.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n'
+21 ['perdeu - [zz-0123](zz-0123.json)'] '- [b c](b c.json)\r\n- [k_l_](k_l_.json)\r\n- [a](a.json)\r\n- [ＡＢ](ＡＢ.json)\r\n\r\n- [a](a.json)\r\n1. [a](a.json) 87\r\n- [zz-0123](zz-0123.json)\r\n' 
+ -> '# Review inbox\r\n\r\n\r\n- [a](a.json)\r\n1. [a](a.json) 87\r\n' 
+ -> '# Review inbox\r\n\r\n\r\n- [a](a.json)\r\n1. [a](a.json) 87\r\n'
+27 ['perdeu - [g%20h](g%20h.json)'] '# Review inbox\r\n- [k_l_](k_l_.json)\r\n- [g%20h](g%20h.json)\r\n- [ＡＢ](ＡＢ.json)\r\n1. [a](a.json) 14\r\n<!--\r\n- [`i`](`i`.json)\r\n- [k_l_](k_l_.json)\r\n- [b c](b c.json)\r\n# Review inbox\r\n<!--\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n\ttab 91' 
+ -> '# Review inbox\r\n- [&#96;i&#96;](<%60i%60.json>)\r\n- [a](a.json)\r\n- [ação](ação.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [j&#38;amp&#59;](<j%26amp%3B.json>)\r\n- [k_l_](k_l_.json)\r\n- [g&#37;20h](<g%2520h.json>)\r\n- [zz-0123](zz-0123.json)\r\n- [ＡＢ](ＡＢ.json)\r\n1. [a](a.json) 14\r\n<!--\r\n- [`i`](`i`.json)\r\n- [k_l_](k_l_.json)\r\n- [b c](b c.json)\r\n# Review inbox\r\n<!--\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n\ttab 91' 
+ -> '# Review inbox\r\n- [&#96;i&#96;](<%60i%60.json>)\r\n- [a](a.json)\r\n- [ação](ação.json)\r\n- [d&#91;e&#93;(f)](<d%5Be%5D%28f%29.json>)\r\n- [j&#38;amp&#59;](<j%26amp%3B.json>)\r\n- [k_l_](k_l_.json)\r\n- [g&#37;20h](<g%2520h.json>)\r\n- [zz-0123](zz-0123.json)\r\n- [ＡＢ](ＡＢ.json)\r\n1. [a](a.json) 14\r\n<!--\r\n- [`i`](`i`.json)\r\n- [k_l_](k_l_.json)\r\n- [b c](b c.json)\r\n# Review inbox\r\n<!--\r\n- [k_l_](k_l_.json)\r\n- [ＡＢ](ＡＢ.json)\r\n\ttab 91'
+33 ['perdeu - [zz-0123](zz-0123.json)'] '- [zz-0123](zz-0123.json)\r\n\r\n- item livre 46\r\n- [ação](ação.json)\r\n- [d[e](f)](d[e](f).json)\r\n## Seção\r\n- [d[e](f)](d[e](f).json)\r\n' 
+ -> '# Review inbox\r\n\r\n\r\n- item livre 46\r\n## Seção\r\n- [d[e](f)](d[e](f).json)\r\n' 
+ -> '# Review inbox\r\n\r\n\r\n- item livre 46\r\n## Seção\r\n- [d[e](f)](d[e](f).json)\r\n'
+iteracoes 6000 com problema 1121

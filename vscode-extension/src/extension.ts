@@ -10,10 +10,12 @@ import { AgentBridgeManager } from './providers/agentBridgeManager';
 import { SddViewModeManager } from './providers/sddViewModeManager';
 import { SddBrowserManager } from './providers/sddBrowserManager';
 import { SddScopeManager } from './providers/sddScopeManager';
+import { isScopedMemoryPath } from './memoryScopePolicy';
 import { GardeningManager } from './providers/gardeningManager';
 import { ShellHelper } from './providers/shellHelper';
 import { LocalizationManager } from './providers/localizationManager';
-import { CommandRunner, CommandImpact } from './providers/commandRunner';
+import { CommandRunner, CommandImpact, CommandRequest } from './providers/commandRunner';
+import { CoreCliCall, coreCliRequest } from './providers/coreCli';
 import { WorkspaceLocator } from './providers/workspaceLocator';
 import { BacklogManager } from './providers/backlogManager';
 import { ReleaseManager } from './providers/releaseManager';
@@ -231,8 +233,8 @@ export function activate(context: vscode.ExtensionContext) {
   const interval = setInterval(refreshAll, 30000);
   context.subscriptions.push({ dispose: () => clearInterval(interval) });
 
-  const runInTerminal = (
-    command: string,
+  const startCommand = (
+    request: Pick<CommandRequest, 'command' | 'process' | 'cwd'>,
     name = 'Conn2Flow',
     impact: CommandImpact = 'mutating',
     target?: string,
@@ -240,11 +242,8 @@ export function activate(context: vscode.ExtensionContext) {
     confirmationSatisfied = false,
     showProgress = false
   ) => {
-    const cwd = WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
-    if (!cwd) return;
     void commandRunner.run({
-      command,
-      cwd,
+      ...request,
       label: name,
       impact,
       target,
@@ -252,6 +251,19 @@ export function activate(context: vscode.ExtensionContext) {
       confirmationSatisfied,
       progressTitle: showProgress ? LocalizationManager.t('command.progressTitle', { label: name }) : undefined
     });
+  };
+
+  type CommandOptions = Parameters<typeof startCommand> extends [unknown, ...infer Rest] ? Rest : never;
+
+  const runInTerminal = (command: string, ...options: CommandOptions) => {
+    const cwd = WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    if (cwd) startCommand({ command, cwd }, ...options);
+  };
+
+  /** Comandos do CLI do Core: PHP direto, sem shell. */
+  const runC2f = (call: CoreCliCall, ...options: CommandOptions) => {
+    const request = coreCliRequest(call);
+    if (request) startCommand(request, ...options);
   };
 
   // Markdown Opener com suporte a Modos: Código, Preview ou Ambos Lado a Lado
@@ -267,8 +279,10 @@ export function activate(context: vscode.ExtensionContext) {
       ? relativePath
       : SddScopeManager.resolveSddFile(relativePath);
 
-    const isScopedSddPath = /^sdd[/\\]/i.test(relativePath);
-    if (!resolvedFullPath && !isScopedSddPath) {
+    // Caminho de memória pertence ao escopo selecionado: nunca é procurado em outro repositório.
+    const isMemoryPath = isScopedMemoryPath(relativePath);
+    if (!resolvedFullPath && isMemoryPath && !SddScopeManager.requireActiveRoot()) return;
+    if (!resolvedFullPath && !isMemoryPath) {
       const candidates: string[] = [];
       for (const folder of workspaceFolders) {
         candidates.push(path.join(folder.uri.fsPath, relativePath));
@@ -569,19 +583,19 @@ export function activate(context: vscode.ExtensionContext) {
       GardeningManager.toggleAutoGardening(refreshAll);
     }),
     vscode.commands.registerCommand('conn2flow.sdd.runGardening', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('ai:prune-memories'));
+      runC2f({ command: 'ai:prune-memories' });
     }),
     vscode.commands.registerCommand('conn2flow.sdd.createGardeningRequest', async () => {
       await GardeningManager.createGardeningRequest(openMarkdownFile, refreshAll);
     }),
     vscode.commands.registerCommand('conn2flow.sdd.openCurrent', () => {
-      openMarkdownFile('sdd/human-requests/CURRENT.md');
+      openMarkdownFile('memory/human-requests/CURRENT.md');
     }),
     vscode.commands.registerCommand('conn2flow.sdd.openSpec', () => {
-      openMarkdownFile('sdd/SPEC.md');
+      openMarkdownFile('memory/SPEC.md');
     }),
     vscode.commands.registerCommand('conn2flow.sdd.openChecklist', () => {
-      openMarkdownFile('sdd/validation/VALIDATION-CHECKLIST.md');
+      openMarkdownFile('memory/validation/VALIDATION-CHECKLIST.md');
     }),
     vscode.commands.registerCommand('conn2flow.sdd.browseRequests', async () => {
       await SddBrowserManager.browseDirectory('human-requests', LocalizationManager.t('sdd.browseRequests'), openMarkdownFile);
@@ -632,20 +646,20 @@ export function activate(context: vscode.ExtensionContext) {
 
     // Manager & Core Commands
     vscode.commands.registerCommand('conn2flow.manager.updateAll', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('manager:update-all'), LocalizationManager.t('core.updateAll'), 'mutating', 'Core', true, false, true);
+      runC2f({ command: 'manager:update-all' }, LocalizationManager.t('core.updateAll'), 'mutating', 'Core', true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.manager.syncResources', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('resources:sync'), LocalizationManager.t('core.syncResources'), 'mutating', 'Core', true, false, true);
+      runC2f({ command: 'resources:sync' }, LocalizationManager.t('core.syncResources'), 'mutating', 'Core', true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.manager.cssRebuild', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runInTerminal(ShellHelper.formatC2fCommand(`css:rebuild --project=${target}`), LocalizationManager.t('core.cssRebuild', { target }), 'mutating', target, true, false, true);
+      runC2f({ command: 'css:rebuild', project: target, projectPrefix: '--project=' }, LocalizationManager.t('core.cssRebuild', { target }), 'mutating', target, true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.manager.cssAudit', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runInTerminal(ShellHelper.formatC2fCommand(`css:audit --project=${target}`), LocalizationManager.t('core.cssAudit', { target }), 'read-only', target);
+      runC2f({ command: 'css:audit', project: target, projectPrefix: '--project=' }, LocalizationManager.t('core.cssAudit', { target }), 'read-only', target);
     }),
 
     // Projects Commands
@@ -683,35 +697,35 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('conn2flow.projects.deployTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runInTerminal(ShellHelper.formatC2fCommand(`project:deploy ${target}`), LocalizationManager.t('projects.deploy', { target }), 'remote', target, true, false, true);
+      runC2f({ command: 'project:deploy', project: target }, LocalizationManager.t('projects.deploy', { target }), 'remote', target, true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.syncCoreTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runInTerminal(ShellHelper.formatC2fCommand(`project:sync-core ${target}`), LocalizationManager.t('projects.syncCore', { target }), 'mutating', target, true, false, true);
+      runC2f({ command: 'project:sync-core', project: target }, LocalizationManager.t('projects.syncCore', { target }), 'mutating', target, true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.syncFilesTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runInTerminal(ShellHelper.formatC2fCommand(`project:sync-files ${target}`), LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
+      runC2f({ command: 'project:sync-files', project: target }, LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.deployWithSelect', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');
       if (projectId) {
-        runInTerminal(ShellHelper.formatC2fCommand(`project:deploy ${projectId}`), LocalizationManager.t('projects.deploy', { target: projectId }), 'remote', projectId, true, false, true);
+        runC2f({ command: 'project:deploy', project: projectId }, LocalizationManager.t('projects.deploy', { target: projectId }), 'remote', projectId, true, false, true);
       }
     }),
     vscode.commands.registerCommand('conn2flow.projects.updateAllTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
       const remoteConfirmation = ProjectsManager.remoteConfirmationArgument(target);
-      runInTerminal(ShellHelper.formatC2fCommand(`project:update-all ${target}${remoteConfirmation}`), LocalizationManager.t('projects.updateAll', { target }), 'mutating', target, true, false, true);
+      runC2f({ command: 'project:update-all', project: target, flags: remoteConfirmation }, LocalizationManager.t('projects.updateAll', { target }), 'mutating', target, true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.updateAllWithSelect', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Update All (6 etapas):');
       if (projectId) {
         const remoteConfirmation = ProjectsManager.remoteConfirmationArgument(projectId);
-        runInTerminal(ShellHelper.formatC2fCommand(`project:update-all ${projectId}${remoteConfirmation}`), LocalizationManager.t('projects.updateAll', { target: projectId }), 'mutating', projectId, true, false, true);
+        runC2f({ command: 'project:update-all', project: projectId, flags: remoteConfirmation }, LocalizationManager.t('projects.updateAll', { target: projectId }), 'mutating', projectId, true, false, true);
       }
     }),
     vscode.commands.registerCommand('conn2flow.projects.addNew', async () => {
@@ -746,10 +760,10 @@ export function activate(context: vscode.ExtensionContext) {
 
     // AI Workspace Hub Commands
     vscode.commands.registerCommand('conn2flow.ai.sync', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('ai:sync'));
+      runC2f({ command: 'ai:sync' });
     }),
     vscode.commands.registerCommand('conn2flow.ai.syncSkills', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('ai:sync'));
+      runC2f({ command: 'ai:sync' });
     }),
     vscode.commands.registerCommand('conn2flow.ai.syncAllRepos', () => {
       const language = LocalizationManager.currentLocale === 'pt-BR' ? 'pt-br' : 'en';
@@ -757,7 +771,7 @@ export function activate(context: vscode.ExtensionContext) {
       runInTerminal(cmd);
     }),
     vscode.commands.registerCommand('conn2flow.ai.validateSkills', () => {
-      runInTerminal(ShellHelper.formatC2fCommand('ai:sync'));
+      runC2f({ command: 'ai:sync' });
     }),
     vscode.commands.registerCommand('conn2flow.ai.openPlaybook', () => {
       openMarkdownFile(localizedDoc('docs/pt-br/PLAYBOOK-ORQUESTRACAO-MULTI-AGENTES.md', 'docs/en/MULTI-AGENT-ORCHESTRATION-PLAYBOOK.md'));
@@ -831,7 +845,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('conn2flow.projects.deployOther', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');
       if (projectId) {
-        runInTerminal(ShellHelper.formatC2fCommand(`project:deploy ${projectId}`), LocalizationManager.t('projects.deploy', { target: projectId }), 'remote', projectId, true, false, true);
+        runC2f({ command: 'project:deploy', project: projectId }, LocalizationManager.t('projects.deploy', { target: projectId }), 'remote', projectId, true, false, true);
       }
     }),
     vscode.commands.registerCommand('conn2flow.projects.scaffoldNew', async () => {
@@ -904,21 +918,15 @@ function updateStatusBar() {
   modesStatusBarItem.tooltip = LocalizationManager.t('status.modesTooltip');
   modesStatusBarItem.show();
 
-  let activeReq = 'Ativo';
-  for (const folder of workspaceFolders) {
-    const currentPath = SddScopeManager.resolveSddFile('sdd/human-requests/CURRENT.md');
-    if (currentPath && fs.existsSync(currentPath)) {
-      try {
-        const content = fs.readFileSync(currentPath, 'utf8');
-        const match = content.match(/req-(\d+)\.md/i);
-        if (match && match[1]) {
-          activeReq = `REQ-${match[1]}`;
-        }
-      } catch {
-        // Silencioso
-      }
-      break;
-    }
+  // Mesma resolução dos prompts, para que a barra e o texto entregue ao agente concordem.
+  const scope = SddScopeManager.getCurrentScope();
+  let activeReq = LocalizationManager.t('common.unknown');
+  try {
+    activeReq = scope.state === 'ready'
+      ? AgentBridgeManager.describeActiveRequest(AgentBridgeManager.getActiveRequestFile())
+      : LocalizationManager.t(`sdd.state.${scope.state}`);
+  } catch {
+    // Leitura concorrente do CURRENT.md; a próxima atualização periódica repete a consulta.
   }
 
   sddStatusBarItem.text = `$(git-commit) MDD: ${activeReq}`;

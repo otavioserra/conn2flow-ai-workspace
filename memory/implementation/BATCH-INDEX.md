@@ -1,14 +1,61 @@
 # Batch Index
 
+## Terceira onda de 22/12/2026 · [Guia](../human-requests/onda-2212-r3/README.md)
+
+- [BATCH-128](onda-2212-r3/batch-128.md) · REQ-126 · Painel e isolamento.
+- [BATCH-129](onda-2212-r3/batch-129.md) · REQ-127 · Recibos do Hub Python.
+- [BATCH-130](onda-2212-r3/batch-130.md) · REQ-128 e CR-003 · Retenção segura.
+- [BATCH-131](onda-2212-r3/batch-131.md) · REQ-129 · Kits e políticas PT/EN.
+
+## Segunda onda de 22/12/2026 · [Guia](../human-requests/onda-2212-r2/README.md)
+
+- [BATCH-125](onda-2212-r2/batch-125.md) · REQ-123 · Comandos do painel.
+- [BATCH-126](onda-2212-r2/batch-126.md) · REQ-124 · Índice de recibos e diagnóstico de retenção.
+- [BATCH-127](onda-2212-r2/batch-127.md) · REQ-125 · Regras de entrada da matriz.
+
+## Onda de 22/12/2026 · [Guia](../human-requests/onda-2212/README.md)
+
+- [BATCH-122](onda-2212/batch-122.md) · REQ-120 · Clonagem, argumentos de release e guias da extensão.
+- [BATCH-123](onda-2212/batch-123.md) · REQ-121 · Raiz das sessões do Hub no Docker.
+- [BATCH-124](onda-2212/batch-124.md) · REQ-122 · Memória única nas skills e no revisor Gemini.
+
+## Onda de 21/12/2026 · [Guia](../human-requests/infra-agentes/README.md)
+
+- [BATCH-117](infra-agentes/batch-117.md) · REQ-115 · Hub.
+- [BATCH-120](infra-agentes/batch-120.md) · REQ-118 · Extensão VS Code.
+- [BATCH-121](infra-agentes/batch-121.md) · REQ-119 · Sync reverso.
+
 ## Infraestrutura dos agentes · 17/12/2026
 
-[BATCH-119](infra-agentes/batch-119.md) · [REQ-117](../human-requests/infra-agentes/req-117.md) · Commit seletivo e push na nuvem das entregas homologadas da `REQ-116` (+ Adendo 1) na matriz e nos 8 satélites. Aprovado por Otávio em 17/12/2026; pronto para o Arquiteto de Execução.
+[BATCH-119](infra-agentes/batch-119.md) · [REQ-117](../human-requests/infra-agentes/req-117.md) · Commit seletivo e push na nuvem da `REQ-116` (+ Adendo 1) na matriz e nos 8 satélites. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`origin/main` em `b33b93d`, CI verde 4/4, 8/9 na nuvem, `conn2flow-mkt` local `20acac1`).
 
 [BATCH-118](infra-agentes/batch-118.md) · [REQ-116](../human-requests/infra-agentes/req-116.md) · Doutrina do Arquiteto de Execução (`FEAT-030`) + Adendo 1. **`HOMOLOGATED`** por Otávio em 17/12/2026 (`ruff` 0, `sync-skills` PASS 59 alvos, `mdd eval` 28/28, `pytest` 375/375; pendências residuais em `FEAT-031`).
 
+## Infraestrutura dos agentes · 15/12/2026
+
+[BATCH-117](infra-agentes/batch-117.md) · [REQ-115](../human-requests/infra-agentes/req-115.md) · Sessões do MCP Hub em memory/. Aguardando aprovação.
+
+[BATCH-116](infra-agentes/batch-116.md) · [REQ-114](../human-requests/infra-agentes/req-114.md) · Instalação com memória única. Executado; 112/112 e 436/436, revisão independente favorável. [REP-029](../reports/REP-029-batch116-memoria-unica-instaladores.md). Aguarda homologação humana.
+
+[BATCH-115](infra-agentes/batch-115.md) · [REQ-113](../human-requests/infra-agentes/req-113.md) · Favorável com ressalvas. Aguarda homologação humana.
+
+[BATCH-114](infra-agentes/batch-114.md) · [REQ-112](../human-requests/infra-agentes/req-112.md) · Parecer favorável com ressalva. Aguarda homologação de Otávio.
+
+## Sequência de 13/12/2026
+
+| Lote | Entrega | Requisição | Situação |
+| --- | --- | --- | --- |
+| [BATCH-111](kanban/batch-111.md) | Motor de leitura dos estados do Kanban MDD | [REQ-109](../human-requests/kanban/req-109.md) | ready-for-review · RECOMMEND-APPROVAL · aguarda Otávio |
+| [BATCH-112](kanban/batch-112.md) | Consulta do quadro pelo Hub MCP | [REQ-110](../human-requests/kanban/req-110.md) | ready-for-review · RECOMMEND-APPROVAL · aguarda Otávio |
+| [BATCH-113](devtools/batch-113.md) | Catálogo portátil dos comandos DevTools | [REQ-111](../human-requests/devtools/req-111.md) | D · ready-for-review · RECOMMEND-APPROVAL · aguarda Otávio |
+
+## Ciclos anteriores
+
 Este arquivo gerencia os lotes operacionais ativos e recentes do `conn2flow-ai-workspace`.
 
-Entrega em revisão: [REQ-103](../human-requests/req-103.md) / [BATCH-105](batch-105.md), `ready-for-review`. Skill #49 e doctor persistente; governança temática, curadoria, cinco lacunas privadas e Optimizer. Gates locais: 218 testes, 95,91% de cobertura, 25/25 evals, 49 skills sem OVER/NEAR e rollout seletivo. Dependência Core REQ-341 ainda explícita. [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md).
+Entrega homologada: [REQ-103](../human-requests/req-103.md) / [BATCH-105](batch-105.md), `HOMOLOGATED`. Skill #49 e doctor persistente; governança temática, curadoria, cinco lacunas privadas e Optimizer. Gates locais: 218 testes, 95,91% de cobertura, 25/25 evals, 49 skills sem OVER/NEAR e rollout seletivo. Dependência Core REQ-341 ainda explícita. [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md).
+
+[REQ-105](../human-requests/req-105.md) / [BATCH-107](batch-107.md) homologado por Otávio em 13/12/2026. [REQ-106](../human-requests/req-106.md) / [BATCH-108](batch-108.md) homologado por Otávio em 13/12/2026. [REQ-107](../human-requests/req-107.md) / [BATCH-109](batch-109.md) homologado em 13/12/2026. [REQ-108](../human-requests/req-108.md) / [BATCH-110](batch-110.md) homologado por Otávio em 13/12/2026, com início assistido.
 
 ## Status
 

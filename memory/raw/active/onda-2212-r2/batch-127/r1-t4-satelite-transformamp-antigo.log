@@ -1,0 +1,25 @@
+$ antigo transformamp
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.gemini/rules/02-core-crud-v2.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.gemini/rules/03-resources-tailwind.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.claude/rules/php-gestor.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.claude/rules/project-sdd.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.claude/rules/sdd.md
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.cursor/rules/sdd.mdc
+     - sdd.mdc:11 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em transformamp)
+     - sdd.mdc:11 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em transformamp)
+     - sdd.mdc:14 referencia `memory/process/MEMORY-GARDENING-GUIDELINES.md`, que o boilerplate não traz
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/instructions/php-gestor.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/instructions/project-sdd.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/instructions/sdd.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/instructions/src-python.instructions.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/instructions/tests-python.instructions.md
+FAIL alvo ../../../../../OneDrive/Documentos/GIT/transformamp/.github/copilot-instructions.md
+     - copilot-instructions.md:10 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em transformamp)
+     - copilot-instructions.md:12 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em transformamp)
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/AGENTS.md
+PASS alvo ../../../../../OneDrive/Documentos/GIT/transformamp/CLAUDE.md
+TOTAL alvo ../transformamp [raiz de projeto]: 15 examinado(s), 3 divergente(s), 6 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .gemini/rules=3, .claude/rules=3, .cursor/rules=1, .github/instructions=5, .github/copilot-instructions.md=1, AGENTS.md=1, CLAUDE.md=1
+RESULTADO: 1 alvo(s), 3 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

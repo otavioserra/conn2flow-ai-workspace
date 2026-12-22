@@ -15,7 +15,7 @@ summary_medium: "Evolui a infraestrutura validada no ARCH-018 para um motor agn�
 
 # ARCH-019 — MDD Agnóstico de Framework & Instalador Universal de Projetos
 
-* **Status**: `ICEBOX` (registrado após conclusão e validação prática do [ARCH-018](ARCH-018-autonomous-skills-evolution-personas-and-learnings.md) em 2026-11-24)
+* **Status**: `PROMOTED` conforme [índice](BACKLOG-INDEX.md). Fases 1 e 2 em REQ-093 e REQ-096. Em 14/12/2026 Otávio reservou para uma segunda etapa a validação de ponta a ponta fora do Conn2Flow. Reutilizar o domínio generic e avaliar [aprendizado local](ARCH-021-evolucao-skills-locais.md) e [troca de fornecedor](ARCH-022-portabilidade-agentes-mdd.md) no mesmo projeto piloto.
 * **Visão do Engenheiro Chefe**: Separar formalmente o **núcleo universal MDD** (memória em 4 camadas, `memory/learnings/`, 5 personas, `skills/index.md`, `subskills/`, `mdd feedback`, `mdd eval`) dos pacotes específicos do Conn2Flow PHP, permitindo que qualquer desenvolvedor selecione a pasta de qualquer projeto (Node, Python, PHP, Go, Rust, etc.) e tenha o MDD instalado, adaptado e pronto para uso automaticamente.
 
 ## Pilares Planejados

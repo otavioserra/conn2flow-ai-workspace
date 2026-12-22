@@ -117,7 +117,7 @@ test('manifest declares the MDD Hub view, commands, menus and localized titles',
   assert.equal(manifest.contributes.configuration.properties['conn2flow.mddHub.port'].default, 8765);
 });
 
-test('visible labels say MDD while the legacy sdd/ fallback stays wired', () => {
+test('visible labels say MDD and no provider reads the legacy sdd/ folder', () => {
   for (const catalog of [en, pt]) {
     for (const [key, value] of Object.entries(catalog)) {
       assert.doesNotMatch(value, /\bSDD\b/, `${key} still shows SDD`);
@@ -129,7 +129,11 @@ test('visible labels say MDD while the legacy sdd/ fallback stays wired', () => 
       assert.doesNotMatch(value, /\bSDD\b/, `runtime ${key} still shows SDD`);
     }
   }
-  const scope = fs.readFileSync(path.resolve(__dirname, '../src/providers/sddScopeManager.ts'), 'utf8');
-  assert.match(scope, /'sdd'/, 'legacy sdd/ discovery must remain');
-  assert.match(scope, /'memory'/);
+  // REQ-118: memory/ is the only operational tree; sdd/ is detected solely by memoryScopePolicy.
+  const providers = path.resolve(__dirname, '../src/providers');
+  const sources = [path.resolve(__dirname, '../src/extension.ts'), path.resolve(__dirname, '../src/agentPromptPolicy.ts'),
+    ...fs.readdirSync(providers).map(name => path.join(providers, name))];
+  for (const file of sources) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /['"`]sdd[/\\]|join\([^)]*['"`]sdd['"`]/, `${file} still points at sdd/`);
+  }
 });

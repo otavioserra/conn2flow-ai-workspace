@@ -1,0 +1,7 @@
+05a0587397ebbc7315853a8e3501f41968c7057e8747286e3665c734626b846f *scripts/install-private-project-claude-kit.ps1
+b737bc5bfb5ce60177797a61b84495ce70cba726eb2d763a7b685c0715f9944a *scripts/install-private-project-copilot-kit.ps1
+f01924180cb76e14386690e259c1e4ff2f5afb02e479af122c50ce09c1d5b76a *scripts/install-spec-driven-claude-kit.ps1
+e659bf1dccb11355107e2a4a78d0bc3a62524507b84b892dfa0354ce7eef2339 *scripts/install-spec-driven-codex-kit.ps1
+b926f5cb4ec61faf722ef2a4a2d25892d9089938d0daf10ba6b7195eab90550b *scripts/install-spec-driven-copilot-kit.ps1
+439b9521e321a3820bed519be2423f1c1e20e67bc00fe93d8dbcaec98bc97f52 *scripts/install-spec-driven-cursor-kit.ps1
+a427792efccec6d230ebd51103941220a15a56fd8639cdbffb4ade7aa5283ae3 *scripts/install-spec-driven-gemini-kit.ps1

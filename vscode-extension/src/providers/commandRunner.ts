@@ -5,7 +5,10 @@ import { ActionFormPanel } from './actionFormPanel';
 export type CommandImpact = 'read-only' | 'local' | 'mutating' | 'remote' | 'destructive';
 
 export interface CommandRequest {
+  /** Texto do comando. Só é executado em shell quando `process` está ausente. */
   command: string;
+  /** Execução direta, sem shell: cada argumento chega ao programa como foi escrito. */
+  process?: { file: string; args: readonly string[]; env?: Record<string, string> };
   cwd: string;
   label: string;
   impact: CommandImpact;
@@ -99,7 +102,9 @@ export class CommandRunner {
       type: 'conn2flow',
       impact: request.impact
     };
-    const execution = new vscode.ShellExecution(request.command, { cwd: request.cwd });
+    const execution = request.process
+      ? new vscode.ProcessExecution(request.process.file, [...request.process.args], { cwd: request.cwd, env: request.process.env })
+      : new vscode.ShellExecution(request.command, { cwd: request.cwd });
     const task = new vscode.Task(
       definition,
       vscode.TaskScope.Workspace,

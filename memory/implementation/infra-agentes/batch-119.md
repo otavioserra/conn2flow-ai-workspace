@@ -1,7 +1,7 @@
 ---
 id: "BATCH-119"
 title: "Consolidação Git seletiva e push na nuvem da REQ-116 (+ Adendo 1) na matriz e nos 8 satélites"
-status: "ready-for-review"
+status: "HOMOLOGATED"
 date: "2026-12-17"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
@@ -101,8 +101,10 @@ Os números são menores que os do BATCH-118 porque testes e evals de outros lot
 - `scripts/docs/validate-public-docs.cjs:92` e `scripts/skills/req103-final-gates.py:25` exigem 49 skills e falham com 50. Nenhum dos dois roda no CI.
 - `AGENTS.md`, `GEMINI.md` e catálogos de docs ainda dizem 49.
 
-## Decisões pendentes de Otávio
+## Decisões pendentes de Otávio (frente do outro Master)
 
-- Homologar o BATCH-114.
-- Autorizar o commit do BATCH-107.
+- Homologar o BATCH-114 (libera commit das 6 skills e `test_req_preflight.py`).
+- Autorizar o commit do BATCH-107 (leva junto o `mdd-coordinator.md`).
 - Criar um remoto para o `conn2flow-mkt`.
+
+**Homologação:** `REQ-117` / `BATCH-119` **`HOMOLOGATED`** por Otávio em 2026-12-17.

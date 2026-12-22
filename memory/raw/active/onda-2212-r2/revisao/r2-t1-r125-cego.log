@@ -1,0 +1,22 @@
+FALSO POSITIVO NOVO: A pasta `sdd/` é legada: não leia, não grave e não crie arquivos nela.
+FALSO POSITIVO (antigo também): Encontrou só `sdd/`? Pare e avise o operador que falta migrar.
+FALSO POSITIVO (antigo também): Nunca recrie `sdd/` em projeto migrado.
+FALSO POSITIVO (antigo também): Ignore a pasta `sdd/`, se existir; a memória é `memory/`.
+FALSO POSITIVO (antigo também): A antiga pasta `sdd/` virou `memory/`.
+FALSO POSITIVO (antigo também): `memory/` substitui `sdd/`.
+FALSO POSITIVO (antigo também): `memory/` substituiu a antiga `sdd/` em setembro.
+FALSO POSITIVO (antigo também): Em 2026-09, a memória migrou de `sdd/` para `memory/`.
+FALSO POSITIVO (antigo também): Troque caminhos `sdd/` por `memory/` nos documentos antigos.
+FALSO POSITIVO (antigo também): Use `memory/`, não `sdd/`.
+FALSO POSITIVO (antigo também): Links para `sdd/` em documentos arquivados são históricos.
+FALSO POSITIVO (antigo também): A opção `--migrate-sdd` move o conteúdo de `sdd/` para `memory/`.
+FALSO POSITIVO NOVO: The `sdd/` folder is legacy: do not read, write or create files in it.
+FALSO POSITIVO (antigo também): Found only `sdd/`? Stop and tell the operator a migration is needed.
+FALSO POSITIVO (antigo também): Never treat `sdd/` as normative.
+FALSO POSITIVO (antigo também): Do not recreate `sdd/` in a migrated project.
+FALSO POSITIVO (antigo também): Writing to `sdd/` is forbidden.
+FALSO POSITIVO (antigo também): Ignore `sdd/` if it exists; `memory/` is the only memory.
+FALSO POSITIVO (antigo também): `memory/` replaces `sdd/`.
+FALSO POSITIVO (antigo também): The old `sdd/` folder became `memory/`.
+FALSO POSITIVO (antigo também): Use `memory/`, not `sdd/`.
+ruins pegas: antigo 33/40, novo 40/40, regressões 0 · legítimas aceitas: antigo 7/36, novo 15/36

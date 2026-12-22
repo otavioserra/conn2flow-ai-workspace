@@ -1,0 +1,14 @@
+semente 3 casos 26730 {'PERDA': 14}
+== PERDA 
+ENTRADA '\ufeff```\r\n# Review inbox\r\nHUM0016010Z\r\n```\r\n\r\n# Review inbox\r\n\r\n- [HUM0016011Z](HUM0016011Z.json)\r\n\r\n- item HUM0016012Z\r\n\r\n- [claude-a07476](claude-a07476.json) - HUM0016013Z' 
+SAIDA   '\ufeff```\r\n# Review inbox\r\nHUM0016010Z\r\n```\r\n\r\n# Review inbox\r\n\r\n\r\n- item HUM0016012Z\r\n\r\n- [claude-a07476](claude-a07476.json) - HUM0016013Z'
+== PERDA 
+ENTRADA '```\r\n# Review inbox\r\nHUM0033428Z\r\n```\r\n\r\n# Review inbox\r\n\r\n- [codex-9f6c0f](codex-9f6c0f.json)\r\n- [HUM0033429Z](HUM0033429Z.json)\r\n\r\n## HUM0033430Z\r\n\r\n# HUM0033431Z\r\ntexto HUM0033432Z\r\n' 
+SAIDA   '```\r\n# Review inbox\r\nHUM0033428Z\r\n```\r\n\r\n# Review inbox\r\n\r\n- [codex-9f6c0f](codex-9f6c0f.json)\r\n\r\n## HUM0033430Z\r\n\r\n# HUM0033431Z\r\ntexto HUM0033432Z\r\n'
+semente 4 casos 26681 {'PERDA': 16}
+== PERDA 
+ENTRADA '```\n# Review inbox\nHUM0043079Z\n```\n\n# Index — inbox\n\n- [HUM0043080Z](HUM0043080Z.json)\n' 
+SAIDA   '```\n# Review inbox\nHUM0043079Z\n```\n\n# Review inbox\n\n- [claude-1ca1d5](claude-1ca1d5.json)\n- [claude-d21653](claude-d21653.json)\n- [x&#38;y-8f015b](<x%26y-8f015b.json>)\n'
+== PERDA 
+ENTRADA '\ufeff```\n# Review inbox\nHUM0027087Z\n```\n\n# Review inbox\n\n- [HUM0027088Z](HUM0027088Z.json)\n' 
+SAIDA   '\ufeff```\n# Review inbox\nHUM0027087Z\n```\n\n# Review inbox\n\n- [a b-b08116](<a%20b-b08116.json>)\n- [ação-f446f5](ação-f446f5.json)\n- [codex-957197](codex-957197.json)\n- [x&#38;y-3b7a0f](<x%26y-3b7a0f.json>)\n'

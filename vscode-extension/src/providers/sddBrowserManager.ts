@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
-import * as fs from 'fs';
 import { SddScopeManager } from './sddScopeManager';
+import { listMarkdownFiles } from '../memoryScopePolicy';
 import { LocalizationManager } from './localizationManager';
 
 export class SddBrowserManager {
@@ -10,39 +10,23 @@ export class SddBrowserManager {
     title: string,
     openFile: (relPath: string) => Promise<void>
   ): Promise<void> {
-    const sddRoot = SddScopeManager.getActiveSddRoot();
+    const memoryRoot = SddScopeManager.requireActiveRoot();
+    if (!memoryRoot) return;
     const scopeLabel = SddScopeManager.getScopeLabel();
 
-    if (!sddRoot || !fs.existsSync(sddRoot)) {
-      vscode.window.showWarningMessage(LocalizationManager.t('sdd.folderMissing', { scope: scopeLabel }));
-      return;
-    }
+    // Inclui pastas temáticas: a mesma REQ pode existir em mais de uma delas.
+    const files = listMarkdownFiles(path.join(memoryRoot, subDir));
 
-    const targetDir = path.join(sddRoot, subDir);
-    const foundFiles = new Map<string, string>(); // fileName -> relativePath
-
-    if (fs.existsSync(targetDir)) {
-      try {
-        const files = fs.readdirSync(targetDir);
-        for (const file of files) {
-          if (file.endsWith('.md')) {
-            foundFiles.set(file, path.join('sdd', subDir, file).replace(/\\/g, '/'));
-          }
-        }
-      } catch {
-        // silencioso
-      }
-    }
-
-    if (foundFiles.size === 0) {
+    if (files.length === 0) {
       vscode.window.setStatusBarMessage(LocalizationManager.t('sdd.noFiles', { directory: subDir, scope: scopeLabel }), 3000);
       return;
     }
 
     // Ordena os arquivos em ordem decrescente (ex: req-145 antes de req-144)
-    const sortedNames = Array.from(foundFiles.keys()).sort((a, b) => {
-      const numA = parseInt(a.replace(/\D/g, ''), 10) || 0;
-      const numB = parseInt(b.replace(/\D/g, ''), 10) || 0;
+    const fileNumber = (file: string) => parseInt(path.posix.basename(file).replace(/\D/g, ''), 10) || 0;
+    const sortedNames = files.sort((a, b) => {
+      const numA = fileNumber(a);
+      const numB = fileNumber(b);
       if (numA !== numB) {
         return numB - numA;
       }
@@ -53,8 +37,8 @@ export class SddBrowserManager {
       const isCurrent = name.toLowerCase() === 'current.md';
       return {
         label: `${isCurrent ? '⭐ ' : '📄 '}${name}`,
-        description: isCurrent ? `(${LocalizationManager.t('sdd.currentFile')} - ${scopeLabel})` : `[${scopeLabel}] sdd/${subDir}/${name}`,
-        detail: foundFiles.get(name)
+        description: isCurrent ? `(${LocalizationManager.t('sdd.currentFile')} - ${scopeLabel})` : `[${scopeLabel}] memory/${subDir}/${name}`,
+        detail: `memory/${subDir}/${name}`
       };
     });
 

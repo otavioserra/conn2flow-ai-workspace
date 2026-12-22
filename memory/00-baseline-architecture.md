@@ -6,6 +6,13 @@ Fundação MDD aprovada pela REQ-067 / BATCH-069, 2026-10-09.
 > [!IMPORTANT]
 > **MDD (Memory Driven Development) é a evolução direta do SDD (Spec-Driven Development)**: preserva integralmente toda a disciplina de especificações normativas, contratos, requisições atômicas e validação que os modelos de IA já dominam no SDD, ampliando-a com memória persistente em 4 camadas, indexação hierárquica (`index.md`), compactação dual (`compacted`/`original`) e retroalimentação contínua de aprendizados.
 
+## Direção do produto · Otávio, 14/12/2026
+
+1. **Evolução dos agentes.** A experiência comprovada de execução deve melhorar a próxima sessão. Transformar problemas reproduzíveis em aprendizado e skills locais do projeto, preservando suas regras. Encaminhar à curadoria global apenas conhecimento generalizável e sanitizado. [ARCH-021](backlog/ARCH-021-evolucao-skills-locais.md).
+2. **Independência de agente e fornecedor.** O contrato persistido deve permitir que outro modelo ou cliente comece ou retome o trabalho com as mesmas autorizações, critérios e evidências, sem depender da conversa anterior. [ARCH-022](backlog/ARCH-022-portabilidade-agentes-mdd.md).
+
+SDD é a raiz conceitual da disciplina de especificação. A direção operacional é manter somente memory/ no MDD. [CR-002 R2](change-requests/CR-002-memoria-unica-instaladores.md) detalha a transição proposta. A portabilidade para projetos externos e a [convergência entre Home e VS Code](backlog/ARCH-023-home-vscode-ponte.md) são etapas futuras. Esses princípios não acionam agentes nem ampliam permissões.
+
 ## Entrada econômica
 
 1. Leia este router, [mecânica](01-general-memory.md) e [política](02-policy.md).

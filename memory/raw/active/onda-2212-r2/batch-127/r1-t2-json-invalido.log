@@ -1,0 +1,5 @@
+## settings.json invalido (copia temporaria)
+ERRO alvo .claude/settings.json: JSON inválido (Expected double-quoted property name in JSON at position 10 (line 1 column 11))
+Erros de entrada/leitura nas entradas da matriz e raízes dos kits: 1
+Verificação incompleta: há erros de entrada/leitura.
+exit=2

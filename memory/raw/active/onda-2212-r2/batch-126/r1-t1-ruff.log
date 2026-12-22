@@ -1,0 +1,17 @@
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+   --> tests\test_memory_single_req122.py:112:46
+    |
+110 | def append(root, path, sentence):
+111 |     target = root / path
+112 |     target.write_bytes(target.read_bytes() + f"\n{sentence}\n".encode("utf-8"))
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove unnecessary `encoding` argument
+    |
+111 |     target = root / path
+    -     target.write_bytes(target.read_bytes() + f"\n{sentence}\n".encode("utf-8"))
+112 +     target.write_bytes(target.read_bytes() + f"\n{sentence}\n".encode())
+113 |
+    |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

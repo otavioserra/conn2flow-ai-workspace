@@ -1,0 +1,4 @@
+$ node sonda.cjs scripts/tests/check-agent-rules.cjs
+ruins: 12/12
+legítimas: 10/10
+exit=0

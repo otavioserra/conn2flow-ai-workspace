@@ -1,0 +1,57 @@
+instalador	shell	cenario	exit	sdd_criado	memory_criado	dirs_raiz	fm_md(memoria instalada)	sentinelas
+private-project-claude-kit	sh	nova	0	sim	nao	.claude CLAUDE.md docs sdd 	1/45	-
+private-project-claude-kit	sh	mdd	0	sim	preexistente	.claude CLAUDE.md docs memory sdd 	1/45	intactas
+private-project-claude-kit	sh	sdd	0	preexistente	nao	.claude CLAUDE.md docs sdd 	-	intactas
+private-project-claude-kit	sh	atualizacao	0	sim	nao	.claude CLAUDE.md docs sdd 	1/45	intactas
+private-project-copilot-kit	sh	nova	0	sim	nao	.github docs scripts sdd 	1/45	-
+private-project-copilot-kit	sh	mdd	0	sim	preexistente	.github docs memory scripts sdd 	1/45	intactas
+private-project-copilot-kit	sh	sdd	0	preexistente	nao	.github docs scripts sdd 	-	intactas
+private-project-copilot-kit	sh	atualizacao	0	sim	nao	.github docs scripts sdd 	1/45	intactas
+spec-driven-claude-kit	sh	nova	0	sim	nao	.claude .worktreeinclude CLAUDE.md sdd 	1/45	-
+spec-driven-claude-kit	sh	mdd	0	nao	preexistente	.claude .worktreeinclude CLAUDE.md memory 	-	intactas
+spec-driven-claude-kit	sh	sdd	0	preexistente	nao	.claude .worktreeinclude CLAUDE.md sdd 	-	intactas
+spec-driven-claude-kit	sh	atualizacao	0	sim	nao	.claude .worktreeinclude CLAUDE.md sdd 	1/45	intactas
+spec-driven-codex-kit	sh	nova	0	sim	nao	.codex AGENTS.md CODEX.md sdd 	1/45	-
+spec-driven-codex-kit	sh	mdd	0	sim	preexistente	.codex AGENTS.md CODEX.md memory sdd 	1/45	intactas
+spec-driven-codex-kit	sh	sdd	0	preexistente	nao	.codex AGENTS.md CODEX.md sdd 	-	intactas
+spec-driven-codex-kit	sh	atualizacao	0	sim	nao	.codex AGENTS.md CODEX.md sdd 	1/45	intactas
+spec-driven-copilot-kit	sh	nova	0	sim	nao	.github sdd 	1/45	-
+spec-driven-copilot-kit	sh	mdd	0	sim	preexistente	.github memory sdd 	0/0	intactas
+spec-driven-copilot-kit	sh	sdd	0	preexistente	nao	.github sdd 	-	intactas
+spec-driven-copilot-kit	sh	atualizacao	0	sim	nao	.github sdd 	1/45	intactas
+spec-driven-cursor-kit	sh	nova	0	sim	nao	.cursor .cursorrules sdd 	1/45	-
+spec-driven-cursor-kit	sh	mdd	0	sim	preexistente	.cursor .cursorrules memory sdd 	1/45	intactas
+spec-driven-cursor-kit	sh	sdd	0	preexistente	nao	.cursor .cursorrules sdd 	-	intactas
+spec-driven-cursor-kit	sh	atualizacao	0	sim	nao	.cursor .cursorrules sdd 	1/45	intactas
+spec-driven-gemini-kit	sh	nova	0	sim	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	1/45	-
+spec-driven-gemini-kit	sh	mdd	0	sim	preexistente	.aiexclude .gemini .geminiignore GEMINI.md memory sdd 	1/45	intactas
+spec-driven-gemini-kit	sh	sdd	0	preexistente	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	-	intactas
+spec-driven-gemini-kit	sh	atualizacao	0	sim	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	1/45	intactas
+private-project-claude-kit	ps1	nova	0	sim	nao	.claude CLAUDE.md docs sdd 	1/45	-
+private-project-claude-kit	ps1	mdd	0	sim	preexistente	.claude CLAUDE.md docs memory sdd 	1/45	intactas
+private-project-claude-kit	ps1	sdd	0	preexistente	nao	.claude CLAUDE.md docs sdd 	-	intactas
+private-project-claude-kit	ps1	atualizacao	0	sim	nao	.claude CLAUDE.md docs sdd 	1/45	intactas
+private-project-copilot-kit	ps1	nova	0	sim	nao	.github docs scripts sdd 	1/45	-
+private-project-copilot-kit	ps1	mdd	0	sim	preexistente	.github docs memory scripts sdd 	1/45	intactas
+private-project-copilot-kit	ps1	sdd	0	preexistente	nao	.github docs scripts sdd 	-	intactas
+private-project-copilot-kit	ps1	atualizacao	0	sim	nao	.github docs scripts sdd 	1/45	intactas
+spec-driven-claude-kit	ps1	nova	0	sim	nao	.claude .worktreeinclude CLAUDE.md sdd 	1/45	-
+spec-driven-claude-kit	ps1	mdd	0	nao	preexistente	.claude .worktreeinclude CLAUDE.md memory 	-	intactas
+spec-driven-claude-kit	ps1	sdd	0	preexistente	nao	.claude .worktreeinclude CLAUDE.md sdd 	-	intactas
+spec-driven-claude-kit	ps1	atualizacao	0	sim	nao	.claude .worktreeinclude CLAUDE.md sdd 	1/45	intactas
+spec-driven-codex-kit	ps1	nova	0	sim	nao	.codex AGENTS.md CODEX.md sdd 	1/45	-
+spec-driven-codex-kit	ps1	mdd	0	sim	preexistente	.codex AGENTS.md CODEX.md memory sdd 	1/45	intactas
+spec-driven-codex-kit	ps1	sdd	0	preexistente	nao	.codex AGENTS.md CODEX.md sdd 	-	intactas
+spec-driven-codex-kit	ps1	atualizacao	0	sim	nao	.codex AGENTS.md CODEX.md sdd 	1/45	intactas
+spec-driven-copilot-kit	ps1	nova	0	sim	nao	.github sdd 	1/45	-
+spec-driven-copilot-kit	ps1	mdd	0	sim	preexistente	.github memory sdd 	0/0	intactas
+spec-driven-copilot-kit	ps1	sdd	0	preexistente	nao	.github sdd 	-	intactas
+spec-driven-copilot-kit	ps1	atualizacao	0	sim	nao	.github sdd 	1/45	intactas
+spec-driven-cursor-kit	ps1	nova	0	sim	nao	.cursor .cursorrules sdd 	1/45	-
+spec-driven-cursor-kit	ps1	mdd	0	sim	preexistente	.cursor .cursorrules memory sdd 	1/45	intactas
+spec-driven-cursor-kit	ps1	sdd	0	preexistente	nao	.cursor .cursorrules sdd 	-	intactas
+spec-driven-cursor-kit	ps1	atualizacao	0	sim	nao	.cursor .cursorrules sdd 	1/45	intactas
+spec-driven-gemini-kit	ps1	nova	0	sim	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	1/45	-
+spec-driven-gemini-kit	ps1	mdd	0	sim	preexistente	.aiexclude .gemini .geminiignore GEMINI.md memory sdd 	1/45	intactas
+spec-driven-gemini-kit	ps1	sdd	0	preexistente	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	-	intactas
+spec-driven-gemini-kit	ps1	atualizacao	0	sim	nao	.aiexclude .gemini .geminiignore GEMINI.md sdd 	1/45	intactas

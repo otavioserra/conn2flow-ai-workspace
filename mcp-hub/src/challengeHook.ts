@@ -1,0 +1,107 @@
+import { answerChallenge, isChallengeId, type AnswerChallengeResult, type ChallengeDeps } from './tools/challenges.js';
+import { QUEUE_DIR_ENV, resolveQueueDir } from './tools/taskQueue.js';
+
+/**
+ * UserPromptSubmit hook for the single-use challenge (REQ-106 / BATCH-108, adendo 108C).
+ *
+ *   node dist/challengeHook.js      (stdin: hook JSON with the `prompt` field)
+ *
+ * Requires C2F_HUB_QUEUE_DIR. Always exits 0 and never blocks the prompt. Writes
+ * at most one sanitized JSON line on stdout, only for answered / mismatch /
+ * locked / expired, built from a fixed catalogue: the prompt is never echoed.
+ */
+
+const NOTICE_SUFFIX = 'Isto não autoriza nenhuma ação.';
+
+/** Fixed catalogue; only a validated challengeId and a small integer are interpolated. */
+export const HOOK_MESSAGES = Object.freeze({
+  answered: (id: string) => `Hub: resposta móvel correlacionada ao desafio ${id}; sinal emitido. ${NOTICE_SUFFIX}`,
+  mismatch: (id: string, left: number) => `Hub: código incorreto para o desafio ${id}; restam ${left} tentativa(s). ${NOTICE_SUFFIX}`,
+  locked: (id: string) => `Hub: desafio ${id} bloqueado após tentativas incorretas; nenhum sinal emitido. ${NOTICE_SUFFIX}`,
+  expired: (id: string) => `Hub: desafio ${id} expirado; nenhum sinal emitido. ${NOTICE_SUFFIX}`
+});
+
+export interface HookIo {
+  stdout: string;
+  stderr: string;
+  exitCode: 0;
+}
+
+export interface HookOptions {
+  env?: NodeJS.ProcessEnv;
+  deps?: ChallengeDeps;
+}
+
+function contextFor(outcome: AnswerChallengeResult): string | null {
+  const id = outcome.challengeId;
+  if (!isChallengeId(id)) return null;
+  switch (outcome.result) {
+    case 'answered':
+      return HOOK_MESSAGES.answered(id);
+    case 'mismatch': {
+      const left = Number.isInteger(outcome.attemptsLeft) ? Math.max(0, Math.min(9, outcome.attemptsLeft as number)) : 0;
+      return HOOK_MESSAGES.mismatch(id, left);
+    }
+    case 'locked':
+      return HOOK_MESSAGES.locked(id);
+    case 'expired':
+      return HOOK_MESSAGES.expired(id);
+    default:
+      return null;
+  }
+}
+
+/** Pure entry point for tests: takes the raw stdin text and returns what the CLI would print. */
+export async function runChallengeHook(input: string, options: HookOptions = {}): Promise<HookIo> {
+  const done = (stdout = '', stderr = ''): HookIo => ({ stdout, stderr, exitCode: 0 });
+  let queueDir: string | null;
+  try {
+    queueDir = resolveQueueDir(options.env ?? process.env);
+  } catch {
+    queueDir = null;
+  }
+  if (!queueDir) return done('', `challengeHook: ${QUEUE_DIR_ENV} must be an absolute path; skipped\n`);
+  let prompt: unknown;
+  try {
+    const payload = JSON.parse(input);
+    prompt = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload.prompt : undefined;
+  } catch {
+    return done('', 'challengeHook: invalid hook input; skipped\n');
+  }
+  if (typeof prompt !== 'string') return done('', 'challengeHook: hook input without prompt; skipped\n');
+  let outcome: AnswerChallengeResult;
+  try {
+    outcome = await answerChallenge({ reply: prompt }, queueDir, options.deps);
+  } catch {
+    return done('', 'challengeHook: internal error; skipped\n');
+  }
+  const context = contextFor(outcome);
+  if (context === null) return done();
+  const line = JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } });
+  return done(`${line}\n`);
+}
+
+function readStdin(): Promise<string> {
+  return new Promise(resolve => {
+    let data = '';
+    process.stdin.setEncoding('utf-8');
+    process.stdin.on('data', chunk => { data += chunk; });
+    process.stdin.on('end', () => resolve(data));
+    process.stdin.on('error', () => resolve(data));
+  });
+}
+
+async function main(): Promise<void> {
+  try {
+    const result = await runChallengeHook(await readStdin());
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
+  } catch {
+    process.stderr.write('challengeHook: internal error; skipped\n');
+  }
+  process.exitCode = 0;
+}
+
+if (require.main === module) {
+  void main();
+}

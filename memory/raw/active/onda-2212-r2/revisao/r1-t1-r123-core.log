@@ -1,0 +1,38 @@
+conn2flow.code-workspace ["conn2flow","conn2flow-site","conn2flow-nexus","conn2flow-app","lumix","conn2flow-ai-workspace","transformamp","conn2flow-mkt","conn2flow-home","Capturas de tela"]
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow\dev-environment\data\environment.json
+conn2flow (2).code-workspace ["conn2flow","conn2flow-site","conn2flow-nexus","conn2flow-app","lumix","conn2flow-ai-workspace","transformamp","linkedin"]
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow\dev-environment\data\environment.json
+ausente C:/Users/otavi/OneDrive/Documentos/Conn2Flow/conn2flow.code-workspace
+ai-workspace sozinho
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow\dev-environment\data\environment.json
+ai-workspace + conn2flow
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow\dev-environment\data\environment.json
+worktree conn2flow-req374 sozinho
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-req374\dev-environment\data\environment.json
+worktree + conn2flow
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow
+   depois=["C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"]
+   environment=C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-req374\dev-environment\data\environment.json
+subpasta conn2flow/gestor
+   antes(cwd)=undefined
+   depois=[]
+   environment=undefined
+workspaces/ (fora de GIT)
+   antes(cwd)=C:\Users\otavi\OneDrive\Documentos\Conn2Flow
+   depois=[]
+   environment=undefined
+dois Cores: [a/site, b/conn2flow]
+   antes(cwd)=C:\Users\otavi\AppData\Local\Temp\r123core KvBZmI\a\conn2flow
+   depois=["C:\\Users\\otavi\\AppData\\Local\\Temp\\r123core KvBZmI\\b\\conn2flow"]
+   environment=C:\Users\otavi\AppData\Local\Temp\r123core KvBZmI\a\conn2flow\dev-environment\data\environment.json
+   confirmação calculada = " --confirmar-remoto"

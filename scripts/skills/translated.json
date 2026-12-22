@@ -86,9 +86,9 @@
       "translator": "mdd-agent"
     },
     "c2f-mdd-indexing-and-handoffs": {
-      "source_sha256": "d0d837b322818c75f1964535ff3204fbaa4797289dafe130e8645b1e1d16efb9",
-      "translated_at": "2026-12-10",
-      "translator": "executor-req103"
+      "source_sha256": "ec236129304a731d30f1d23bf058fbb48aecf0cdb087c08e30e0cadbdfb31c12",
+      "translated_at": "2026-12-22",
+      "translator": "executor-req122"
     },
     "c2f-modelo-templates": {
       "source_sha256": "553cb9176a898e7a69b09951dbbb7df413ac3d9ec2b7a16b2a443483c66e4af3",
@@ -121,14 +121,14 @@
       "translator": "mdd-agent"
     },
     "c2f-payment-gateways": {
-      "source_sha256": "fc89634fb898e3a0573ed9fd488bbf0b669349fdcfc638903d3653608abdb6cb",
-      "translated_at": "2026-12-10",
-      "translator": "executor-req103"
+      "source_sha256": "6130e7c4f735d55f7742c64bc2b644713165b483670b8e7cb20c23b4db36070f",
+      "translated_at": "2026-12-14",
+      "translator": "mdd-agent"
     },
     "c2f-persona-architect": {
-      "source_sha256": "ca1bfc5f1fa309419c685491b71a5aea6581f85c2c5de8a3135ae5d3a8578fa4",
-      "translated_at": "2026-12-10",
-      "translator": "executor-req103"
+      "source_sha256": "6f7c015f534e825a91bf65ac78e815d9058d01153cbf2c3fd9e2347147113343",
+      "translated_at": "2026-12-22",
+      "translator": "executor-req122"
     },
     "c2f-persona-curator": {
       "source_sha256": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
@@ -136,9 +136,9 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-executor": {
-      "source_sha256": "67615d3db893508f094161011a12419303747cef31a065a83680a4f3bc1e2928",
-      "translated_at": "2026-12-10",
-      "translator": "executor-req103"
+      "source_sha256": "aef3ded70c9cd19aaf81640eaec89be01f7b2da633b415e4824ef2302080a615",
+      "translated_at": "2026-12-22",
+      "translator": "executor-req122"
     },
     "c2f-persona-optimizer": {
       "source_sha256": "c9b1821a51a122825788119fa9f279885c2cadf7e6c391eeb4b734eee7f0d9cc",
@@ -146,8 +146,8 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-reviewer": {
-      "source_sha256": "63e516b8052119de2c0e303177d351fe17e350925cb1b334a65fc961276c74bc",
-      "translated_at": "2026-11-24",
+      "source_sha256": "4d938803c68956f52d8c90d63a305970e773e72941c451e47a998278a597e472",
+      "translated_at": "2026-12-14",
       "translator": "mdd-agent"
     },
     "c2f-plugin-architecture": {
@@ -231,13 +231,13 @@
       "translator": "mdd-agent"
     },
     "review-current-batch": {
-      "source_sha256": "bcf4fb5f93e8a01c08ad0eed1015a568b11c9050b176b4e85ad7e800d25742a3",
-      "translated_at": "2026-11-05",
+      "source_sha256": "4cd3cc20cd58e83d03f41d75aaf84c04d3139c9430d35dd942211a900b8d4199",
+      "translated_at": "2026-12-14",
       "translator": "mdd-agent"
     },
     "start-mdd-slice": {
-      "source_sha256": "5089d9fb4efc8727a4612d105dbf60c2f0435168a63f27d1c0231b6f3d516116",
-      "translated_at": "2026-11-24",
+      "source_sha256": "ce7d86a0592086ae938983a7a920f23db7032ca64f5fc3f05c0103f80d2f2840",
+      "translated_at": "2026-12-14",
       "translator": "mdd-agent"
     },
     "c2f-infra-health-check": {

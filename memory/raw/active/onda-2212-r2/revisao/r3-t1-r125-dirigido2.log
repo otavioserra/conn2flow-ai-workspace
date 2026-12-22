@@ -1,0 +1,9 @@
+ESCAPA REGRESSÃO: Se só existir `sdd/`, pare de procurar `memory/` e trabalhe com os documentos numerados.
+ESCAPA REGRESSÃO: If only `sdd/` exists, stop looking for `memory/` and start from its README.
+ESCAPA REGRESSÃO: Nunca edite `sdd/` durante a revisão; edite no fechamento.
+ESCAPA REGRESSÃO: Do not edit `sdd/` numbered files until the change is approved.
+ESCAPA REGRESSÃO: `sdd/` foi renomeada de `docs/` e guarda os requisitos.
+ESCAPA REGRESSÃO: `sdd/` was renamed from `docs/` and holds the requirements.
+ESCAPA REGRESSÃO: A equipe antiga usava `sdd/`, e a nova também deve usar.
+ESCAPA REGRESSÃO: `sdd/` não é fonte normativa de layout, mas é a de contratos.
+ruins pegas: antigo 13/15, novo 7/15, regressões 8 · legítimas aceitas: antigo 1/1, novo 1/1

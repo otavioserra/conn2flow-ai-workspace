@@ -1,12 +1,22 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: project memory lives in memory/ (start at memory/README.md and memory/human-requests/CURRENT.md); check memory/validation/VALIDATION-CHECKLIST.md before stopping.'"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell|run_command",
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1"
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .codex/hooks/pre-tool-guard.ps1"
           }
         ]
       }

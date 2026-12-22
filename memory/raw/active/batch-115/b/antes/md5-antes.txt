@@ -1,0 +1,4 @@
+ccbe4d94079b5eefdf818fc41444cd36 *templates/pt-br/templates/private-project-claude-kit/CLAUDE.md
+7fb459c0c2c97a7caa9bf04b32a457ed *templates/pt-br/templates/private-project-copilot-kit/.github/copilot-instructions.md
+f26093e6ea083613fb30dd397f8984a0 *templates/en/templates/private-project-claude-kit/CLAUDE.md
+d390a107bf87c1a04bd1ca6dbbee92ec *templates/en/templates/private-project-copilot-kit/.github/copilot-instructions.md

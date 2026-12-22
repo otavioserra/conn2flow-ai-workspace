@@ -36,10 +36,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.dispatchTask = dispatchTask;
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
+const taskQueue_js_1 = require("./taskQueue.js");
 /**
  * Dispatch a new task to the orchestration queue with 3-tier autonomy support.
+ * With C2F_HUB_QUEUE_DIR set, the task goes to the isolated correlated queue and
+ * <workspaceRoot>/tasks is never touched.
  */
 async function dispatchTask(args, workspaceRoot = path.resolve(__dirname, '../../../')) {
+    const queueDir = (0, taskQueue_js_1.resolveQueueDir)();
+    if (queueDir) {
+        return (0, taskQueue_js_1.queueDispatch)(args, queueDir);
+    }
     const mode = args.mode || 'supervised';
     const priority = args.priority || 'normal';
     const now = new Date().toISOString();

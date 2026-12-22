@@ -1,0 +1,49 @@
+spec-driven-codex-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-codex-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-codex-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-codex-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-codex-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-codex-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-codex-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-codex-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-codex-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-codex-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-codex-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-codex-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-codex-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-codex-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-codex-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-codex-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-codex-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-codex-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-codex-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-codex-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-codex-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-codex-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-codex-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-codex-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-gemini-kit	pt-br	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-gemini-kit	pt-br	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/pt-br
+spec-driven-gemini-kit	pt-br	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-gemini-kit	pt-br	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-gemini-kit	pt-br	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-gemini-kit	pt-br	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-gemini-kit	pt-br	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-gemini-kit	pt-br	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-gemini-kit	pt-br	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-gemini-kit	pt-br	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-gemini-kit	pt-br	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-gemini-kit	pt-br	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+spec-driven-gemini-kit	en	nova	PASS	exit 0; memory/ do mdd-boilerplate, sem sdd/
+spec-driven-gemini-kit	en	nova-boilerplate	PASS	memory/ identica ao mdd-boilerplate/en
+spec-driven-gemini-kit	en	nova-hooks	PASS	hooks existentes, fora de memory/ e sdd/ 
+spec-driven-gemini-kit	en	nova-repeticao	PASS	exit 0; arvore identica
+spec-driven-gemini-kit	en	so-memory	PASS	exit 0; memory/ intacta (sem 03/04 acrescentados), sem sdd/
+spec-driven-gemini-kit	en	so-sdd-dry	PASS	exit 0; sem mutacao
+spec-driven-gemini-kit	en	so-sdd-recusa	PASS	exit 3 (com --force); sem mutacao
+spec-driven-gemini-kit	en	so-sdd-migra	PASS	exit 0; sdd/ retirada, binario/CRLF/oculto iguais, state completed
+spec-driven-gemini-kit	en	so-sdd-hooks	PASS	hooks apos migracao 
+spec-driven-gemini-kit	en	so-sdd-repeticao	PASS	exit 0; repeticao no-op (arvore identica)
+spec-driven-gemini-kit	en	ambas-conflito	PASS	exit 4; conflito de CURRENT sem escrita
+spec-driven-gemini-kit	en	falha-recupera	PASS	falha em merged exit 5; retomada exit 0
+TOTAL_FAILS	0

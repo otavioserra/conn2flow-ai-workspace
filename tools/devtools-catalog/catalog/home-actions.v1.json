@@ -1,0 +1,3904 @@
+{
+  "schema": "home-actions/1",
+  "version": "1.2.4",
+  "generator": {
+    "name": "devtools-catalog",
+    "version": "1.1.0"
+  },
+  "source": {
+    "extension": "conn2flow-tools",
+    "manifest": "package.json",
+    "rulesVersion": "1.1.0",
+    "rulesReviewedFor": "1.2.4"
+  },
+  "notice": "Disponibilidade indica reuso seguro fora do VS Code; nunca concede autorização.",
+  "summary": {
+    "byEffect": {
+      "local": 48,
+      "read": 41,
+      "remote": 5,
+      "unknown": 7
+    },
+    "byArea": {
+      "bridge": 4,
+      "core": 4,
+      "custom": 2,
+      "docker": 4,
+      "docs": 12,
+      "hub": 1,
+      "mdd": 15,
+      "mdd-hub": 8,
+      "modes": 8,
+      "panel": 3,
+      "projects": 22,
+      "release": 6,
+      "settings": 1,
+      "skills": 8,
+      "vm": 3
+    },
+    "byReuseBasis": {
+      "data-read": 19,
+      "editor-ui": 16,
+      "future-adapter": 66
+    },
+    "available": 15,
+    "total": 101
+  },
+  "actions": [
+    {
+      "id": "conn2flow.refreshTree",
+      "label": "Refresh Panel",
+      "area": "panel",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Refresh Panel",
+        "pt-br": "🔄 Atualizar Painel"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-ui",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 0,
+        "titleKey": "command.conn2flow.refreshTree",
+        "category": "Conn2Flow",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:476"
+        ]
+      },
+      "evidence": "Repinta a árvore e a barra de status."
+    },
+    {
+      "id": "conn2flow.expandAll",
+      "label": "Expand All Sections",
+      "area": "panel",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Expand All Sections",
+        "pt-br": "⏬ Expandir Todas as Seções"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-ui",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 1,
+        "titleKey": "command.conn2flow.expandAll",
+        "category": "Conn2Flow",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:479"
+        ]
+      },
+      "evidence": "Estado de expansão da TreeView."
+    },
+    {
+      "id": "conn2flow.collapseAll",
+      "label": "Collapse All Sections",
+      "area": "panel",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Collapse All Sections",
+        "pt-br": "⏫ Colapsar Todas as Seções"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-ui",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 2,
+        "titleKey": "command.conn2flow.collapseAll",
+        "category": "Conn2Flow",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:482"
+        ]
+      },
+      "evidence": "Estado de expansão da TreeView."
+    },
+    {
+      "id": "conn2flow.custom.initManifest",
+      "label": "Create Custom Actions Manifest",
+      "area": "custom",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Create Custom Actions Manifest",
+        "pt-br": "🧩 Criar Ações Customizadas (.c2f/actions.json)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 3,
+        "titleKey": "command.conn2flow.custom.initManifest",
+        "category": "Conn2Flow Custom",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:514"
+        ]
+      },
+      "evidence": "CustomActionsManager grava manifesto de exemplo."
+    },
+    {
+      "id": "conn2flow.custom.editManifest",
+      "label": "Edit Project Actions",
+      "area": "custom",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Edit Project Actions",
+        "pt-br": "📝 Editar Ações do Projeto (.c2f/actions.json)"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 4,
+        "titleKey": "command.conn2flow.custom.editManifest",
+        "category": "Conn2Flow Custom",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:505"
+        ]
+      },
+      "evidence": "Abre o manifesto no editor; sem manifesto, cria o exemplo."
+    },
+    {
+      "id": "conn2flow.modes.selectMode",
+      "label": "Select Topology or Autonomy",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Select Topology or Autonomy",
+        "pt-br": "⚙️ Selecionar Topologia ou Autonomia"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 5,
+        "titleKey": "command.conn2flow.modes.selectMode",
+        "category": "Conn2Flow Modos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:540"
+        ]
+      },
+      "evidence": "QuickPick que pode elevar a autonomia; ModesManager grava CURRENT.md.",
+      "notes": "Confirmação exigida no consumidor porque a escolha pode elevar autonomia."
+    },
+    {
+      "id": "conn2flow.modes.selectTopology",
+      "label": "Select Agent Topology",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Select Agent Topology",
+        "pt-br": "👥 Selecionar Topologia de Agentes"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 6,
+        "titleKey": "command.conn2flow.modes.selectTopology",
+        "category": "Conn2Flow Modos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:534"
+        ]
+      },
+      "evidence": "ModesManager grava a topologia em CURRENT.md."
+    },
+    {
+      "id": "conn2flow.modes.selectAutonomy",
+      "label": "Select Autonomy Level",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Select Autonomy Level",
+        "pt-br": "🛡️ Selecionar Nível de Autonomia"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 7,
+        "titleKey": "command.conn2flow.modes.selectAutonomy",
+        "category": "Conn2Flow Autonomia",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:537"
+        ]
+      },
+      "evidence": "ModesManager grava a autonomia em CURRENT.md.",
+      "notes": "Pode elevar autonomia."
+    },
+    {
+      "id": "conn2flow.modes.setDoubleAgent",
+      "label": "Enable Dual Agent",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Enable Dual Agent",
+        "pt-br": "👥 Ativar Duplo Agente"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 8,
+        "titleKey": "command.conn2flow.modes.setDoubleAgent",
+        "category": "Conn2Flow Modos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:519"
+        ]
+      },
+      "evidence": "Topologia dupla em CURRENT.md."
+    },
+    {
+      "id": "conn2flow.modes.setTriAgent",
+      "label": "Enable Agent Triad",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Enable Agent Triad",
+        "pt-br": "🏛️ Ativar Tríade de Agentes"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 9,
+        "titleKey": "command.conn2flow.modes.setTriAgent",
+        "category": "Conn2Flow Modos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:522"
+        ]
+      },
+      "evidence": "Topologia tríade em CURRENT.md."
+    },
+    {
+      "id": "conn2flow.modes.setSupervised",
+      "label": "Enable Supervised Mode (Level 1)",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Enable Supervised Mode (Level 1)",
+        "pt-br": "🛡️ Ativar Modo Supervisionado (Nível 1)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 10,
+        "titleKey": "command.conn2flow.modes.setSupervised",
+        "category": "Conn2Flow Autonomia",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:525"
+        ]
+      },
+      "evidence": "Autonomia supervisionada em CURRENT.md."
+    },
+    {
+      "id": "conn2flow.modes.setMonitored",
+      "label": "Enable Autonomous Monitored Mode (Level 2)",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Enable Autonomous Monitored Mode (Level 2)",
+        "pt-br": "👁️ Ativar Modo Autônomo Monitorado (Nível 2)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 11,
+        "titleKey": "command.conn2flow.modes.setMonitored",
+        "category": "Conn2Flow Autonomia",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:528"
+        ]
+      },
+      "evidence": "Autonomia monitorada em CURRENT.md.",
+      "notes": "Elevação de autonomia."
+    },
+    {
+      "id": "conn2flow.modes.setHeadless",
+      "label": "Enable Autonomous Headless Mode (Level 3)",
+      "area": "modes",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Enable Autonomous Headless Mode (Level 3)",
+        "pt-br": "🤖 Ativar Modo Autônomo Headless (Nível 3)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 12,
+        "titleKey": "command.conn2flow.modes.setHeadless",
+        "category": "Conn2Flow Autonomia",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:531"
+        ]
+      },
+      "evidence": "Autonomia headless em CURRENT.md.",
+      "notes": "Elevação de autonomia."
+    },
+    {
+      "id": "conn2flow.sdd.selectScope",
+      "label": "Select MDD Scope",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Select MDD Scope",
+        "pt-br": "🎯 Selecionar Escopo MDD (Core ou Projeto)"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 13,
+        "titleKey": "command.conn2flow.sdd.selectScope",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:557"
+        ]
+      },
+      "evidence": "SddScopeManager guarda o escopo no estado do workspace."
+    },
+    {
+      "id": "conn2flow.sdd.toggleViewMode",
+      "label": "Toggle MDD Display Mode",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Toggle MDD Display Mode",
+        "pt-br": "👁️ Alternar Modo de Exibição MDD (Preview/Código/Ambos)"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 14,
+        "titleKey": "command.conn2flow.sdd.toggleViewMode",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:565"
+        ]
+      },
+      "evidence": "SddViewModeManager alterna código/preview."
+    },
+    {
+      "id": "conn2flow.sdd.toggleAutoGardening",
+      "label": "Toggle MDD Memory Monitoring",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Toggle MDD Memory Monitoring",
+        "pt-br": "🌱 Alternar Auto-Gardening MDD"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 15,
+        "titleKey": "command.conn2flow.sdd.toggleAutoGardening",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:568"
+        ]
+      },
+      "evidence": "GardeningManager alterna monitoramento."
+    },
+    {
+      "id": "conn2flow.sdd.runGardening",
+      "label": "Run Memory Gardening",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Run Memory Gardening",
+        "pt-br": "🧹 Executar Memory Gardening"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 16,
+        "titleKey": "command.conn2flow.sdd.runGardening",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:571"
+        ]
+      },
+      "evidence": "Executa a poda de memórias pelo CLI com impacto mutating.",
+      "notes": "DEC-136: poda/arquivamento exige confirmação no consumidor; a extensão não pede."
+    },
+    {
+      "id": "conn2flow.sdd.createGardeningRequest",
+      "label": "Create Gardening Request",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Create Gardening Request",
+        "pt-br": "➕ Criar Requisição de Gardening (req-XXX)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 17,
+        "titleKey": "command.conn2flow.sdd.createGardeningRequest",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:574"
+        ]
+      },
+      "evidence": "GardeningManager cria requisição e reescreve o ponteiro de CURRENT.md.",
+      "notes": "Altera o ponteiro normativo CURRENT.md."
+    },
+    {
+      "id": "conn2flow.sdd.openCurrent",
+      "label": "Open CURRENT.md",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open CURRENT.md",
+        "pt-br": "📋 Abrir CURRENT.md"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 18,
+        "titleKey": "command.conn2flow.sdd.openCurrent",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:577"
+        ]
+      },
+      "evidence": "Abre CURRENT.md do escopo ativo.",
+      "notes": "Caminho depende da resolução de escopo. Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.openSpec",
+      "label": "Open SPEC.md",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open SPEC.md",
+        "pt-br": "📜 Abrir SPEC.md"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 19,
+        "titleKey": "command.conn2flow.sdd.openSpec",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:580"
+        ]
+      },
+      "evidence": "Abre SPEC.md do escopo ativo.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.openChecklist",
+      "label": "Open Validation Checklist",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open Validation Checklist",
+        "pt-br": "✅ Abrir Checklist de Validação"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 20,
+        "titleKey": "command.conn2flow.sdd.openChecklist",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:583"
+        ]
+      },
+      "evidence": "Abre o checklist de validação do escopo ativo.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.browseRequests",
+      "label": "Browse Human Requests",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Browse Human Requests",
+        "pt-br": "📥 Navegar Requisições Humanas (sdd/human-requests/)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "directory-browse",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 21,
+        "titleKey": "command.conn2flow.sdd.browseRequests",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:586"
+        ]
+      },
+      "evidence": "Lista human-requests.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.browseBatches",
+      "label": "Browse Implementation Batches",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Browse Implementation Batches",
+        "pt-br": "🗂️ Navegar Registros de Lotes (sdd/implementation/)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "directory-browse",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 22,
+        "titleKey": "command.conn2flow.sdd.browseBatches",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:589"
+        ]
+      },
+      "evidence": "Lista implementation.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.browseDecisions",
+      "label": "Browse Architecture Decisions",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Browse Architecture Decisions",
+        "pt-br": "⚖️ Navegar Decisões Arquiteturais (sdd/decisions/)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "directory-browse",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 23,
+        "titleKey": "command.conn2flow.sdd.browseDecisions",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:595"
+        ]
+      },
+      "evidence": "Lista decisions.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.sdd.browseHandoffs",
+      "label": "Browse Agent Handoffs",
+      "area": "mdd",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Browse Agent Handoffs",
+        "pt-br": "🔄 Navegar Handoffs de Agentes (sdd/handoffs/)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "directory-browse",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 24,
+        "titleKey": "command.conn2flow.sdd.browseHandoffs",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:598"
+        ]
+      },
+      "evidence": "Lista handoffs.",
+      "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente."
+    },
+    {
+      "id": "conn2flow.bridge.launchClaudeGoal",
+      "label": "Start Claude Code (/goal)",
+      "area": "bridge",
+      "effect": "unknown",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Start Claude Code (/goal)",
+        "pt-br": "▶️ Iniciar Claude Code (/goal)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "agent-terminal",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 25,
+        "titleKey": "command.conn2flow.bridge.launchClaudeGoal",
+        "category": "Conn2Flow Triad",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:603"
+        ]
+      },
+      "evidence": "AgentBridgeManager inicia um agente no terminal.",
+      "notes": "Efeito do agente iniciado é indeterminado."
+    },
+    {
+      "id": "conn2flow.bridge.copyPrompt",
+      "label": "Copy Executor Prompt",
+      "area": "bridge",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Copy Executor Prompt",
+        "pt-br": "📋 Copiar Prompt do Executor"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "clipboard",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 26,
+        "titleKey": "command.conn2flow.bridge.copyPrompt",
+        "category": "Conn2Flow Triad",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:606"
+        ]
+      },
+      "evidence": "Copia o prompt do Executor (agentPromptPolicy) para a área de transferência."
+    },
+    {
+      "id": "conn2flow.bridge.recordHandoff",
+      "label": "Open Current Handoff",
+      "area": "bridge",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open Current Handoff",
+        "pt-br": "🔗 Registrar Log do Terminal (Handoff)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 27,
+        "titleKey": "command.conn2flow.bridge.recordHandoff",
+        "category": "Conn2Flow Triad",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:609"
+        ]
+      },
+      "evidence": "Cria o handoff corrente se ausente e o abre."
+    },
+    {
+      "id": "conn2flow.bridge.notifyArchitect",
+      "label": "Prepare Architect Review",
+      "area": "bridge",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Prepare Architect Review",
+        "pt-br": "🔍 Sincronizar e Notificar Arquiteto"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-ui",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 28,
+        "titleKey": "command.conn2flow.bridge.notifyArchitect",
+        "category": "Conn2Flow Triad",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:612"
+        ]
+      },
+      "evidence": "AgentBridgeManager.notifyArchitect abre o handoff corrente, mostra a visão de controle de versão e um aviso local na barra de status.",
+      "notes": "Não envia mensagem ao Master. Ler o handoff não equivale ao comando; indisponível no Home enquanto não houver equivalente."
+    },
+    {
+      "id": "conn2flow.hub.toggleWatcher",
+      "label": "Toggle Triad MCP Hub Watcher",
+      "area": "hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Toggle Triad MCP Hub Watcher",
+        "pt-br": "🟢 Alternar Watcher da Tríade (MCP Hub)"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 29,
+        "titleKey": "command.conn2flow.hub.toggleWatcher",
+        "category": "Conn2Flow Triad",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:615"
+        ]
+      },
+      "evidence": "HubTaskWatcher liga/desliga observadores de arquivo; não consulta o Hub."
+    },
+    {
+      "id": "conn2flow.docker.status",
+      "label": "Docker Container Status",
+      "area": "docker",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Docker Container Status",
+        "pt-br": "🐳 Status dos Containers"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "container",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 30,
+        "titleKey": "command.conn2flow.docker.status",
+        "category": "Conn2Flow Docker",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:620"
+        ]
+      },
+      "evidence": "Lista contêineres; a extensão rotula como mutating por padrão.",
+      "notes": "Ambiente Docker legado/opcional."
+    },
+    {
+      "id": "conn2flow.docker.logsApache",
+      "label": "Follow Apache Logs",
+      "area": "docker",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Follow Apache Logs",
+        "pt-br": "📜 Logs Apache (Follow)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "container",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 31,
+        "titleKey": "command.conn2flow.docker.logsApache",
+        "category": "Conn2Flow Docker",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:623"
+        ]
+      },
+      "evidence": "LogFollowManager segue log em terminal."
+    },
+    {
+      "id": "conn2flow.docker.logsPhp",
+      "label": "Follow PHP Logs",
+      "area": "docker",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Follow PHP Logs",
+        "pt-br": "🐘 Logs PHP (Follow)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "container",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 32,
+        "titleKey": "command.conn2flow.docker.logsPhp",
+        "category": "Conn2Flow Docker",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:626"
+        ]
+      },
+      "evidence": "LogFollowManager segue log em terminal."
+    },
+    {
+      "id": "conn2flow.docker.truncatePhpLog",
+      "label": "Clear PHP Logs",
+      "area": "docker",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Clear PHP Logs",
+        "pt-br": "🗑️ Limpar Logs PHP"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "container",
+      "certainty": "medium",
+      "extensionConfirms": "impact-form",
+      "destructive": true,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 33,
+        "titleKey": "command.conn2flow.docker.truncatePhpLog",
+        "category": "Conn2Flow Docker",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:629"
+        ]
+      },
+      "evidence": "Trunca o log PHP do contêiner com impacto destructive."
+    },
+    {
+      "id": "conn2flow.vm.logsPhp",
+      "label": "View VM PHP Error Log",
+      "area": "vm",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "View VM PHP Error Log",
+        "pt-br": "Ver Log de Erros PHP da VM"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "ssh-read",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 34,
+        "titleKey": "command.conn2flow.vm.logsPhp",
+        "category": "Conn2Flow VM",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:822"
+        ]
+      },
+      "evidence": "Lê log da VM do alvo por terminal (read-only)."
+    },
+    {
+      "id": "conn2flow.vm.logsNginx",
+      "label": "View VM Nginx Error Log",
+      "area": "vm",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "View VM Nginx Error Log",
+        "pt-br": "Ver Log de Erros Nginx da VM"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "ssh-read",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 35,
+        "titleKey": "command.conn2flow.vm.logsNginx",
+        "category": "Conn2Flow VM",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:823"
+        ]
+      },
+      "evidence": "Lê log da VM do alvo por terminal (read-only)."
+    },
+    {
+      "id": "conn2flow.vm.diagnostics",
+      "label": "Select VM Diagnostic Log",
+      "area": "vm",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Select VM Diagnostic Log",
+        "pt-br": "Selecionar Log de Diagnóstico da VM"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "quick-pick",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 36,
+        "titleKey": "command.conn2flow.vm.diagnostics",
+        "category": "Conn2Flow VM",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:824"
+        ]
+      },
+      "evidence": "Seletor que delega a vm.logsPhp ou vm.logsNginx."
+    },
+    {
+      "id": "conn2flow.manager.updateAll",
+      "label": "Update Core System",
+      "area": "core",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Update Core System",
+        "pt-br": "🔄 Update All (Sistema)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 37,
+        "titleKey": "command.conn2flow.manager.updateAll",
+        "category": "Conn2Flow Manager",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:634"
+        ]
+      },
+      "evidence": "Pipeline do sistema, exclusivo, impacto mutating sem alvo explícito.",
+      "notes": "Pipeline pesado e exclusivo."
+    },
+    {
+      "id": "conn2flow.manager.syncResources",
+      "label": "Sync Resources",
+      "area": "core",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Sync Resources",
+        "pt-br": "📦 Sincronizar Recursos"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 38,
+        "titleKey": "command.conn2flow.manager.syncResources",
+        "category": "Conn2Flow Manager",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:637"
+        ]
+      },
+      "evidence": "Sincroniza recursos, exclusivo, impacto mutating."
+    },
+    {
+      "id": "conn2flow.manager.cssRebuild",
+      "label": "Rebuild CSS",
+      "area": "core",
+      "effect": "unknown",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Rebuild CSS",
+        "pt-br": "⚡ CSS Rebuild"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 39,
+        "titleKey": "command.conn2flow.manager.cssRebuild",
+        "category": "Conn2Flow Manager",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:640"
+        ]
+      },
+      "evidence": "Reconstrói CSS do projeto alvo; o destino pode ser remoto.",
+      "notes": "Proibido contra destino HTTP-only (REQ-306)."
+    },
+    {
+      "id": "conn2flow.manager.cssAudit",
+      "label": "Audit CSS",
+      "area": "core",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Audit CSS",
+        "pt-br": "🔍 CSS Audit"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 40,
+        "titleKey": "command.conn2flow.manager.cssAudit",
+        "category": "Conn2Flow Manager",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:645"
+        ]
+      },
+      "evidence": "Auditoria de CSS do alvo, impacto read-only."
+    },
+    {
+      "id": "conn2flow.projects.setTarget",
+      "label": "Set Target Project",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Set Target Project",
+        "pt-br": "🎯 Definir Projeto Alvo Padrão"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 41,
+        "titleKey": "command.conn2flow.projects.setTarget",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:652"
+        ]
+      },
+      "evidence": "ProjectsManager grava o alvo em environment.json."
+    },
+    {
+      "id": "conn2flow.projects.deployTarget",
+      "label": "Deploy Target Project",
+      "area": "projects",
+      "effect": "remote",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Deploy Target Project",
+        "pt-br": "🚀 Deploy Projeto Alvo"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "high",
+      "extensionConfirms": "impact-form",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-remote",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 42,
+        "titleKey": "command.conn2flow.projects.deployTarget",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:683"
+        ]
+      },
+      "evidence": "Deploy do alvo com impacto remote."
+    },
+    {
+      "id": "conn2flow.projects.syncCoreTarget",
+      "label": "Sync Core to Target Project",
+      "area": "projects",
+      "effect": "unknown",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Sync Core to Target Project",
+        "pt-br": "➡️ Sync Core -> Projeto Alvo"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 43,
+        "titleKey": "command.conn2flow.projects.syncCoreTarget",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:688"
+        ]
+      },
+      "evidence": "Sincroniza o Core no alvo com impacto mutating; o destino depende do environment.json."
+    },
+    {
+      "id": "conn2flow.projects.syncFilesTarget",
+      "label": "Sync Files to Test Environment",
+      "area": "projects",
+      "effect": "unknown",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Sync Files to Test Environment",
+        "pt-br": "☁️ Sync Arquivos -> Ambiente de Testes"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 44,
+        "titleKey": "command.conn2flow.projects.syncFilesTarget",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:693"
+        ]
+      },
+      "evidence": "Sincronização avulsa de arquivos do alvo.",
+      "notes": "Sincronização avulsa já trancou o admin do Lab; preferir deploy."
+    },
+    {
+      "id": "conn2flow.projects.deployWithSelect",
+      "label": "Select Project to Deploy",
+      "area": "projects",
+      "effect": "remote",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Select Project to Deploy",
+        "pt-br": "📤 Deploy Escolhendo Projeto..."
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "high",
+      "extensionConfirms": "impact-form",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-remote",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 45,
+        "titleKey": "command.conn2flow.projects.deployWithSelect",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:698"
+        ]
+      },
+      "evidence": "Deploy de projeto escolhido com impacto remote."
+    },
+    {
+      "id": "conn2flow.projects.updateAllTarget",
+      "label": "Update Target Project",
+      "area": "projects",
+      "effect": "unknown",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Update Target Project",
+        "pt-br": "🔄 Update All Projeto Alvo"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "remote-argument",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 46,
+        "titleKey": "command.conn2flow.projects.updateAllTarget",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:704"
+        ]
+      },
+      "evidence": "Update-all do alvo; argumento de confirmação remota depende do projeto."
+    },
+    {
+      "id": "conn2flow.projects.updateAllWithSelect",
+      "label": "Select Project to Update",
+      "area": "projects",
+      "effect": "unknown",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Select Project to Update",
+        "pt-br": "📋 Update All Escolhendo Projeto..."
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "remote-argument",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 47,
+        "titleKey": "command.conn2flow.projects.updateAllWithSelect",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:710"
+        ]
+      },
+      "evidence": "Update-all de projeto escolhido; mesma regra do alvo."
+    },
+    {
+      "id": "conn2flow.projects.listConflicts",
+      "label": "Review Delivery Conflicts",
+      "area": "projects",
+      "effect": "unknown",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Review Delivery Conflicts",
+        "pt-br": "🔀 Revisar Choques de Entrega"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "webview",
+      "certainty": "low",
+      "extensionConfirms": "modal",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-unknown",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 48,
+        "titleKey": "command.conn2flow.projects.listConflicts",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:665"
+        ]
+      },
+      "evidence": "ProjectConflictsManager lista e resolve choques (projectConflictsPolicy) com confirmação modal."
+    },
+    {
+      "id": "conn2flow.projects.editTargetConfig",
+      "label": "Edit Target Project Data",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Edit Target Project Data",
+        "pt-br": "⚙️ Editar Dados do Projeto Alvo"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "sensitive",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 49,
+        "titleKey": "command.conn2flow.projects.editTargetConfig",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:668"
+        ]
+      },
+      "evidence": "Editor isolado que grava environment.json ao salvar."
+    },
+    {
+      "id": "conn2flow.projects.deleteProjectSelect",
+      "label": "Delete Project (Select...)",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Delete Project (Select...)",
+        "pt-br": "🗑️ Excluir Projeto (Selecionar...)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "modal",
+      "destructive": true,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 50,
+        "titleKey": "command.conn2flow.projects.deleteProjectSelect",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:671"
+        ]
+      },
+      "evidence": "Remove o projeto do environment.json após modal.",
+      "notes": "DEC-136: retirada só com confirmação explícita."
+    },
+    {
+      "id": "conn2flow.projects.editProjectConfigSelect",
+      "label": "Edit Project Data (Select...)",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Edit Project Data (Select...)",
+        "pt-br": "📝 Editar Dados de Projeto (Selecionar...)"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "sensitive",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 51,
+        "titleKey": "command.conn2flow.projects.editProjectConfigSelect",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:677"
+        ]
+      },
+      "evidence": "Editor isolado do projeto escolhido."
+    },
+    {
+      "id": "conn2flow.projects.addNew",
+      "label": "Register Project in Environment",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Register Project in Environment",
+        "pt-br": "➕ Cadastrar Novo Projeto no Environment"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 52,
+        "titleKey": "command.conn2flow.projects.addNew",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:717"
+        ]
+      },
+      "evidence": "Cadastra projeto em environment.json."
+    },
+    {
+      "id": "conn2flow.projects.scaffoldProject",
+      "label": "Create Satellite Project",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Create Satellite Project",
+        "pt-br": "🆕 Provisionar Novo Projeto Satélite"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 53,
+        "titleKey": "command.conn2flow.projects.scaffoldProject",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:720"
+        ]
+      },
+      "evidence": "Cria estrutura de projeto satélite."
+    },
+    {
+      "id": "conn2flow.projects.cloneRepository",
+      "label": "Clone Official Repositories",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Clone Official Repositories",
+        "pt-br": "📥 Clonar Repositórios Oficiais"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-clone",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 54,
+        "titleKey": "command.conn2flow.projects.cloneRepository",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:723"
+        ]
+      },
+      "evidence": "Clona repositórios ausentes pelo terminal."
+    },
+    {
+      "id": "conn2flow.projects.deployOther",
+      "label": "Deploy Another Project",
+      "area": "projects",
+      "effect": "remote",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Deploy Another Project",
+        "pt-br": "📤 Deploy de Outro Projeto..."
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "high",
+      "extensionConfirms": "impact-form",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-remote",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 55,
+        "titleKey": "command.conn2flow.projects.deployOther",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:831"
+        ]
+      },
+      "evidence": "Deploy de outro projeto com impacto remote."
+    },
+    {
+      "id": "conn2flow.projects.scaffoldNew",
+      "label": "New Satellite Project",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "New Satellite Project",
+        "pt-br": "🆕 Novo Projeto Satélite (Wizard)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 56,
+        "titleKey": "command.conn2flow.projects.scaffoldNew",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:837"
+        ]
+      },
+      "evidence": "Mesmo handler de projects.scaffoldProject."
+    },
+    {
+      "id": "conn2flow.projects.registerExisting",
+      "label": "Register Existing Project",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Register Existing Project",
+        "pt-br": "➕ Cadastrar Projeto Existente"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 57,
+        "titleKey": "command.conn2flow.projects.registerExisting",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:840"
+        ]
+      },
+      "evidence": "Mesmo handler de projects.addNew."
+    },
+    {
+      "id": "conn2flow.projects.cloneMissing",
+      "label": "Clone Missing Repositories",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Clone Missing Repositories",
+        "pt-br": "📥 Clonar Repositórios Faltantes"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-clone",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 58,
+        "titleKey": "command.conn2flow.projects.cloneMissing",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:843"
+        ]
+      },
+      "evidence": "Mesmo handler de projects.cloneRepository."
+    },
+    {
+      "id": "conn2flow.projects.checkRepositories",
+      "label": "Check Cloned Repositories",
+      "area": "projects",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Check Cloned Repositories",
+        "pt-br": "🔎 Verificar Repositórios Clonados"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "filesystem-check",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 59,
+        "titleKey": "command.conn2flow.projects.checkRepositories",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:726"
+        ]
+      },
+      "evidence": "Confere a presença de repositórios adjacentes."
+    },
+    {
+      "id": "conn2flow.projects.syncTemplate",
+      "label": "Sync Core Environment Template",
+      "area": "projects",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Sync Core Environment Template",
+        "pt-br": "🔃 Sincronizar com Template do Core"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "file-write",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 60,
+        "titleKey": "command.conn2flow.projects.syncTemplate",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:737"
+        ]
+      },
+      "evidence": "Mescla o template do Core no environment.json ativo.",
+      "notes": "Reescreve configuração ativa."
+    },
+    {
+      "id": "conn2flow.projects.openTemplate",
+      "label": "Open Environment Template",
+      "area": "projects",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Open Environment Template",
+        "pt-br": "📄 Abrir Template do Environment"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 61,
+        "titleKey": "command.conn2flow.projects.openTemplate",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:740"
+        ]
+      },
+      "evidence": "Abre o template de environment do Core."
+    },
+    {
+      "id": "conn2flow.projects.openActive",
+      "label": "Open Active environment.json",
+      "area": "projects",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open Active environment.json",
+        "pt-br": "📄 Abrir environment.json (Ativo)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "sensitive"
+      ],
+      "origin": {
+        "declaredIndex": 62,
+        "titleKey": "command.conn2flow.projects.openActive",
+        "category": "Conn2Flow Projetos",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:743"
+        ]
+      },
+      "evidence": "Abre o environment.json ativo.",
+      "notes": "Pode conter credenciais; indisponível fora do editor."
+    },
+    {
+      "id": "conn2flow.ai.sync",
+      "label": "Sync Skills",
+      "area": "skills",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Sync Skills",
+        "pt-br": "🔌 Sincronizar Skills (ai:sync)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 63,
+        "titleKey": "command.conn2flow.ai.sync",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:748"
+        ]
+      },
+      "evidence": "Sincroniza skills pelo CLI."
+    },
+    {
+      "id": "conn2flow.ai.syncAllRepos",
+      "label": "Distribute Skills to Repositories",
+      "area": "skills",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Distribute Skills to Repositories",
+        "pt-br": "📡 Distribuir Skills p/ Todos os Repos (sync-all-repos)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "powershell-script",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 64,
+        "titleKey": "command.conn2flow.ai.syncAllRepos",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:754"
+        ]
+      },
+      "evidence": "Script com força distribui skills a todos os repositórios.",
+      "notes": "Escrita em vários repositórios sem confirmação na extensão."
+    },
+    {
+      "id": "conn2flow.ai.syncSkills",
+      "label": "Sync Skills (One Click)",
+      "area": "skills",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Sync Skills (One Click)",
+        "pt-br": "⚡ Sincronizar Skills (1-Click)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 65,
+        "titleKey": "command.conn2flow.ai.syncSkills",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:751"
+        ]
+      },
+      "evidence": "Mesmo comando de ai.sync."
+    },
+    {
+      "id": "conn2flow.ai.validateSkills",
+      "label": "Validate Skills",
+      "area": "skills",
+      "effect": "local",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Validate Skills",
+        "pt-br": "✅ Validar 36 Skills (ai:sync)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "c2f-cli",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 66,
+        "titleKey": "command.conn2flow.ai.validateSkills",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:759"
+        ]
+      },
+      "evidence": "Rótulo de validação, mas executa a mesma sincronização de ai.sync.",
+      "notes": "Divergência entre rótulo e comportamento."
+    },
+    {
+      "id": "conn2flow.ai.openPlaybook",
+      "label": "Open Multi-Agent Playbook",
+      "area": "skills",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Open Multi-Agent Playbook",
+        "pt-br": "🧭 Abrir Playbook Multi-Agentes"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 67,
+        "titleKey": "command.conn2flow.ai.openPlaybook",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:762"
+        ]
+      },
+      "evidence": "Abre o playbook multiagente localizado."
+    },
+    {
+      "id": "conn2flow.ai.openCatalog",
+      "label": "Open Skills Catalog",
+      "area": "skills",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Open Skills Catalog",
+        "pt-br": "🧠 Abrir Catálogo de Skills"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 68,
+        "titleKey": "command.conn2flow.ai.openCatalog",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:765"
+        ]
+      },
+      "evidence": "Abre o catálogo de skills localizado."
+    },
+    {
+      "id": "conn2flow.ai.openAgents",
+      "label": "Open AGENTS.md",
+      "area": "skills",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Open AGENTS.md",
+        "pt-br": "📄 Abrir AGENTS.md"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 69,
+        "titleKey": "command.conn2flow.ai.openAgents",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:768"
+        ]
+      },
+      "evidence": "Abre AGENTS.md."
+    },
+    {
+      "id": "conn2flow.ai.openGemini",
+      "label": "Open GEMINI.md",
+      "area": "skills",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Open GEMINI.md",
+        "pt-br": "📄 Abrir GEMINI.md"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 70,
+        "titleKey": "command.conn2flow.ai.openGemini",
+        "category": "Conn2Flow AI",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:771"
+        ]
+      },
+      "evidence": "Abre GEMINI.md."
+    },
+    {
+      "id": "conn2flow.docs.openDevToolsGuide",
+      "label": "Dev Tools Panel Manual",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Dev Tools Panel Manual",
+        "pt-br": "📊 Manual do Painel Dev Tools"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 71,
+        "titleKey": "command.conn2flow.docs.openDevToolsGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:776"
+        ]
+      },
+      "evidence": "Guia do painel."
+    },
+    {
+      "id": "conn2flow.docs.search",
+      "label": "Search Technical Documentation",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Search Technical Documentation",
+        "pt-br": "Buscar Documentação Técnica"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "data-read",
+      "mechanism": "directory-browse",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 72,
+        "titleKey": "command.conn2flow.docs.search",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:809"
+        ]
+      },
+      "evidence": "Busca entre documentos Markdown e abre o escolhido."
+    },
+    {
+      "id": "conn2flow.docs.openIndex",
+      "label": "Documentation Index",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Documentation Index",
+        "pt-br": "Índice de Documentações"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 73,
+        "titleKey": "command.conn2flow.docs.openIndex",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:779"
+        ]
+      },
+      "evidence": "Índice da documentação."
+    },
+    {
+      "id": "conn2flow.docs.openRoadmap",
+      "label": "Future Evolution Roadmap",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Future Evolution Roadmap",
+        "pt-br": "Roteiro de Evolução Futura"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 74,
+        "titleKey": "command.conn2flow.docs.openRoadmap",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:806"
+        ]
+      },
+      "evidence": "Roteiro de evolução."
+    },
+    {
+      "id": "conn2flow.docs.openDevGuide",
+      "label": "Conn2Flow Developer Guide",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Conn2Flow Developer Guide",
+        "pt-br": "💻 Guia do Desenvolvedor Conn2Flow"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 75,
+        "titleKey": "command.conn2flow.docs.openDevGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:788"
+        ]
+      },
+      "evidence": "Guia rápido de CLI e MCP."
+    },
+    {
+      "id": "conn2flow.docs.openSddGuide",
+      "label": "MDD Governance Guide",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "MDD Governance Guide",
+        "pt-br": "🧭 Guia de Governança MDD"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 76,
+        "titleKey": "command.conn2flow.docs.openSddGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:791"
+        ]
+      },
+      "evidence": "Mesmo destino de ai.openPlaybook."
+    },
+    {
+      "id": "conn2flow.docs.openTailwindGuide",
+      "label": "Tailwind CSS Architecture",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Tailwind CSS Architecture",
+        "pt-br": "🎨 Arquitetura Tailwind CSS (3 Camadas)"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain"
+      ],
+      "origin": {
+        "declaredIndex": 77,
+        "titleKey": "command.conn2flow.docs.openTailwindGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:794"
+        ]
+      },
+      "evidence": "Rótulo Tailwind, mas abre a arquitetura de agente duplo.",
+      "notes": "Destino divergente do rótulo."
+    },
+    {
+      "id": "conn2flow.docs.openPanelGuide",
+      "label": "Dev Tools Panel Manual (Legacy)",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Dev Tools Panel Manual (Legacy)",
+        "pt-br": "📊 Manual do Painel Dev Tools (Legado)"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 78,
+        "titleKey": "command.conn2flow.docs.openPanelGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:782"
+        ]
+      },
+      "evidence": "Mesmo destino de docs.openDevToolsGuide."
+    },
+    {
+      "id": "conn2flow.docs.openMarketplaceGuide",
+      "label": "Marketplace Publication Guide",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Marketplace Publication Guide",
+        "pt-br": "🛒 Guia de Publicação Marketplace"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 79,
+        "titleKey": "command.conn2flow.docs.openMarketplaceGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:785"
+        ]
+      },
+      "evidence": "Guia de publicação, somente PT-BR."
+    },
+    {
+      "id": "conn2flow.docs.openArchitectureGuide",
+      "label": "Dual-Agent and Triad Architecture",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": true,
+      "labels": {
+        "en": "Dual-Agent and Triad Architecture",
+        "pt-br": "🏛️ Arquitetura Agente Duplo e Tríade"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [],
+      "origin": {
+        "declaredIndex": 80,
+        "titleKey": "command.conn2flow.docs.openArchitectureGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:797"
+        ]
+      },
+      "evidence": "Arquitetura de agente duplo e tríade."
+    },
+    {
+      "id": "conn2flow.docs.openDockerGuide",
+      "label": "Docker Environment Guide",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Docker Environment Guide",
+        "pt-br": "🐳 Guia de Ambiente Docker"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain"
+      ],
+      "origin": {
+        "declaredIndex": 81,
+        "titleKey": "command.conn2flow.docs.openDockerGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:800"
+        ]
+      },
+      "evidence": "Rótulo Docker, mas abre o guia rápido de CLI e MCP.",
+      "notes": "Destino divergente do rótulo."
+    },
+    {
+      "id": "conn2flow.docs.openResourcesGuide",
+      "label": "Resources and SQL Runtime",
+      "area": "docs",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Resources and SQL Runtime",
+        "pt-br": "🗄️ Sistema de Recursos e Runtime SQL"
+      },
+      "reuse": "portable",
+      "reuseBasis": "data-read",
+      "mechanism": "open-document",
+      "certainty": "low",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain"
+      ],
+      "origin": {
+        "declaredIndex": 82,
+        "titleKey": "command.conn2flow.docs.openResourcesGuide",
+        "category": "Conn2Flow Docs",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:803"
+        ]
+      },
+      "evidence": "Rótulo Recursos e SQL, mas abre o catálogo de skills.",
+      "notes": "Destino divergente do rótulo."
+    },
+    {
+      "id": "conn2flow.sdd.browseBacklog",
+      "label": "Browse MDD Backlog",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Browse MDD Backlog",
+        "pt-br": "🗒️ Navegar Backlog MDD"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "clipboard",
+      "certainty": "high",
+      "extensionConfirms": "intake-modal",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 83,
+        "titleKey": "command.conn2flow.sdd.browseBacklog",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:592"
+        ]
+      },
+      "evidence": "BacklogManager navega e, após o Intake Gate modal, copia prompt de promoção.",
+      "notes": "Promoção continua exclusiva do humano."
+    },
+    {
+      "id": "conn2flow.settings.selectLanguage",
+      "label": "Select Extension Language",
+      "area": "settings",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Select Extension Language",
+        "pt-br": "🌐 Selecionar Idioma da Extensão"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 84,
+        "titleKey": "command.conn2flow.settings.selectLanguage",
+        "category": "Conn2Flow",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:846"
+        ]
+      },
+      "evidence": "LocalizationManager altera o idioma da extensão."
+    },
+    {
+      "id": "conn2flow.release.verifyPermission",
+      "label": "Verify Release Permission",
+      "area": "release",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Verify Release Permission",
+        "pt-br": "🔐 Verificar Permissão de Release"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-github",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 85,
+        "titleKey": "command.conn2flow.release.verifyPermission",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:850"
+        ]
+      },
+      "evidence": "Consulta a permissão do usuário no repositório GitHub (classifyViewerPermission)."
+    },
+    {
+      "id": "conn2flow.release.manager",
+      "label": "Prepare Gestor Release",
+      "area": "release",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Prepare Gestor Release",
+        "pt-br": "🚀 Preparar Release do Gestor"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-github",
+      "certainty": "medium",
+      "extensionConfirms": "quick-pick",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 86,
+        "titleKey": "command.conn2flow.release.manager",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:853"
+        ]
+      },
+      "evidence": "Prepara rascunho de release do Gestor (releasePolicy).",
+      "notes": "Contrato mínimo REQ-111."
+    },
+    {
+      "id": "conn2flow.release.installer",
+      "label": "Prepare Gestor Installer Release",
+      "area": "release",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Prepare Gestor Installer Release",
+        "pt-br": "🚀 Preparar Release do Gestor Instalador"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-github",
+      "certainty": "medium",
+      "extensionConfirms": "quick-pick",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 87,
+        "titleKey": "command.conn2flow.release.installer",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:856"
+        ]
+      },
+      "evidence": "Prepara rascunho de release do instalador (releasePolicy)."
+    },
+    {
+      "id": "conn2flow.release.executeManager",
+      "label": "Execute Gestor Release",
+      "area": "release",
+      "effect": "remote",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Execute Gestor Release",
+        "pt-br": "▶️ Executar Release do Gestor"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-github",
+      "certainty": "medium",
+      "extensionConfirms": "final-modal",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-remote",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 88,
+        "titleKey": "command.conn2flow.release.executeManager",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:859"
+        ]
+      },
+      "evidence": "Gate evaluateReleaseGate + modal final antes de publicar tag."
+    },
+    {
+      "id": "conn2flow.release.executeInstaller",
+      "label": "Execute Gestor Installer Release",
+      "area": "release",
+      "effect": "remote",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Execute Gestor Installer Release",
+        "pt-br": "▶️ Executar Release do Gestor Instalador"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "git-github",
+      "certainty": "medium",
+      "extensionConfirms": "final-modal",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-remote",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 89,
+        "titleKey": "command.conn2flow.release.executeInstaller",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:862"
+        ]
+      },
+      "evidence": "Gate evaluateReleaseGate + modal final antes de publicar tag."
+    },
+    {
+      "id": "conn2flow.release.openActions",
+      "label": "Open GitHub Actions",
+      "area": "release",
+      "effect": "read",
+      "editorRequired": false,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open GitHub Actions",
+        "pt-br": "🐙 Abrir GitHub Actions"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "open-external",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 90,
+        "titleKey": "command.conn2flow.release.openActions",
+        "category": "Conn2Flow Release",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:865"
+        ]
+      },
+      "evidence": "Abre a página de Actions derivada do remoto (githubRepositoryUrl).",
+      "notes": "Consulta o remoto do Git do Core e abre o navegador externo; o Home precisa de adaptador para o endereço."
+    },
+    {
+      "id": "conn2flow.mdd.syncConflicts",
+      "label": "MDD Skill Conflicts",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "MDD Skill Conflicts",
+        "pt-br": "Choques de Skills MDD"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "webview",
+      "certainty": "high",
+      "extensionConfirms": "modal",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 91,
+        "titleKey": "command.conn2flow.mdd.syncConflicts",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [],
+        "registeredAt": [
+          "src/extension.ts:556"
+        ]
+      },
+      "evidence": "MddConflictsManager resolve conflitos de skills com confirmação modal."
+    },
+    {
+      "id": "conn2flow.mdd.initProject",
+      "label": "Initialize MDD in this Project",
+      "area": "mdd",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": true,
+      "available": false,
+      "labels": {
+        "en": "Initialize MDD in this Project",
+        "pt-br": "Inicializar MDD neste Projeto"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "mdd-cli",
+      "certainty": "high",
+      "extensionConfirms": "trust-gate",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 92,
+        "titleKey": "command.conn2flow.mdd.initProject",
+        "category": "Conn2Flow MDD",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:102"
+        ]
+      },
+      "evidence": "MddBootstrapManager exige Workspace Trust e inicializa a estrutura MDD.",
+      "notes": "Workspace Trust não é confirmação; o consumidor deve confirmar."
+    },
+    {
+      "id": "conn2flow.mddHub.syncRemoteSkills",
+      "label": "Sync Remote Skills (GitHub)",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Sync Remote Skills (GitHub)",
+        "pt-br": "Sincronizar Skills Remotas (GitHub)"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "remote-sync",
+      "certainty": "medium",
+      "extensionConfirms": "trust-gate",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 93,
+        "titleKey": "command.conn2flow.mddHub.syncRemoteSkills",
+        "category": "Conn2Flow",
+        "enablementKeys": [
+          "isWorkspaceTrusted",
+          "workspaceFolderCount"
+        ],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:78"
+        ]
+      },
+      "evidence": "Busca skills remotas e atualiza os kits locais; exige Workspace Trust."
+    },
+    {
+      "id": "conn2flow.mddHub.refresh",
+      "label": "Refresh MDD Hub Status",
+      "area": "mdd-hub",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Refresh MDD Hub Status",
+        "pt-br": "Atualizar estado do MDD Hub"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-ui",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 94,
+        "titleKey": "command.conn2flow.mddHub.refresh",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:79"
+        ]
+      },
+      "evidence": "Recarrega a árvore do MDD Hub."
+    },
+    {
+      "id": "conn2flow.mddHub.start",
+      "label": "Start MDD Server",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Start MDD Server",
+        "pt-br": "Iniciar servidor MDD"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "local-process",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 95,
+        "titleKey": "command.conn2flow.mddHub.start",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/item/context"
+        ],
+        "registeredAt": [
+          "src/extension.ts:83"
+        ]
+      },
+      "evidence": "Inicia servidor MCP local escolhido na árvore."
+    },
+    {
+      "id": "conn2flow.mddHub.stop",
+      "label": "Stop MDD Server",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Stop MDD Server",
+        "pt-br": "Parar servidor MDD"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "local-process",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 96,
+        "titleKey": "command.conn2flow.mddHub.stop",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/item/context"
+        ],
+        "registeredAt": [
+          "src/extension.ts:84"
+        ]
+      },
+      "evidence": "Para servidor MCP local."
+    },
+    {
+      "id": "conn2flow.mddHub.restart",
+      "label": "Restart MDD Server",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Restart MDD Server",
+        "pt-br": "Reiniciar servidor MDD"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "local-process",
+      "certainty": "medium",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "uncertain",
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 97,
+        "titleKey": "command.conn2flow.mddHub.restart",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/item/context"
+        ],
+        "registeredAt": [
+          "src/extension.ts:85"
+        ]
+      },
+      "evidence": "Reinicia servidor MCP local."
+    },
+    {
+      "id": "conn2flow.mddHub.triageFeedback",
+      "label": "Triage Skill Feedback",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Triage Skill Feedback",
+        "pt-br": "Triar avaliações de habilidades"
+      },
+      "reuse": "adaptable",
+      "reuseBasis": "future-adapter",
+      "mechanism": "mdd-cli",
+      "certainty": "high",
+      "extensionConfirms": "quick-pick",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "needs-adapter"
+      ],
+      "origin": {
+        "declaredIndex": 98,
+        "titleKey": "command.conn2flow.mddHub.triageFeedback",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/item/context"
+        ],
+        "registeredAt": [
+          "src/extension.ts:86"
+        ]
+      },
+      "evidence": "Registra veredito de triagem do FB selecionado na árvore."
+    },
+    {
+      "id": "conn2flow.mddHub.openFeedback",
+      "label": "Open Skill Feedback",
+      "area": "mdd-hub",
+      "effect": "read",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Open Skill Feedback",
+        "pt-br": "Abrir avaliação de habilidade"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "open-document",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 99,
+        "titleKey": "command.conn2flow.mddHub.openFeedback",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "commandPalette",
+          "view/item/context"
+        ],
+        "registeredAt": [
+          "src/extension.ts:89"
+        ]
+      },
+      "evidence": "Abre o FB ou a Issue do item da árvore."
+    },
+    {
+      "id": "conn2flow.mddHub.toggleGithub",
+      "label": "Toggle GitHub Issues in Feedback List",
+      "area": "mdd-hub",
+      "effect": "local",
+      "editorRequired": true,
+      "confirmation": false,
+      "available": false,
+      "labels": {
+        "en": "Toggle GitHub Issues in Feedback List",
+        "pt-br": "Alternar ocorrências do GitHub na lista de avaliações"
+      },
+      "reuse": "editor-only",
+      "reuseBasis": "editor-ui",
+      "mechanism": "editor-state",
+      "certainty": "high",
+      "extensionConfirms": "none",
+      "destructive": false,
+      "unavailableBecause": [
+        "effect-local",
+        "editor-required",
+        "editor-only",
+        "editor-ui-only"
+      ],
+      "origin": {
+        "declaredIndex": 100,
+        "titleKey": "command.conn2flow.mddHub.toggleGithub",
+        "category": "Conn2Flow MDD Hub",
+        "enablementKeys": [],
+        "surfaces": [
+          "view/title"
+        ],
+        "registeredAt": [
+          "src/extension.ts:92"
+        ]
+      },
+      "evidence": "Alterna inclusão de Issues do GitHub na listagem."
+    }
+  ],
+  "policies": [
+    {
+      "module": "actionPresentationPolicy",
+      "file": "src/actionPresentationPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "selectPresentation"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "agentPromptPolicy",
+      "file": "src/agentPromptPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "path"
+      ],
+      "exports": [
+        "buildAgentPromptIdentity",
+        "findOrphanPlaceholders",
+        "resolvePromptModeKeys"
+      ],
+      "reuse": "portable",
+      "notes": "Identidade do prompt e placeholders órfãos; importa apenas o tipo TranslationKey."
+    },
+    {
+      "module": "backlogPolicy",
+      "file": "src/backlogPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "path"
+      ],
+      "exports": [
+        "buildBacklogSourcePath",
+        "hasBacklogStatusDrift",
+        "parseBacklogFileStatus",
+        "parseBacklogIndex"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "documentationSearchPolicy",
+      "file": "src/documentationSearchPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "fs",
+        "path"
+      ],
+      "exports": [
+        "collectMarkdownDocuments"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "domainPolicy",
+      "file": "src/domainPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "AUTO_DOMAIN",
+        "CONN2FLOW_DOMAIN",
+        "buildBootstrapArgs",
+        "buildDomainPickItems",
+        "buildListDomainsArgs",
+        "isConn2FlowDomain",
+        "normalizeProjectDomain",
+        "parseBootstrapReport",
+        "parseDomainList"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "gardeningPolicy",
+      "file": "src/gardeningPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "MEMORY_GARDENING_LIMITS",
+        "classifyMemoryHealth"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "hubTaskWatcherPolicy",
+      "file": "src/hubTaskWatcherPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "evaluateCompletionEvent",
+        "evaluateTaskEvent",
+        "parseHubPayload"
+      ],
+      "reuse": "portable",
+      "notes": "Avalia eventos observados em arquivos; não é o contrato do Hub. Ver docs/POLITICAS.md."
+    },
+    {
+      "module": "markdownPreviewPolicy",
+      "file": "src/markdownPreviewPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "MPE_VIEW_TYPE",
+        "getPreviewCloseReason",
+        "isTargetMpePreview",
+        "normalizePreviewPath",
+        "runPreviewLifecycle",
+        "shouldRedirectMarkdownSourceToPreview"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "mddHubPolicy",
+      "file": "src/mddHubPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "./localizationCatalog",
+        "path"
+      ],
+      "exports": [
+        "DEFAULT_MDD_PORT",
+        "FEEDBACK_GROUP_ORDER",
+        "FEEDBACK_VERDICTS",
+        "buildFeedbackListArgs",
+        "buildHubHandshake",
+        "buildHubSpec",
+        "buildMddClientSpec",
+        "buildMddEnv",
+        "buildProcessListCommand",
+        "buildStopCommand",
+        "buildTriageArgs",
+        "canTriage",
+        "describeFeedback",
+        "describeFeedbackMetadata",
+        "describeServerStatus",
+        "feedbackLabel",
+        "groupFeedback",
+        "isHubCommandLine",
+        "isHubHandshakeReply",
+        "normalizePort",
+        "parseFeedbackList",
+        "parseHubProcesses",
+        "resolveExternalHubStatus",
+        "resolveServerStatus",
+        "serverContextValue",
+        "validateTriage"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "mddRemoteSyncPolicy",
+      "file": "src/mddRemoteSyncPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "./domainPolicy"
+      ],
+      "exports": [
+        "DEFAULT_REMOTE_MATRIX",
+        "REMOTE_SKILLS_COMMAND",
+        "buildRemoteSyncArgs",
+        "parseRemoteSyncReport",
+        "remoteSyncDue"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "projectConfigEditorPolicy",
+      "file": "src/projectConfigEditorPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "extractProjectConfig",
+        "isPlainObject",
+        "mergeProjectConfig",
+        "removeProjectConfig",
+        "scopedConfigFileName",
+        "serializeProjectConfig"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "projectConflictsPolicy",
+      "file": "src/projectConflictsPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "fs",
+        "path"
+      ],
+      "exports": [
+        "ConflictPolicyError",
+        "DELIVERY_CONFLICT_ACTIONS",
+        "buildConflictDetailsArgs",
+        "buildConflictListArgs",
+        "buildMemorySyncArgs",
+        "buildResolveConflictArgs",
+        "parseCliSuccess",
+        "parseConflictDetails",
+        "parseConflictList",
+        "parseMemorySyncReport",
+        "requiredConflictFilePaths",
+        "resolveMddExecutable"
+      ],
+      "reuse": "adaptable",
+      "notes": "Depende de fs/path só em resolveMddExecutable. Parsers e montagem de argumentos do CLI são puros; montar argumentos não autoriza executá-los."
+    },
+    {
+      "module": "projectEnvironmentPolicy",
+      "file": "src/projectEnvironmentPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "isLocalVmProject",
+        "isVmProject"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "releasePolicy",
+      "file": "src/releasePolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "PRODUCT_VERSION_SOURCES",
+        "REQUIRED_RELEASE_DOCUMENTS",
+        "bumpSemver",
+        "classifyViewerPermission",
+        "createReleaseDraftSuggestion",
+        "evaluateReleaseGate",
+        "githubRepositoryUrl",
+        "inspectReleaseDocumentContents",
+        "inspectReleaseDocumentPaths",
+        "productVersionCandidates",
+        "quoteShellArg",
+        "replaceReleaseVersionMentions",
+        "resolveProductVersion",
+        "selectWorkflowRun"
+      ],
+      "reuse": "portable",
+      "notes": "Gate, rascunho, semver e permissão são puros. quoteShellArg monta linha de shell: não reutilizar no consumidor do catálogo. canPrepare é sempre true; canExecute exige zero bloqueios."
+    },
+    {
+      "module": "treeExpansionPolicy",
+      "file": "src/treeExpansionPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "nextTreeExpansionVersion",
+        "normalizeTreeExpansionVersion",
+        "treeSectionId"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "treeTooltipPolicy",
+      "file": "src/treeTooltipPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [
+        "./localizationCatalog"
+      ],
+      "exports": [
+        "treeTooltipKey",
+        "treeTooltipKeys"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "vmDiagnosticsPolicy",
+      "file": "src/vmDiagnosticsPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "buildVmLogCommand",
+        "describeVmConnection",
+        "normalizeVmConnection"
+      ],
+      "reuse": "unreviewed"
+    },
+    {
+      "module": "workspacePreferencesPolicy",
+      "file": "src/workspacePreferencesPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "AUTONOMY_DOCUMENT_TOKEN",
+        "DEFAULT_AUTONOMY",
+        "DEFAULT_SCOPE_ID",
+        "DEFAULT_TOPOLOGY",
+        "PREFERENCE_KEYS",
+        "PREFERENCE_SECTION",
+        "TOPOLOGY_DOCUMENT_TOKEN",
+        "applyModesToCurrentMarkdown",
+        "normalizeAutonomy",
+        "normalizeProjectId",
+        "normalizeScopeId",
+        "normalizeTopology",
+        "parseModesFromCurrentMarkdown",
+        "recognizeAutonomy",
+        "recognizeProjectId",
+        "recognizeScopeId",
+        "recognizeTopology",
+        "resolvePersistedPreference"
+      ],
+      "reuse": "unreviewed"
+    }
+  ],
+  "diagnostics": {
+    "expectedCount": 101,
+    "declaredCount": 101,
+    "uniqueDeclaredCount": 101,
+    "registeredCount": 103,
+    "countDivergence": false,
+    "rulesVersionMismatch": false,
+    "sourceAvailable": true,
+    "invalidDeclarations": [],
+    "duplicateDeclarations": [],
+    "duplicateRegistrations": [],
+    "declaredNotRegistered": [],
+    "registeredNotDeclared": [
+      {
+        "id": "conn2flow.custom.openFile",
+        "internal": true,
+        "at": [
+          "src/extension.ts:496"
+        ]
+      },
+      {
+        "id": "conn2flow.custom.runTerminal",
+        "internal": true,
+        "at": [
+          "src/extension.ts:487"
+        ]
+      }
+    ],
+    "unresolvedRegistrations": [],
+    "unclassified": [],
+    "staleRules": [],
+    "missingLabels": [],
+    "sanitizedLabels": [
+      {
+        "id": "conn2flow.sdd.runGardening",
+        "locale": "pt-br",
+        "dropped": false
+      }
+    ],
+    "missingNlsFiles": []
+  }
+}

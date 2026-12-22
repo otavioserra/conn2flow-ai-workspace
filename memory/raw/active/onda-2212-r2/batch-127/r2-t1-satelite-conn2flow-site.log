@@ -1,0 +1,36 @@
+$ node scripts/tests/check-agent-rules.cjs ../conn2flow-site
+FAIL alvo ../conn2flow-site/.gemini/rules/01-sdd-governance.md
+     - 01-sdd-governance.md:19 exige css:rebuild manual após todo deploy (manager/project update-all já o executam; project:deploy compila no empacotamento)
+PASS alvo ../conn2flow-site/.gemini/rules/02-core-crud-v2.md
+PASS alvo ../conn2flow-site/.gemini/rules/03-resources-tailwind.md
+PASS alvo ../conn2flow-site/.claude/rules/sdd.md
+FAIL alvo ../conn2flow-site/.cursor/rules/sdd.mdc
+     - sdd.mdc:11 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - sdd.mdc:11 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - sdd.mdc:14 referencia `memory/process/MEMORY-GARDENING-GUIDELINES.md`, que o boilerplate não traz
+PASS alvo ../conn2flow-site/.github/instructions/php-gestor.instructions.md
+PASS alvo ../conn2flow-site/.github/instructions/project-sdd.instructions.md
+FAIL alvo ../conn2flow-site/.github/instructions/sdd.instructions.md
+     - sdd.instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.instructions.md:8 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - sdd.instructions.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-site/.github/instructions/src-python.instructions.md
+     - src-python.instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-site/.github/instructions/tests-python.instructions.md
+     - tests-python.instructions.md:7 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-site/.github/copilot-instructions.md
+     - copilot-instructions.md:10 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - copilot-instructions.md:12 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+PASS alvo ../conn2flow-site/AGENTS.md
+FAIL alvo ../conn2flow-site/CLAUDE.md
+     - CLAUDE.md:10 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:16 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+     - CLAUDE.md:17 chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+FAIL alvo ../conn2flow-site/.cursorrules
+     - .cursorrules:14 referencia `sdd-workflow`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+     - .cursorrules:16 referencia `sdd-memory-gardening`, que o kit não instala (skills/prompts/agentes em conn2flow-site)
+FAIL alvo ../conn2flow-site/.claude/settings.json
+     - settings.json (hooks.SessionStart[0].hooks[0].command) chama os artefatos normativos de "sdd" (são os documentos numerados de memory/)
+TOTAL alvo ../conn2flow-site [raiz de projeto]: 15 examinado(s), 9 divergente(s), 17 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s) · fontes: .gemini/rules=3, .claude/rules=1, .cursor/rules=1, .github/instructions=5, .github/copilot-instructions.md=1, AGENTS.md=1, CLAUDE.md=1, .cursorrules=1, .claude/settings.json=1
+RESULTADO: 1 alvo(s), 9 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
+exit=1

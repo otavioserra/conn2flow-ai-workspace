@@ -1,0 +1,26 @@
+controle sem mutação: exit 0
+morta      raiz sem .cursorrules
+morta      raiz sem settings.json
+morta      modo padrão sem entradas da matriz
+SOBREVIVEU modo padrão ignora ausência
+SOBREVIVEU modo padrão ignora divergência das entradas
+SOBREVIVEU modo padrão ignora erros das entradas
+morta      JSON só no primeiro nível
+morta      JSON inválido aceito
+SOBREVIVEU BOM não removido
+morta      marca legado isenta tudo
+morta      negação ignorada
+morta      negação vale para a oração toda
+SOBREVIVEU sem 'até migrar'
+morta      história não isenta permissão
+morta      história não isenta citação
+SOBREVIVEU ONLY_TO_MIGRATE removido
+morta      citação sem marca aceita
+morta      nome da pasta sem barra ignorado
+morta      vocabulário desligado
+morta      vocabulário em kit volta a falhar
+morta      vocabulário é aviso em todo lugar
+SOBREVIVEU .cursorrules da matriz sem memory/
+morta      contrabarra não casa
+morta      texto novo do .cursorrules revertido (modo padrão)
+sobreviventes: 7 de 24

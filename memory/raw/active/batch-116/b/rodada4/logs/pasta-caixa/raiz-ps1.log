@@ -1,0 +1,12 @@
+State: both memory/ and sdd/ exist at C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\raiz-ps1 alvo
+MDD memory plan for C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\r4\pc1\raiz-ps1 alvo
+  sdd/ files: 3; memory/ files: 3
+  copy from sdd/ to memory/: 1
+  identical in both, one copy kept (origin sdd+memory): 2
+  kept from memory/: 1
+  conflicts: 1
+  entry points to update (sdd/ -> memory/): 0
+  active links to prove: 0
+Conflict (case): paths differ only by letter case: Archive/ archive/
+How to resolve: move or rename one of the sides and run again. Both versions are kept until you decide; neither the newest file nor -Force decides.
+Nothing was written.

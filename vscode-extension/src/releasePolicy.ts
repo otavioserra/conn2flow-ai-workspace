@@ -309,8 +309,48 @@ export function githubRepositoryUrl(remote: string): string | undefined {
   return match ? `https://github.com/${match[1]}/${match[2]}` : undefined;
 }
 
+const RELEASE_CLI = 'cli/c2f.php';
+
+export type ReleaseMessageIssue = 'blank' | 'option' | 'control';
+
+/**
+ * Motivo para recusar uma mensagem que deslocaria os argumentos do release.
+ *
+ * O CLI do Core lê como opção o texto iniciado por hífen e, no Windows, corta o
+ * comando na quebra de linha. Nos dois casos o modo escolhido se perde e o
+ * script assume `automatic`. A tabulação é o único controle aceito.
+ */
+export function releaseMessageIssue(value: string): ReleaseMessageIssue | undefined {
+  if (/[\u0000-\u0008\u000A-\u001F\u007F-\u009F\u2028\u2029]/.test(value)) return 'control';
+  if (!value.trim()) return 'blank';
+  if (value.length > 1 && value.startsWith('-')) return 'option';
+  return undefined;
+}
+
+/**
+ * Argumentos do PHP para o CLI do Core, executado sem shell.
+ *
+ * O VS Code substitui `${...}` nos argumentos de toda tarefa, e o terminal dele
+ * parte nos espaços o texto que começa e termina com aspas. Texto com `${` ou
+ * aspas segue em Base64 e o próprio PHP o restaura.
+ */
+export function releaseProcessArgs(command: string, values: readonly string[]): string[] {
+  if (!values.some(value => /\$\{|"/.test(value))) return [RELEASE_CLI, command, ...values];
+  const restore = `$argv=array_merge(['${RELEASE_CLI}'],array_map('base64_decode',array_slice($argv,1)));$argc=count($argv);require './${RELEASE_CLI}';`;
+  return ['-r', restore, ...[command, ...values].map(value => Buffer.from(value, 'utf8').toString('base64'))];
+}
+
+/** Texto para colar em um shell. A execução do release usa `releaseProcessArgs`. */
 export function quoteShellArg(value: string, shell: 'bash' | 'powershell' | 'cmd'): string {
   if (shell === 'bash') return `'${value.replace(/'/g, `'"'"'`)}'`;
-  if (shell === 'powershell') return `'${value.replace(/'/g, "''")}'`;
+  if (shell === 'powershell') {
+    // O PowerShell trata os apóstrofos tipográficos U+2018 a U+201B como delimitadores.
+    // O 5.1 repassa aspas sem escape ao programa nativo e só envolve o argumento em aspas
+    // se houver espaço depois de um número par delas. `""` mantém o par quando há espaço.
+    // O pwsh 7.3+ já escapa sozinho e receberia o escape como texto.
+    const spaced = /\s/.test(value);
+    const native = value.replace(/(\\*)"/g, spaced ? '$1$1""' : '$1$1\\"').replace(/(\\+)$/, spaced ? '$1$1' : '$1');
+    return `'${native.replace(/['\u2018-\u201B]/g, '$&$&')}'`;
+  }
   return `"${value.replace(/"/g, '""')}"`;
 }
