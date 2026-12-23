@@ -47,6 +47,12 @@
 | FEAT-037 | Proteção contra índice zerado na inbox e janela do mdd compact (Client + Hub) | Impedir que um arquivo de índice temporariamente vazio apague notas humanas da inbox e fechar a janela de perda no mdd compact. | [source](<FEAT-037-protecao-indice-zerado-e-compact-client-hub.md>) | APPROVED |
 | FEAT-038 | Sanitização de caminhos em skills, templates, mcp-hub, scripts e mdd doctor | Eliminar as 105 exceções restantes da REQ-135 (91 skills/templates e 14 arquivos individuais), incluindo correção do gerador mdd doctor. | [source](<FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md>) | ICEBOX |
 | FEAT-039 | Auditoria e desrastreamento seletivo de memory/raw/ já versionado no Git | Avaliar os 284 arquivos já públicos em memory/raw/ que expõem caminho com nome de usuário e definir o que desrastrear com confirmação humana (DEC-136). | [source](<FEAT-039-limpeza-desrastreamento-memory-raw-git.md>) | ICEBOX |
+| FEAT-040 | Trava de git add -A dos agentes não bloqueia de fato | Corrigir a saída do hook, provar o bloqueio real e propagar (prioridade alta). | [source](<FEAT-040-trava-git-add-hook-exit-code.md>) | APPROVED |
+| FEAT-041 | Fechar onda somente com CI verde e relatório sem PENDENTE | Levar a regra ao Arquiteto de Execução e ao Revisor. | [source](<FEAT-041-fechamento-de-onda-com-ci-verde.md>) | ICEBOX |
+| FEAT-042 | Evidências pesadas e dados de projetos privados em completions/ | Inventariar completions/ e definir o que pode ser público (prioridade alta). | [source](<FEAT-042-evidencias-pesadas-completions-repo-publico.md>) | ICEBOX |
+| FEAT-043 | Enxugar CURRENT.md, índice do backlog e itens concluídos | Reduzir o contexto inicial sem esconder pendências. | [source](<FEAT-043-enxugar-current-backlog-e-arquivamento.md>) | ICEBOX |
+| FEAT-044 | Fonte única para kits, satélites, contagens e versões | Gerar o que hoje é mantido à mão e verificar na CI. | [source](<FEAT-044-fonte-unica-kits-satelites-e-documentacao.md>) | ICEBOX |
+| FEAT-045 | Blindagem contra leitura truncada (pela metade) do índice da inbox | Evitar perda silenciosa de notas caso outro escritor grave o índice da inbox em partes sem passar por arquivo vazio. | [source](<FEAT-045-protecao-indice-inbox-truncado-pela-metade.md>) | ICEBOX |
 
 ## Directories
 

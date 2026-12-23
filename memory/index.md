@@ -7,6 +7,7 @@
 | 02-POLICY | MDD Policy — Governance, Folders &amp; Agent SLAs | Vigência: 2026-10-09, REQ-067 / BATCH-069. Nomes novos de pastas e arquivos estruturais em inglês; conteúdo pode ser ... | [source](<02-policy.md>) | indexed |
 | 03-MEMORY-ENGINEERING-CHIEF | Engineering Memory - Chief |  | [source](<03-memory-engineering-chief.md>) | indexed |
 | 04-MEMORY-ENGINEERING-EXECUTION | Engineering Memory - Execution | O executor registrou 45 testes do quadro e 263 do cliente, 95% de cobertura. O alerta external_link_not_followed está... | [source](<04-memory-engineering-execution.md>) | indexed |
+| PENDENCIAS-HUMANAS | Pendências humanas do conn2flow-ai-workspace | Fila única do que depende de Otávio: homologações e decisões, para conferir em janeiro de 2027. | [source](<PENDENCIAS-HUMANAS.md>) | waiting-human-check |
 | SPEC | SPEC.md: Especificação Normativa dos Kits e Instaladores | Este documento reúne a especificação técnica e de arquitetura dos templates e scripts contidos no repositório `conn2f... | [source](<SPEC.md>) | indexed |
 
 ## Directories
@@ -46,6 +47,7 @@
 | [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
 | [human-requests/onda-6-sanitizacao](<human-requests/onda-6-sanitizacao/README.md>) | Onda 6 · Sanitização de caminhos e retirada dos perfis `sdd-*` |
 | [human-requests/onda-7-blindagem-ci-vsix](<human-requests/onda-7-blindagem-ci-vsix/README.md>) | Onda 7 · Blindagem Python, CI Node/TS Multiplataforma e Pacote VSIX v1.2.5 |
+| [human-requests/onda-8-estabilidade-hooks-higiene-catalogo](<human-requests/onda-8-estabilidade-hooks-higiene-catalogo/README.md>) | Onda 8 · Estabilidade Windows do `mcp-hub`, Bloqueio Real `PreToolUse`, Higiene Pública (`DEC-136`) e Catálogo/Docs `v1.2.5` |
 | [human-reviews](<human-reviews/README.md>) | Human Reviews |
 | [implementation](<implementation/index.md>) | Index — implementation |
 | [implementation/coordenacao-mcp](<implementation/coordenacao-mcp/index.md>) | Index — coordenacao-mcp |
@@ -58,6 +60,7 @@
 | [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |
 | [implementation/onda-6-sanitizacao](<implementation/onda-6-sanitizacao/index.md>) | Index — onda-6-sanitizacao |
 | [implementation/onda-7-blindagem-ci-vsix](<implementation/onda-7-blindagem-ci-vsix/README.md>) | Lotes da Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 |
+| [implementation/onda-8-estabilidade-hooks-higiene-catalogo](<implementation/onda-8-estabilidade-hooks-higiene-catalogo/README.md>) | Lotes da Onda 8 · Estabilidade Windows do `mcp-hub`, Hooks `PreToolUse`, Higiene Pública e Catálogo/Docs `v1.2.5` |
 | [inbox](<inbox/index.md>) | Index — inbox |
 | [inbox/feedback](<inbox/feedback/README.md>) | Inbox de Feedback de Skills (ARCH-018 Fase 2) |
 | [learnings](<learnings/README.md>) | Memória Evolutiva de Aprendizados (`memory/learnings/`) |

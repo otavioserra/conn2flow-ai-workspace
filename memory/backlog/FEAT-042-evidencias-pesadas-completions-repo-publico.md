@@ -1,0 +1,29 @@
+---
+id: "FEAT-042"
+title: "Evidências pesadas e dados de projetos privados em completions/"
+status: "ICEBOX"
+date: "2026-12-23"
+author: "architect"
+target_repo: "conn2flow-ai-workspace"
+summary_short: "Inventariar completions/ e definir o que pode ser público (prioridade alta)."
+summary_medium: "Evidências pesadas e dados de projetos privados em completions/.\nInventariar completions/ e definir o que pode ser público (prioridade alta).\nOrigem: parecer de segunda opinião pedido por Otávio em 23/12/2026."
+---
+
+# FEAT-042 · Evidências pesadas e dados de projetos privados em completions/
+
+Origem: parecer de segunda opinião pedido por Otávio em 23/12/2026. Rascunho para o Arquiteto Master; não autoriza execução.
+
+## Problema
+
+O repositório é público e `completions/` versiona evidências brutas, algumas geradas a partir de projetos privados.
+
+## Já feito
+
+Em 23/12/2026, Otávio confirmou a retirada de `BATCH-078-site-css-preimage.zip` (DEC-136). Saiu do versionamento em `030299b`; a cópia local permanece, com SHA-256 `8e028f38279b628b7fa40049144f4e7ba6d9170e4fa78d8fd43be1efa10b8a1f`, ignorada só neste computador por `.git/info/exclude`. Os links em `batch-078.md` e `rev-078.md` funcionam localmente, mas não no GitHub.
+
+## Escopo sugerido
+
+1. Inventariar `completions/`, começando por `BATCH-079-worktree-audit.json` (10,8 MB) e `BATCH-078-css-audit.json` (2 MB), e submeter a lista a Otávio antes de retirar qualquer outro arquivo.
+2. Bloquear no verificador público arquivos compactados e evidências acima de um tamanho definido.
+3. Guardar evidência bruta fora do repositório público e versionar só a síntese.
+4. Decidir com Otávio sobre o histórico do Git, que ainda contém o arquivo retirado. Reescrevê-lo exige push forçado e autorização própria.

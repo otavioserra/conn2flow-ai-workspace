@@ -1,5 +1,14 @@
 # Batch Index
 
+## Onda 8 · Estabilidade Windows do `mcp-hub`, Hooks `PreToolUse`, Higiene Pública e Catálogo/Docs `v1.2.5` (preparada) · [Guia](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/README.md)
+
+**Preparada em 23/12/2026 (`HEAD f738943`).** Escopos 100% disjuntos, preservando `conn2flow-tools-1.2.5.vsix` e `DEC-136`.
+
+- [BATCH-141](onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · [REQ-139](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-139.md) · Resiliência Windows (`EPERM`) no `mcp-hub`, `signalListener` e achados `M1`/`B1` do ensaio `gitNoticeRehearsal`.
+- [BATCH-142](onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) · [REQ-140](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-140.md) · Bloqueio real na trava `PreToolUse` (`exit 2`, UTF-8, `git add -A/.`, `git commit -a/-am`) nos hooks e kits PT/EN (`FEAT-040`).
+- [BATCH-143](onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) · [REQ-141](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-141.md) · Inventário `DEC-136` (`REP-038`) de `completions/` e `memory/raw/` + correção `B2` e guarda de tamanho/pacotes em `check-public-paths.cjs` (`FEAT-042`, `FEAT-039`).
+- [BATCH-144](onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) · [REQ-142](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-142.md) · Catálogo `devtools-catalog` para `v1.2.5`, `realpathSync.native` em `memoryScope`, Node CI ampliada e `README*`/`CHANGELOG.md` em `v1.2.5` e `50` skills.
+
 ## Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 (encerrada tecnicamente) · [Guia](../human-requests/onda-7-blindagem-ci-vsix/README.md)
 
 **Fechamento técnico · 23/12.** Resultado das duas CIs, decisões e roteiro manual: [REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md). Homologação de Otávio pendente.
