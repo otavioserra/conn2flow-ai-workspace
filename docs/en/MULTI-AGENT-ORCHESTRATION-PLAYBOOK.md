@@ -46,7 +46,7 @@ The [CLI/MCP guide](QUICKSTART-CLI-AND-MCP.md) documents actual tool inputs. The
 
 ## Concurrency and memory hygiene
 
-Separate authorized fronts by explicit file ownership or isolated worktrees. Do not run resource compilation pipelines concurrently. Commit only explicit paths and verify the staged diff. Before removing Windows worktrees, inspect junctions and references; never force removal through unintegrated work. Read the shell skill for the full procedure.
+Separate authorized fronts by explicit file ownership or isolated worktrees. Do not run resource compilation pipelines concurrently. Commit only explicit paths and verify the staged diff. Before a commit, merge or branch switch, notify the other sessions of the repository and wait for their readiness: see the [procedure and notice templates](QUICKSTART-CLI-AND-MCP.md#notice-before-a-git-operation). Before removing Windows worktrees, inspect junctions and references; never force removal through unintegrated work. Read the shell skill for the full procedure.
 
 Capture dated evidence, retrieve through indexes and preserve originals during authorized compaction. Respect the 10-item active windows and 50 KB ceiling; do not prune healthy memory at session end. See the [memory guide](MDD-FRAMEWORK-SPECIFICATION.md) and [triad responsibilities](DOUBLE-AGENT-ARCHITECTURE.md).
 

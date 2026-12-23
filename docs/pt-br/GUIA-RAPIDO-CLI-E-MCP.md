@@ -9,6 +9,7 @@ sources:
   - ../../mcp-hub/src/server.ts
   - ../../mcp-hub/src/tools/dispatchTask.ts
   - ../../mcp-hub/src/tools/c2fCommand.ts
+  - ../../mcp-hub/src/tools/gitNotices.ts
 ---
 
 
@@ -111,3 +112,102 @@ O conector Python roda `mdd mcp` por stdio por padrão. Configure o caminho abso
 dispatch_task aceita **supervised**, **live_autonomous** e **headless_autonomous**; o padrão é supervised. Ele grava o registro da fila, sem iniciar daemon Python ou executar um lote autonomamente. O watcher VS Code observa alterações em tarefas e recibos. Inclua projeto alvo, raiz absoluta, requisição, lote, escopo e condições de parada nos prompts.
 
 Os modos headless/monitored/reviewer de evolução do MDD Hub Python são outra interface. Um recibo de sucesso descreve verificações executadas; não substitui revisão independente nem homologação humana. Consulte o [playbook do workflow](PLAYBOOK-ORQUESTRACAO-MULTI-AGENTES.md).
+
+## Aviso antes de uma operação Git
+
+Quando vários agentes trabalham no mesmo repositório, um commit, merge ou troca de branch feito por um deles muda a base dos outros. O `conn2flow-hub` tem um canal opcional para avisar antes e saber quem respondeu. Ele cobre só as sessões que entraram no canal, nesta máquina. **O Hub nunca executa Git nem autoriza Git:** a permissão continua vindo do workflow, da requisição e do operador. O procedimento manual do [workflow](../../memory/process/01-WORKFLOW.md) segue valendo, e o canal o complementa.
+
+Termos usados aqui: **raiz** é o repositório com todas as suas worktrees (pastas de trabalho ligadas ao mesmo repositório); **HEAD** é o commit em que a pasta está; **base** é a branch e o HEAD no momento do aviso; **autor** é a sessão que vai executar a operação.
+
+### Quatro coisas diferentes
+
+| Situação | O que significa | O que não significa |
+| --- | --- | --- |
+| Entrega (`delivered`) | A sessão consultou o Hub e o aviso apareceu na resposta | Que alguém leu ou concordou |
+| Ciência (`received`) | A sessão diz que sabe da operação | Que parou de gravar |
+| Prontidão (`ready`) | A sessão promete não gravar até o aviso ser encerrado | Que o commit está autorizado |
+| Permissão de Git | Vem do workflow, da requisição e do operador | Nunca vem do Hub: toda resposta traz `authorizesGit: false` |
+
+### Ativação
+
+O canal vem desligado. Ativar é decisão do operador, feita na configuração de cada cliente: defina `C2F_HUB_GIT_NOTICE_DIR` no processo do Hub e reinicie o cliente. Use o caminho absoluto de uma pasta exclusiva, em disco local, fora do OneDrive, de compartilhamentos de rede e de repositórios. Todos os clientes precisam apontar para a mesma pasta.
+
+```json
+{
+  "mcpServers": {
+    "conn2flow-hub": {
+      "command": "node",
+      "args": ["C:/projects/conn2flow-ai-workspace/mcp-hub/dist/index.js"],
+      "env": { "C2F_HUB_GIT_NOTICE_DIR": "C:/c2f-git-notices" }
+    }
+  }
+}
+```
+
+### Passo a passo
+
+1. **Todos entram.** Cada sessão chama `git_notice_join` com a pasta de trabalho e guarda a credencial devolvida. A presença vale 15 minutos por padrão e se renova a cada chamada.
+2. **O autor avisa.** Chama `git_notice_open` com a operação, a REQ e o lote. Só existe um aviso aberto por raiz: se outro autor chegou antes, a resposta é `operation_conflict`, e é preciso esperar. Sessões que não usam o Hub entram em `unsupported_sessions`.
+3. **O autor pede a consulta.** O Hub não chama ninguém. Avise cada sessão pelo meio de sempre para que ela consulte.
+4. **As outras sessões respondem.** Chamam `git_notice_list` e depois `git_notice_respond` com `busy`, `received` ou `ready`. Responda `ready` só sem trabalho pendente e com o seu HEAD igual ao do aviso, se a pasta for a mesma. Se voltar a trabalhar antes do início, responda `busy`.
+5. **O autor pede o início.** Chama `git_notice_advance` com `begin`. Falta de resposta, `received`, `busy` ou presença expirada bloqueiam. Sessão sem suporte, ou ninguém conectado, exige `manual_evidence_ref`: a REQ, o lote ou o relatório em que você registrou a conferência feita por fora. Se a base mudou, o aviso é cancelado: volte ao passo 2 e colha todas as respostas de novo.
+6. **O autor decide.** Prossiga só com `newStart: true`. `idempotent: true` é repetição, não nova liberação. Com `basis: confirmed`, todas as sessões registradas responderam. Com `basis: manual`, parte da prontidão é declaração: confira as sessões listadas por fora e siga só com registro dessa conferência; sem ele, cancele.
+7. **O autor executa o Git.** Releia branch e HEAD imediatamente antes. Se mudaram, cancele e volte ao passo 2. Use caminhos explícitos no commit.
+8. **O autor encerra.** Chame `conclude`, que registra o HEAD anterior e o novo, ou `cancel` se nada foi feito.
+9. **Todos releem a base.** Cada sessão consulta o desfecho e lê o novo HEAD antes de continuar.
+
+Campos que o cliente precisa guardar ou repetir:
+
+| Campo | Onde é usado | Valor |
+| --- | --- | --- |
+| `session_id`, `session_token` | Em todas as chamadas depois do `join` | `sessionId` e `sessionToken` devolvidos por `git_notice_join`. O token aparece uma única vez: não o copie para mensagens nem para arquivos de memória |
+| `request_id` | `git_notice_open` | 32 caracteres hexadecimais minúsculos, criados pelo autor. Use o mesmo ao repetir a chamada e um novo para cada novo aviso |
+| `base_head` | `git_notice_respond` | O `baseHead` do aviso a que você responde |
+| `event_id` | Responder, avançar e dar baixa | O `eventId` do aviso. Na baixa, o aviso precisa estar aberto |
+| `target_session_id`, `evidence_ref` | Baixa, com `git_notice_leave` | A sessão expirada e a referência da conferência. Os dois vão junto com `event_id` |
+
+Depois de encerrar, o autor continua na raiz: também precisa responder ao próximo aviso. Sair com `git_notice_leave` durante um aviso aberto, sem ter respondido `ready`, torna a base `manual`.
+
+### Modelos para copiar
+
+Aviso prévio:
+
+```text
+AVISO GIT: vou executar <operação> em <projeto>, branch <branch>.
+Autor: <papel e sessão>. REQ/lote: <REQ-NNN / BATCH-NNN>.
+Base: <HEAD atual>. Arquivos: <caminhos>.
+Aviso no Hub: <eventId ou "sem Hub">.
+Pare de gravar e responda: PRONTO, OCUPADO (o que falta) ou CIENTE.
+Aguardo sua resposta. Isto não é autorização para você usar Git.
+```
+
+Conclusão ou cancelamento:
+
+```text
+AVISO GIT ENCERRADO: <concluído ou cancelado> em <projeto>, branch <branch>.
+HEAD anterior: <hash>. HEAD atual: <hash>.
+Autor: <papel e sessão>. REQ/lote: <REQ-NNN / BATCH-NNN>.
+Releia branch, HEAD e diferenças antes de voltar a gravar.
+```
+
+### Alternativa manual
+
+Use quando o canal está desligado, quando há sessão fora dele ou quando o Hub recusa a operação por falha própria.
+
+1. Liste as sessões abertas no repositório: agentes, terminais, IDEs e tarefas agendadas.
+2. Envie o aviso prévio a cada uma e espere uma resposta explícita. Silêncio não é prontidão.
+3. Com sessão ocupada, sem resposta ou com base diferente, suspenda a operação.
+4. Releia branch e HEAD imediatamente antes, execute e envie a conclusão com os dois HEADs.
+5. Registre no lote quem respondeu. Se o canal também foi usado, essa é a referência de `manual_evidence_ref`.
+
+### Limites que mudam a sua decisão
+
+- **Não há notificação automática.** Quem não consulta não fica sabendo, e o aviso continua sem entrega. Isso vale para qualquer cliente.
+- **Cliente desconectado:** a presença expira e passa a bloquear. Se a sessão não volta, outra pode dar baixa com `git_notice_leave` e uma referência (`REQ`, `BATCH`, `REP` ou `REV`). A baixa é ato de quem pediu, não resposta da ausente, e a base fica `manual`. Se a sessão expirada respondeu `busy`, a baixa é recusada naquele aviso (`target_busy`): confira o trabalho dela, cancele o aviso, abra outro e só então dê a baixa.
+- **Quem nunca entrou é invisível.** Outro clone, outra máquina, terminal, IDE e cliente sem a variável exigem aviso manual. Um Hub em WSL ou contêiner não compartilha a pasta com o do Windows. Não há cobertura de rede.
+- **Quem sai depois de um cancelamento**, sem ter respondido `busy`, não conta no aviso seguinte. Confira por fora se a sessão deixou trabalho pendente.
+- **Worktree do autor removida depois do `begin`:** não há saída imediata, porque `conclude` e `cancel` precisam da pasta. O autor deve parar de chamar o Hub, pois cada chamada renova a presença. Quando ela expirar (15 minutos por padrão, 60 no máximo), outra sessão confere o repositório e dá baixa no autor, o que libera a raiz.
+- **`state_corrupt`:** há registro ilegível ou apagado naquela raiz. A única recuperação hoje é restaurar o arquivo original; o Hub não oferece outra saída. Não apague arquivos da pasta. Até restaurar, use a alternativa manual.
+- **Um aviso iniciado pode voltar a `announced`** se um processo congelar por mais de 3 segundos ao gravar. Por isso, a permissão para seguir é o `newStart: true` recebido, uma única vez, e não o estado lido depois. Em `write_uncertain`, não execute Git com base naquela chamada.
+
+O contrato completo está no [README do Hub](../../mcp-hub/README.md#presença-e-avisos-antes-de-uma-operação-git-req-131--batch-133-protótipo-desligado). Até 23/12/2026, o canal foi ensaiado com programas de teste, não com clientes reais: veja o [lote do ensaio](../../memory/implementation/coordenacao-mcp/batch-134.md).

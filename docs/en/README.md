@@ -12,7 +12,7 @@ Start with the framework and triad, then choose a tool guide. The two language t
 | [Python Client and Hub](MDD-PYTHON-ECOSYSTEM-GUIDE.md) | Client commands and evolution modes. |
 | [Architect, Executor, Reviewer](DOUBLE-AGENT-ARCHITECTURE.md) | Responsibilities and independent review. |
 | [48 canonical skills](SKILLS-CATALOG.md) | When to load each procedure. |
-| [Core CLI and MCP](QUICKSTART-CLI-AND-MCP.md) | Available tools and configuration. |
+| [Core CLI and MCP](QUICKSTART-CLI-AND-MCP.md) | Available tools, configuration and notice before a Git operation. |
 | [VS Code panel](VSCODE-DEV-TOOLS-PANEL-GUIDE.md) | Controls, conflicts and MDD Hub & Skills Control. |
 | [Multi-agent workflow](MULTI-AGENT-ORCHESTRATION-PLAYBOOK.md) | From briefing to verifiable receipt. |
 | [Roadmap and delivery status](FUTURE-EVOLUTION-ROADMAP.md) | Implemented, approved and incubated. |

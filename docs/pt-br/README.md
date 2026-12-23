@@ -12,7 +12,7 @@ Comece pelo framework e pela tríade, depois escolha um guia de ferramenta. As d
 | [Client e Hub em Python](GUIA-ECOSSISTEMA-PYTHON-MDD.md) | Comandos do Client e modos de evolução. |
 | [Arquiteto, Executor, Revisor](ARQUITETURA-AGENTE-DUPLO.md) | Responsabilidades e revisão independente. |
 | [48 skills canônicas](CATALOGO-DE-SKILLS.md) | Quando carregar cada procedimento. |
-| [CLI Core e MCP](GUIA-RAPIDO-CLI-E-MCP.md) | Ferramentas disponíveis e configuração. |
+| [CLI Core e MCP](GUIA-RAPIDO-CLI-E-MCP.md) | Ferramentas disponíveis, configuração e aviso antes de operação Git. |
 | [Painel VS Code](GUIA-PAINEL-DEV-TOOLS-VSCODE.md) | Controles, choques e MDD Hub & Skills Control. |
 | [Fluxo multiagente](PLAYBOOK-ORQUESTRACAO-MULTI-AGENTES.md) | Do briefing ao recibo verificável. |
 | [Roteiro e estado das entregas](ROTEIRO-EVOLUCAO-FUTURA.md) | Implementado, aprovado e incubado. |

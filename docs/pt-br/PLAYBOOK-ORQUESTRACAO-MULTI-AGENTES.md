@@ -46,7 +46,7 @@ O [guia CLI/MCP](GUIA-RAPIDO-CLI-E-MCP.md) documenta entradas reais das ferramen
 
 ## Concorrência e higiene de memória
 
-Separe frentes autorizadas por propriedade explícita de arquivos ou worktrees isoladas. Não rode pipelines de compilação de recursos concorrentemente. Commite apenas caminhos explícitos e confira o diff staged. Antes de remover worktrees Windows, inspecione junctions e referências; nunca force remoção de trabalho não integrado. Leia o procedimento completo na skill de shell.
+Separe frentes autorizadas por propriedade explícita de arquivos ou worktrees isoladas. Não rode pipelines de compilação de recursos concorrentemente. Commite apenas caminhos explícitos e confira o diff staged. Antes de commit, merge ou troca de branch, avise as outras sessões do repositório e espere a prontidão delas: veja o [procedimento e os modelos de aviso](GUIA-RAPIDO-CLI-E-MCP.md#aviso-antes-de-uma-operação-git). Antes de remover worktrees Windows, inspecione junctions e referências; nunca force remoção de trabalho não integrado. Leia o procedimento completo na skill de shell.
 
 Capte evidências datadas, consulte por índices e preserve originais na compactação autorizada. Respeite janelas de 10 ativos e teto de 50 KB; não pode memória saudável ao fechar sessão. Consulte o [guia de memória](ESPECIFICACAO-FRAMEWORK-MDD.md) e as [responsabilidades da tríade](ARQUITETURA-AGENTE-DUPLO.md).
 
