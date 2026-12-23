@@ -437,7 +437,7 @@ def test_lock_undecodable_index_and_links_refuse_without_writing(repo, inbox, tm
     link = inbox / "linked.json"
     try:
         if os.name == "nt":
-            subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
+            subprocess.run(["cmd", "/d", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
         else:
             link.symlink_to(outside, target_is_directory=True)
     except (OSError, subprocess.CalledProcessError) as exc:  # pragma: no cover

@@ -192,7 +192,7 @@ def test_junction_or_symlink_escape_is_not_followed(roots, tmp_path):
     link = site / "gestor/linked"
     try:
         if os.name == "nt":
-            subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
+            subprocess.run(["cmd", "/d", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
         else:
             link.symlink_to(outside, target_is_directory=True)
     except (OSError, subprocess.CalledProcessError) as exc:  # pragma: no cover - platform without links

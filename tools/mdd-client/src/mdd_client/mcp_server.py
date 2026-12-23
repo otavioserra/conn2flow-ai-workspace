@@ -61,7 +61,7 @@ def create_server(root: Path, port: int = 8765) -> FastMCP:
 
     @server.tool()
     def mdd_compact(path: str = ".", apply: bool = False) -> dict[str, Any]:
-        """Audit retention; explicit apply preserves dual original/compacted archives."""
+        """Plan retention; items tells why each document stays or leaves. Only homologated ones leave, on explicit apply, into dual original/compacted archives."""
         return memory.compact(project(path), apply)
 
     @server.tool()

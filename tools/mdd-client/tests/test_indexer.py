@@ -83,7 +83,9 @@ def test_yaml_id_ambiguity_is_sorted_and_exact_stem_takes_precedence(tmp_path):
 
 MATRIX = Path(__file__).resolve().parents[3]
 PHP_CLI = MATRIX.parent / "conn2flow/cli/c2f.php"
-HAS_PHP = PHP_CLI.is_file() and bool(shutil.which("php")) and not os.environ.get("MDD_TEST_NO_PHP")
+# The parity runs the neighbouring Core's real CLI, so it is opt-in: MDD_TEST_PHP=1. MDD_TEST_NO_PHP always wins.
+HAS_PHP = (os.environ.get("MDD_TEST_PHP") == "1" and not os.environ.get("MDD_TEST_NO_PHP")
+           and PHP_CLI.is_file() and bool(shutil.which("php")))
 
 
 def php(root, command, *args, ok=True):
@@ -278,7 +280,7 @@ def test_junction_or_symlink_targets_rejected(pair, tmp_path):
         for root in pair:
             link = root / "memory/linked"
             if os.name == "nt":
-                subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
+                subprocess.run(["cmd", "/d", "/c", "mklink", "/J", str(link), str(outside)], check=True, capture_output=True)
             else:
                 link.symlink_to(outside, target_is_directory=True)
             links.append(link)

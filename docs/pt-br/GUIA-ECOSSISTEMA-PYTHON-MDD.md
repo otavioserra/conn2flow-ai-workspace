@@ -49,12 +49,31 @@ mdd watch --path ./my-project --once
 | --- | --- |
 | `init` | Cria a tríade 00/01/02, todas as áreas de memória, índices e arquivos duais. Aceita software/mobile/general; `--kits` instala skills e regras nos cinco kits. Preserva documentos e configurações existentes. |
 | `sync` | Sincroniza 48 skills e regras canônicas; preserva skills/regras exclusivas e configurações locais. Usa `--matrix`, `MDD_MATRIX` ou o checkout fonte. `--audit` verifica sem propagar. |
-| `compact` | Audita por padrão; `--apply` aplica janela de dez, teto de 50 KiB e router de 30 KiB. Preserva bytes originais, produz extratos estruturais e partes completas, repara links e atualiza índices. Chefia e documentos selecionados por CURRENT ficam protegidos. |
+| `compact` | Simula por padrão e não altera documento; só `--apply` arquiva e divide o que for elegível acima da janela de dez itens ou de 50 KiB (router de 30 KiB). Preserva bytes originais, produz extratos estruturais e partes completas, repara links e atualiza índices. Veja [Retenção segura](#retenção-segura). |
 | `status` | Mostra painel Rich ou `--json`; retorna código 1 para memória não conforme. |
 | `report` | Exporta saúde e contadores de erros/avisos/timeouts para JSON; não inclui texto bruto dos logs. `--hub URL` envia o relatório salvo. |
 | `daemon` / `watch` | Serviço assíncrono em foreground; emite JSON quando a saúde muda. Aceita `--interval` e `--once`; Ctrl+C encerra. Um gerenciador de serviços pode hospedá-lo em background. |
 
 Documentos saudáveis permanecem intactos. Originais arquivados conservam os bytes e a base relativa registrada; sínteses são extratos de navegação, não resumos semânticos aprovados. Referências inline, definições Markdown e URIs de arquivo internas são reparadas. Sintaxe aninhada e anchors HTML personalizados exigem revisão. Locks exclusivos impedem mutações concorrentes; um lock abandonado exige inspeção antes de remoção explícita.
+
+### Retenção segura
+
+Idade e tamanho não autorizam retirada. Um documento só é elegível quando:
+
+- seu próprio status é exatamente `HOMOLOGATED` (ou homologado/homologada, sem diferenciar maiúsculas);
+- não tem caixa de tarefa aberta nem outro estado na forma `Status: valor` ou em coluna de status, e toda frase sobre homologação é uma confirmação simples, como "Homologado por Ana em 01/12/2026";
+- não está ligado a trabalho ativo no `CURRENT.md`, incluindo a contraparte REQ ↔ BATCH por campo ou link e o guia da onda, nem a caixa aberta no checklist.
+
+`REVIEWED`, status ausente e qualquer dúvida protegem. A chefia nunca sai, e com `CURRENT.md` ausente ou vazio nada sai. No `CURRENT.md`, só não protege a seção cujo título seja apenas um marcador de histórico com datas, números ou nomes ("Histórico", "Homologadas · 01/12/2026"). JSON não registra homologação: fica inteiro e o alerta de tamanho continua. No checklist só saem blocos homologados e sem caixa aberta; no índice de lotes, linhas homologadas; no log de decisões, com coluna de status, linhas homologadas, substituídas, rejeitadas ou revogadas. Decisão aprovada está em vigor e fica.
+
+- `items` mostra cada documento avaliado, a ação, se foi selecionado (`selected`) e o motivo (`reason`).
+- `--only DOCUMENTO`, repetível, limita a retirada aos documentos listados, com caminho a partir da raiz do projeto e sem curingas. Item inválido, repetido ou não elegível recusa a lista inteira, sem gravar. A opção existe só no CLI e na API Python, não no MCP.
+- `--approved-only` continua aceito, mas a homologação já é sempre exigida: a opção apenas desliga a divisão por tamanho.
+- Depois de `--apply`, o código de saída é 1 enquanto a memória seguir acima dos limites. O excesso protegido continua no alerta.
+
+Ler texto corrido nunca é completo: um estado escrito solto, como "Em revisão" ou "Status READY-FOR-REVIEW" sem dois-pontos, pode passar, por isso leia `items` antes de decidir. Até a simulação cria `memory/.mdd.lock` enquanto roda; use uma cópia descartável quando a memória não puder ser tocada. Após queda do processo ou de energia, confira se nenhum outro comando está rodando e remova `memory/.mdd.lock` antes de repetir; os originais são gravados antes de qualquer retirada.
+
+O comando lê a marca de homologação, mas não verifica quem a escreveu. Aparecer como selecionado na simulação não autoriza aplicar: `--apply` depende da decisão do operador.
 
 ## Feedback e regressões de skills
 

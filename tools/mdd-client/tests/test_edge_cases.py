@@ -15,7 +15,7 @@ def test_partition_boundary_links_and_relocation(tmp_path):
     target = tmp_path / "memory/sessions/large.md"
     sibling = target.parent / "small.md"
     sibling.write_text("# Small", encoding="utf-8")
-    content = "x" * 3990 + "[sibling](small.md#anchor)\n" + "z" * LIMIT
+    content = "---\nstatus: HOMOLOGATED\n---\n" + "x" * 3955 + "[sibling](small.md#anchor)\n" + "z" * LIMIT
     assert "".join(partitions(content)) == content
     target.write_text(content, encoding="utf-8")
     compact(tmp_path, True)
@@ -23,17 +23,16 @@ def test_partition_boundary_links_and_relocation(tmp_path):
     assert "[sibling](../../small.md#anchor)" in "".join(p.read_text() for p in parts)
 
 
-def test_oversized_json_archived_as_valid_json(tmp_path):
+def test_oversized_json_stays_whole_and_keeps_the_alert(tmp_path):
     init(tmp_path)
     path = tmp_path / "memory/reports/record.json"
     data = json.dumps({"observations": "é" * LIMIT}, ensure_ascii=False).encode()
     path.write_bytes(data)
     result = compact(tmp_path, True)
-    assert "memory/reports/record.json" in result["archive"]
-    assert not path.exists()
-    original = next((path.parent / "archive/original").glob("record-*.json"))
-    assert original.read_bytes() == data
-    assert json.loads(original.read_text(encoding="utf-8"))["observations"] == "é" * LIMIT
+    # CR-003: a JSON record cannot carry a homologation, so size alone no longer takes it away.
+    assert not result["archive"] and not result["split"] and result["protected"] == ["memory/reports/record.json"]
+    assert path.read_bytes() == data and not list((path.parent / "archive/original").glob("*.json"))
+    assert not result["health"]["healthy"] and result["health"]["oversized"][0]["path"] == "memory/reports/record.json"
 
 
 @pytest.mark.parametrize(
@@ -44,16 +43,17 @@ def test_aggregate_history_window(tmp_path, name, area):
     init(tmp_path)
     path = tmp_path / "memory" / area / name
     if name == "VALIDATION-CHECKLIST.md":
-        content = "# Validation\n\n" + "".join(f"## BATCH-{i:03}\n\nEvidence {i}\n\n" for i in range(1, 13))
+        content = "# Validation\n\n" + "".join(f"## BATCH-{i:03}\n\nEvidence {i}. Homologado por Otávio em 2026-12-01.\n\n" for i in range(1, 13))
     else:
         prefix = "DEC" if name == "DECISION-LOG.md" else "BATCH"
         content = "# History\n\n| ID | Status |\n| --- | --- |\n" + "".join(
-            f"| **{prefix}-{i:03}** | complete |\n" for i in range(1, 13)
+            f"| **{prefix}-{i:03}** | HOMOLOGATED |\n" for i in range(1, 13)
         )
     path.write_bytes(content.encode())
     result = compact(tmp_path, True)
     assert path.relative_to(tmp_path).as_posix() in result["trim"]
-    assert "001" not in path.read_text() and "003" in path.read_text() and "012" in path.read_text()
+    kept = path.read_text(encoding="utf-8")
+    assert "001" not in kept and "003" in kept and "012" in kept
     assert next((path.parent / "archive/original").glob(f"{path.stem}-*.md")).read_bytes() == content.encode()
     assert not compact(tmp_path)["trim"]
 
@@ -113,6 +113,6 @@ def test_cli_unhealthy_and_sync(tmp_path):
     runner = CliRunner()
     result = runner.invoke(app, ["sync", "--path", str(tmp_path)])
     assert result.exit_code == 0, result.output
-    (tmp_path / "memory/reports/big.md").write_text("x" * LIMIT)
+    (tmp_path / "memory/reports/big.md").write_text("---\nstatus: HOMOLOGATED\n---\n" + "x" * LIMIT)
     assert runner.invoke(app, ["status", "--path", str(tmp_path)]).exit_code == 1
     assert runner.invoke(app, ["compact", "--path", str(tmp_path), "--apply"]).exit_code == 0

@@ -49,12 +49,31 @@ mdd watch --path ./my-project --once
 | --- | --- |
 | `init` | Creates the 00/01/02 triad, all memory areas, indexes and dual archives. Accepts software/mobile/general; `--kits` installs skills and rules into five kits. Preserves existing documents and configuration. |
 | `sync` | Synchronizes 48 canonical skills and rules; preserves exclusive local skills/rules and configuration. Uses `--matrix`, `MDD_MATRIX` or the source checkout. `--audit` checks without propagating. |
-| `compact` | Audits by default; `--apply` enforces the ten-item window, 50 KiB ceiling and 30 KiB router. Preserves original bytes, produces structural extracts and complete parts, repairs links and updates indexes. Chief memory and CURRENT-selected documents are protected. |
+| `compact` | Simulates by default and changes no document; only `--apply` archives and splits what is eligible above the ten-item window or 50 KiB (30 KiB router). Preserves original bytes, produces structural extracts and complete parts, repairs links and updates indexes. See [Safe retention](#safe-retention). |
 | `status` | Displays a Rich dashboard or `--json`; returns exit 1 for noncompliant memory. |
 | `report` | Exports health and error/warning/timeout counters as JSON; includes no raw log text. `--hub URL` submits the saved report. |
 | `daemon` / `watch` | Asynchronous foreground service; emits JSON when health changes. Supports `--interval` and `--once`; Ctrl+C stops it. A service manager can host it in the background. |
 
 Healthy documents remain intact. Archived originals retain their bytes and recorded relative base; summaries are structural navigation extracts, not approved semantic summaries. Inline references, Markdown definitions and internal file URIs are repaired. Nested syntax and custom HTML anchors require review. Exclusive locks prevent concurrent mutations; an abandoned lock requires inspection before explicit removal.
+
+### Safe retention
+
+Age and size never authorize a removal. A document is eligible only when:
+
+- its own status is exactly `HOMOLOGATED` (or homologado/homologada, case-insensitive);
+- it has no open checkbox and no other state in the form `Status: value` or in a status column, and every sentence about homologation is a plain confirmation such as "Homologated by Ana on 2026-12-01";
+- it is not linked to active work in `CURRENT.md`, including the REQ ↔ BATCH counterpart by field or link and the wave guide, nor to an open checkbox in the checklist.
+
+`REVIEWED`, a missing status and any doubt protect the document. Chief memory never leaves, and with `CURRENT.md` missing or empty nothing leaves. In `CURRENT.md` only a section whose title is just a history marker with dates, numbers or names ("History", "Homologated · 2026-12-01") does not protect. JSON cannot record a homologation: it stays whole and the size alert remains. In the checklist only homologated sections without open checkboxes leave; in the batch index, homologated rows; in the decision log, with a status column, homologated, superseded, rejected or revoked rows. An approved decision is in force and stays.
+
+- `items` shows each document evaluated, the action, whether it was selected (`selected`) and why (`reason`).
+- `--only DOCUMENT`, repeatable, limits the removal to the listed documents, as paths from the project root and without wildcards. An invalid, repeated or ineligible item refuses the whole list and writes nothing. The option exists only in the CLI and the Python API, not in MCP.
+- `--approved-only` is still accepted, but homologation is always required: the option only disables splitting by size.
+- After `--apply`, the exit code is 1 while the memory is still above its limits. Protected excess stays in the alert.
+
+Reading prose is never complete: a state written loosely, such as "In review" or "Status READY-FOR-REVIEW" without a colon, can go unnoticed, so read `items` before deciding. Even a simulation creates `memory/.mdd.lock` while it runs; use a disposable copy when the memory must not be touched. After a crash or a power loss, check that no other command is running and remove `memory/.mdd.lock` before repeating; originals are written before anything is removed.
+
+The command reads the homologation mark but does not verify who wrote it. Being selected in the simulation does not authorize applying it: `--apply` depends on the operator's decision.
 
 ## Skill feedback and regression checks
 

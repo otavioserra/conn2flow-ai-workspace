@@ -40,7 +40,24 @@ mdd meta get req-001 status --json --path ./my-project
 
 `init` accepts `software`, `mobile` and `general`, preserves existing documents, and provisions the foundation triad plus all memory areas and archive indexes. `--kits` installs canonical skills and rules into `.gemini`, `.claude`, `.cursor`, `.codex` and `.github`. Existing configuration files and exclusive local skills/rules remain intact. Canonical names are updated from the matrix. Sync delegates to `scripts/skills/sync-skills.cjs --target`; it does not propagate to other repositories or templates. Matrix selection uses `--matrix`, then `MDD_MATRIX`, then the source checkout when installed editably.
 
-`compact` previews by default; `--apply` archives the oldest excess files above ten in requests, implementation, decisions and reports. Infrastructure does not count. Aggregate validation sections and decision/batch tables retain ten current entries. Documents at 50 × 1024 bytes are partitioned; the baseline router uses a 30 KiB threshold. Oversized JSON records are archived whole, retaining valid JSON. Chief memory and IDs selected by CURRENT are protected. Healthy documents are unchanged.
+`compact` simulates by default and changes no document; only `--apply` archives and splits what is eligible above ten files in requests, implementation, decisions and reports, or ten entries in the validation checklist and the decision/batch tables. Infrastructure does not count. Eligible documents at 50 × 1024 bytes are partitioned; the baseline router uses a 30 KiB threshold. Healthy documents are unchanged.
+
+Age and size never authorize a removal. A document is eligible only when:
+
+- its own status is exactly `HOMOLOGATED` (or homologado/homologada, case-insensitive);
+- it has no open checkbox and no other state in the form `Status: value` or in a status column, and every sentence about homologation is a plain confirmation such as "Homologated by Ana on 2026-12-01";
+- it is not linked to active work in `CURRENT.md`, including the REQ ↔ BATCH counterpart by field or link and the wave guide, nor to an open checkbox in the checklist.
+
+`REVIEWED`, a missing status and any doubt protect the document. Chief memory never leaves, and with `CURRENT.md` missing or empty nothing leaves. In `CURRENT.md` only a section whose title is just a history marker with dates, numbers or names ("History", "Homologated · 2026-12-01") does not protect. JSON cannot record a homologation: it stays whole and the size alert remains. In the checklist only homologated sections without open checkboxes leave; in the batch index, homologated rows; in the decision log, with a status column, homologated, superseded, rejected or revoked rows. An approved decision is in force and stays.
+
+- `items` shows each document evaluated, the action, whether it was selected (`selected`) and why (`reason`).
+- `--only DOCUMENT`, repeatable, limits the removal to the listed documents, as paths from the project root and without wildcards. An invalid, repeated or ineligible item refuses the whole list and writes nothing. The option exists only in the CLI and the Python API, not in MCP.
+- `--approved-only` is still accepted, but homologation is always required: the option only disables splitting by size.
+- After `--apply`, the exit code is 1 while the memory is still above its limits. Protected excess stays in the alert.
+
+Reading prose is never complete: a state written loosely, such as "In review" or "Status READY-FOR-REVIEW" without a colon, can go unnoticed, so read `items` before deciding. Even a simulation creates `memory/.mdd.lock` while it runs; use a disposable copy when the memory must not be touched. After a crash or a power loss, check that no other command is running and remove `memory/.mdd.lock` before repeating; originals are written before anything is removed.
+
+The command reads the homologation mark but does not verify who wrote it. Being selected in the simulation does not authorize applying it: `--apply` depends on the operator's decision.
 
 Dual archiving preserves original bytes with SHA-256 and writes structural extracts explicitly labeled as incomplete summaries. Large Markdown documents retain their complete text in indexed parts and an active router; internal inline links, reference definitions and file URIs are relocated and active references repaired. External links are preserved. Original archive bytes are never rewritten: their original relative base is recorded in the summary. Nested link syntax and custom HTML anchors are not automatically repaired. Very large routers fail before active-file mutation and need manual division into smaller nodes.
 

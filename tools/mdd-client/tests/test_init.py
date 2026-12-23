@@ -50,7 +50,7 @@ def test_linked_memory_rejected(tmp_path):
         import subprocess
 
         subprocess.run(
-            ["cmd", "/c", "mklink", "/J", str(project / "memory"), str(outside)], check=True, capture_output=True
+            ["cmd", "/d", "/c", "mklink", "/J", str(project / "memory"), str(outside)], check=True, capture_output=True
         )
     else:
         (project / "memory").symlink_to(outside, target_is_directory=True)

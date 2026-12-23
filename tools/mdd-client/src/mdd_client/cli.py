@@ -91,9 +91,15 @@ def sync(ctx: typer.Context, matrix: Path | None = typer.Option(None), path: Pat
 @app.command()
 @guarded
 def compact(path: Path = typer.Option(Path(".")), apply: bool = typer.Option(False, "--apply"),
-            approved_only: bool = typer.Option(False, "--approved-only")):
-    """Audit retention; --apply archives and splits oversized documents."""
-    data = memory.compact(path, apply, approved_only=approved_only)
+            approved_only: bool = typer.Option(False, "--approved-only", help="Kept for compatibility: homologation is always required. Only disables splitting."),
+            only: list[str] | None = typer.Option(None, "--only", metavar="DOCUMENT", help="Archive this homologated document and nothing else. Repeat for more; path from the project root, no patterns.")):
+    """Plan retention without writing; --apply performs it.
+
+    Only documents with status HOMOLOGATED, nothing open and not active in
+    CURRENT.md may leave. "items" explains each choice. Exits with 1 after
+    --apply while the memory is still over its limits.
+    """
+    data = memory.compact(path, apply, approved_only=approved_only, only=only or None)
     typer.echo(json.dumps(data, ensure_ascii=False))
     if apply and not data.get("health", memory.status(path))["healthy"]:
         raise typer.Exit(1)

@@ -3,9 +3,13 @@
 import hashlib
 import os
 import re
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from .core.indexer import HEADER
+from .retention import HISTORIES, Guard, history_count, units, without
 from .storage import contained, lock, write
 
 LIMIT = 50 * 1024
@@ -155,8 +159,7 @@ def status(root: Path) -> dict:
     histories = {}
     for path in inventory:
         if path.name in {"VALIDATION-CHECKLIST.md", "DECISION-LOG.md", "BATCH-INDEX.md"}:
-            text = path.read_text(encoding="utf-8")
-            if retain_history(text, path.name) != text:
+            if history_count(path.read_text(encoding="utf-8"), path.name) > 10:
                 histories[path.relative_to(root).as_posix()] = "exceeds-10"
     return {
         "project": root.name,
@@ -206,17 +209,6 @@ def relink(text: str, old: Path, new: Path, moves: dict[Path, Path], root: Path)
     return REFERENCE.sub(replace, LINK.sub(replace, text))
 
 
-def protected(root: Path) -> set[Path]:
-    current = root / "memory/human-requests/CURRENT.md"
-    text = current.read_text(encoding="utf-8") if current.exists() else ""
-    ids = set(re.findall(r"(?:req|batch)-\d+", text, flags=re.IGNORECASE))
-    return {
-        p
-        for p in files(root)
-        if p.stem.lower() in {i.lower() for i in ids} or "CHEFIA" in p.name.upper() or "CHIEF" in p.name.upper()
-    }
-
-
 def partitions(text: str, width: int = 4000) -> list[str]:
     """Preserve whole Markdown links and prefer newline boundaries."""
     result = []
@@ -237,165 +229,281 @@ def partitions(text: str, width: int = 4000) -> list[str]:
     return result
 
 
-def retain_history(text: str, name: str) -> str:
-    """Retain ten current sections/rows, preserving pre-existing archive tables."""
-    if name == "VALIDATION-CHECKLIST.md":
-        sections = list(re.finditer(r"^##\s+BATCH-(\d+)\b[^\n]*", text, re.MULTILINE | re.IGNORECASE))
-        if len(sections) <= 10:
-            return text
-        retained = set(sorted(range(len(sections)), key=lambda i: int(sections[i][1]))[-10:])
-        return text[: sections[0].start()] + "".join(
-            text[section.start() : sections[i + 1].start() if i + 1 < len(sections) else len(text)]
-            for i, section in enumerate(sections)
-            if i in retained
-        )
-    if name in {"DECISION-LOG.md", "BATCH-INDEX.md"}:
-        rows = text.splitlines(keepends=True)
-        candidates = []
-        for i, line in enumerate(rows):
-            match = re.search(r"\|\s*\**(?:DEC|BATCH)-(\d+)\**\s*\|", line, re.IGNORECASE)
-            if match and "archive/" not in line:
-                candidates.append((i, int(match[1])))
-        if len(candidates) <= 10:
-            return text
-        retained = {i for i, _ in sorted(candidates, key=lambda item: item[1])[-10:]}
-        removed = {i for i, _ in candidates} - retained
-        return "".join(line for i, line in enumerate(rows) if i not in removed)
-    return text
+def _read(path: Path) -> bytes | None:
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        return None
 
 
-def compact(root: Path, apply: bool = False, approved_only: bool = False) -> dict:
-    root = root.resolve()
-    with lock(root):
-        health = status(root)
-        memory = root / "memory"
-        keep = protected(root)
-        if approved_only:
-            # Historical mentions in CURRENT do not pin an approved file forever.
-            # Restrict this opt-in mode to retention, preserving every pending record.
-            current = memory / "human-requests/CURRENT.md"
-            lines = current.read_text(encoding="utf-8").splitlines() if current.exists() else []
-            pointers = "\n".join(line for line in lines if re.search(
-                r"active|ponteiro ativo|requisi[çc][ãa]o ativa|lote relacionado|lote atual|lote anterior", line, re.I))
-            ids = {value.lower() for value in re.findall(r"(?:req|batch)-\d+", pointers, re.I)}
-            keep = {p for p in keep if p.stem.lower() in ids or "CHIEF" in p.name.upper() or "CHEFIA" in p.name.upper()}
-        moves: dict[Path, Path] = {}
-        for area in WINDOWS:
-            candidates = sorted(
-                (p for p in files(root) if p.parent == memory / area and p.name not in INFRA),
-                key=lambda p: (p.stat().st_mtime_ns, p.name),
+@dataclass
+class Plan:
+    """Everything compact would do, computed without writing."""
+
+    moves: dict[Path, Path] = field(default_factory=dict)
+    split: list[Path] = field(default_factory=list)
+    trim: dict[Path, str] = field(default_factory=dict)
+    items: list[dict] = field(default_factory=list)
+    protected: list[Path] = field(default_factory=list)
+    created: dict[Path, bytes] = field(default_factory=dict)
+    edited: dict[Path, tuple[bytes, bytes]] = field(default_factory=dict)  # Bytes read and bytes to write.
+    removed: dict[Path, bytes] = field(default_factory=dict)
+
+
+def _explicit(root: Path, only: Sequence[str], candidates: list[Path], guard: Guard) -> list[Path]:
+    """Resolve the operator's list; any problem refuses the whole list."""
+    if isinstance(only, (str, bytes)) or not only:
+        raise ValueError("The explicit list must name at least one document")
+    areas = [root / "memory" / area for area in WINDOWS]
+    selected, problems = [], []
+    for raw in only:
+        path = Path(os.path.normpath(root / raw)) if raw.strip() else None
+        try:
+            if path is None:
+                problem = "empty name"
+            elif path in selected:
+                problem = "listed more than once"
+            elif path in candidates:
+                problem = guard.reason(path)
+            elif re.search(r"[*?\[\]]", raw):
+                problem = "patterns are not accepted; name each document"
+            elif contained(root, path) and "archive" in path.parts[len(root.parts):]:
+                problem = "already archived"
+            elif path.parent not in areas:
+                problem = "outside " + ", ".join(f"memory/{area}" for area in WINDOWS)
+            elif not path.exists() and (path.parent / "archive/original" / path.name).exists():
+                problem = "already archived"
+            else:
+                problem = "not a document of the area; use its exact path from the project root"
+        except (OSError, ValueError) as exc:
+            problem = str(exc)
+        if problem:
+            problems.append(f"{raw!r}: {problem}")
+        else:
+            selected.append(path)
+    if problems:
+        raise ValueError("Explicit list refused, nothing was written. " + " | ".join(problems))
+    return selected
+
+
+def _select(root: Path, approved_only: bool, only: Sequence[str] | None) -> Plan:
+    """Choose what leaves. Homologation decides who may; the window only decides how many."""
+    memory, plan, paths = root / "memory", Plan(), files(root)
+    guard = Guard(root, paths)
+
+    def note(path: Path, action: str, reason: str | None, chosen: bool = True, **extra: str) -> None:
+        plan.items.append({"path": path.relative_to(root).as_posix(), **extra, "action": action,
+                           "selected": reason is None and chosen,
+                           "reason": reason or ("eligible" if chosen else "eligible; within the window of ten")})
+
+    windows = {area: [p for p in paths if p.parent == memory / area and p.name not in INFRA] for area in WINDOWS}
+    listed = None if only is None else _explicit(root, only, [p for area in windows.values() for p in area], guard)
+    for candidates in windows.values():
+        reasons = {p: guard.reason(p) for p in candidates}
+        # Among homologated documents the oldest leave first, by their own date.
+        eligible = sorted((p for p in candidates if reasons[p] is None),
+                          key=lambda p: (guard.documents[p].meta["date"], p.name))
+        chosen = eligible[: max(0, len(candidates) - 10)] if listed is None else [p for p in eligible if p in listed]
+        for path in chosen:
+            plan.moves[path] = path.parent / "archive/original" / path.name
+        for path in candidates:
+            if listed is not None and reasons[path] is None and path not in chosen:
+                note(path, "archive", "not in the explicit list")
+            else:
+                note(path, "archive", reasons[path], path in chosen)
+                if path in chosen and len(candidates) <= 10:
+                    plan.items[-1]["reason"] += "; named explicitly, the folder had no excess"
+    for path in paths:
+        if not active(path, memory) or path in plan.moves:
+            continue
+        limit = 30 * 1024 if path.name == "00-baseline-architecture.md" else LIMIT
+        if path.stat().st_size >= limit:
+            reason = "infrastructure" if path.name in INFRA and path.name not in HISTORIES else guard.reason(path)
+            if path.name in HISTORIES:
+                reason = "history: only homologated entries leave it"
+            if reason is None and listed is not None:
+                reason = "not in the explicit list"
+            if reason is None and approved_only:
+                reason = "--approved-only does not split documents"
+            note(path, "split", reason)
+            (plan.split if reason is None else plan.protected).append(path)
+        if path.name in HISTORIES and listed is None:
+            text = guard.documents[path].text
+            if text is None:
+                raise ValueError(f"Not UTF-8: {path}")
+            entries = sorted(units(text, path.name), key=lambda unit: unit.key[1])
+            reasons = [guard.unit_reason(path.name, unit) for unit in entries]
+            blocked = {unit.key for unit, reason in zip(entries, reasons, strict=True) if reason}
+            free = [unit for unit in entries if unit.key not in blocked]
+            leaving = free[: max(0, history_count(text, path.name) - 10)]
+            for unit, reason in zip(entries, reasons, strict=True):
+                if reason is None and unit.key in blocked:
+                    reason = "another entry of the same number is open"
+                note(path, "trim", reason, unit in leaving, entry=unit.label)
+            if leaving:
+                plan.trim[path] = without(text, leaving)
+    return plan
+
+
+def _prepare(root: Path, approved_only: bool, only: Sequence[str] | None) -> Plan:
+    """Selection plus every byte to be written, so that problems appear before the first change."""
+    plan = _select(root, approved_only, only)
+    stubs: dict[Path, str] = {}
+    for path in [*plan.moves, *plan.split, *plan.trim]:
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        base = path.parent / "archive"
+        original = plan.moves.get(path, base / "original" / f"{path.stem}-{digest[:12]}{path.suffix}")
+        summary = base / "compacted" / f"{path.stem}-{digest[:12]}.md"
+        if original.exists() and original.read_bytes() != data:
+            raise ValueError(f"Archive collision: {original}")
+        plan.created[original] = data
+        text = data.decode("utf-8")
+        headings = "\n".join(line[:200] for line in text[:4000].splitlines() if line.startswith("#"))[:2000]
+        plan.created[summary] = (
+            f"# Archive summary — {path.name}\n\nSHA-256: {digest}\nBytes: {len(data)}\nOriginal location: {path.relative_to(root).as_posix()}\nOriginal bytes retained; relative links in original use that location.\n\n[Original](<{Path(os.path.relpath(original, summary.parent)).as_posix()}>)\n\nStructural extract (not a semantic summary; consult original for decisions):\n\n{headings}\n"
+        ).encode()
+        if path in plan.moves:
+            plan.removed[path] = data
+        elif path in plan.trim:
+            stubs[path] = (
+                plan.trim[path].rstrip()
+                + f"\n\n[Archived history](<{Path(os.path.relpath(summary, path.parent)).as_posix()}>)\n"
             )
-            count = max(0, len(candidates) - 10)
-            eligible = [p for p in candidates if p not in keep]
-            if approved_only:
-                from .core.indexer import metadata
-
-                eligible = [p for p in eligible if metadata(p, root)["status"].upper() in {"HOMOLOGATED", "REVIEWED"}]
-                eligible.sort(key=lambda p: (metadata(p, root)["date"], p.name))
-            for path in eligible[:count]:
-                moves[path] = path.parent / "archive/original" / path.name
-        oversized = [
-            root / item["path"]
-            for item in health["oversized"]
-            if root / item["path"] not in keep and root / item["path"] not in moves
-        ]
-        if approved_only:
-            oversized = []  # Execution-memory pruning is a separately authorized workflow.
-        # JSON records must remain valid JSON: archive whole oversized records rather
-        # than replacing their content with a Markdown router.
-        for path in [p for p in oversized if p.suffix == ".json"]:
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-            moves[path] = path.parent / "archive/original" / f"{path.stem}-{digest}.json"
-            oversized.remove(path)
-        history = {}
-        for path in files(root):
-            if active(path, memory) and path.name in {"VALIDATION-CHECKLIST.md", "DECISION-LOG.md", "BATCH-INDEX.md"}:
-                text = path.read_bytes().decode("utf-8")
-                trimmed = retain_history(text, path.name)
-                if approved_only and path.name == "VALIDATION-CHECKLIST.md":
-                    sections = list(re.finditer(r"^##\s+BATCH-(\d+)\b[^\n]*", text, re.M | re.I))
-                    blocks = [text[section.start():sections[i + 1].start() if i + 1 < len(sections) else len(text)]
-                              for i, section in enumerate(sections)]
-                    eligible = [i for i, block in enumerate(blocks) if re.search(r"HOMOLOGATED", block, re.I)]
-                    remove = set(sorted(eligible, key=lambda i: int(sections[i][1]))[:max(0, len(sections) - 10)])
-                    trimmed = text[:sections[0].start()] + "".join(block for i, block in enumerate(blocks) if i not in remove) if sections else text
-                if trimmed != text and path not in oversized:
-                    history[path] = trimmed
-        plan = {
-            "archive": [p.relative_to(root).as_posix() for p in moves],
-            "split": [p.relative_to(root).as_posix() for p in oversized],
-            "trim": [p.relative_to(root).as_posix() for p in history],
-            "protected": [p.relative_to(root).as_posix() for p in sorted(keep) if p.stat().st_size >= LIMIT],
-            "applied": apply,
-        }
-        if not apply:
-            return plan
-        originals = {p: p.read_bytes() for p in [*moves, *oversized, *history]}
-        # Preflight every output before changing an active document.
-        outputs: dict[Path, bytes | str] = {}
-        stubs: dict[Path, str] = {}
-        for path, data in originals.items():
-            digest = hashlib.sha256(data).hexdigest()
-            base = path.parent / "archive"
-            original = moves.get(path, base / "original" / f"{path.stem}-{digest[:12]}{path.suffix}")
-            summary = base / "compacted" / f"{path.stem}-{digest[:12]}.md"
-            if original.exists() and original.read_bytes() != data:
-                raise ValueError(f"Archive collision: {original}")
-            outputs[original] = data
-            excerpt = data.decode("utf-8")[:4000]
-            headings = "\n".join(line[:200] for line in excerpt.splitlines() if line.startswith("#"))[:2000]
-            outputs[summary] = (
-                f"# Archive summary — {path.name}\n\nSHA-256: {digest}\nBytes: {len(data)}\nOriginal location: {path.relative_to(root).as_posix()}\nOriginal bytes retained; relative links in original use that location.\n\n[Original](<{Path(os.path.relpath(original, summary.parent)).as_posix()}>)\n\nStructural extract (not a semantic summary; consult original for decisions):\n\n{headings}\n"
+        else:
+            parts = []
+            for number, chunk in enumerate(partitions(text), 1):
+                part = base / "compacted" / f"{path.stem}-{digest[:12]}-part-{number:04}.md"
+                plan.created[part] = relink(chunk, path, part, plan.moves, root).encode()
+                parts.append(f"- [Part {number}](<{Path(os.path.relpath(part, path.parent)).as_posix()}>)")
+            # Keep heading fragment targets reachable on the active router.
+            anchors = []
+            seen: dict[str, int] = {}
+            for heading in re.findall(r"^#{1,6}\s+(.+)$", text, re.MULTILINE):
+                slug = re.sub(r"[^\w -]", "", heading.strip().lower()).replace(" ", "-")
+                count = seen.get(slug, 0)
+                seen[slug] = count + 1
+                anchor = slug + (f"-{count}" if count else "")
+                anchors.append(f'<a id="{anchor}"></a>')
+            front = HEADER.match(text)  # The router keeps the identity and the status of the document.
+            stubs[path] = (
+                (front[0].rstrip() + "\n\n" if front else "")
+                + f"# {path.stem}\n\nDocument partitioned without dropping text. [Summary](<{Path(os.path.relpath(summary, path.parent)).as_posix()}>)\n\n"
+                + "\n".join(anchors + parts)
+                + "\n"
             )
-            if path in history:
-                stubs[path] = (
-                    history[path].rstrip()
-                    + f"\n\n[Archived history](<{Path(os.path.relpath(summary, path.parent)).as_posix()}>)\n"
-                )
-            if path in oversized:
-                text = data.decode("utf-8")
-                parts = []
-                for number, chunk in enumerate(partitions(text), 1):
-                    part = base / "compacted" / f"{path.stem}-{digest[:12]}-part-{number:04}.md"
-                    outputs[part] = relink(chunk, path, part, moves, root)
-                    parts.append(f"- [Part {number}](<{Path(os.path.relpath(part, path.parent)).as_posix()}>)")
-                # Keep heading fragment targets reachable on the active router.
-                anchors = []
-                seen: dict[str, int] = {}
-                for heading in re.findall(r"^#{1,6}\s+(.+)$", text, re.MULTILINE):
-                    slug = re.sub(r"[^\w -]", "", heading.strip().lower()).replace(" ", "-")
-                    count = seen.get(slug, 0)
-                    seen[slug] = count + 1
-                    anchor = slug + (f"-{count}" if count else "")
-                    anchors.append(f'<a id="{anchor}"></a>')
-                stubs[path] = (
-                    f"# {path.stem}\n\nDocument partitioned without dropping text. [Summary](<{Path(os.path.relpath(summary, path.parent)).as_posix()}>)\n\n"
-                    + "\n".join(anchors + parts)
-                    + "\n"
-                )
-        for path in [*outputs, *stubs, *moves]:
-            contained(root, path)
-        if any(len(text.encode("utf-8")) >= LIMIT for text in stubs.values()):
-            raise ValueError("Partition router exceeds 50 KiB; divide the document into smaller nodes first")
-        for path, data in outputs.items():
-            write(root, path, data)
-        for path, data in stubs.items():
-            write(root, path, data)
-        # Originals remain byte-exact; retained archive narratives also need repaired references.
-        for path in files(root):
-            original_snapshot = "archive" in path.parts and "original" in path.parts
-            if not original_snapshot and path not in moves and path.suffix == ".md":
-                old = path.read_text(encoding="utf-8")
-                revised = relink(old, path, path, moves, root)
-                if old != revised:
-                    write(root, path, revised)
-        for path in moves:
+    if any(len(stubs[path].encode("utf-8")) >= LIMIT for path in plan.split):
+        raise ValueError("Partition router exceeds 50 KiB; divide the document into smaller nodes first")
+    # Originals remain byte-exact; every other document gets its references repaired.
+    for path in files(root) if plan.created else []:
+        parts = path.relative_to(root).parts
+        if path.suffix != ".md" or path in plan.moves or ("archive" in parts and "original" in parts):
+            continue
+        before = path.read_bytes()
+        try:
+            after = relink(stubs.get(path) or before.decode("utf-8"), path, path, plan.moves, root).encode()
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"Not UTF-8, its links cannot be repaired: {path}") from exc
+        if after != before and path not in plan.created:
+            plan.edited[path] = (before, after)
+    for path in [*plan.created, *plan.edited, *plan.removed]:
+        contained(root, path)
+    return plan
+
+
+def _apply(root: Path, plan: Plan) -> None:
+    """Write the plan; on failure put back what was written, never over somebody else's change."""
+    journal: list[tuple[Path, bytes | None, bytes | None]] = []
+    folders = {parent for path in plan.created for parent in path.parents if not parent.exists()}
+
+    def put(path: Path, before: bytes | None, after: bytes | None) -> None:
+        if _read(path) != before:
+            raise ValueError(f"{path} changed during the operation")
+        journal.append((path, before, after))
+        if after is None:
             path.unlink()
+        else:
+            write(root, path, after)
+
+    try:
+        for path, data in plan.created.items():
+            existing = _read(path)
+            if existing != data:
+                if existing is not None:
+                    raise ValueError(f"Archive collision: {path}")
+                put(path, None, data)
+        for path, (before, after) in plan.edited.items():
+            put(path, before, after)
+        if plan.removed:  # Originals are the last to go: ask once more, with what is on disk now.
+            guard = Guard(root, files(root))
+            for path in plan.removed:
+                if reason := guard.reason(path):
+                    raise ValueError(f"{path.relative_to(root).as_posix()} may no longer leave: {reason}")
+        for path, data in plan.removed.items():
+            put(path, data, None)
         for directory in sorted(
-            {p.parent for p in files(root)} | {p.parent.parent for p in outputs},
+            {p.parent for p in files(root)} | {p.parent.parent for p in plan.created},
             key=lambda p: len(p.parts),
             reverse=True,
         ):
-            update_index(root, directory)
-        plan["health"] = status(root)
-        return plan
+            target = directory / "index.md"
+            before = _read(target)
+            try:
+                update_index(root, directory)
+            finally:
+                if (after := _read(target)) != before:
+                    journal.append((target, before, after))
+    except BaseException as exc:
+        left = []
+        for path, before, after in reversed(journal):
+            try:
+                current = _read(path)
+                if current == before:
+                    continue
+                if current != after:
+                    left.append(path)
+                elif before is None:
+                    path.unlink()
+                else:
+                    write(root, path, before)
+            except (OSError, ValueError):
+                left.append(path)
+        for folder in sorted(folders, key=lambda p: len(p.parts), reverse=True):
+            try:
+                folder.rmdir()
+            except OSError:
+                pass  # Never created, or somebody is using it.
+        if not isinstance(exc, Exception):
+            raise
+        state = "every change was undone" if not left else (
+            "not undone, check by hand: " + ", ".join(sorted({p.relative_to(root).as_posix() for p in left})))
+        raise ValueError(f"Compact stopped: {exc}; {state}") from exc
+
+
+def compact(root: Path, apply: bool = False, approved_only: bool = False, only: Sequence[str] | None = None) -> dict:
+    """Plan retention and, with ``apply``, perform it. See retention.py for who may leave.
+
+    ``only`` names the documents to archive and nothing else is touched; it does
+    not authorize the change by itself. ``approved_only`` is kept for callers:
+    homologation is now always required, the option only disables splitting.
+    """
+    root = root.resolve()
+    if not (root / "memory").is_dir():
+        raise ValueError("memory/ is absent; run mdd init first")
+    with lock(root):
+        plan = _prepare(root, approved_only, only)
+
+        def names(paths: Iterable[Path]) -> list[str]:
+            return [p.relative_to(root).as_posix() for p in paths]
+
+        result = {"archive": names(plan.moves), "split": names(plan.split), "trim": names(plan.trim),
+                  "protected": names(plan.protected), "items": plan.items, "applied": apply}
+        if not apply:
+            return result
+        if plan.created:
+            # People and the Hub do not take this lock: read everything again before the first write.
+            if _prepare(root, approved_only, only) != plan:
+                raise ValueError("Memory changed since the selection; nothing was written. Run compact again")
+        _apply(root, plan)
+        result["health"] = status(root)
+        return result

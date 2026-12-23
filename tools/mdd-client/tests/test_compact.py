@@ -4,13 +4,15 @@ import os
 import pytest
 from mdd_client.memory import LIMIT, compact, init
 
+HOMOLOGATED = b'---\nstatus: "HOMOLOGATED"\n---\n'
 
-def populate(tmp_path, area="reports", count=12):
+
+def populate(tmp_path, area="reports", count=12, front=HOMOLOGATED):
     init(tmp_path)
     directory = tmp_path / "memory" / area
     for number in range(count):
         path = directory / f"item-{number:02}.md"
-        path.write_bytes(f"# Item {number}\r\n\r\nExact original é\r\n".encode())
+        path.write_bytes(front + f"# Item {number}\r\n\r\nExact original é\r\n".encode())
         os.utime(path, (number + 1, number + 1))
     return directory
 
@@ -42,7 +44,7 @@ def test_window_dual_archive_and_links(tmp_path):
 def test_split_keeps_all_original_bytes(tmp_path, size):
     init(tmp_path)
     path = tmp_path / "memory/sessions/large.md"
-    data = ("# Content é\r\n" + "x" * size).encode()
+    data = HOMOLOGATED + ("# Content é\r\n" + "x" * size).encode()
     path.write_bytes(data)
     result = compact(tmp_path, True)
     assert result["health"]["healthy"]
@@ -70,8 +72,9 @@ def test_collision_aborts_without_removing_source(tmp_path):
     directory = populate(tmp_path)
     destination = directory / "archive/original/item-00.md"
     destination.write_text("different archive", encoding="utf-8")
-    with pytest.raises(ValueError, match="collision"):
-        compact(tmp_path, True)
+    for apply in (False, True):  # The simulation already announces it.
+        with pytest.raises(ValueError, match="collision"):
+            compact(tmp_path, apply)
     assert (directory / "item-00.md").exists()
     assert destination.read_text() == "different archive"
 
@@ -85,7 +88,7 @@ def test_healthy_memory_remains_identical(tmp_path):
 
 
 def test_approved_retention_preserves_pending_active_pointers_and_originals(tmp_path):
-    directory = populate(tmp_path, "human-requests", 12)
+    directory = populate(tmp_path, "human-requests", 12, front=b"")
     for number in range(3):
         path = directory / f"item-{number:02}.md"
         path.write_bytes(b'---\nstatus: "HOMOLOGATED"\n---\n' + path.read_bytes())
@@ -97,7 +100,7 @@ def test_approved_retention_preserves_pending_active_pointers_and_originals(tmp_
     first.rename(directory / "req-001.md")
     second = directory / "item-01.md"
     second.rename(directory / "req-002.md")
-    (directory / "CURRENT.md").write_text("Active request: req-002\nHistory: req-001\n", encoding="utf-8")
+    (directory / "CURRENT.md").write_text("Active request: req-002\n\n## History\n\nreq-001\n", encoding="utf-8")
     plan = compact(tmp_path, approved_only=True)
     assert set(plan["archive"]) == {"memory/human-requests/req-001.md", "memory/human-requests/item-02.md"}
     result = compact(tmp_path, True, approved_only=True)
@@ -109,7 +112,7 @@ def test_approved_checklist_retention_keeps_older_pending_sections(tmp_path):
     init(tmp_path)
     checklist = tmp_path / "memory/validation/VALIDATION-CHECKLIST.md"
     text = "# Validation\n\n" + "".join(f"## BATCH-{number:03}\n\n" +
-        ("Lote HOMOLOGATED.\n\n" if number == 5 else "- [ ] Homologação humana.\n\n") for number in range(1, 12))
+        ("Lote HOMOLOGATED por Otávio.\n\n" if number == 5 else "- [ ] Homologação humana.\n\n") for number in range(1, 12))
     checklist.write_text(text, encoding="utf-8")
     compact(tmp_path, True, approved_only=True)
     result = checklist.read_text(encoding="utf-8")
