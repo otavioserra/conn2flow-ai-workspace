@@ -11,6 +11,7 @@ const { spawn, execFileSync } = require('node:child_process');
 const PROGRAMS = path.join(__dirname, 'gitNoticeRehearsal');
 const TASK = { reqId: 'REQ-132', batchId: 'BATCH-134' };
 const REFERENCE = 'BATCH-134'; // record of a confirmation made outside the Hub
+const LIMIT = 60000; // a turn takes about one second; past this, the consumer is stuck and the test says where
 const CHANGE = { file: 'a.txt', message: 'operação do ensaio' };
 
 /** Two worktrees of one repository, another project, a queue and a notice folder. Everything disposable. */
@@ -53,11 +54,30 @@ function rehearsal(t) {
     child.stderr.on('data', chunk => { stderr += chunk; });
     const waiting = [];
     readline.createInterface({ input: child.stdout }).on('line', line => waiting.shift().resolve(JSON.parse(line)));
-    const closed = new Promise(resolve => child.on('close', resolve));
-    closed.then(() => waiting.splice(0).forEach(({ reject }) => reject(new Error(`the consumer ended: ${stderr}`))));
+    let ended = null;
+    const closed = new Promise(resolve => child.on('close', (code, signal) => {
+      ended = `${program} ended (code ${code}, signal ${signal})`;
+      waiting.splice(0).forEach(({ reject }) => reject(new Error(`${ended}: ${stderr}`)));
+      resolve();
+    }));
+    child.stdin.on('error', () => {}); // written to a consumer that is ending: 'close' reports it
     const consumer = {
-      turn: (name, args = {}) => new Promise((resolve, reject) => { waiting.push({ resolve, reject }); child.stdin.write(`${JSON.stringify({ turn: name, ...args })}\n`); }),
-      stop: () => { if (child.exitCode === null && child.signalCode === null) child.stdin.end(); return closed; },
+      turn: (name, args = {}) => new Promise((resolve, reject) => {
+        if (ended) return reject(new Error(`turn '${name}': ${ended}: ${stderr}`));
+        const timer = setTimeout(() => {
+          reject(new Error(`turn '${name}' of ${program} not answered in ${LIMIT} ms: ${stderr}`));
+          child.kill('SIGKILL');
+        }, LIMIT);
+        const settle = finish => value => { clearTimeout(timer); finish(value); };
+        waiting.push({ resolve: settle(resolve), reject: settle(reject) });
+        child.stdin.write(`${JSON.stringify({ turn: name, ...args })}\n`);
+      }),
+      stop: () => {
+        if (child.exitCode !== null || child.signalCode !== null) return closed;
+        child.stdin.end();
+        const timer = setTimeout(() => child.kill('SIGKILL'), LIMIT);
+        return closed.then(() => clearTimeout(timer));
+      },
       crash: () => { child.kill('SIGKILL'); return closed; }
     };
     running.push(consumer);

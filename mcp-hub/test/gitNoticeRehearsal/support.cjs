@@ -20,15 +20,28 @@ async function connect() {
   const child = spawn(process.execPath, [HUB], { stdio: ['pipe', 'pipe', 'inherit'] });
   const waiting = new Map();
   const pushed = [];
+  // A Hub that ends answers nothing else: whoever waits, or asks later, gets how it ended instead of silence.
+  let ended = null;
+  const closed = new Promise(resolve => child.on('close', (code, signal) => {
+    ended = new Error(`the Hub ended (code ${code}, signal ${signal})`);
+    for (const { reject } of waiting.values()) reject(ended);
+    waiting.clear();
+    resolve();
+  }));
+  child.stdin.on('error', () => {}); // written to a Hub that is ending: 'close' reports it
   readline.createInterface({ input: child.stdout }).on('line', line => {
     const message = JSON.parse(line);
     if (!waiting.has(message.id)) return pushed.push(message);
-    waiting.get(message.id)(message);
+    waiting.get(message.id).resolve(message);
     waiting.delete(message.id);
   });
   let next = 0;
   const send = message => child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`);
-  const request = (method, params) => new Promise(resolve => { waiting.set(++next, resolve); send({ id: next, method, params }); });
+  const request = (method, params) => new Promise((resolve, reject) => {
+    if (ended) return reject(ended);
+    waiting.set(++next, { resolve, reject });
+    send({ id: next, method, params });
+  });
 
   const { result } = await request('initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'ensaio-req-132', version: '1' } });
   send({ method: 'notifications/initialized' });
@@ -47,7 +60,7 @@ async function connect() {
       if (value.authorizesGit !== false || value.approvesTask !== false) throw new Error('the Hub must not authorize anything');
       return value;
     },
-    close: () => new Promise(resolve => { child.on('close', resolve); child.stdin.end(); })
+    close: () => { child.stdin.end(); return closed; }
   };
 }
 

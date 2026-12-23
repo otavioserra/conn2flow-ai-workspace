@@ -49,7 +49,9 @@ jobs:
       - run: npm run build
       # O padrão vai entre aspas para o Node expandi-lo. No `npm test`, o sh do Linux trata `**`
       # como `*` e, se existir um teste em subpasta, roda só ele.
-      - run: node --test "test/**/*.test.cjs"
+      # Um arquivo de teste preso é encerrado em 4 minutos e aparece pelo nome; sem o limite, o job fica mudo
+      # até o timeout-minutes. A suíte inteira leva cerca de 1 minuto.
+      - run: node --test --test-timeout=240000 "test/**/*.test.cjs"
         env:
           # Liga boardQuery.realCli.test.cjs, que sem isto é pulado.
           C2F_BOARD_REAL_CLI: '1'
@@ -79,10 +81,10 @@ jobs:
         working-directory: .
       - run: npm ci
       - run: npm run compile
-      # `npm test` carrega test/support/processGuard.cjs, a trava de processos da suíte.
+      # O comando do `npm test`, com a trava de processos da suíte, mais o limite por arquivo do job do Hub.
       # O TEMP padrão do runner Windows é um nome curto (RUNNER~1). A extensão recusa `~` na raiz do
       # projeto, e três testes de memoryScope.test.cjs criam o projeto no temporário.
-      - run: npm test
+      - run: node --require ./test/support/processGuard.cjs --test --test-timeout=240000 "test/*.test.cjs"
         env:
           TEMP: ${{ runner.temp }}
           TMP: ${{ runner.temp }}
@@ -99,7 +101,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/tests/check-public-paths.test.cjs
+      - run: node --test --test-timeout=240000 scripts/tests/check-public-paths.test.cjs
       # Roda mesmo se o passo anterior falhar.
       - if: ${{ !cancelled() }}
         run: node scripts/tests/check-agent-rules.cjs

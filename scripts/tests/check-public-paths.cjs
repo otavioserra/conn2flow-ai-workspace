@@ -46,6 +46,9 @@ const EXCEPTIONS = [
 ].map(([target, group, reason]) => ({ target, group, reason }));
 
 class CheckError extends Error {}
+// Só o que é interpolado pode trazer um nome. O texto fixo não passa pela troca: na CI a conta pode se chamar
+// "runner", palavra que a própria mensagem usa.
+const checkError = (fixed, ...values) => new CheckError(String.raw({ raw: fixed }, ...values.map((value) => redact(String(value)))));
 
 const SEPARATOR = '(?:[\\\\/]|%5c|%2f|\\\\u005c|\\\\u002f)+';
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -68,9 +71,9 @@ function parseArgs(argv, env) {
     else if (arg === '--allow-absent') opts.allowAbsent = true;
     else if (arg === '--user' || arg === '--root') {
       const value = argv[++i];
-      if (value === undefined || value.startsWith('--')) throw new CheckError(`${arg} exige um valor`);
+      if (value === undefined || value.startsWith('--')) throw checkError`${arg} exige um valor`;
       opts[arg.slice(2)] = value;
-    } else throw new CheckError(`argumento desconhecido${arg.startsWith('--') ? `: ${arg.split('=')[0]}` : ''}`);
+    } else throw checkError`argumento desconhecido${arg.startsWith('--') ? `: ${arg.split('=')[0]}` : ''}`;
   }
   opts.user = (opts.user || '').trim();
   informedUser = opts.user;
@@ -103,8 +106,8 @@ function git(root, args) {
   const res = spawnSync('git', ['-C', root, ...args], {
     env: { ...GIT_ENV, GIT_OPTIONAL_LOCKS: '0' }, maxBuffer: 1024 * 1024 * 1024, windowsHide: true,
   });
-  if (res.error) throw new CheckError(`git ${args[0]} não executou: ${res.error.message}`);
-  if (res.status !== 0) throw new CheckError(`git ${args[0]} falhou (${res.status}): ${String(res.stderr).trim()}`);
+  if (res.error) throw checkError`git ${args[0]} não executou: ${res.error.message}`;
+  if (res.status !== 0) throw checkError`git ${args[0]} falhou (${res.status}): ${String(res.stderr).trim()}`;
   return res.stdout;
 }
 
@@ -170,14 +173,14 @@ function main() {
   let missing = 0;
 
   for (const [file, { mode, oid }] of files) {
-    if (mode === '160000') throw new CheckError(`submódulo não examinado: ${file}`);
+    if (mode === '160000') throw checkError`submódulo não examinado: ${file}`;
     const full = path.join(opts.root, file);
     let buffer;
     let origin = '';
     try {
       buffer = mode === '120000' && fs.lstatSync(full).isSymbolicLink() ? Buffer.from(fs.readlinkSync(full)) : fs.readFileSync(full);
     } catch (e) {
-      if (e.code !== 'ENOENT' && e.code !== 'ENOTDIR') throw new CheckError(`não foi possível ler ${file}: ${e.code || 'erro'}`);
+      if (e.code !== 'ENOENT' && e.code !== 'ENOTDIR') throw checkError`não foi possível ler ${file}: ${e.code || 'erro'}`;
       // Ausente do disco, mas ainda publicado pelo índice: examina o conteúdo do índice.
       buffer = git(opts.root, ['cat-file', 'blob', oid]);
       origin = ' (ausente do disco, lido do índice)';
@@ -231,6 +234,6 @@ function main() {
 try {
   process.exitCode = main();
 } catch (e) {
-  console.error(redact(`ERRO: ${e instanceof CheckError ? e.message : e.stack}`));
+  console.error(`ERRO: ${e instanceof CheckError ? e.message : redact(String(e.stack))}`);
   process.exitCode = 2;
 }

@@ -11,6 +11,7 @@ const { spawnSync } = require('node:child_process');
 const SCRIPT = path.join(__dirname, 'check-public-paths.cjs');
 const USER = 'fulano';
 const RAW = { 'memory/raw/log.txt': `C:/Users/${USER}/x\n` }; // mantém o nome presente em exceção
+const RUNNER_REFUSED = 'ERRO: o nome informado é o do runner da CI, que não prova nada sobre o repositório. NADA FOI VERIFICADO\n';
 const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CI$|C2F_PUBLIC_PATHS_USER$)/i.test(k)));
 
 function git(root, ...args) {
@@ -28,8 +29,8 @@ function repo(t, files) {
   }
   return root;
 }
-function check(root, { user = USER, args = [], env = {} } = {}) {
-  const argv = [SCRIPT, '--root', root, ...(user ? ['--user', user] : []), ...args];
+function check(root, { user = USER, args = [], env = {}, node = [] } = {}) {
+  const argv = [...node, SCRIPT, '--root', root, ...(user ? ['--user', user] : []), ...args];
   const res = spawnSync(process.execPath, argv, { env: { ...cleanEnv, ...env }, encoding: 'utf8' });
   return { code: res.status, out: res.stdout + res.stderr };
 }
@@ -278,6 +279,25 @@ test('nome ausente é inconclusivo e o nome do runner é recusado na CI', (t) =>
   for (const user of [account.toLowerCase(), account.toUpperCase()]) {
     const runner = check(root, { user, env: { CI: 'true' } });
     assert.equal(runner.code, 2, runner.out);
-    assert.match(runner.out, /runner/);
+    assert.equal(runner.out, RUNNER_REFUSED);
+  }
+});
+
+test('conta da CI chamada runner ou runneradmin: o texto fixo sobrevive e o nome não vaza', (t) => {
+  const root = repo(t, RAW);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  for (const account of ['runner', 'runneradmin', 'nome', 'git']) {
+    const preload = path.join(dir, `${account}.cjs`);
+    fs.writeFileSync(preload, `const os = require('node:os'); const real = os.userInfo; os.userInfo = () => ({ ...real(), username: '${account}' });`);
+    const as = (options) => check(root, { node: ['--require', preload], ...options });
+    const refused = as({ user: account.toUpperCase(), env: { CI: 'true' } });
+    assert.deepEqual([refused.code, refused.out], [2, RUNNER_REFUSED]);
+    // O que vem de fora continua sem o nome, seja o da conta ou o informado.
+    const argument = as({ args: [`--${account}`] });
+    assert.deepEqual([argument.code, argument.out], [2, 'ERRO: argumento desconhecido: --<usuário>\n']);
+    const nowhere = as({ args: ['--root', path.join(root, account, USER, 'nada')] });
+    assert.equal(nowhere.code, 2, nowhere.out);
+    assert.match(nowhere.out, /^ERRO: git rev-parse falhou .*<usuário>.<usuário>.nada/);
   }
 });
