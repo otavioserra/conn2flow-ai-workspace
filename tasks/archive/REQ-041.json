@@ -4,7 +4,7 @@
   "repo": "conn2flow-ai-workspace",
   "mode": "supervised",
   "priority": "high",
-  "prompt": "Projeto: conn2flow-ai-workspace\r\nCaminho Raiz: C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\r\nRequisicao: REQ-041 | Batch: BATCH-043 | CR-001\r\nCorrigir e validar correlacao estruturada de recibos, transicao terminal da tarefa e probe E2E conforme CURRENT-HANDOFF.md.",
+  "prompt": "Projeto: conn2flow-ai-workspace\r\nCaminho Raiz: %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\r\nRequisicao: REQ-041 | Batch: BATCH-043 | CR-001\r\nCorrigir e validar correlacao estruturada de recibos, transicao terminal da tarefa e probe E2E conforme CURRENT-HANDOFF.md.",
   "createdAt": "2026-08-31T18:39:01.952Z",
   "status": "completed",
   "executionToken": "tok_dGFzay0xNzg4MjAxNTQxOTUzLXVvNzEwOlJFUS0wNDE",

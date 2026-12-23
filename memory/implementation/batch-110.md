@@ -15,7 +15,7 @@ summary_medium: "Otávio autorizou o Master a chamar o Opus 5.5 e colher seu rel
 
 # BATCH-110 — Comunicação entre Master e Opus
 
-conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main. Topologia dupla, supervisionado. Em 13/12/2026 Otávio solicitou acionamento direto do Opus e retorno do relatório.
+conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main. Topologia dupla, supervisionado. Em 13/12/2026 Otávio solicitou acionamento direto do Opus e retorno do relatório.
 
 ## Evidências — 13/12/2026
 

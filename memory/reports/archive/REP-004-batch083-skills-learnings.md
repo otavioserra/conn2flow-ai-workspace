@@ -17,7 +17,7 @@ Relatório para o Macro-Arquiteto do `conn2flow-ai-workspace`. Evidências em [B
 
 ### 1. Contexto da rodada
 
-REQ-081 / BATCH-083 em `conn2flow-ai-workspace`, na raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Trabalho de Categoria B sobre governança de skills, traduções e kits. Topologia `dupla` e autonomia `supervisionado`.
+REQ-081 / BATCH-083 em `conn2flow-ai-workspace`, na raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Trabalho de Categoria B sobre governança de skills, traduções e kits. Topologia `dupla` e autonomia `supervisionado`.
 
 ### 2. Dificuldades e atritos enfrentados
 

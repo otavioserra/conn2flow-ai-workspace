@@ -2,7 +2,7 @@
   "batch": "BATCH-069",
   "request": "REQ-067",
   "project": "conn2flow-ai-workspace",
-  "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
+  "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
   "executor": "OpenAI Codex (c2f-executor-agent)",
   "timestamp": "2026-10-09T13:09:08.315Z",
   "status": "READY_FOR_REVIEW",

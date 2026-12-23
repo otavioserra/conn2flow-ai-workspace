@@ -1,7 +1,7 @@
 # BATCH-070 — Propagação da Transição Estrutural MDD nos 7 Repositórios Satélites do Ecossistema Conn2Flow
 
 - **Projeto**: Multi-Repositório (`conn2flow`, `conn2flow-site`, `conn2flow-nexus`, `conn2flow-app`, `lumix`, `transformamp`, `conn2flow-mkt`)
-- **Raiz Matriz**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz Matriz**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - **Requisição**: [REQ-068](../../human-requests/archive/original/req-068.md)
 - **Status**: `ready-for-review`
 - **Autonomia**: `autonomo_monitorado`

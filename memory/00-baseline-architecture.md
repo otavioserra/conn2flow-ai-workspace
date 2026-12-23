@@ -1,6 +1,6 @@
 # System Master Index — Conn2Flow AI Workspace
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Fundação MDD aprovada pela REQ-067 / BATCH-069, 2026-10-09.
 
 > [!IMPORTANT]

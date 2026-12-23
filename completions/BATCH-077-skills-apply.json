@@ -839,612 +839,612 @@
   "customizadas": [],
   "renamed_skills": [
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.gemini\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.gemini\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.gemini\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.gemini\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\mdd-memory-gardening"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-sdd-slice",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-mdd-slice"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-sdd-slice",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\start-mdd-slice"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-sdd-batch",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-mdd-batch"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-sdd-batch",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\continue-mdd-batch"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-workflow",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-workflow"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-workflow",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-workflow"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-memory-gardening",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-memory-gardening"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\sdd-memory-gardening",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\mdd-memory-gardening"
     }
   ],
   "legacy_skills": [],

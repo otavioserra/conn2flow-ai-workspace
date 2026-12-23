@@ -1,7 +1,7 @@
 # BATCH-069 — Fundação MDD e lições do BL-028
 
 - Projeto: conn2flow-ai-workspace
-- Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+- Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 - Requisição: [REQ-067](../../human-requests/archive/original/req-067.md)
 - Status: ready-for-review
 - Autonomia: autonomo_monitorado

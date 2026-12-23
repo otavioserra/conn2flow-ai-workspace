@@ -32,7 +32,7 @@ autonomy: "supervisionado"
 - Preflight: `mdd req preflight memory/human-requests/onda-2212/req-122.md --path .`, código 0; found 9, erros 0, avisos 0, falhas de leitura 0.
 - Conferência manual de caminhos: as três `SKILL.md` e `.gemini/agents/c2f_reviewer.json` existem; CR-002 e REP-030 existem (não rastreados).
 - Estado inicial: `main`, HEAD `b33b93d`, stage vazio, 1047 entradas no `git status -uall` (311 M, 15 D, 721 não rastreadas), anteriores a esta onda. As skills `c2f-persona-architect` e `c2f-persona-executor` em `.gemini/` já vinham modificadas; `c2f-mdd-indexing-and-handoffs` e `c2f_reviewer.json` limpos; totais prévios: `.gemini/` 8 M e 1 não rastreado, `.claude/` 6 M, 3 D e 3 não rastreados, `.codex/` 6 M, `.github/` 6 M.
-- Fotografia anterior às escritas, fora do repositório: `C:\Users\otavi\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
+- Fotografia anterior às escritas, fora do repositório: `%USERPROFILE%\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
 - Concorrência: nenhum arquivo das três frentes com mtime nos 90 minutos anteriores a 05:03 de 22/12 e nenhuma atribuição duplicada em CURRENT ou BATCH-INDEX. Isso não exclui agente ocioso.
 
 ## Rodada 1 · implementação · 22/12/2026

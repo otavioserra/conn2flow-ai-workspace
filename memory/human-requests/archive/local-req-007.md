@@ -1,7 +1,7 @@
 # LOCAL-REQ-007: Migração do SDD Legado e Governança no Transformamp
 
 ## 1. Problema
-O repositório privado `transformamp` (localizado em `C:\Users\otavi\OneDrive\Documentos\GIT\transformamp`) possui seu SDD estruturado no modelo antigo sob a pasta `project/site-publico/`. 
+O repositório privado `transformamp` (localizado em `%USERPROFILE%\OneDrive\Documentos\GIT\transformamp`) possui seu SDD estruturado no modelo antigo sob a pasta `project/site-publico/`. 
 
 Com a evolução do Double Agent SDD Framework, precisamos unificar a estrutura deste projeto com o novo padrão:
 1. Mover toda a governança e histórico de especificações para a pasta `sdd/` na raiz do repositório.
@@ -33,7 +33,7 @@ Mover o conteúdo da pasta antiga `project/site-publico/` para a nova pasta `sdd
 Executar o instalador do Claude Kit a partir do workspace `conn2flow-ai-workspace` apontando para o repositório `transformamp` com as flags `-Force` e `-Language pt-br`:
 *   **Comando**:
     ```powershell
-    C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\install-spec-driven-claude-kit.ps1 -TargetRepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\transformamp" -Force -Language pt-br
+    & $env:USERPROFILE\OneDrive\Documentos\GIT\conn2flow-ai-workspace\scripts\install-spec-driven-claude-kit.ps1 -TargetRepoPath "$env:USERPROFILE\OneDrive\Documentos\GIT\transformamp" -Force -Language pt-br
     ```
 *   Isso fará com que o instalador:
     - Crie as pastas `archive/` ausentes em `sdd/decisions/`, `sdd/human-requests/`, `sdd/implementation/` e `sdd/validation/`, injetando os respectivos `README.md` explicativos.

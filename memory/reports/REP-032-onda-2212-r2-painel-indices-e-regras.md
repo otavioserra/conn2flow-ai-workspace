@@ -161,7 +161,7 @@ As sugestões não foram aplicadas nem registradas no canal de feedback.
 **Painel (REQ-123).** Abrir o PowerShell, não o Git Bash, e rodar:
 
 ```powershell
-code --extensionDevelopmentPath="C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension" "C:\Users\otavi\OneDrive\Documentos\Conn2Flow\workspaces\conn2flow.code-workspace"
+code --extensionDevelopmentPath="$env:USERPROFILE\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension" "$env:USERPROFILE\OneDrive\Documentos\Conn2Flow\workspaces\conn2flow.code-workspace"
 ```
 
 Fazer os passos 1 a 5 na janela que abrir. Os comandos ficam na paleta (Ctrl+Shift+P). Conferir o projeto alvo no painel antes de cada passo; hoje é `transformamp`, um projeto remoto.
@@ -177,7 +177,7 @@ Falta conferir o Bash do Git, o que só acontece em comandos que alteram ambient
 **Índice (REQ-124).** Em um PowerShell, entrar na matriz:
 
 ```powershell
-cd "C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace"
+cd "$env:USERPROFILE\OneDrive\Documentos\GIT\conn2flow-ai-workspace"
 ```
 
 6. Abrir `memory\raw\inbox\index.md`. **Esperado:** uma linha para cada arquivo JSON da pasta. Abrir dois links: cada um leva ao seu JSON.

@@ -5,7 +5,7 @@ Use este arquivo como ponto de partida para qualquer alteração ou melhoria no 
 ---
 
 ## Passo 1: Ler o Ponteiro Ativo
-Antes de começar, verifique o arquivo [memory/human-requests/CURRENT.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/human-requests/CURRENT.md) para identificar qual é o arquivo de requisição ativo (ex: `req-001.md`) e seu respectivo status.
+Antes de começar, verifique o arquivo [memory/human-requests/CURRENT.md](../human-requests/CURRENT.md) para identificar qual é o arquivo de requisição ativo (ex: `req-001.md`) e seu respectivo status.
 
 ---
 

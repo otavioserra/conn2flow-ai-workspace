@@ -15,7 +15,7 @@ summary_medium: "Atualiza nove pares PT-BR e EN, mantém o orçamento de 48 skil
 
 # BATCH-104 — REQ-102
 
-Matriz `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Topologia dupla, autonomia supervisionada, Categoria B.
+Matriz `conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Topologia dupla, autonomia supervisionada, Categoria B.
 
 [Requisição](../human-requests/req-102.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-104--req-102-2026-12-01) · [REP-021](../reports/REP-021-batch104-core-transport-and-architect.md)
 
@@ -59,4 +59,4 @@ Foram pulados por árvore suja `conn2flow`, `lumix` e `website-conn2flow`. `conn
 
 ## Handoff supervisionado
 
-`conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`, REQ-102 / BATCH-104. Topologia dupla, autonomia supervisionada, Categoria B. Revisão do Macro-Arquiteto e homologação humana pendentes. As verificações do Core nesta rodada foram leituras do contrato e código, conforme a Categoria B.
+`conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`, REQ-102 / BATCH-104. Topologia dupla, autonomia supervisionada, Categoria B. Revisão do Macro-Arquiteto e homologação humana pendentes. As verificações do Core nesta rodada foram leituras do contrato e código, conforme a Categoria B.

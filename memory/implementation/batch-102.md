@@ -15,7 +15,7 @@ summary_medium: "Valida o MCP 1.14.0 no Windows e documenta suas ferramentas, es
 
 # BATCH-102 — REQ-100
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
 
 [Requisição](../human-requests/req-100.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-102--req-100-2026-12-01) · [REP-019](../reports/archive/REP-019-batch102-chrome-devtools-and-dec136.md)
 
@@ -65,4 +65,4 @@ Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2
 
 ## Handoff
 
-Macro-Arquiteto do `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, revisar REQ-100 / BATCH-102 e REP-019. A decisão sobre o próximo passo dos dois satélites com trabalho local fica para a revisão supervisionada.
+Macro-Arquiteto do `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, revisar REQ-100 / BATCH-102 e REP-019. A decisão sobre o próximo passo dos dois satélites com trabalho local fica para a revisão supervisionada.

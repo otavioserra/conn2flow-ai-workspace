@@ -76,7 +76,7 @@ php ../_wt-req090-conn2flow/cli/c2f.php ai:archive-memory --repo=. --keep=10 --s
 ## 4. Core CLI (`conn2flow`) via worktree isolada
 
 - **Concorrência comprovada**: árvore principal em `feat/req-305-mercadopago-orders-api` com 43 caminhos alterados por outro trabalho, mais 4 worktrees alheias (`conn2flow-req223/224/225/232`). Nenhuma foi tocada.
-- **Worktree**: `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req090-conn2flow`, branch `chore/mdd-cli-phase3-req-090`, criada de `origin/main` `bfb9164bd` depois de `git fetch origin`.
+- **Worktree**: `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req090-conn2flow`, branch `chore/mdd-cli-phase3-req-090`, criada de `origin/main` `bfb9164bd` depois de `git fetch origin`.
 
 | Arquivo | Mudança |
 | --- | --- |

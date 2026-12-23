@@ -8,7 +8,7 @@ Este lote gerencia a transição e a reorganização de arquivos legados de dese
 ## Checklist de Implementação
 
 ### 1. Setup de Governança Base (sdd/)
-- [x] Rodar o script instalador `scripts/install-spec-driven-copilot-kit.ps1` no destino `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-site` para estabelecer a pasta `/sdd` e migrar o módulo ativo `social-networks/`.
+- [x] Rodar o script instalador `scripts/install-spec-driven-copilot-kit.ps1` no destino `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-site` para estabelecer a pasta `/sdd` e migrar o módulo ativo `social-networks/`.
 
 ### 2. Criação dos Diretórios Históricos
 - [x] Criar os diretórios modulares sob `/sdd` do site:

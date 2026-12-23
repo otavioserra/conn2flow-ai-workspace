@@ -1,7 +1,7 @@
 # BATCH-071 — Implementação das Aplicações em Python: MDD Client CLI & Daemon (ARCH-010) e MDD Hub & Documentation Watcher (ARCH-011)
 
 - **Projeto**: `conn2flow-ai-workspace`
-- **Raiz**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - **Requisição**: [REQ-069](../../human-requests/archive/original/req-069.md)
 - **Status**: `ready-for-review`
 - **Autonomia**: `autonomo_monitorado`

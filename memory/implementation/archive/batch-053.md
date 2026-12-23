@@ -7,8 +7,8 @@
 - **Modo:** `supervisionado`
 - **Topologia desta execução:** `tríade` (instrução humana mais recente; o intake permanece com o metadado histórico `dupla`)
 - **Projeto principal:** `conn2flow-ai-workspace`
-- **Raiz principal:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
-- **Core:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`
+- **Raiz principal:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Core:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`
 
 ## Live Todo List
 

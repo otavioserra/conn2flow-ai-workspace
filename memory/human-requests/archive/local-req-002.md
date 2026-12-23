@@ -54,16 +54,16 @@ Atualizar os quatro scripts em `scripts/` (`install-spec-driven-*.ps1` e `instal
 Após atualizar os templates e testar localmente em diretórios de simulação (`temp/`), o Executor IA deverá rodar o instalador atualizado em lote direcionando para cada um dos seguintes repositórios reais no computador do usuário para realizar o setup oficial:
 
 1.  **Repositório Conn2Flow Core**:
-    - **Caminho**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`
+    - **Caminho**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`
     - **Ação**: Rodar o instalador do kit SDD (copiando os templates de memória para a pasta `sdd/` existente).
 2.  **Repositório Conn2Flow Nexus**:
-    - **Caminho**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-nexus`
+    - **Caminho**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-nexus`
     - **Ação**: Rodar o instalador do kit SDD (copiando os templates de memória para a pasta `sdd/` existente).
 3.  **Repositório Lumix (Photon)**:
-    - **Caminho**: `C:\Users\otavi\OneDrive\Documentos\GIT\lumix`
+    - **Caminho**: `%USERPROFILE%\OneDrive\Documentos\GIT\lumix`
     - **Ação**: Rodar o instalador do kit SDD. O script deve **detectar automaticamente** a pasta `project/atlas-fotobiomodulacao/`, movê-la para a raiz `sdd/`, apagar a pasta `project/` e atualizar as configurações em `.github/`.
 4.  **Repositório do Workspace**:
-    - **Caminho**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+    - **Caminho**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
     - **Ação**: Copiar manualmente os templates criados em `pt-br/sdd-boilerplate/sdd/` para a nossa pasta `sdd/` local (ou rodar o script nela).
 
 *Nota: Garanta que todas as execuções preservem quaisquer anotações de memórias preexistentes e mantenham as árvores de trabalho limpas para revisão do usuário.*

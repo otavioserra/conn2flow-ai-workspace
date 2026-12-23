@@ -16,7 +16,7 @@ summary_medium: "Polimento pós-homologação visual da aba MDD Hub, catálogo d
 
 [REQ-093](../../human-requests/archive/req-093.md) · [ARCH-019](../../backlog/ARCH-019-framework-agnostic-mdd-universal-installer.md) · Categoria B · Topologia dupla · Autonomia supervisionada.
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`, base local `9ad498b`. Sem deploy, sem satélites, sem stage, commit ou push.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`, base local `9ad498b`. Sem deploy, sem satélites, sem stage, commit ou push.
 
 ## Live Todo List
 
@@ -122,7 +122,7 @@ O [REP-015](../../reports/REP-015-batch095-domains-bootstrap-and-optimizer.md) t
 
 ```text
 Ative c2f-persona-architect em conn2flow-ai-workspace, raiz
-C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Revise REQ-093 / BATCH-095 (dupla, supervisionado): o diff local,
 memory/implementation/batch-095.md, memory/validation/VALIDATION-CHECKLIST.md
 e memory/reports/REP-015-batch095-domains-bootstrap-and-optimizer.md.

@@ -1,7 +1,7 @@
 # BATCH-073 — Padronização Canônica das Memórias de Engenharia em Inglês (03 e 04), Integração com `memory/raw/` e Atualização dos Boilerplates
 
 - **Projeto**: Multi-Repositório (`conn2flow-ai-workspace`, `conn2flow`, `conn2flow-site`, `conn2flow-nexus`, `conn2flow-app`, `lumix`, `transformamp`, `conn2flow-mkt`)
-- **Raiz Matriz**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz Matriz**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - **Requisição**: [REQ-071](../../human-requests/archive/req-071.md)
 - **Status**: `ready-for-review`
 - **Autonomia**: `autonomo_monitorado`
@@ -41,8 +41,8 @@
 
 ## Relatório consolidado do Executor — 2026-10-09
 
-**Projeto:** conn2flow-ai-workspace. **Raiz matriz original:** C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
-**Entrega isolada:** C:/Users/otavi/OneDrive/Documentos/GIT/req-071-worktrees/conn2flow-ai-workspace, branch `feat/req-071`.
+**Projeto:** conn2flow-ai-workspace. **Raiz matriz original:** %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+**Entrega isolada:** %USERPROFILE%/OneDrive/Documentos/GIT/req-071-worktrees/conn2flow-ai-workspace, branch `feat/req-071`.
 **Estado:** ready-for-review; execução concluída, sem atribuir homologação do Arquiteto.
 
 ### Entrega e preservação

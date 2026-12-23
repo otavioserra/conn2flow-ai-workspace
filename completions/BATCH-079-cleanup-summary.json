@@ -1,6 +1,6 @@
 [
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267",
     "registered": true,
     "files": 6416,
     "bytes": 139036430,
@@ -8,19 +8,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31",
     "registered": true,
     "files": 5355,
     "bytes": 105647741,
@@ -28,19 +28,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-lab219",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-lab219",
     "registered": true,
     "files": 4655,
     "bytes": 64551817,
@@ -48,19 +48,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req203",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req203",
     "registered": true,
     "files": 4218,
     "bytes": 51586391,
@@ -68,19 +68,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req223",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req223",
     "registered": true,
     "files": 4601,
     "bytes": 58961297,
@@ -91,7 +91,7 @@
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req224",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req224",
     "registered": true,
     "files": 4580,
     "bytes": 58605015,
@@ -102,7 +102,7 @@
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req225",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req225",
     "registered": true,
     "files": 13759,
     "bytes": 182669160,
@@ -113,7 +113,7 @@
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232",
     "registered": true,
     "files": 4663,
     "bytes": 64743526,
@@ -121,15 +121,15 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req256",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req256",
     "registered": true,
     "files": 5497,
     "bytes": 106695391,
@@ -137,19 +137,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req277",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req277",
     "registered": true,
     "files": 7140,
     "bytes": 151568901,
@@ -157,19 +157,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req284",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req284",
     "registered": true,
     "files": 5911,
     "bytes": 180361702,
@@ -177,19 +177,19 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req284\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req284\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
       },
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req284\\vendor",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req284\\vendor",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123",
     "registered": true,
     "files": 6141,
     "bytes": 549019663,
@@ -197,15 +197,15 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31",
     "registered": true,
     "files": 5992,
     "bytes": 545916382,
@@ -213,15 +213,15 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req077",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req077",
     "registered": false,
     "files": 11,
     "bytes": 295092,
@@ -232,7 +232,7 @@
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108",
     "registered": true,
     "files": 5987,
     "bytes": 544802936,
@@ -240,15 +240,15 @@
     "unique_commits": "",
     "junctions": [
       {
-        "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108\\node_modules",
-        "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+        "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108\\node_modules",
+        "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
       }
     ],
     "removed": false,
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req221",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req221",
     "registered": true,
     "files": 5910,
     "bytes": 441430720,
@@ -259,7 +259,7 @@
     "reason": "Preservada: conteúdo local/ignorado requer triagem ou autorização de arquivamento; não usar --force."
   },
   {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req225",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req225",
     "registered": true,
     "files": 6155,
     "bytes": 524936188,

@@ -1,7 +1,7 @@
 # BATCH-067 — Canonização de Novas Skills, Contrato Modular de Widgets, Armadilha 17 e Propagação Global (43 Skills)
 
 - Projeto: `conn2flow-ai-workspace`
-- Caminho Raiz: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- Caminho Raiz: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - Requisição: [REQ-065](../../../human-requests/archive/original/req-065.md)
 - Status: `ready-for-review`
 - Executor: Antigravity (`c2f-executor-agent`)

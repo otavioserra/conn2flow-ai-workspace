@@ -17,9 +17,9 @@ Leia primeiro este resumo e os dois CURRENT. Os documentos de cada frente preval
 
 Otávio é o Engenheiro Chefe. Persona c2f-persona-architect, Arquiteto Master. Responsável por arquitetura, planejamento, decisões, revisão estática, backlogs, requisições, pareceres, índices e consolidação MDD. Implementação, builds e testes são do Executor. Homologação exclusivamente humana. Topologia dupla, autonomia supervisionada, main. Mudanças paralelas e arquivos não versionados devem ser preservados. Nenhum commit, push, deploy, worktree, ação no Hub ou modificação de serviços por iniciativa do Master.
 
-- Matriz conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. [CURRENT](../human-requests/CURRENT.md).
-- Produto conn2flow-home em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-home. [CURRENT](../../../conn2flow-home/memory/human-requests/CURRENT.md).
-- Core conn2flow em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow. Outro arquiteto conduz o Core. A pasta inicial do Codex pode ser o Core. Conferir raiz antes de escrever.
+- Matriz conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. [CURRENT](../human-requests/CURRENT.md).
+- Produto conn2flow-home em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-home. [CURRENT](../../../conn2flow-home/memory/human-requests/CURRENT.md).
+- Core conn2flow em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow. Outro arquiteto conduz o Core. A pasta inicial do Codex pode ser o Core. Conferir raiz antes de escrever.
 
 Otávio quer respostas curtas e memória detalhada com decisões, alternativas e resultados. Ele aciona Opus manualmente em nova conversa por lote ou rodada, arquiva o chat e devolve o relatório. Fornecer blocos autossuficientes com projeto, caminho absoluto, REQ/BATCH e fronteira. Paralelizar apenas escopos independentes. Não confundir autorização de avanço, recibo ou parecer com homologação. Manter por padrão conforme DEC-136.
 
@@ -42,7 +42,7 @@ O [contrato v1](../../../conn2flow-home/tools/home-provision-plan/contrato/home-
 ```text
 Assuma c2f-persona-executor em conversa nova.
 Projeto conn2flow-home
-Raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-home
+Raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-home
 main, dupla, supervisionado, categoria B. Otávio autoriza apenas a fase 2C da REQ-025 / BATCH-023 ao enviar este bloco.
 Leia memory/human-requests/CURRENT.md, memory/human-requests/desktop/req-025.md e memory/implementation/desktop/batch-023.md, em especial o adendo de 14/12 e o parecer da fase 2B R2.
 Confira branch e status. Preserve trabalho paralelo. Atualize a Live Todo da fase. Leia home-preflight/1 e evidências locais sanitizadas. Emita home-provision-observations/1. Mapeie 39 observações, exclua os cinco registros humanos e trate estado.<passo> conforme manifesto. Origem, instante e validade na matriz separada, sem estender o JSON. Não renove dados antigos. Sem prova, use desconhecido. Documente lacunas de validade.
@@ -57,10 +57,10 @@ Implemente o adaptador F3 somente leitura em tools/home-facts-reader/, conforme 
 ```text
 Assuma c2f-persona-executor em conversa nova.
 Projeto conn2flow-home
-Raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-home
+Raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-home
 main, dupla, supervisionado. Ao enviar este bloco Otávio autoriza apenas o estudo documental K0, categoria B, REQ-027 / BATCH-025. Sem promoção da implementação.
 Confira branch e status. Leia memory/human-requests/CURRENT.md, memory/human-requests/desktop/req-027.md e memory/implementation/desktop/batch-025.md. Preserve trabalho paralelo.
-Consulte em leitura conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, tools/mdd-client/contracts/board-v1/README.md, schema.json e example.json da REQ-109 / BATCH-111.
+Consulte em leitura conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, tools/mdd-client/contracts/board-v1/README.md, schema.json e example.json da REQ-109 / BATCH-111.
 Escreva apenas na seção K0 do BATCH e na lista K0 da REQ. Desenhe o quadro em Markdown, mapeie campos, exemplos, acessibilidade, isolamento e exceções conforme adendo. Registre lacunas e critérios compartilháveis com o Site. Mantenha DRAFT e planned.
 Sem código, testes de runtime, dados reais, edição da matriz ou Site, Hub, controles comuns, worktree, infraestrutura, commit, push ou deploy. Retorne por Otávio ao Master com referências, resultados documentais, pendências e próxima decisão. Só Otávio homologa.
 ```

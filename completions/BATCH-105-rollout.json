@@ -15,7 +15,7 @@
   "satellites": [
     {
       "repo": "conn2flow",
-      "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow",
+      "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow",
       "cleaned": true,
       "status": "LOCAL_UPDATED",
       "kits": 5,
@@ -128,19 +128,19 @@
     },
     {
       "repo": "conn2flow-site",
-      "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site",
+      "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site",
       "cleaned": true,
       "status": "SKIPPED_DIRTY"
     },
     {
       "repo": "conn2flow-home",
-      "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-home",
+      "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-home",
       "cleaned": true,
       "status": "SKIPPED_NO_ORIGIN"
     },
     {
       "repo": "conn2flow-mkt",
-      "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-mkt",
+      "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-mkt",
       "cleaned": true,
       "status": "SKIPPED_NO_ORIGIN"
     }

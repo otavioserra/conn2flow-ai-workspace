@@ -2,7 +2,7 @@
 
 ## Onda de 21/12/2026 · memória única
 
-conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [CURRENT](../CURRENT.md). Um único bloco humano aprova [REQ-115](req-115.md) / BATCH-117, [REQ-118](req-118.md) / BATCH-120 e [REQ-119](req-119.md) / BATCH-121. Sem esse bloco, aguardar. As REQs 116 e 117 estão homologadas e fora da onda.
+conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [CURRENT](../CURRENT.md). Um único bloco humano aprova [REQ-115](req-115.md) / BATCH-117, [REQ-118](req-118.md) / BATCH-120 e [REQ-119](req-119.md) / BATCH-121. Sem esse bloco, aguardar. As REQs 116 e 117 estão homologadas e fora da onda.
 
 Arquiteto de Execução Opus 5.6 Medium. Aplicar c2f-persona-execution-architect e c2f-mdd-indexing-and-handoffs. Delegar a operação a dois a quatro subagentes diretos no total, sem recursão, reutilizados em correções. Preferência por quatro.
 

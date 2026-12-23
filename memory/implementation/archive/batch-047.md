@@ -7,8 +7,8 @@
 - **Modo:** `supervisionado`
 - **Topologia:** `dupla`
 - **Projeto:** `conn2flow-ai-workspace`
-- **Raiz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
-- **Repositório secundário:** `conn2flow` (Core) — `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`
+- **Raiz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Repositório secundário:** `conn2flow` (Core) — `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`
 - **Task MCP:** `task-1788273387896-8q9pz`
 
 ## Live Todo List

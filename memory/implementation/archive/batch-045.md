@@ -6,7 +6,7 @@
 - **Status:** `complete`
 - **Modo:** `supervisionado`
 - **Projeto:** `conn2flow-ai-workspace`
-- **Raiz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 
 ## Live Todo List
 

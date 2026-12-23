@@ -98,7 +98,7 @@
             "archive_memory_v2"
           ],
           "feedback_channel": "matrix",
-          "repair_command": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow --matrix C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"
+          "repair_command": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow --matrix %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow"
         }
       },
       {
@@ -126,7 +126,7 @@
             "archive_memory_v2"
           ],
           "feedback_channel": "matrix",
-          "repair_command": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site --matrix C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"
+          "repair_command": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site --matrix %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core %USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow"
         }
       }
     ]

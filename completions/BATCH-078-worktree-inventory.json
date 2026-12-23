@@ -1,17 +1,17 @@
 {
   "conn2flow": [
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-covers-267",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-covers-267",
       "HEAD": "05823079f3639262d5c76ab0a255f695f1a4738a",
       "branch": "refs/heads/feat/req-267-covers",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 139036430,
@@ -38,17 +38,17 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-covers-267-v31",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-covers-267-v31",
       "HEAD": "0def10fc505bdeefebc61d4fe071649b13aa0d29",
       "branch": "refs/heads/feat/req-267-covers-v31",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-covers-267-v31\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 105647741,
@@ -75,16 +75,16 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-lab219",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-lab219",
       "HEAD": "6449530163ac3f9304b6d28e8dcd6b4ebe02706c",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-lab219\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 64551817,
@@ -111,17 +111,17 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req203",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req203",
       "HEAD": "d77dba43a526a7fff551c16807d202ba5161e282",
       "branch": "refs/heads/feat/req-204",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req203\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 51586391,
@@ -148,7 +148,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req223",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req223",
       "HEAD": "15c93b10c6061eba463fc766f9e6cbe7bbdcefce",
       "branch": "refs/heads/feat/req-223",
       "links": [],
@@ -176,7 +176,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req224",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req224",
       "HEAD": "e5dc99d39441a8fcef91783f69d9cf240a88438f",
       "branch": "refs/heads/feat/req-224",
       "links": [],
@@ -204,7 +204,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req225",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req225",
       "HEAD": "c6e5f7a914860f25ae288523b5b51bd8f4d0f93b",
       "branch": "refs/heads/feat/req-225",
       "links": [],
@@ -232,13 +232,13 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req232",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req232",
       "HEAD": "6449530163ac3f9304b6d28e8dcd6b4ebe02706c",
       "branch": "refs/heads/feat/req-232",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         }
       ],
       "logical_bytes": 64743526,
@@ -265,7 +265,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req235",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req235",
       "HEAD": "3df1956eb8e72c80f0d4850911a4333e5b115494",
       "branch": "refs/heads/feat/req-235",
       "links": [],
@@ -293,17 +293,17 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req243",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req243",
       "HEAD": "f8db1f501ee7d30e188c1da703230056ccc9a6f1",
       "branch": "refs/heads/feat/req-262",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req243\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req243\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req243\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req243\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 122061761,
@@ -330,17 +330,17 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req256",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req256",
       "HEAD": "0203d2666d8b2c8358f55ca3e5aaebe11381fff3",
       "branch": "refs/heads/feat/req-256",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req232\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req256\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 106695391,
@@ -367,17 +367,17 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-req277",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-req277",
       "HEAD": "53d3616671280871668ebe30f781d9ff1412e289",
       "branch": "refs/heads/feat/req-277",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\node_modules"
         },
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\vendor",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-req277\\vendor",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow\\vendor"
         }
       ],
       "logical_bytes": 152249554,
@@ -406,13 +406,13 @@
   ],
   "conn2flow-site": [
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site-covers-123",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site-covers-123",
       "HEAD": "939ae49f55e7fd765e867c68c37373681fb1763d",
       "branch": "refs/heads/feat/req-123-covers",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
         }
       ],
       "logical_bytes": 549019663,
@@ -439,13 +439,13 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site-covers-123-v31",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site-covers-123-v31",
       "HEAD": "aee839541d2ad85dccba9bca8fa89e0d4a34fee8",
       "branch": "refs/heads/feat/req-123-covers-v31",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-covers-123-v31\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
         }
       ],
       "logical_bytes": 545916382,
@@ -472,13 +472,13 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site-req108",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site-req108",
       "HEAD": "aee839541d2ad85dccba9bca8fa89e0d4a34fee8",
       "branch": "refs/heads/linha-3.1",
       "links": [
         {
-          "path": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108\\node_modules",
-          "target": "\\\\?\\C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
+          "path": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req108\\node_modules",
+          "target": "\\\\?\\%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site\\node_modules"
         }
       ],
       "logical_bytes": 544802936,
@@ -505,7 +505,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site-req221",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site-req221",
       "HEAD": "8f533e8b5204b4ab98ca9da097e9dedd99cd59ab",
       "branch": "refs/heads/feat/req-221",
       "links": [],
@@ -533,7 +533,7 @@
       }
     },
     {
-      "worktree": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site-req225",
+      "worktree": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site-req225",
       "HEAD": "6cabb928a864ce14eed8f736f99a1f4d3fa0ab40",
       "branch": "refs/heads/feat/req-225",
       "links": [],
@@ -562,7 +562,7 @@
     }
   ],
   "orphan": {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site-req077",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site-req077",
     "exists": true,
     "links": [],
     "logical_bytes": 295092,

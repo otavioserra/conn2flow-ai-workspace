@@ -115,7 +115,7 @@ Regras que devem ser mandatórias:
 ## 7. Proposta para o conn2flow-home
 
 - Empacotar as ferramentas e skills, ou instalá-las como módulo opcional.
-- Instalar o perfil de RAM do WSL. Hoje o controle está em `conn2flow-stack/control/`, fora do git, com script em `C:\Users\otavi\scripts\wsl_memory_profile.ps1`.
+- Instalar o perfil de RAM do WSL. Hoje o controle está em `conn2flow-stack/control/`, fora do git, com script em `%USERPROFILE%\scripts\wsl_memory_profile.ps1`.
 - O `Conn2Flow Blender Bridge` agora é versionado em `conn2flow-home/tools/blender-bridge/`, com comandos 3D. O estúdio segue a REQ-010 daquele repositório. O servidor MCP citado no add-on não foi encontrado em nenhum repositório.
 - Definir uma pasta de saída e um formato de projeto de vídeo por idioma.
 - Documentar o pré-requisito de GPU local e a opção por GPU alugada.

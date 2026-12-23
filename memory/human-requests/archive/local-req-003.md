@@ -12,11 +12,11 @@ Precisamos estruturar a governança SDD formal na raiz do `conn2flow-site` e org
 ## 2. Ajustes Requeridos
 
 ### A. Setup de Governança SDD no `conn2flow-site`
-1. Rodar o script instalador atualizado: `scripts/install-spec-driven-copilot-kit.ps1` direcionado para a pasta `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-site`.
+1. Rodar o script instalador atualizado: `scripts/install-spec-driven-copilot-kit.ps1` direcionado para a pasta `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-site`.
 2. Isso fará a instalação da governança base, regras de agentes de memória de engenharia e migrará a pasta ativa `project/social-networks/` para `/sdd/` na raiz do site.
 
 ### B. Criação dos Diretórios Históricos Modulares
-Criar os seguintes diretórios sob `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-site\sdd\`:
+Criar os seguintes diretórios sob `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-site\sdd\`:
 *   `human-requests/host-manager/`, `human-requests/arquivos/`, `human-requests/multiusuarios/`
 *   `implementation/host-manager/`, `implementation/arquivos/`, `implementation/multiusuarios/`
 

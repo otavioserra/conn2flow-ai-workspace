@@ -32,7 +32,7 @@ autonomy: "supervisionado"
 - Preflight: `mdd req preflight memory/human-requests/onda-2212/req-121.md --path .`, código 0; found 9, erros 0, avisos 0, falhas de leitura 0.
 - Conferência manual de caminhos: `Dockerfile`, `docker-compose.yml`, `logSessionEvent.ts`, `server.ts` e `test/flow108c.test.cjs` (citado sem caminho) existem.
 - Estado inicial: `main`, HEAD `b33b93d`, stage vazio, 1047 entradas no `git status -uall` (311 M, 15 D, 721 não rastreadas), anteriores a esta onda. `logSessionEvent.ts` e `server.ts` já vinham modificados; `mcp-hub/` tinha 15 modificados e 49 não rastreados; `Dockerfile` e `docker-compose.yml` limpos.
-- Fotografia anterior às escritas, fora do repositório: `C:\Users\otavi\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
+- Fotografia anterior às escritas, fora do repositório: `%USERPROFILE%\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
 - Concorrência: nenhum arquivo das três frentes com mtime nos 90 minutos anteriores a 05:03 de 22/12 e nenhuma atribuição duplicada em CURRENT ou BATCH-INDEX. Isso não exclui agente ocioso.
 
 ## Rodada 1 · implementação · 22/12/2026
@@ -98,7 +98,7 @@ autonomy: "supervisionado"
 - `c2f-shell-and-windows-traps`: `wsl comando sh -c '... $i ...'` expande `$i` antes do contêiner. Usar arquivo de script. No Git Bash, caminho `/mnt/c` para `wsl` exige `MSYS_NO_PATHCONV=1`.
 - `project-validation`: resposta OK não prova gravação; em concorrência, contar os registros no destino.
 
-Roteiros e saídas em `C:\Users\otavi\AppData\Local\Temp\claude\s\512282548417\scratchpad\frente-b` (temporário).
+Roteiros e saídas em `%USERPROFILE%\AppData\Local\Temp\claude\s\512282548417\scratchpad\frente-b` (temporário).
 
 ## Rodada 2 · trava da sessão · 22/12/2026
 

@@ -2,7 +2,7 @@
 .....................................................                    [100%]
 ============================== warnings summary ===============================
 tools\.venv-req074\Lib\site-packages\starlette\testclient.py:45
-  C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\tools\.venv-req074\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace\tools\.venv-req074\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

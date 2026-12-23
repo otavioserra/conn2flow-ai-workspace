@@ -52,7 +52,7 @@ A varredura de destinos relativos em Markdown encontrou zero links órfãos intr
 
 ```text
 Arquiteto Master, revise REQ-084 / BATCH-086 no conn2flow-ai-workspace.
-Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 Topologia dupla, autonomia supervisionada, Categoria B. Estado técnico: ready-for-review.
 Escopo: três skills PT-BR/EN, hashes, kits e Regra dos 10 Ativos na matriz.
 Evidências: memory/implementation/batch-086.md, memory/validation/VALIDATION-CHECKLIST.md,

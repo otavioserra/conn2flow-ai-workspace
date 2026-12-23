@@ -36,8 +36,8 @@ summary_medium: "Topologia triade e autonomia autonomo_monitorado. Revisão inde
 
 ## Estado inicial
 
-Matriz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
-Infraestrutura: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-home.
+Matriz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Infraestrutura: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-home.
 
 Alterações anteriores preservadas: três skills em .gemini; package.json e package-lock.json da extensão; out/providers/gardeningManager.js e out/providers/sddScopeManager.js. Home iniciou com árvore limpa. CURRENT aponta REQ-074 aprovada; batch ainda não existia.
 

@@ -48,7 +48,7 @@ As seções EN foram inseridas nas cópias de todos os kits EN pertinentes (7 po
 
 ```text
 Arquiteto Master, revise REQ-085 / BATCH-087 no conn2flow-ai-workspace.
-Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 Topologia dupla, autonomia supervisionada, Categoria B. Estado técnico: ready-for-review.
 Escopo: seis skills PT-BR/EN na matriz, hashes e kits. Sem propagação aos satélites.
 Evidências: memory/implementation/batch-087.md, memory/validation/VALIDATION-CHECKLIST.md e completions/skills-audit.json.

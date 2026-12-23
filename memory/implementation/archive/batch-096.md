@@ -17,7 +17,7 @@ summary_medium: "Testes do bootstrap e da extensão VS Code 1.2.2. Arquivamento 
 
 [Requisição](../../human-requests/archive/req-094.md) · [Checklist](../../validation/VALIDATION-CHECKLIST.md#batch-096--req-094-2026-11-24) · [Relatório FEAT-017](../../reports/REP-016-batch096-ci-hub-i18n-and-memory.md)
 
-Matriz conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Base local 184b142. Categoria B, topologia dupla, autonomia supervisionada.
+Matriz conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Base local 184b142. Categoria B, topologia dupla, autonomia supervisionada.
 
 ## Live Todo List
 
@@ -49,6 +49,6 @@ A mudança de `conn2flow.language` atualiza o título e redesenha a árvore a pa
 
 ## Handoff supervisionado
 
-> Macro-Arquiteto, revise a REQ-094 / BATCH-096 na matriz conn2flow-ai-workspace, raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Topologia dupla, autonomia supervisionada, Categoria B. Consulte este lote, o checklist e o REP-016. Gate Python local 96,32%, extensão 169/169, eval 15/15 e MDD saudável. Valide visualmente o VSIX 1.2.2 alternando PT-BR e EN com a árvore do Hub aberta. Submeta o diff e a homologação ao humano antes da consolidação.
+> Macro-Arquiteto, revise a REQ-094 / BATCH-096 na matriz conn2flow-ai-workspace, raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Topologia dupla, autonomia supervisionada, Categoria B. Consulte este lote, o checklist e o REP-016. Gate Python local 96,32%, extensão 169/169, eval 15/15 e MDD saudável. Valide visualmente o VSIX 1.2.2 alternando PT-BR e EN com a árvore do Hub aberta. Submeta o diff e a homologação ao humano antes da consolidação.
 
 Execução local na matriz, sem stage, commit, push ou deploy. FEAT-015 permaneceu fora do stage.

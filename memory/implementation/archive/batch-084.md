@@ -11,7 +11,7 @@ summary_medium: "Fase 1 distribui as skills homologadas e a Fase 2 valida as mel
 
 # BATCH-084 — REQ-082
 
-- Projeto e raiz: `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`.
+- Projeto e raiz: `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`.
 - Requisição: [REQ-082](../../human-requests/archive/req-082.md). Topologia dupla, autonomia supervisionada, Categoria B.
 
 ## Fase 1 — Propagação da REQ-081
@@ -74,7 +74,7 @@ Ao concluir as Fases 1 e 2, o Executor entregou o lote ao Macro-Arquiteto e ao o
 
 ```text
 Ative c2f-architect-master em conn2flow-ai-workspace, raiz
-C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 REQ-082 / BATCH-084, topologia dupla, autonomia supervisionada, Categoria B.
 Revise memory/implementation/batch-084.md e completions/skills-audit.json.
 As Fases 1 e 2 estão prontas para revisão. Valide a propagação da REQ-081,
@@ -121,7 +121,7 @@ O lote está `ready-for-review`. Os caminhos das skills por repositório e o man
 
 ```text
 Ative c2f-architect-master em conn2flow-ai-workspace, raiz
-C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 REQ-082 / BATCH-084, topologia dupla, autonomia supervisionada, Categoria B.
 Revise a Fase 3 em memory/implementation/batch-084.md e o recibo em
 completions/BATCH-084-executor-receipt.json. Submeta o lote à homologação.

@@ -11,7 +11,7 @@ summary_medium: "Categoria B; execução na main, dupla e supervisionado.\nCheck
 
 # BATCH-105 — REQ-103
 
-Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Branch: main.
+Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Branch: main.
 Topologia: dupla. Autonomia: supervisionado. Aprovação de execução: instrução humana de 2026-12-10.
 
 ## Live Todo
@@ -69,4 +69,4 @@ Os catálogos completos dos satélites ainda apresentam 41/70 divergências fora
 
 ## Retorno supervisionado ao Macro-Arquiteto
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. REQ-103 / BATCH-105, main, dupla, supervisionado. Revisar este lote, REP-022 e gates consolidados; conferir a dependência Core REQ-341 e as limitações do gate físico de links. Sem despacho automático, commit ou push. Somente humano homologa.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. REQ-103 / BATCH-105, main, dupla, supervisionado. Revisar este lote, REP-022 e gates consolidados; conferir a dependência Core REQ-341 e as limitações do gate físico de links. Sem despacho automático, commit ou push. Somente humano homologa.

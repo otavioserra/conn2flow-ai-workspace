@@ -16,7 +16,7 @@ summary_medium: "Hoje dispatch_task só grava tasks/REQ-XXX.json e a extensão m
 - **Origem**: Conversa com o Engenheiro Chefe (Otávio Serra) em 2026-11-04, pergunta sobre um servidor MCP disparar o Claude Code e o humano acompanhar no chat. Cobre **o uso via API (sem ver o chat) e o uso vendo o chat**, com foco também em **quem está aprendendo** a operar o ecossistema.
 - **Próxima ação**: após homologação do piloto em 13/12/2026, seguir a [REQ-107](../human-requests/req-107.md) / [BATCH-109](../implementation/batch-109.md).
 - **Histórico**: redigido inicialmente como REQ-078 (`PROPOSED`) e rebaixado para backlog no mesmo dia por decisão humana; o número REQ-078 fica livre.
-- **Repositório Alvo**: `conn2flow-ai-workspace` em `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace` (`mcp-hub/`, `vscode-extension/`).
+- **Repositório Alvo**: `conn2flow-ai-workspace` em `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace` (`mcp-hub/`, `vscode-extension/`).
 
 ---
 ## 1. Diagnóstico (estado real verificado em 2026-11-04)

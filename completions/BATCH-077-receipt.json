@@ -7,7 +7,7 @@
     "topology":  "triade",
     "autonomy":  "autonomo_monitorado",
     "project":  "conn2flow-ai-workspace",
-    "root":  "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
+    "root":  "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
     "scope":  "Four MDD skills, proportional build, canonical propagation; prior reviewed BATCH-076 consolidation authorized",
     "evidence":  [
                      "memory/implementation/batch-077.md",

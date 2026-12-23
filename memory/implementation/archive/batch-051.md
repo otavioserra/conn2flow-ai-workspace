@@ -7,7 +7,7 @@
 - **Modo:** `supervisionado`
 - **Topologia:** `dupla`
 - **Projeto:** `conn2flow-ai-workspace` (`vscode-extension`)
-- **Raiz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 
 ## Live Todo List
 

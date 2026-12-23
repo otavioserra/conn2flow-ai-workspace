@@ -80,7 +80,7 @@ summary_medium: "Categoria B, sem deploy; matriz sem stage/commit/push.\nGate 4A
 
 ## 5. Rollout global (Fase 4B)
 
-Autorização de worktrees: REQ-091 (concorrência multi-agente nas árvores principais). Raiz: `C:/Users/otavi/OneDrive/Documentos/GIT`. Branch temporária `chore/sync-arch018-req-091`, criada de `origin/main` após `git fetch origin`. Sync com `--apply <48 nomes>` (não `--all`, que criaria kits ausentes), apenas nos kits existentes.
+Autorização de worktrees: REQ-091 (concorrência multi-agente nas árvores principais). Raiz: `%USERPROFILE%/OneDrive/Documentos/GIT`. Branch temporária `chore/sync-arch018-req-091`, criada de `origin/main` após `git fetch origin`. Sync com `--apply <48 nomes>` (não `--all`, que criaria kits ausentes), apenas nos kits existentes.
 
 | Satélite | Árvore principal (intocada) | Worktree temporária | Base `origin/main` | Publicado em `origin/main` | Commit | Kits | Limpeza |
 | --- | --- | --- | --- | --- | --- | --- | --- |

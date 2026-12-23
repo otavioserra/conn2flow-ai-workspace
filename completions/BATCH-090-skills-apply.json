@@ -257,188 +257,188 @@
   "customizadas": [],
   "renamed_skills": [
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.claude\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.cursor\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.codex\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.github\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\en\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\private-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-claude-kit\\.claude\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-codex-kit\\.codex\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-copilot-kit\\.github\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-cursor-kit\\.cursor\\skills\\c2f-persona-reviewer"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-architect-master",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-architect"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-architect-master",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-architect"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-executor-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-executor"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-executor-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-executor"
     },
     {
-      "source": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-reviewer-agent",
-      "destination": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-reviewer"
+      "source": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-reviewer-agent",
+      "destination": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\templates\\pt-br\\templates\\spec-driven-project-gemini-kit\\.gemini\\skills\\c2f-persona-reviewer"
     }
   ],
   "legacy_skills": [],

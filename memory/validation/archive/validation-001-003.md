@@ -112,10 +112,10 @@
 
 #### Teste 1: Rollout com instaladores atualizados
 *   **Comandos Executados**:
-    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow" -Force -Language pt-br`
-    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-nexus" -Force -Language pt-br`
-    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\lumix" -Force -Language pt-br`
-    - `install-spec-driven-copilot-kit.ps1 -TargetRepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-site" -Force -Language pt-br`
+    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow" -Force -Language pt-br`
+    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-nexus" -Force -Language pt-br`
+    - `install-spec-driven-claude-kit.ps1 -TargetRepoPath "%USERPROFILE%\OneDrive\Documentos\GIT\lumix" -Force -Language pt-br`
+    - `install-spec-driven-copilot-kit.ps1 -TargetRepoPath "%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-site" -Force -Language pt-br`
 *   **Resultado Esperado**: Atualização dos arquivos de regras e criação dos archives faltantes nos quatro projetos.
 *   **Evidência**: Os quatro comandos concluíram com sucesso e registraram instalação dos quatro `archive/README.md` por projeto.
 

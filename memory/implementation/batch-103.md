@@ -15,7 +15,7 @@ summary_medium: "Implementa a diretriz 1..N e a exceção controlada, registra q
 
 # BATCH-103 — REQ-101
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
 
 [Requisição](../human-requests/req-101.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-103--req-101-2026-12-01) · [REP-020](../reports/archive/original/REP-020-batch103-resource-system.md)
 
@@ -69,4 +69,4 @@ As 180 cópias conferem por SHA-256 de bytes exatos com a matriz. A primeira ten
 
 ## Handoff para o Macro-Arquiteto
 
-> No `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, revise REQ-101 / BATCH-103 e REP-020 em `ready-for-review`. Topologia dupla, autonomia supervisionada, Categoria B. Confira a FEAT-015, o Adendo 1, os gates locais e o rollout nos cinco checkouts elegíveis. Considere os quatro satélites pulados e a coexistência dos aliases locais no Lumix na revisão. Submeta o lote à homologação humana após a revisão.
+> No `conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, revise REQ-101 / BATCH-103 e REP-020 em `ready-for-review`. Topologia dupla, autonomia supervisionada, Categoria B. Confira a FEAT-015, o Adendo 1, os gates locais e o rollout nos cinco checkouts elegíveis. Considere os quatro satélites pulados e a coexistência dos aliases locais no Lumix na revisão. Submeta o lote à homologação humana após a revisão.

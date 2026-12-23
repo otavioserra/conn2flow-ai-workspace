@@ -15,7 +15,7 @@ summary_medium: "Preserva evidências e limites de infraestrutura local e rollou
 
 ## Contexto da rodada
 
-Projeto `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Dupla, supervisionado, Categoria B. [Lote](../implementation/batch-105.md). Execução autorizada no chat em 2026-12-10. Sem commit, push, deploy ou worktree nova.
+Projeto `conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Dupla, supervisionado, Categoria B. [Lote](../implementation/batch-105.md). Execução autorizada no chat em 2026-12-10. Sem commit, push, deploy ou worktree nova.
 
 ## Dificuldades e atritos enfrentados
 

@@ -2,7 +2,7 @@
 
 **Requisição:** REQ-055  
 **Status:** ready-for-review  
-**Matriz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`  
+**Matriz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`  
 **Satélites:** `conn2flow`, `conn2flow-site`, `lumix`, `transformamp`
 
 ## Live Todo List

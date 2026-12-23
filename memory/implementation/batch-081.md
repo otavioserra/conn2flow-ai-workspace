@@ -40,6 +40,6 @@ title: "Implementação do Motor de Banco de Dados MDD (SQLite3 + FTS5 Local e M
 
 ## Handoff ao Macro-Arquiteto
 
-Projeto: `conn2flow-ai-workspace`; raiz: `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`; requisição: `REQ-079`; lote: `BATCH-081`. Escopo implementado e evidências acima. Topologia `dupla`, autonomia `supervisionado`: entrega para revisão; somente o humano homologa. Sem commit ou push. Pendências externas e limitações do teste constam do relatório integrado.
+Projeto: `conn2flow-ai-workspace`; raiz: `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`; requisição: `REQ-079`; lote: `BATCH-081`. Escopo implementado e evidências acima. Topologia `dupla`, autonomia `supervisionado`: entrega para revisão; somente o humano homologa. Sem commit ou push. Pendências externas e limitações do teste constam do relatório integrado.
 
 - [ ] Revisão do Macro-Arquiteto e homologação humana.

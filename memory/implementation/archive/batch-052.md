@@ -6,7 +6,7 @@
 - **Status:** `ready-for-review`
 - **Modo:** `supervisionado`
 - **Projeto:** `conn2flow` (Core / CLI) + `conn2flow-ai-workspace` (governança)
-- **Raiz do código:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`
+- **Raiz do código:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`
 
 ## Live Todo List
 

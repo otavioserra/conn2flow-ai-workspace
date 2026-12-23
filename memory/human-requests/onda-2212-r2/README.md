@@ -1,6 +1,6 @@
 # Segunda onda de 22/12/2026 · painel, índices e instruções
 
-conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B local. [CURRENT](../CURRENT.md) · [REP-031](../../reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md) · [lotes](../../implementation/onda-2212-r2/README.md). Onda nova, sem reabrir a primeira. Somente o bloco explícito de Otávio aprova estas três REQs: aprovada por Otávio em 22/12/2026, executada no mesmo dia com revisão independente; aguarda testes manuais e homologação de Otávio ([REP-032](../../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md)). Os testes manuais e a homologação humana ficam para o fim.
+conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B local. [CURRENT](../CURRENT.md) · [REP-031](../../reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md) · [lotes](../../implementation/onda-2212-r2/README.md). Onda nova, sem reabrir a primeira. Somente o bloco explícito de Otávio aprova estas três REQs: aprovada por Otávio em 22/12/2026, executada no mesmo dia com revisão independente; aguarda testes manuais e homologação de Otávio ([REP-032](../../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md)). Os testes manuais e a homologação humana ficam para o fim.
 
 | Frente | Escopo | REQ e BATCH | Modelo |
 | --- | --- | --- | --- |

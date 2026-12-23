@@ -26,7 +26,7 @@ Como o histórico de cada conversa acumula mensagens e pode degradar após muita
 > **Quando usar**: No início de uma nova conversa para planejamento estratégico, criação de novas requisições em `memory/human-requests/`, gestão de backlog (`memory/backlog/`), governança de documentação viva (`README.md`, `CHANGELOG.md`, `docs/`) ou preparação de releases.
 
 ```text
-Ative a skill c2f-persona-architect. Você é meu Arquiteto Master no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-architect. Você é meu Arquiteto Master no repositório %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 
 Atue em nível macro na governança, especificações e documentação viva. Não edite código sem autorização prévia expressa e não faça varreduras cegas na codebase.
 Consulte memory/human-requests/CURRENT.md e memory/03-memory-engineering-chief.md.
@@ -42,7 +42,7 @@ Demanda atual:
 > **Quando usar**: Ao abrir uma nova conversa para codificar um lote ou fatia de desenvolvimento aprovado em `memory/human-requests/CURRENT.md`.
 
 ```text
-Ative a skill c2f-persona-executor. Você é o Executor Tático do lote no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-executor. Você é o Executor Tático do lote no repositório %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 
 Leia memory/human-requests/CURRENT.md e o arquivo da requisição ativa.
 Renderize imediatamente a Live Todo List ([ ] -> [x]) e inicie a implementação do menor slice aprovado. 
@@ -61,7 +61,7 @@ Instrução específica desta rodada:
 > **Quando usar**: Ao abrir uma nova conversa para auditar o código implementado pelo Executor antes de fechar o lote ou commitar em branch principal.
 
 ```text
-Ative a skill c2f-persona-reviewer. Você é o Revisor Técnico no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-reviewer. Você é o Revisor Técnico no repositório %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 
 Audite o lote ativo apontado em memory/human-requests/CURRENT.md em modo findings-first.
 Inspecione o git diff das alterações, valide a ausência de strings hardcoded (uso de variables.json), proteção CSRF e gere o relatório de homologação técnica.
@@ -92,7 +92,7 @@ Demanda de curadoria:
 > **Quando usar**: No ciclo mensal/bimestral de revisão de longo prazo do catálogo de skills da matriz.
 
 ```text
-Ative a skill c2f-persona-optimizer. Você é o Otimizador no repositório conn2flow-ai-workspace, raiz c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-optimizer. Você é o Otimizador no repositório conn2flow-ai-workspace, raiz %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 Gere o índice com node scripts/skills/generate-skills-index.cjs e leia .gemini/skills/index.md.
 Aponte skills acima do Skill Budget, redundâncias, contradições e receitas candidatas a subskills/. Entregue uma proposta de lote enxuto; não edite skills sem requisição aprovada.
 ```
@@ -104,7 +104,7 @@ Aponte skills acima do Skill Budget, redundâncias, contradições e receitas ca
 Caso um chat tenha sido interrompido ou travado, você nunca precisa reexplicar o que já foi feito. Basta iniciar o novo chat com:
 
 ```text
-Ative a skill c2f-persona-architect. Você é o Arquiteto Master no repositório c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
+Ative a skill c2f-persona-architect. Você é o Arquiteto Master no repositório %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace.
 Retome o trabalho a partir do estado registrado em memory/human-requests/CURRENT.md e me informe o status atual para seguirmos.
 ```
 
@@ -118,9 +118,9 @@ Ao criar ou atualizar uma requisição pronta para execução ou revisão, o Arq
 ```text
 Papel: Revisor Independente (ou Macro-Arquiteto conforme topologia).
 Projeto Matriz: conn2flow-ai-workspace
-Raiz Matriz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Raiz Matriz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 Projeto Core: conn2flow
-Raiz Core: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow
+Raiz Core: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow
 Requisição: REQ-072 | Lote: BATCH-074
 Topologia: triade | Autonomia: autonomo_monitorado
 Escopo: auditar somente a entrega da REQ-072 nos dois repositórios.

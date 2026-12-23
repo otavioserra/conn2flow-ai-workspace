@@ -86,7 +86,7 @@ Relatório: [REP-009](../../reports/archive/REP-009-batch089-phase0-skills-and-s
 
 ```text
 Arquiteto Master, revise a REQ-087 / BATCH-089 no conn2flow-ai-workspace.
-Raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 Topologia dupla | Autonomia supervisionado | Categoria B | Estado ready-for-review (sem stage/commit/push).
 15 skills PT-BR/EN, SDD nas skills 43→7 linhas, MDD como evolução do SDD em 00/02 e boilerplates MDD.
 Auditoria PASS (0 divergências, 0 drift) e pytest 119/119.

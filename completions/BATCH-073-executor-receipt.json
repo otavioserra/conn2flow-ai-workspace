@@ -3,7 +3,7 @@
   "batch": "BATCH-073",
   "date": "2026-10-09",
   "status": "ready-for-review",
-  "matrix_worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-ai-workspace",
+  "matrix_worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-ai-workspace",
   "matrix_branch": "feat/req-071",
   "extension_tests": {
     "passed": 124,
@@ -17,7 +17,7 @@
   "satellites": [
     {
       "repo": "conn2flow",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow",
       "branch": "feat/req-071",
       "commit": "db5cc26577aa7c9af3f2f27fc56b8ff66ba2d370",
       "push_verified": true,
@@ -65,7 +65,7 @@
     },
     {
       "repo": "conn2flow-site",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-site",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-site",
       "branch": "feat/req-071-memory",
       "commit": "dc14829b8bc5f9af07e6625fd5deb4578e75ff0e",
       "push_verified": true,
@@ -118,7 +118,7 @@
     },
     {
       "repo": "conn2flow-nexus",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-nexus",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-nexus",
       "branch": "feat/req-071-memory",
       "commit": "2a28d927e0f5b288b7bc3a7ed2da0e4989866154",
       "push_verified": true,
@@ -143,7 +143,7 @@
     },
     {
       "repo": "conn2flow-app",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-app",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-app",
       "branch": "feat/req-071-memory",
       "commit": "ad0ee14a3b5bf66eb63d09727a66d2df110fc2ab",
       "push_verified": true,
@@ -167,7 +167,7 @@
     },
     {
       "repo": "lumix",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\lumix",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\lumix",
       "branch": "feat/req-071-memory",
       "commit": "2f87805dd4a1a03b599b0301fd64bf2eda709a90",
       "push_verified": true,
@@ -211,7 +211,7 @@
     },
     {
       "repo": "transformamp",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\transformamp",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\transformamp",
       "branch": "feat/req-071-memory",
       "commit": "3ec608c11bf04fe30eb1b97057508e11e2f86754",
       "push_verified": true,
@@ -254,7 +254,7 @@
     },
     {
       "repo": "conn2flow-mkt",
-      "worktree": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-mkt",
+      "worktree": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\req-071-worktrees\\conn2flow-mkt",
       "branch": "feat/req-071-memory",
       "commit": "48f99e10b6e0d3d4953d7dbe46308e2d1bfe8086",
       "push_verified": false,

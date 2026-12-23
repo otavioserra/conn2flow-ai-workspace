@@ -32,7 +32,7 @@ autonomy: "supervisionado"
 - Preflight: `mdd req preflight memory/human-requests/onda-2212/req-120.md --path .`, código 0; found 8, erros 0, avisos 0, falhas de leitura 0.
 - Conferência manual de caminhos: `projectsManager.ts`, `releasePolicy.ts` (consumidores: `actionFormPanel.ts`, `releaseManager.ts`; testes: `releasePolicy.test.cjs`, `releaseVersionSource.test.cjs`) e os dois guias existem.
 - Estado inicial: `main`, HEAD `b33b93d`, stage vazio, 1047 entradas no `git status -uall` (311 M, 15 D, 721 não rastreadas), anteriores a esta onda. `projectsManager.ts` já vinha modificado; `vscode-extension/` tinha 60 modificados e 7 não rastreados; os dois guias estavam limpos.
-- Fotografia anterior às escritas, fora do repositório: `C:\Users\otavi\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
+- Fotografia anterior às escritas, fora do repositório: `%USERPROFILE%\AppData\Local\Temp\claude\s\512282548417\scratchpad\baseline` (referência do "antes"; o HEAD não serve).
 - Concorrência: nenhum arquivo das três frentes com mtime nos 90 minutos anteriores a 05:03 de 22/12 e nenhuma atribuição duplicada em CURRENT ou BATCH-INDEX. Isso não exclui agente ocioso.
 
 ## Rodada 1 · A · 22/12/2026

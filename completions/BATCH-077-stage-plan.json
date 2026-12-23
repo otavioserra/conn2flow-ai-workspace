@@ -1,6 +1,6 @@
 {
   "conn2flow-ai-workspace": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace",
     "branch": "main",
     "paths": [
       ".claude/agents/sdd-coordinator.md",
@@ -372,7 +372,7 @@
     "remote_before": "68d09c3e373bdcf0c9aea478f4967510d62df54c"
   },
   "conn2flow": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow",
     "branch": "main",
     "paths": [
       ".claude/skills/sdd-memory-gardening/SKILL.md",
@@ -440,7 +440,7 @@
     "remote_before": "1787f8571e8467582f950b1ba5e077b2d6944109"
   },
   "conn2flow-site": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-site",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-site",
     "branch": "main",
     "paths": [
       ".claude/agents/sdd-coordinator.md",
@@ -561,7 +561,7 @@
     "remote_before": "8fe6592d1f040e151a68c4683bae146429abbafd"
   },
   "lumix": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\lumix",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\lumix",
     "branch": "novo-chat-intelligence",
     "paths": [
       ".claude/skills/sdd-memory-gardening/SKILL.md",
@@ -648,7 +648,7 @@
     "remote_before": "5e539a706a1366f0f21eb3bca9047302de455df6"
   },
   "transformamp": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\transformamp",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\transformamp",
     "branch": "main",
     "paths": [
       ".claude/agents/sdd-coordinator.md",
@@ -755,7 +755,7 @@
     "remote_before": "9def8a4ab1d8c9284b8c8617abf4486bf2f511b1"
   },
   "conn2flow-home": {
-    "root": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-home",
+    "root": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-home",
     "branch": "main",
     "paths": [
       ".claude/skills/c2f-agent-visual-inspection/SKILL.md",

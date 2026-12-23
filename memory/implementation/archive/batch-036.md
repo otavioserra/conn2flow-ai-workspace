@@ -11,7 +11,7 @@
 ## 🎯 Resumo da Execução
 
 1. **Ponte da Tríade de Agentes (`AgentBridgeManager`)**:
-   - Criado [`agentBridgeManager.ts`](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/vscode-extension/src/providers/agentBridgeManager.ts);
+   - Criado [`agentBridgeManager.ts`](../../../vscode-extension/src/providers/agentBridgeManager.ts);
    - `conn2flow.bridge.launchClaudeGoal`: Inicia o Claude Code em terminal dedicado com comando `/goal` apontando para a requisição ativa de `CURRENT.md`;
    - `conn2flow.bridge.copyPrompt`: Empacota a requisição ativa com todas as 6 regras invioláveis e copia diretamente para o Clipboard do sistema;
    - `conn2flow.bridge.recordHandoff`: Abre `sdd/handoffs/CURRENT-HANDOFF.md` para colar outputs e notas do terminal;

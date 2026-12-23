@@ -14,7 +14,7 @@ summary_medium: "Relatório FEAT-017 da REQ-101. Registra a origem das lacunas, 
 
 ## Contexto da rodada
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. [REQ-101](../human-requests/req-101.md) · [BATCH-103](../implementation/batch-103.md). Topologia dupla, autonomia supervisionada, Categoria B.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. [REQ-101](../human-requests/req-101.md) · [BATCH-103](../implementation/batch-103.md). Topologia dupla, autonomia supervisionada, Categoria B.
 
 ## Dificuldades e atritos
 

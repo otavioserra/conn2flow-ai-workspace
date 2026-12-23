@@ -9,7 +9,7 @@
   "projects": [
     {
       "id": "conn2flow",
-      "root": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow",
+      "root": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow",
       "branch": "feat/req-072",
       "code_commit": "67e99d41834f55e7fc9ddf15d563b5977e16a91f",
       "files": [
@@ -32,7 +32,7 @@
     },
     {
       "id": "conn2flow-ai-workspace",
-      "root": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace",
+      "root": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace",
       "branch": "feat/req-072",
       "code_commit": "1e26ae63402cb34fc0a5930b9bac2a760ec750ad",
       "files": [

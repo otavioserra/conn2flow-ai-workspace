@@ -6,7 +6,7 @@
 - **Status:** `ready-for-review`
 - **Modo:** `supervisionado`
 - **Projeto:** `conn2flow-ai-workspace`
-- **Raiz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 
 ## Slice executado
 

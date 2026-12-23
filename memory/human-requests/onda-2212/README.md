@@ -1,6 +1,6 @@
 # Infraestrutura dos agentes · onda de 22/12/2026
 
-Projeto conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B local. [CURRENT](../CURRENT.md) · [REP-030](../../reports/REP-030-onda-2112-memoria-unica.md) · [lotes](../../implementation/onda-2212/README.md).
+Projeto conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B local. [CURRENT](../CURRENT.md) · [REP-030](../../reports/REP-030-onda-2112-memoria-unica.md) · [lotes](../../implementation/onda-2212/README.md).
 
 O envio do bloco de Otávio aprovando as três REQs autoriza a onda inteira, inclusive correções internas e repetição de testes. Até lá são rascunhos. Não reabrir a onda anterior. A aprovação não homologa lotes.
 

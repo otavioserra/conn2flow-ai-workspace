@@ -11,7 +11,7 @@ summary_medium: "REQ-077 implementada e validada com 131 testes Python e 133 da 
 
 # BATCH-079 — REQ-077
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Topologia dupla; autonomia autonomo_monitorado. Trabalho na árvore existente, sem criar worktree. Fontes: CURRENT, REQ-077, REP-002 e DEC-136 do Core, além de ProjectDeployCommand.php e instalacao-manifesto.php. Alterações alheias iniciais em memória de execução, backlog e REP-003 preservadas.
 
 ## Rodada 1 — instruções e propagação

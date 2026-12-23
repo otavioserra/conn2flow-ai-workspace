@@ -11,7 +11,7 @@ summary_medium: "Execução em autonomia monitorada, preservando alterações e 
 
 # BATCH-078 — REQ-076
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Topologia: dupla. Autonomia: autonomo_monitorado. Categoria B; sem deploy.
 
 ## Live Todo

@@ -16,7 +16,7 @@ summary_medium: "Empacotamento local com 154 testes da extensão e 153 do Client
 
 [REQ-092](../../human-requests/archive/req-092.md) · [ARCH-018](../../backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md) · Categoria B · Topologia dupla · Autonomia supervisionada.
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Base local `fb46fe73c600`.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Base local `fb46fe73c600`.
 
 ## Live Todo List
 
@@ -135,7 +135,7 @@ O `mdd status --json` retorna `healthy: false` pela janela de retenção. A base
 
 ```text
 Ative c2f-persona-architect em conn2flow-ai-workspace, raiz
-C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Revise REQ-092 / BATCH-094 (dupla, supervisionado), o diff local,
 memory/implementation/batch-094.md, memory/validation/VALIDATION-CHECKLIST.md
 e memory/reports/REP-014-batch094-vsix-skills-and-curation.md.

@@ -4,7 +4,7 @@
 * **Para:** Executor Tático (Claude Code / VS Code / Codex)
 * **Status:** `READY_FOR_EXECUTION`
 * **Data:** 2026-09-17
-* **Repositório Principal:** `conn2flow-ai-workspace` (`C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`)
+* **Repositório Principal:** `conn2flow-ai-workspace` (`%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`)
 * **Repositórios Satélites:** `conn2flow`, `conn2flow-site`, `lumix`, `transformamp`
 
 ---

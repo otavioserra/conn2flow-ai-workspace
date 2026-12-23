@@ -9,7 +9,7 @@ summary_short: "Dois lotes implementados e revisados; aprovação e homologaçã
 summary_medium: "BATCH-079: regras e limpeza segura de duas worktrees com quinze preservadas.\nBATCH-080: 46 skills EN, registro SHA-256 e drift não bloqueante; Python 138 e extensão 133 PASS."
 ---
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 REQ-078/BATCH-080, continuidade autorizada após REQ-077/BATCH-079. Topologia dupla; autonomia autonomo_monitorado. Trabalho local na main existente, sem nova worktree; sem commit, push ou deploy.
 
 Macro-Arquiteto: revise [BATCH-080](../implementation/batch-080.md), [REV-080](../human-reviews/rev-080.md) e `completions/BATCH-080-receipt.json`. Skills PASS: 46/44 alvos, 312 traduções protegidas, zero divergências, 85 locais preservadas. Python 138/138 e extensão 133/133. Ficha independente RECOMMEND-APPROVAL; revisão linguística integral humana não atribuída.

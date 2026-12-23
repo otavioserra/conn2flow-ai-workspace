@@ -2,7 +2,7 @@
 
 | ID | Title | Executive summary | Relative link | Status |
 | --- | --- | --- | --- | --- |
-| 00-BASELINE-ARCHITECTURE | System Master Index — Conn2Flow AI Workspace | Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Fundação MDD ap... | [source](<00-baseline-architecture.md>) | indexed |
+| 00-BASELINE-ARCHITECTURE | System Master Index — Conn2Flow AI Workspace | Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Fundação MDD apr... | [source](<00-baseline-architecture.md>) | indexed |
 | 01-GENERAL-MEMORY | Memory Mechanics &amp; Lifecycle | MDD (Memory Driven Development) organiza memória persistente em quatro camadas. Uma especificação continua normativa;... | [source](<01-general-memory.md>) | indexed |
 | 02-POLICY | MDD Policy — Governance, Folders &amp; Agent SLAs | Vigência: 2026-10-09, REQ-067 / BATCH-069. Nomes novos de pastas e arquivos estruturais em inglês; conteúdo pode ser ... | [source](<02-policy.md>) | indexed |
 | 03-MEMORY-ENGINEERING-CHIEF | Engineering Memory - Chief |  | [source](<03-memory-engineering-chief.md>) | indexed |
@@ -36,20 +36,26 @@
 | [decisions](<decisions/index.md>) | Index — decisions |
 | [handoffs](<handoffs/index.md>) | Index — handoffs |
 | [human-requests](<human-requests/README.md>) | Human Requests |
+| [human-requests/coordenacao-mcp](<human-requests/coordenacao-mcp/README.md>) | Continuidade após a terceira onda de 22/12 |
 | [human-requests/devtools](<human-requests/devtools/README.md>) | Home Developer — human-requests |
 | [human-requests/infra-agentes](<human-requests/infra-agentes/README.md>) | Infraestrutura dos agentes · requisições |
 | [human-requests/kanban](<human-requests/kanban/README.md>) | Kanban — human-requests |
+| [human-requests/melhorias-p0](<human-requests/melhorias-p0/README.md>) | Onda 5 · Melhorias P0 (Segurança do Painel, Concorrência do Client e Higiene Git) |
 | [human-requests/onda-2212](<human-requests/onda-2212/README.md>) | Infraestrutura dos agentes · onda de 22/12/2026 |
 | [human-requests/onda-2212-r2](<human-requests/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · painel, índices e instruções |
 | [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
+| [human-requests/onda-6-sanitizacao](<human-requests/onda-6-sanitizacao/README.md>) | Onda 6 · Sanitização de caminhos e retirada dos perfis `sdd-*` |
 | [human-reviews](<human-reviews/README.md>) | Human Reviews |
 | [implementation](<implementation/index.md>) | Index — implementation |
+| [implementation/coordenacao-mcp](<implementation/coordenacao-mcp/index.md>) | Index — coordenacao-mcp |
 | [implementation/devtools](<implementation/devtools/README.md>) | Home Developer — implementation |
 | [implementation/infra-agentes](<implementation/infra-agentes/README.md>) | Infraestrutura dos agentes · execução |
 | [implementation/kanban](<implementation/kanban/README.md>) | Kanban — implementation |
+| [implementation/melhorias-p0](<implementation/melhorias-p0/README.md>) | Lotes da Onda 5 · Melhorias P0 |
 | [implementation/onda-2212](<implementation/onda-2212/README.md>) | Execução da onda de 22/12/2026 |
 | [implementation/onda-2212-r2](<implementation/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · evidências |
 | [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |
+| [implementation/onda-6-sanitizacao](<implementation/onda-6-sanitizacao/index.md>) | Index — onda-6-sanitizacao |
 | [inbox](<inbox/index.md>) | Index — inbox |
 | [inbox/feedback](<inbox/feedback/README.md>) | Inbox de Feedback de Skills (ARCH-018 Fase 2) |
 | [learnings](<learnings/README.md>) | Memória Evolutiva de Aprendizados (`memory/learnings/`) |

@@ -11,7 +11,7 @@ summary_medium: "42 skills restantes traduzidas, três traduções anteriores pr
 
 # BATCH-080 — REQ-078
 
-Projeto: conn2flow-ai-workspace. Raiz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
+Projeto: conn2flow-ai-workspace. Raiz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
 Topologia dupla; autonomia autonomo_monitorado. Continuidade expressamente autorizada no chat após BATCH-079; CURRENT relido e atualizado. Nenhuma nova worktree criada. Homologação humana não atribuída.
 
 ## Live Todo — Rodada 1

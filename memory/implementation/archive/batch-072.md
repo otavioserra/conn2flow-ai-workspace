@@ -1,7 +1,7 @@
 # BATCH-072 — Revamp da Documentação Pública: Modernização dos READMEs Raiz e Descentralização em `docs/`
 
 - **Projeto**: `conn2flow-ai-workspace`
-- **Raiz**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - **Requisição**: [REQ-070](../../human-requests/archive/original/req-070.md)
 - **Status**: `ready-for-review`
 - **Autonomia**: `autonomo_monitorado`

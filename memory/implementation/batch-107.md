@@ -16,7 +16,7 @@ summary_short: "Piloto supervisionado do Hub MCP: perfis MDD nos instaladores, f
 
 Categoria B: somente testes locais. Sem deploy, push, alteração de satélites, acesso à fila real `tasks/` ou homologação automática.
 
-Projeto `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`.
+Projeto `conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`.
 
 ## Papéis e modelos efetivos
 
@@ -267,7 +267,7 @@ Falta consultar a tentativa 1 pela ferramenta nativa `query_tasks` em uma conver
 **Resultado: ferramenta indisponível nesta sessão. Consulta não realizada. Recibo e correlação não confirmados por esta via.**
 
 - Cliente: extensão Claude Code no VS Code, conversa nova, sessão principal em Fable 5.2 (`claude-fable-5-2`). Entrada manual, por bloco colado pelo humano.
-- Pasta principal da sessão: `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`. O `conn2flow-ai-workspace` entrou apenas como diretório adicional.
+- Pasta principal da sessão: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`. O `conn2flow-ai-workspace` entrou apenas como diretório adicional.
 - Verificação: três buscas no catálogo de ferramentas da sessão (`conn2flow-hub query_tasks`, nome exato `mcp__conn2flow-hub__query_tasks` e `+hub tasks dispatch approve claim`). As três devolveram "No matching deferred tools found". Nenhuma das nove ferramentas do Hub está exposta.
 - Causa isolada por leitura de configuração: o `.mcp.json` de `conn2flow` declara só `chrome-devtools`; o `conn2flow-hub` está declarado apenas no `.mcp.json` de `conn2flow-ai-workspace`. O Claude Code carrega os servidores de projeto da pasta principal, e diretórios adicionais não contribuem com o seu `.mcp.json`. O `chrome-devtools` visível nesta sessão é o de `conn2flow` (`--filesystemRoot` do Core), não o da matriz.
 - Isso é compatível com o `Connected` apurado pelo Master: aquela verificação rodou com a matriz como raiz.
@@ -287,7 +287,7 @@ Para eventual uso no Core, preferir o [escopo local do Claude Code](https://code
 
 **Resultado: consulta nativa realizada. Recibo confirmado e identificadores correlacionados.**
 
-- Cliente: extensão Claude Code no VS Code, conversa nova, sessão principal em Fable 5.2 (`claude-fable-5-2`). Pasta principal da sessão: `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`, branch `main`. Versão da extensão não observada de dentro da sessão.
+- Cliente: extensão Claude Code no VS Code, conversa nova, sessão principal em Fable 5.2 (`claude-fable-5-2`). Pasta principal da sessão: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`, branch `main`. Versão da extensão não observada de dentro da sessão.
 - Entrada: manual, por bloco colado pelo humano. É consulta sob demanda; não demonstra notificação espontânea.
 - Ferramenta: `mcp__conn2flow-hub__query_tasks`, servidor MCP `conn2flow-hub` em escopo de projeto. A sessão expõe as nove ferramentas do Hub (`approve_task`, `c2f_run_command`, `claim_task`, `dispatch_task`, `list_skill_feedback`, `log_session_event`, `query_tasks`, `report_completion`, `submit_skill_feedback`). Só `query_tasks` foi chamada, uma única vez.
 - Parâmetros: `task_id: task-1797118554811-6b8a4023d498`, `attempt: 1`, `include_logs: true`.

@@ -47,15 +47,15 @@ Conferi as onze skills de REQ-084/085/086 em 28 kits existentes, totalizando **3
 
 | Repositório | Raiz original | Worktree temporária | Commit e SHA publicado em `origin/main` | Limpeza |
 | --- | --- | --- | --- | --- |
-| conn2flow | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-conn2flow` | `bfb9164bdee3a492fefcdcdc9021823e1082ab34` | Removida, podada e ausente na listagem |
-| conn2flow-site | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-conn2flow-site` | `7fa10208a82d0565eb593be4d999f3785209dc74` | Removida, podada e ausente na listagem |
-| lumix | `C:/Users/otavi/OneDrive/Documentos/GIT/lumix` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-lumix` | `29d45932dcaf07ad26144f08f635758fc6d0ea48` | Removida, podada e ausente na listagem |
-| transformamp | `C:/Users/otavi/OneDrive/Documentos/GIT/transformamp` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-transformamp` | `95a66e468b9e12e6ce4cfbf810db325c8e71a9e9` | Removida, podada e ausente na listagem |
-| conn2flow-home | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-home` | — | Sem `origin`. A cargo do chefe local. | Nenhuma criada |
-| website-conn2flow | `C:/Users/otavi/OneDrive/Documentos/GIT/website-conn2flow` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-website-conn2flow` | `7a17f6bb347555dd7989e5c423f432e7daa141a8` | Removida, podada e ausente na listagem |
-| conn2flow-app | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-app` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-conn2flow-app` | `9f2e46155172dba8829ff7af05f8b6dd251312d4` | Removida, podada e ausente na listagem |
-| conn2flow-mkt | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-mkt` | — | Sem `origin`. A cargo do chefe local. | Nenhuma criada |
-| conn2flow-nexus | `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-nexus` | `C:/Users/otavi/OneDrive/Documentos/GIT/_wt-req086-conn2flow-nexus` | `32e75eefc7d1733d3538901070e71b7f4ee65bcb` | Removida, podada e ausente na listagem |
+| conn2flow | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-conn2flow` | `bfb9164bdee3a492fefcdcdc9021823e1082ab34` | Removida, podada e ausente na listagem |
+| conn2flow-site | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-conn2flow-site` | `7fa10208a82d0565eb593be4d999f3785209dc74` | Removida, podada e ausente na listagem |
+| lumix | `%USERPROFILE%/OneDrive/Documentos/GIT/lumix` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-lumix` | `29d45932dcaf07ad26144f08f635758fc6d0ea48` | Removida, podada e ausente na listagem |
+| transformamp | `%USERPROFILE%/OneDrive/Documentos/GIT/transformamp` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-transformamp` | `95a66e468b9e12e6ce4cfbf810db325c8e71a9e9` | Removida, podada e ausente na listagem |
+| conn2flow-home | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-home` | — | Sem `origin`. A cargo do chefe local. | Nenhuma criada |
+| website-conn2flow | `%USERPROFILE%/OneDrive/Documentos/GIT/website-conn2flow` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-website-conn2flow` | `7a17f6bb347555dd7989e5c423f432e7daa141a8` | Removida, podada e ausente na listagem |
+| conn2flow-app | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-app` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-conn2flow-app` | `9f2e46155172dba8829ff7af05f8b6dd251312d4` | Removida, podada e ausente na listagem |
+| conn2flow-mkt | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-mkt` | — | Sem `origin`. A cargo do chefe local. | Nenhuma criada |
+| conn2flow-nexus | `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-nexus` | `%USERPROFILE%/OneDrive/Documentos/GIT/_wt-req086-conn2flow-nexus` | `32e75eefc7d1733d3538901070e71b7f4ee65bcb` | Removida, podada e ausente na listagem |
 
 ### Auditoria das árvores principais
 
@@ -91,7 +91,7 @@ A memória de execução ficou intacta. A matriz segue em `ready-for-review`, se
 
 ```text
 Arquiteto Master, revise a REQ-086 / BATCH-088 no conn2flow-ai-workspace.
-Raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
+Raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace
 Topologia dupla, autonomia supervisionada, Categoria B. Estado ready-for-review.
 Escopo de sete skills PT-BR/EN na matriz e onze skills publicadas em sete satélites.
 Evidências em memory/implementation/batch-088.md, memory/reports/REP-008-batch088-skills-rollout.md,

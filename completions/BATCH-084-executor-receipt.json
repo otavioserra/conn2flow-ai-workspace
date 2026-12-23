@@ -3,7 +3,7 @@
   "batch": "BATCH-084",
   "date": "2026-11-21",
   "repo": "conn2flow-ai-workspace",
-  "repo_root": "C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace",
+  "repo_root": "%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace",
   "matrix_branch": "main",
   "role": "executor",
   "topology": "dupla",

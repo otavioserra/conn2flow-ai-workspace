@@ -23,7 +23,7 @@
     "compile": "PASS"
   },
   "vsix": {
-    "path": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\vscode-extension\\conn2flow-tools-1.1.3.vsix",
+    "path": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\vscode-extension\\conn2flow-tools-1.1.3.vsix",
     "sha256": "22ea0d003b2f369fcb2246cabebc8eff7fa332c14a5b0decc50c8b80e534e102",
     "version": "1.1.3",
     "contents": "PASS"

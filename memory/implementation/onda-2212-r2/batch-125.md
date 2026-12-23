@@ -154,7 +154,7 @@ Correções do parecer de D (favorável com ressalvas). Logs `r2-*` em [batch-12
 **Preparação.** No PowerShell, não no Git Bash:
 
 ```powershell
-code --extensionDevelopmentPath="C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension" "C:\Users\otavi\OneDrive\Documentos\Conn2Flow\workspaces\conn2flow.code-workspace"
+code --extensionDevelopmentPath="$env:USERPROFILE\OneDrive\Documentos\GIT\conn2flow-ai-workspace\vscode-extension" "$env:USERPROFILE\OneDrive\Documentos\Conn2Flow\workspaces\conn2flow.code-workspace"
 ```
 
 Fazer tudo na janela que esse comando abrir. A versão continua 1.2.4, então ela não distingue esta árvore da extensão instalada. O passo 1 confirma qual está em uso.

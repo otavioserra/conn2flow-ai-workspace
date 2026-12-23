@@ -17,7 +17,7 @@ summary_medium: "Documenta a ativação em LANGUAGES, resources.map.php e rótul
 
 [Requisição](../human-requests/req-099.md) · [Checklist](../validation/VALIDATION-CHECKLIST.md#batch-101--req-099-2026-11-27)
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada, Categoria B.
 
 ## Live Todo List
 
@@ -75,4 +75,4 @@ Conferência posterior com `git ls-remote`, `git diff` e `git show` confirmou os
 
 ## Handoff supervisionado
 
-Projeto `conn2flow-ai-workspace`, raiz `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, REQ-099 / BATCH-101, topologia dupla. O lote está em `ready-for-review` para o Macro-Arquiteto revisar o diff local e preparar a homologação humana. A matriz ficou sem commit e sem push. O backlog separado para o Arquiteto do Core `conn2flow`, em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow`, é a ativação e desativação visual de idiomas em `/admin-environment/` a partir dos mapas de recursos do Core e do projeto.
+Projeto `conn2flow-ai-workspace`, raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, REQ-099 / BATCH-101, topologia dupla. O lote está em `ready-for-review` para o Macro-Arquiteto revisar o diff local e preparar a homologação humana. A matriz ficou sem commit e sem push. O backlog separado para o Arquiteto do Core `conn2flow`, em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow`, é a ativação e desativação visual de idiomas em `/admin-environment/` a partir dos mapas de recursos do Core e do projeto.

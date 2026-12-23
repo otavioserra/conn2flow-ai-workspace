@@ -7,7 +7,7 @@
 - **Modo:** `supervisionado`
 - **Topologia:** `triade`
 - **Projeto:** `conn2flow-ai-workspace`
-- **Raiz:** `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz:** `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - **Task MCP:** `task-1788262915507-xglp9`
 
 ## Live Todo List
@@ -62,16 +62,16 @@ Renderização com os caminhos reais deste repositório:
 ---
 🏷️ IDENTIFICAÇÃO DO PROJETO ALVO:
 - Projeto: conn2flow-ai-workspace
-- Caminho Raiz: c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace
-- Raiz SDD: c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\sdd
-- Arquivo de Entrada: c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\memory/human-requests\CURRENT.md
+- Caminho Raiz: %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace
+- Raiz SDD: %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace\sdd
+- Arquivo de Entrada: %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace\memory/human-requests\CURRENT.md
 ---
 
-Você é o Executor SDD do Conn2Flow. Implemente a requisição ativa aprovada [req-044.md](c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace\memory/human-requests\CURRENT.md), mantenha a Live Todo List, ...
+Você é o Executor SDD do Conn2Flow. Implemente a requisição ativa aprovada [req-044.md](%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace\memory/human-requests\CURRENT.md), mantenha a Live Todo List, ...
 ```
 
 ```text
-/goal [Projeto: conn2flow-ai-workspace | Raiz: c:\Users\otavi\...\conn2flow-ai-workspace | Entrada: c:\Users\otavi\...\sdd\human-requests\CURRENT.md] Leia o briefing ativo em sdd/human-requests/CURRENT.md (req-044.md), ...
+/goal [Projeto: conn2flow-ai-workspace | Raiz: %USERPROFILE%\...\conn2flow-ai-workspace | Entrada: %USERPROFILE%\...\sdd\human-requests\CURRENT.md] Leia o briefing ativo em sdd/human-requests/CURRENT.md (req-044.md), ...
 ```
 
 ### Teste 4: Recibo no MCP Hub

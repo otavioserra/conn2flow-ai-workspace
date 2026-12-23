@@ -19,7 +19,7 @@
   "traduzidas": 0,
   "divergentes": [
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-agent-visual-inspection",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-agent-visual-inspection/SKILL.md",
@@ -27,7 +27,7 @@
       "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-database-operations",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-database-operations/SKILL.md",
@@ -35,7 +35,7 @@
       "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-database-testing",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-database-testing/SKILL.md",
@@ -43,7 +43,7 @@
       "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-dev-scripts",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-dev-scripts/SKILL.md",
@@ -51,7 +51,7 @@
       "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-docker-environment",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-docker-environment/SKILL.md",
@@ -59,7 +59,7 @@
       "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-multilingual-skills-governance",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-multilingual-skills-governance/SKILL.md",
@@ -67,7 +67,7 @@
       "seed_sha256": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.gemini",
       "skill": "c2f-system-tasks",
       "motivo": "conteúdo diferente",
       "path": ".gemini/skills/c2f-system-tasks/SKILL.md",
@@ -75,7 +75,7 @@
       "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-agent-visual-inspection",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-agent-visual-inspection/SKILL.md",
@@ -83,7 +83,7 @@
       "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-database-operations",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-database-operations/SKILL.md",
@@ -91,7 +91,7 @@
       "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-database-testing",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-database-testing/SKILL.md",
@@ -99,7 +99,7 @@
       "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-dev-scripts",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-dev-scripts/SKILL.md",
@@ -107,7 +107,7 @@
       "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-docker-environment",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-docker-environment/SKILL.md",
@@ -115,7 +115,7 @@
       "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-documentation-governance",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-documentation-governance/SKILL.md",
@@ -123,7 +123,7 @@
       "seed_sha256": "e808db1fed3160038a1ec32c400171483585a61d5ee2e4b96392e76166a6a067"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-multilingual-skills-governance",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-multilingual-skills-governance/SKILL.md",
@@ -131,7 +131,7 @@
       "seed_sha256": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-multilingual-system",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-multilingual-system/SKILL.md",
@@ -139,7 +139,7 @@
       "seed_sha256": "667ae2ae7e585d0dc79be9385683e50caadb24e127ca0f47410d36c7604b2b6e"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "c2f-system-tasks",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/c2f-system-tasks/SKILL.md",
@@ -147,7 +147,7 @@
       "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "continue-mdd-batch",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/continue-mdd-batch/SKILL.md",
@@ -155,7 +155,7 @@
       "seed_sha256": "f87d2e9f163409d386b3fac1ff49d5d820965cd572d5cf98cdd252f22d2d1ce5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "project-validation",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/project-validation/SKILL.md",
@@ -163,7 +163,7 @@
       "seed_sha256": "4dc309dffb67975ae2d96ec6d24bb72d46a18ce42a158f4279c201b73e320bb1"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "raise-spec-change",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/raise-spec-change/SKILL.md",
@@ -171,7 +171,7 @@
       "seed_sha256": "36e80ed482ba43607cbac1d8c6107c12ed8fc1c0e7f568912aa9f40fd4139d9d"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.claude",
       "skill": "start-mdd-slice",
       "motivo": "conteúdo diferente",
       "path": ".claude/skills/start-mdd-slice/SKILL.md",
@@ -179,7 +179,7 @@
       "seed_sha256": "aac8e6637c6e9b7b5d958e0fad02d81c5b829a2252b1551bd0c9158dc8857b80"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-agent-visual-inspection",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-agent-visual-inspection/SKILL.md",
@@ -187,7 +187,7 @@
       "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-database-operations",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-database-operations/SKILL.md",
@@ -195,7 +195,7 @@
       "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-database-testing",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-database-testing/SKILL.md",
@@ -203,7 +203,7 @@
       "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-dev-scripts",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-dev-scripts/SKILL.md",
@@ -211,7 +211,7 @@
       "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-docker-environment",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-docker-environment/SKILL.md",
@@ -219,7 +219,7 @@
       "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-multilingual-skills-governance",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-multilingual-skills-governance/SKILL.md",
@@ -227,7 +227,7 @@
       "seed_sha256": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.cursor",
       "skill": "c2f-system-tasks",
       "motivo": "conteúdo diferente",
       "path": ".cursor/skills/c2f-system-tasks/SKILL.md",
@@ -235,7 +235,7 @@
       "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-agent-visual-inspection",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-agent-visual-inspection/SKILL.md",
@@ -243,7 +243,7 @@
       "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-database-operations",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-database-operations/SKILL.md",
@@ -251,7 +251,7 @@
       "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-database-testing",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-database-testing/SKILL.md",
@@ -259,7 +259,7 @@
       "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-dev-scripts",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-dev-scripts/SKILL.md",
@@ -267,7 +267,7 @@
       "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-docker-environment",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-docker-environment/SKILL.md",
@@ -275,7 +275,7 @@
       "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-multilingual-skills-governance",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-multilingual-skills-governance/SKILL.md",
@@ -283,7 +283,7 @@
       "seed_sha256": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.codex",
       "skill": "c2f-system-tasks",
       "motivo": "conteúdo diferente",
       "path": ".codex/skills/c2f-system-tasks/SKILL.md",
@@ -291,7 +291,7 @@
       "seed_sha256": "e0a08350d51e08142970aaa2b5bd1fd6b3c799e37828805147d3d397fadc30c4"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-agent-visual-inspection",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-agent-visual-inspection/SKILL.md",
@@ -299,7 +299,7 @@
       "seed_sha256": "997bcf3069a8286a0747e737dc06544085f29a772cef859ec3bd651e1318ef18"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-database-operations",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-database-operations/SKILL.md",
@@ -307,7 +307,7 @@
       "seed_sha256": "7a05f5c106eb88384568056776b23af46f2c662e1a76a1c4fb9c656eacd5616c"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-database-testing",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-database-testing/SKILL.md",
@@ -315,7 +315,7 @@
       "seed_sha256": "c40498303da14835387396262f16110e9d538f38c5a474d3097724ba3d5b07ed"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-dev-scripts",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-dev-scripts/SKILL.md",
@@ -323,7 +323,7 @@
       "seed_sha256": "f2b140b388616529b1e1f0ae23f30ee083cd5e937a3f5400c964f33ec3194ea7"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-docker-environment",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-docker-environment/SKILL.md",
@@ -331,7 +331,7 @@
       "seed_sha256": "40f6944870463ec311386e04ef04fea98e8b0ec15b5545befe1cfd89b2a6a2a5"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-multilingual-skills-governance",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-multilingual-skills-governance/SKILL.md",
@@ -339,7 +339,7 @@
       "seed_sha256": "135ba57335fcc727fe3dd2bda4af179ae157a7a10a1acf56361b8bd2c2d3a334"
     },
     {
-      "onde": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
+      "onde": "%USERPROFILE%\\OneDrive\\Documentos\\GIT\\conn2flow/.github",
       "skill": "c2f-system-tasks",
       "motivo": "conteúdo diferente",
       "path": ".github/skills/c2f-system-tasks/SKILL.md",

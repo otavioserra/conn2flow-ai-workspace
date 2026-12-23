@@ -31,7 +31,7 @@ summary_medium: "REQ-075 aprovada; triade, autonomo_monitorado. Homologações v
 
 ## Estado inicial e autorização
 
-Raiz matriz: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Core: C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow. CURRENT ainda apontava REQ-074; nova REQ-075 aprovada pelo Arquiteto e explicitamente acionada pelo humano. Branch main, HEAD 68d09c3, alinhada com origin/main na abertura.
+Raiz matriz: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Core: %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow. CURRENT ainda apontava REQ-074; nova REQ-075 aprovada pelo Arquiteto e explicitamente acionada pelo humano. Branch main, HEAD 68d09c3, alinhada com origin/main na abertura.
 
 Entrega BATCH-076 permanece local e revisada; usuário autorizou commit/push/merge nesta sessão. Três skills canônicas anteriores (.gemini c2f-ai-features, c2f-modelo-templates, c2f-module-visual-assets) são alterações alheias e permanecem fora da consolidação, assim como suas cópias propagadas. Não usar staging amplo.
 

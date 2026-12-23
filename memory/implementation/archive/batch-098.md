@@ -17,7 +17,7 @@ summary_medium: "Fase 2 do ARCH-019. CLI e extensão VS Code 1.2.4 consultam e a
 
 [Requisição](../../human-requests/archive/original/req-096.md) · [BATCH-097](batch-097.md) · [Checklist](../../validation/archive/validation-098.md#batch-098--req-096-2026-11-24) · [FEAT-017](../../reports/REP-018-batch098-remote-skill-sync.md)
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. Execução deste lote restrita à matriz e a fixtures temporárias.
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`. Topologia dupla, autonomia supervisionada e Categoria B. Execução deste lote restrita à matriz e a fixtures temporárias.
 
 ## Live Todo List
 
@@ -46,4 +46,4 @@ O VSIX 1.2.4 complementa os artefatos 1.2.3 e 1.1.7 preservados na REQ-095. O te
 
 ## Handoff supervisionado
 
-> Macro-Arquiteto, revise REQ-095 / BATCH-097 e REQ-096 / BATCH-098 na matriz conn2flow-ai-workspace, raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Topologia dupla, autonomia supervisionada, Categoria B. Confira os lotes, o checklist, os relatórios FEAT-017 e o VSIX 1.2.4 em workspace confiável. A homologação humana e a consolidação da matriz seguem para revisão.
+> Macro-Arquiteto, revise REQ-095 / BATCH-097 e REQ-096 / BATCH-098 na matriz conn2flow-ai-workspace, raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace. Topologia dupla, autonomia supervisionada, Categoria B. Confira os lotes, o checklist, os relatórios FEAT-017 e o VSIX 1.2.4 em workspace confiável. A homologação humana e a consolidação da matriz seguem para revisão.

@@ -14,7 +14,7 @@ summary_medium: "Registra diferenças entre o checkout principal e a implementa�
 
 ## Contexto da rodada
 
-Matriz `conn2flow-ai-workspace` em `C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Topologia dupla, autonomia supervisionada, Categoria B. [REQ-102](../human-requests/req-102.md) · [BATCH-104](../implementation/batch-104.md).
+Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, branch `main`. Topologia dupla, autonomia supervisionada, Categoria B. [REQ-102](../human-requests/req-102.md) · [BATCH-104](../implementation/batch-104.md).
 
 ## Dificuldades e atritos
 

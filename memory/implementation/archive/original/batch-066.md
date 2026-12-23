@@ -1,7 +1,7 @@
 # BATCH-066 — Lições de 2026-10-01 nas skills
 
 - Projeto: `conn2flow-ai-workspace`
-- Raiz: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- Raiz: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - Requisição: [REQ-064](../../../human-requests/archive/original/req-064.md)
 - Status: `ready-for-review`
 - Executor: Claude Code

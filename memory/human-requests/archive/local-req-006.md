@@ -25,14 +25,14 @@ Atualizar os quatro scripts:
 
 ### B. Rollout nos Repositórios Reais
 Rodar os instaladores atualizados utilizando a flag `-Force` (ou `--force`) e a linguagem `pt-br` nos seguintes caminhos de destino no computador do usuário:
-1.  **Conn2Flow Core**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow` (Claude Kit)
-2.  **Conn2Flow Nexus**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-nexus` (Claude Kit)
-3.  **Lumix**: `C:\Users\otavi\OneDrive\Documentos\GIT\lumix` (Claude Kit)
-4.  **Conn2Flow Site**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-site` (Copilot Kit)
+1.  **Conn2Flow Core**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow` (Claude Kit)
+2.  **Conn2Flow Nexus**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-nexus` (Claude Kit)
+3.  **Lumix**: `%USERPROFILE%\OneDrive\Documentos\GIT\lumix` (Claude Kit)
+4.  **Conn2Flow Site**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-site` (Copilot Kit)
 
 ### C. Alinhamento da Governança Local no Workspace
-1.  Atualizar o [sdd/implementation/BATCH-INDEX.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/implementation/BATCH-INDEX.md) público do workspace para adicionar o **BATCH-003** como `in-progress` (Otimização de Contexto nos Projetos Alvo).
-2.  Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/validation/VALIDATION-CHECKLIST.md) público para adicionar a seção do `BATCH-003`.
+1.  Atualizar o [sdd/implementation/BATCH-INDEX.md](../../implementation/BATCH-INDEX.md) público do workspace para adicionar o **BATCH-003** como `in-progress` (Otimização de Contexto nos Projetos Alvo).
+2.  Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](../../validation/VALIDATION-CHECKLIST.md) público para adicionar a seção do `BATCH-003`.
 
 ---
 

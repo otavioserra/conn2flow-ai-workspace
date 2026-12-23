@@ -40,8 +40,8 @@ Atualizar as instruções de sistema para que as IAs executoras saibam e respeit
 ### C. Alinhamento da Governança no Nosso Workspace Local
 Aplicar a estrutura no nosso próprio diretório `sdd/`:
 1.  Criar as subpastas `archive/` com seus respectivos `README.md` sob `sdd/decisions/`, `sdd/human-requests/`, `sdd/implementation/` e `sdd/validation/`.
-2.  Atualizar o [sdd/implementation/BATCH-INDEX.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/implementation/BATCH-INDEX.md) público, definindo esta tarefa como **BATCH-002** (corrigindo a sequência pública de lotes para 000, 001, 002, 003, etc.).
-3.  Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/validation/VALIDATION-CHECKLIST.md) público para adicionar a checklist do BATCH-002.
+2.  Atualizar o [sdd/implementation/BATCH-INDEX.md](../../implementation/BATCH-INDEX.md) público, definindo esta tarefa como **BATCH-002** (corrigindo a sequência pública de lotes para 000, 001, 002, 003, etc.).
+3.  Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](../../validation/VALIDATION-CHECKLIST.md) público para adicionar a checklist do BATCH-002.
 
 ---
 

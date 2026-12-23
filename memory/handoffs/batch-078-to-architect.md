@@ -12,8 +12,8 @@ summary_medium: "REQ-076 / BATCH-078, dupla, autonomia monitorada.\nParecer inde
 # Handoff — REQ-076 / BATCH-078
 
 Projeto: **conn2flow-ai-workspace**.
-Raiz absoluta: **C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace**.
-Alvos alterados adicionais: **conn2flow**, C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow; **conn2flow-site**, C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-site.
+Raiz absoluta: **%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace**.
+Alvos alterados adicionais: **conn2flow**, %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow; **conn2flow-site**, %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-site.
 Topologia: **dupla**. Autonomia: **autonomo_monitorado**.
 
 ## Estado técnico e evidências
@@ -36,4 +36,4 @@ Dezesseis worktrees secundárias preservadas por alterações, arquivos não ras
 
 ## Próximo acionamento
 
-Macro-Arquiteto: na raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, leia REQ-076, BATCH-078, o recibo e o parecer em memory/human-reviews/rev-078.md. Avalie as exceções de preservação antes da consolidação; não apague árvores sujas nem arquivos sem integração comprovada. Mantenha pendências humanas anteriores e a assinatura de homologação em aberto. Topologia dupla, autonomia monitorada; nenhuma autorização de produção.
+Macro-Arquiteto: na raiz %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace, leia REQ-076, BATCH-078, o recibo e o parecer em memory/human-reviews/rev-078.md. Avalie as exceções de preservação antes da consolidação; não apague árvores sujas nem arquivos sem integração comprovada. Mantenha pendências humanas anteriores e a assinatura de homologação em aberto. Topologia dupla, autonomia monitorada; nenhuma autorização de produção.

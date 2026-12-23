@@ -1,7 +1,7 @@
 # BATCH-065 — Integração do Chrome DevTools MCP Server
 
 - Projeto: `conn2flow-ai-workspace`
-- Raiz: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- Raiz: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
 - Requisição: [REQ-063](../../human-requests/archive/req-063.md)
 - Status: `ready-for-review`
 - Executor: OpenAI Codex

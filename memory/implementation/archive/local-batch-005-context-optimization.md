@@ -32,10 +32,10 @@ Este lote implementa a estrutura física de arquivamento (/archive/) nos boilerp
   - [x] `sdd/human-requests/archive/README.md`
   - [x] `sdd/implementation/archive/README.md`
   - [x] `sdd/validation/archive/README.md`
-- [x] Atualizar o [sdd/implementation/BATCH-INDEX.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/implementation/BATCH-INDEX.md) público:
+- [x] Atualizar o [sdd/implementation/BATCH-INDEX.md](../BATCH-INDEX.md) público:
   - [x] Renomear os lotes para reinserir este como `BATCH-002` de forma sequencial.
   - [x] Marcar o `BATCH-002` como `in-progress`.
-- [x] Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](file:///c:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/memory/validation/VALIDATION-CHECKLIST.md) público adicionando a seção para o `BATCH-002`.
+- [x] Atualizar o [sdd/validation/VALIDATION-CHECKLIST.md](../../validation/VALIDATION-CHECKLIST.md) público adicionando a seção para o `BATCH-002`.
 
 ---
 

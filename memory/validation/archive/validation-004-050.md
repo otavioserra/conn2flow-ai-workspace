@@ -540,7 +540,7 @@ Archived on 2026-09-28 as part of BATCH-061 (SDD Ecosystem Pruning).
 #### Teste 4: instalação local
 
 * **Procedimento**: tentativa pelo CLI oficial e, após bloqueio `EPERM` causado pela extensão carregada, atualização restrita de `package.json` e `out/` no destino absoluto validado.
-* **Evidência**: hashes SHA-256 de `extension.js`, `markdownPreviewPolicy.js` e `package.json` idênticos entre o repositório e `C:\Users\otavi\.vscode\extensions\conn2flow.conn2flow-tools-1.0.0`.
+* **Evidência**: hashes SHA-256 de `extension.js`, `markdownPreviewPolicy.js` e `package.json` idênticos entre o repositório e `%USERPROFILE%\.vscode\extensions\conn2flow.conn2flow-tools-1.0.0`.
 
 #### Teste 5: comportamento no Extension Host
 
@@ -903,7 +903,7 @@ Archived on 2026-09-28 as part of BATCH-061 (SDD Ecosystem Pruning).
 - **Novo teste unitário**: `vscode-extension/test/agentPromptPolicy.test.cjs` com 12/12 casos verdes, incluindo a asserção `prompt.includes('[req-044.md](' + CURRENT_PATH + ')')` com caminho absoluto e `findOrphanPlaceholders(prompt)` retornando `[]` em `pt-BR` e `en`.
 - **Módulo puro**: `vscode-extension/src/agentPromptPolicy.ts` isola `buildAgentPromptIdentity()` e `findOrphanPlaceholders()` da dependência de `vscode`, seguindo o padrão de `repositoryLocator.ts` e `hubTaskWatcherPolicy.ts`.
 - **Paridade de catálogos**: `localizationCatalog.test.cjs` continua verde (paridade estrita `en`/`ptBR`), `packageNls.test.cjs` continua verde (88 chaves em cada arquivo NLS) e o novo teste de sincronismo exige igualdade byte a byte dos dois templates entre `package.nls.*` e o catálogo de runtime.
-- **Saída real verificada**: prompt renderizado com `Projeto: conn2flow-ai-workspace`, `Caminho Raiz: c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`, `Raiz SDD: ...\sdd` e link `[req-044.md](...\sdd\human-requests\CURRENT.md)`; instrução `/goal` iniciando com `[Projeto: ... | Raiz: ... | Entrada: ...]`.
+- **Saída real verificada**: prompt renderizado com `Projeto: conn2flow-ai-workspace`, `Caminho Raiz: %USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`, `Raiz SDD: ...\sdd` e link `[req-044.md](...\sdd\human-requests\CURRENT.md)`; instrução `/goal` iniciando com `[Projeto: ... | Raiz: ... | Entrada: ...]`.
 - **Recibo MCP Hub**: `completions/BATCH-046-executor-receipt.json` com `role: "executor"`, `req_id: "REQ-044"` e `task_id: "task-1788262915507-xglp9"`.
 - **Detalhamento do lote**: [batch-046.md](../../implementation/archive/batch-046.md).
 

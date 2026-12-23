@@ -12,8 +12,8 @@ summary_medium: Rastreamento detalhado da resolução de conflitos de governanç
 # BATCH-075 — Consolidação Harmônica das Branches MDD (REQ-071 e REQ-072), Resolução de Conflitos e Unificação na `main`
 
 - **Projeto**: Multi-Repositório: `conn2flow-ai-workspace` (Matriz Central) e `conn2flow` (Core)
-- **Raiz Matriz**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
-- **Raiz Core**: `C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow`
+- **Raiz Matriz**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`
+- **Raiz Core**: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow`
 - **Requisição**: [REQ-073](../../human-requests/archive/req-073.md)
 - **Status**: `complete`
 - **Autonomia**: `autonomo_monitorado`
@@ -83,7 +83,7 @@ Entrega técnica completa, integrada e publicada em `main` na matriz e no Core. 
 - Compilação TypeScript produziu diferenças apenas de CRLF/LF nos dois JS gerados; conteúdo normalizado conferido idêntico ao commit, finais de linha normalizados antes do checkout da main.
 - Preservadas fora dos commits as três skills locais já modificadas e output/ não versionado do Core. Nenhuma propagação global de skills, poda de memórias, alteração de SPEC ou deploy executado.
 - Aviso não bloqueante: depreciação Starlette/AnyIO BlockingPortal. Não exercitados banco, UI, suíte PHP integral, Linux ou CI remota. Contratos herdados de init/compact mantidos; auditoria global de divergências de skills dos lotes anteriores não repetida nesta consolidação.
-- MCP Hub indisponível; revisão via subagente local autorizado e recibo persistente. Retorno ao Macro-Arquiteto/humano: conferir esta entrega e REV-075 para homologação identificada. Projeto matriz conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace; Core conn2flow em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow; REQ-073 / BATCH-075; dupla/triade; autonomo_monitorado.
+- MCP Hub indisponível; revisão via subagente local autorizado e recibo persistente. Retorno ao Macro-Arquiteto/humano: conferir esta entrega e REV-075 para homologação identificada. Projeto matriz conn2flow-ai-workspace em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace; Core conn2flow em %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow; REQ-073 / BATCH-075; dupla/triade; autonomo_monitorado.
 
 ### Evidências
 
