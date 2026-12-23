@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.selectCore = selectCore;
 exports.coreCliRequest = coreCliRequest;
 const vscode = require("vscode");
 const fs = require("fs");
@@ -27,6 +28,21 @@ function foreignEnvironment(root) {
     }
 }
 /**
+ * O único Core que a janela permite usar, ou o motivo da recusa. Com `usesProject`,
+ * a lista de projetos que o painel leu também precisa ser a desse Core.
+ */
+function selectCore(usesProject) {
+    const roots = workspaceLocator_1.WorkspaceLocator.getCoreCliRoots();
+    if (roots.length === 0)
+        return { refusal: localizationManager_1.LocalizationManager.t('command.cliMissing') };
+    if (roots.length > 1)
+        return { refusal: localizationManager_1.LocalizationManager.t('command.cliAmbiguous', { roots: roots.join(' · ') }) };
+    const foreign = usesProject ? foreignEnvironment(roots[0]) : undefined;
+    if (foreign)
+        return { refusal: localizationManager_1.LocalizationManager.t('command.environmentMismatch', { environment: foreign, root: roots[0] }) };
+    return { root: roots[0] };
+}
+/**
  * Monta a execução direta do CLI do Core: PHP e `cli/c2f.php` absolutos, um
  * argumento por item e nenhum shell. O terminal ativo não participa.
  * Quando algo impede a execução, avisa e devolve `undefined`.
@@ -46,21 +62,16 @@ function coreCliRequest(call) {
         args.push((call.projectPrefix ?? '') + project);
     }
     args.push(...(call.flags ?? '').split(' ').filter(Boolean));
-    const roots = workspaceLocator_1.WorkspaceLocator.getCoreCliRoots();
-    if (roots.length === 0)
-        return refuse(localizationManager_1.LocalizationManager.t('command.cliMissing'));
-    if (roots.length > 1)
-        return refuse(localizationManager_1.LocalizationManager.t('command.cliAmbiguous', { roots: roots.join(' · ') }));
-    const foreign = call.project === undefined ? undefined : foreignEnvironment(roots[0]);
-    if (foreign)
-        return refuse(localizationManager_1.LocalizationManager.t('command.environmentMismatch', { environment: foreign, root: roots[0] }));
+    const core = selectCore(call.project !== undefined);
+    if ('refusal' in core)
+        return refuse(core.refusal);
     const php = (0, executableLocator_1.findExecutable)('php');
     if (!php)
         return refuse(localizationManager_1.LocalizationManager.t('command.phpMissing'));
     return {
         command: `php cli/c2f.php ${args.join(' ')}`,
-        process: { file: php, args: [path.join(roots[0], 'cli', 'c2f.php'), ...args], env: (0, executableLocator_1.gitBashEnvironment)() },
-        cwd: roots[0]
+        process: { file: php, args: [path.join(core.root, 'cli', 'c2f.php'), ...args], env: (0, executableLocator_1.gitBashEnvironment)() },
+        cwd: core.root
     };
 }
 //# sourceMappingURL=coreCli.js.map

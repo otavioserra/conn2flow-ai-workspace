@@ -10,6 +10,7 @@ const util_1 = require("util");
 const executableLocator_1 = require("../executableLocator");
 const actionFormPanel_1 = require("./actionFormPanel");
 const commandRunner_1 = require("./commandRunner");
+const coreCli_1 = require("./coreCli");
 const localizationManager_1 = require("./localizationManager");
 const workspaceLocator_1 = require("./workspaceLocator");
 const releasePolicy_1 = require("../releasePolicy");
@@ -18,6 +19,8 @@ class ReleaseManager {
     static permission = 'unknown';
     static viewerPermission = '';
     static repositoryUrl;
+    /** Core ao qual `repositoryUrl` pertence. */
+    static repositoryRoot;
     static context;
     static executionGates = new Map();
     static initialize(context) {
@@ -39,13 +42,18 @@ class ReleaseManager {
             ? blockers.map(blocker => this.blockerLabel(blocker)).join('; ')
             : localizationManager_1.LocalizationManager.t('release.notPrepared');
     }
-    static async verifyPermission(onChanged, silent = false) {
-        const root = workspaceLocator_1.WorkspaceLocator.getCoreRoot();
+    /** O Core da seleção válida. Sem ele, avisa e nada começa, nem consulta ao Git ou ao GitHub. */
+    static requireCore() {
+        const core = (0, coreCli_1.selectCore)(false);
+        if ('root' in core)
+            return core.root;
+        vscode.window.showErrorMessage(core.refusal);
+        return undefined;
+    }
+    static async verifyPermission(onChanged, silent = false, root = this.requireCore()) {
         if (!root) {
             this.permission = 'unknown';
-            if (!silent) {
-                vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('release.permissionUnknown', { reason: localizationManager_1.LocalizationManager.t('release.coreMissing') }));
-            }
+            this.viewerPermission = '';
             onChanged?.();
             return;
         }
@@ -58,6 +66,7 @@ class ReleaseManager {
             this.viewerPermission = String(info.viewerPermission || '').toUpperCase();
             this.permission = (0, releasePolicy_1.classifyViewerPermission)(this.viewerPermission);
             this.repositoryUrl = typeof info.url === 'string' ? info.url : undefined;
+            this.repositoryRoot = root;
             if (!silent && this.permission === 'allowed') {
                 vscode.window.setStatusBarMessage(localizationManager_1.LocalizationManager.t('release.permissionAllowed', { permission: this.viewerPermission }), 3000);
             }
@@ -77,14 +86,12 @@ class ReleaseManager {
         }
     }
     static async prepare(product, onChanged) {
-        const root = workspaceLocator_1.WorkspaceLocator.getCoreRoot();
-        if (!root || !this.context) {
-            vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('release.coreMissing'));
+        const root = this.requireCore();
+        if (!root || !this.context)
             return;
-        }
         const definition = this.definition(product);
         vscode.window.setStatusBarMessage(`$(sync~spin) ${localizationManager_1.LocalizationManager.t('release.preparingFeedback', { product: definition.label })}`, 3000);
-        await this.verifyPermission(undefined, true);
+        await this.verifyPermission(undefined, true, root);
         const currentVersion = this.readVersion(root, definition);
         if (!currentVersion) {
             vscode.window.showErrorMessage(localizationManager_1.LocalizationManager.t('release.preflightFailed', {
@@ -98,6 +105,7 @@ class ReleaseManager {
             ...generated,
             ...(existing?.currentVersion === currentVersion ? existing : {}),
             documentationFingerprint: '',
+            coreRoot: root,
             preparedAt: new Date().toISOString()
         };
         const initialDiagnostics = await this.diagnose(root, definition, initial.increment, false);
@@ -181,6 +189,7 @@ class ReleaseManager {
             releaseNotes: String(values.releaseNotes),
             mode: values.mode === 'manual' ? 'manual' : 'automatic',
             documentationFingerprint: initialDiagnostics.documentation.fingerprint,
+            coreRoot: root,
             preparedAt: new Date().toISOString()
         };
         await this.saveDraft(draft);
@@ -211,13 +220,11 @@ class ReleaseManager {
         }
     }
     static async execute(product, runner, onChanged) {
-        const root = workspaceLocator_1.WorkspaceLocator.getCoreRoot();
-        const draft = this.loadDraft(product);
-        if (!root) {
-            await this.showBlockedActions(product, localizationManager_1.LocalizationManager.t('release.coreMissing'));
+        const root = this.requireCore();
+        if (!root)
             return;
-        }
-        if (!draft) {
+        const draft = this.loadDraft(product);
+        if (!draft || draft.coreRoot !== root) {
             await this.showBlockedActions(product, localizationManager_1.LocalizationManager.t('release.executionBlocked', {
                 blockers: this.blockerLabel('draft-missing')
             }));
@@ -232,7 +239,7 @@ class ReleaseManager {
             }));
             return;
         }
-        await this.verifyPermission(undefined, true);
+        await this.verifyPermission(undefined, true, root);
         const definition = this.definition(product);
         const diagnostics = await this.diagnose(root, definition, draft.increment, true, draft.documentationFingerprint);
         this.executionGates.set(product, diagnostics.gate);
@@ -255,7 +262,8 @@ class ReleaseManager {
             current: diagnostics.version,
             next,
             tag,
-            mode: draft.mode
+            mode: draft.mode,
+            root
         }), { modal: true }, localizationManager_1.LocalizationManager.t('command.confirmButton'));
         if (!finalConfirmation)
             return;
@@ -305,9 +313,11 @@ class ReleaseManager {
         }
     }
     static async openActions() {
-        const root = workspaceLocator_1.WorkspaceLocator.getCoreRoot();
-        let base = this.repositoryUrl;
-        if (!base && root) {
+        const root = this.requireCore();
+        if (!root)
+            return;
+        let base = this.repositoryRoot === root ? this.repositoryUrl : undefined;
+        if (!base) {
             try {
                 base = (0, releasePolicy_1.githubRepositoryUrl)(await this.git(root, ['remote', 'get-url', 'origin']));
             }

@@ -2,6 +2,7 @@ import { execFile } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { findExecutable } from '../executableLocator';
 import { TranslationKey } from '../localizationCatalog';
 import {
     buildConflictDetailsArgs,
@@ -16,15 +17,21 @@ import {
     parseConflictList,
     requiredConflictFilePaths
 } from '../projectConflictsPolicy';
+import { selectCore } from './coreCli';
 import { LocalizationManager } from './localizationManager';
 import { DevProject, ProjectsManager } from './projectsManager';
-import { WorkspaceLocator } from './workspaceLocator';
 
 const actionLabels: Record<DeliveryConflictAction, TranslationKey> = {
     sobrescrever: 'projects.conflictAction.overwrite',
     manter: 'projects.conflictAction.keep',
     mesclar: 'projects.conflictAction.merge'
 };
+
+/** Core e PHP escolhidos no início. O fluxo inteiro usa os mesmos. */
+interface ConflictCli {
+    root: string;
+    php: string;
+}
 
 export class ProjectConflictsManager {
     public static async openForProject(projectId?: string, onResolved?: () => void): Promise<void> {
@@ -33,11 +40,24 @@ export class ProjectConflictsManager {
             return;
         }
 
+        const core = selectCore(true);
+        if ('refusal' in core) {
+            vscode.window.showErrorMessage(core.refusal);
+            return;
+        }
+        const php = findExecutable('php');
+        if (!php) {
+            vscode.window.showErrorMessage(LocalizationManager.t('command.phpMissing'));
+            return;
+        }
+        const cli = { root: core.root, php };
+
         const project = await this.selectProject(projectId);
         if (!project) return;
 
         try {
             const result = await this.runCli(
+                cli,
                 buildConflictListArgs(project.id),
                 parseConflictList
             );
@@ -61,10 +81,11 @@ export class ProjectConflictsManager {
             if (!selected) return;
 
             const details = await this.runCli(
+                cli,
                 buildConflictDetailsArgs(project.id, selected.conflict.id),
                 parseConflictDetails
             );
-            await this.openConflict(project, details.choque, details.arquivos);
+            await this.openConflict(cli.root, project, details.choque, details.arquivos);
 
             if (details.choque.acoes.includes('mesclar')) {
                 const continueLabel = LocalizationManager.t('projects.conflictContinue');
@@ -75,7 +96,7 @@ export class ProjectConflictsManager {
                 if (choice !== continueLabel) return;
             }
 
-            await this.resolveConflict(project, details.choque, details.arquivos.mesclado, onResolved);
+            await this.resolveConflict(cli, project, details.choque, details.arquivos.mesclado, onResolved);
         } catch (error) {
             vscode.window.showErrorMessage(
                 LocalizationManager.t('projects.conflictError', { message: this.errorMessage(error) })
@@ -106,13 +127,11 @@ export class ProjectConflictsManager {
     }
 
     private static async openConflict(
+        coreRoot: string,
         project: DevProject,
         conflict: DeliveryConflict,
         files: DeliveryConflictFiles
     ): Promise<void> {
-        const coreRoot = WorkspaceLocator.getCoreRoot();
-        if (!coreRoot) throw new Error(LocalizationManager.t('projects.coreMissing'));
-
         const resolve = (filePath?: string) => filePath ? this.resolveCliPath(coreRoot, filePath) : undefined;
         const paths = { 'no-ar': resolve(files['no-ar']), nova: resolve(files.nova), mesclado: resolve(files.mesclado) };
         const requiredPaths = requiredConflictFilePaths(conflict, files)
@@ -149,6 +168,7 @@ export class ProjectConflictsManager {
     }
 
     private static async resolveConflict(
+        cli: ConflictCli,
         project: DevProject,
         conflict: DeliveryConflict,
         mergedFile: string | undefined,
@@ -172,10 +192,8 @@ export class ProjectConflictsManager {
 
         let local = false;
         if (selected.action === 'mesclar') {
-            const coreRoot = WorkspaceLocator.getCoreRoot();
-            if (!coreRoot) throw new Error(LocalizationManager.t('projects.coreMissing'));
             if (!mergedFile) throw new ConflictPolicyError('invalid-response');
-            const mergePath = this.resolveCliPath(coreRoot, mergedFile);
+            const mergePath = this.resolveCliPath(cli.root, mergedFile);
             const mergeDocument = await vscode.workspace.openTextDocument(vscode.Uri.file(mergePath));
             if (mergeDocument.isDirty && !(await mergeDocument.save())) return;
 
@@ -201,6 +219,7 @@ export class ProjectConflictsManager {
         }
 
         await this.runCli(
+            cli,
             buildResolveConflictArgs(project.id, conflict.id, selected.action, local),
             parseCliSuccess
         );
@@ -218,16 +237,10 @@ export class ProjectConflictsManager {
         return path.isAbsolute(filePath) ? filePath : path.resolve(coreRoot, filePath);
     }
 
-    private static runCli<T>(args: string[], parseOutput: (output: string) => T): Promise<T> {
-        const coreRoot = WorkspaceLocator.getCoreRoot();
-        if (!coreRoot) return Promise.reject(new Error(LocalizationManager.t('projects.coreMissing')));
-
-        const command = process.platform === 'win32' ? 'php' : './c2f';
-        const commandArgs = process.platform === 'win32' ? ['cli/c2f.php', ...args] : args;
-
+    private static runCli<T>(cli: ConflictCli, args: string[], parseOutput: (output: string) => T): Promise<T> {
         return new Promise((resolve, reject) => {
-            execFile(command, commandArgs, {
-                cwd: coreRoot,
+            execFile(cli.php, [path.join(cli.root, 'cli', 'c2f.php'), ...args], {
+                cwd: cli.root,
                 windowsHide: true,
                 encoding: 'utf8',
                 maxBuffer: 1024 * 1024

@@ -89,7 +89,7 @@
   "command.conn2flow.ai.sync": "🔌 Sincronizar Skills (ai:sync)",
   "command.conn2flow.ai.syncAllRepos": "📡 Distribuir Skills p/ Todos os Repos (sync-all-repos)",
   "command.conn2flow.ai.syncSkills": "⚡ Sincronizar Skills (1-Click)",
-  "command.conn2flow.ai.validateSkills": "✅ Validar 36 Skills (ai:sync)",
+  "command.conn2flow.ai.validateSkills": "✅ Validar Skills (ai:sync)",
   "command.conn2flow.ai.openPlaybook": "🧭 Abrir Playbook Multi-Agentes",
   "command.conn2flow.ai.openCatalog": "🧠 Abrir Catálogo de Skills",
   "command.conn2flow.ai.openAgents": "📄 Abrir AGENTS.md",

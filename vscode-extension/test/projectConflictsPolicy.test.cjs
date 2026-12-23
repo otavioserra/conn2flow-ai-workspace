@@ -1,3 +1,4 @@
+require('./support/processGuard.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -137,7 +138,7 @@ test('gerenciador captura o CLI, exige Workspace Trust e apresenta erros sem pro
         'utf8'
     );
 
-    assert.match(source, /execFile\(command, commandArgs/);
+    assert.match(source, /execFile\(cli\.php, \[path\.join\(cli\.root, 'cli', 'c2f\.php'\)/);
     assert.match(source, /if \(!vscode\.workspace\.isTrusted\)/);
     assert.match(source, /vscode\.commands\.executeCommand\(\s*'vscode\.diff'/);
     assert.match(source, /showErrorMessage\(\s*LocalizationManager\.t\('projects\.conflictError'/);

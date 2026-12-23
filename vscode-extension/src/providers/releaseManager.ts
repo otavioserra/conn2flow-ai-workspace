@@ -7,6 +7,7 @@ import { promisify } from 'util';
 import { findExecutable, gitBashEnvironment } from '../executableLocator';
 import { ActionFormPanel } from './actionFormPanel';
 import { CommandRunner } from './commandRunner';
+import { selectCore } from './coreCli';
 import { LocalizationManager } from './localizationManager';
 import { WorkspaceLocator } from './workspaceLocator';
 import { TranslationKey } from '../localizationCatalog';
@@ -46,6 +47,8 @@ interface ReleaseDefinition {
 
 interface StoredReleaseDraft extends ReleaseDraftSuggestion {
   documentationFingerprint: string;
+  /** Core em que o rascunho foi preparado. O release só segue nele. */
+  coreRoot?: string;
   preparedAt: string;
 }
 
@@ -74,6 +77,8 @@ export class ReleaseManager {
   private static permission: ReleasePermission = 'unknown';
   private static viewerPermission = '';
   private static repositoryUrl: string | undefined;
+  /** Core ao qual `repositoryUrl` pertence. */
+  private static repositoryRoot: string | undefined;
   private static context: vscode.ExtensionContext | undefined;
   private static readonly executionGates = new Map<ReleaseProduct, ReleaseGateResult>();
 
@@ -101,15 +106,22 @@ export class ReleaseManager {
       : LocalizationManager.t('release.notPrepared');
   }
 
-  public static async verifyPermission(onChanged?: () => void, silent = false): Promise<void> {
-    const root = WorkspaceLocator.getCoreRoot();
+  /** O Core da seleção válida. Sem ele, avisa e nada começa, nem consulta ao Git ou ao GitHub. */
+  private static requireCore(): string | undefined {
+    const core = selectCore(false);
+    if ('root' in core) return core.root;
+    vscode.window.showErrorMessage(core.refusal);
+    return undefined;
+  }
+
+  public static async verifyPermission(
+    onChanged?: () => void,
+    silent = false,
+    root = this.requireCore()
+  ): Promise<void> {
     if (!root) {
       this.permission = 'unknown';
-      if (!silent) {
-        vscode.window.showWarningMessage(
-          LocalizationManager.t('release.permissionUnknown', { reason: LocalizationManager.t('release.coreMissing') })
-        );
-      }
+      this.viewerPermission = '';
       onChanged?.();
       return;
     }
@@ -126,6 +138,7 @@ export class ReleaseManager {
       this.viewerPermission = String(info.viewerPermission || '').toUpperCase();
       this.permission = classifyViewerPermission(this.viewerPermission);
       this.repositoryUrl = typeof info.url === 'string' ? info.url : undefined;
+      this.repositoryRoot = root;
       if (!silent && this.permission === 'allowed') {
         vscode.window.setStatusBarMessage(
           LocalizationManager.t('release.permissionAllowed', { permission: this.viewerPermission }),
@@ -150,18 +163,15 @@ export class ReleaseManager {
   }
 
   public static async prepare(product: ReleaseProduct, onChanged?: () => void): Promise<void> {
-    const root = WorkspaceLocator.getCoreRoot();
-    if (!root || !this.context) {
-      vscode.window.showWarningMessage(LocalizationManager.t('release.coreMissing'));
-      return;
-    }
+    const root = this.requireCore();
+    if (!root || !this.context) return;
 
     const definition = this.definition(product);
     vscode.window.setStatusBarMessage(
       `$(sync~spin) ${LocalizationManager.t('release.preparingFeedback', { product: definition.label })}`,
       3000
     );
-    await this.verifyPermission(undefined, true);
+    await this.verifyPermission(undefined, true, root);
     const currentVersion = this.readVersion(root, definition);
     if (!currentVersion) {
       vscode.window.showErrorMessage(
@@ -184,6 +194,7 @@ export class ReleaseManager {
       ...generated,
       ...(existing?.currentVersion === currentVersion ? existing : {}),
       documentationFingerprint: '',
+      coreRoot: root,
       preparedAt: new Date().toISOString()
     };
 
@@ -270,6 +281,7 @@ export class ReleaseManager {
       releaseNotes: String(values.releaseNotes),
       mode: values.mode === 'manual' ? 'manual' : 'automatic',
       documentationFingerprint: initialDiagnostics.documentation.fingerprint,
+      coreRoot: root,
       preparedAt: new Date().toISOString()
     };
     await this.saveDraft(draft);
@@ -320,13 +332,10 @@ export class ReleaseManager {
     runner: CommandRunner,
     onChanged?: () => void
   ): Promise<void> {
-    const root = WorkspaceLocator.getCoreRoot();
+    const root = this.requireCore();
+    if (!root) return;
     const draft = this.loadDraft(product);
-    if (!root) {
-      await this.showBlockedActions(product, LocalizationManager.t('release.coreMissing'));
-      return;
-    }
-    if (!draft) {
+    if (!draft || draft.coreRoot !== root) {
       await this.showBlockedActions(
         product,
         LocalizationManager.t('release.executionBlocked', {
@@ -345,7 +354,7 @@ export class ReleaseManager {
       return;
     }
 
-    await this.verifyPermission(undefined, true);
+    await this.verifyPermission(undefined, true, root);
     const definition = this.definition(product);
     const diagnostics = await this.diagnose(
       root,
@@ -381,7 +390,8 @@ export class ReleaseManager {
         current: diagnostics.version,
         next,
         tag,
-        mode: draft.mode
+        mode: draft.mode,
+        root
       }),
       { modal: true },
       LocalizationManager.t('command.confirmButton')
@@ -443,9 +453,10 @@ export class ReleaseManager {
   }
 
   public static async openActions(): Promise<void> {
-    const root = WorkspaceLocator.getCoreRoot();
-    let base = this.repositoryUrl;
-    if (!base && root) {
+    const root = this.requireCore();
+    if (!root) return;
+    let base = this.repositoryRoot === root ? this.repositoryUrl : undefined;
+    if (!base) {
       try {
         base = githubRepositoryUrl(await this.git(root, ['remote', 'get-url', 'origin']));
       } catch {

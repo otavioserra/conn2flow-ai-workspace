@@ -1,3 +1,4 @@
+require('./support/processGuard.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { parseBacklogIndex, parseBacklogFileStatus, hasBacklogStatusDrift } = require('../out/backlogPolicy.js');

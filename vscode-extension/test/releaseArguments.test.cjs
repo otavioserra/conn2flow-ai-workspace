@@ -1,6 +1,6 @@
+require('./support/processGuard.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const childProcess = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -8,21 +8,17 @@ const Module = require('node:module');
 
 /**
  * REQ-120: o texto do release chega ao CLI exatamente como foi digitado.
- * O consumidor é um `cli/c2f.php` falso que só imprime os argumentos.
- * Nenhum release, tag ou push é executado.
+ * REQ-126: a tarefa é interceptada em `executeTask`, e o teste confere arquivo e
+ * argumentos. O PHP e o Git são arquivos vazios em pasta temporária, o Core vizinho
+ * nunca é procurado e nenhum processo é iniciado.
  */
 const OUT = path.resolve(__dirname, '../out');
 const WINDOWS = process.platform === 'win32';
 const originalLoad = Module._load;
 const sandboxes = [];
-const which = name => (process.env.PATH || process.env.Path || '').split(path.delimiter)
-  .map(dir => path.join(dir, WINDOWS ? `${name}.exe` : name)).find(file => fs.existsSync(file));
-const PHP = which('php');
-// O bash.exe do System32 é o WSL; interessa o que acompanha o Git.
-const BASH = WINDOWS
-  ? ['C:/Program Files/Git/usr/bin/bash.exe', 'C:/Program Files/Git/bin/bash.exe'].find(file => fs.existsSync(file))
-  : which('bash');
-const POWERSHELL = WINDOWS ? which('powershell') : undefined;
+const PHP = path.join('php', WINDOWS ? 'php.exe' : 'php');
+const pathKey = Object.keys(process.env).find(name => name.toUpperCase() === 'PATH');
+const originalPath = process.env[pathKey];
 
 const MESSAGES = {
   'apóstrofo reto': "it's d'água",
@@ -43,18 +39,19 @@ const MESSAGES = {
   'fecha aspas tipográficas e injeta': 'x\u2019; echo INJETADO; \u2018'
 };
 
+test.afterEach(() => { process.env[pathKey] = originalPath; });
 test.after(() => {
   Module._load = originalLoad;
   for (const dir of sandboxes) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 });
 
+/** Core falso, com o PHP falso como único item do PATH. */
 function core() {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'release args ')));
   sandboxes.push(base);
   const root = path.join(base, 'conn2flow');
   const files = {
-    'cli/c2f.php': '<?php\ndeclare(strict_types=1);\nnamespace Teste;\nfile_put_contents(__DIR__ . "/argv.json", json_encode(array_map("base64_encode", array_slice($argv, 1))));\n',
-    'c2f': '#!/usr/bin/env bash\nphp "$(dirname "$0")/cli/c2f.php" "$@"\n',
+    'cli/c2f.php': '', 'c2f': '', [PHP]: '',
     'gestor/config.php': "<?php $_GESTOR['versao'] = '1.0.0';\n",
     'gestor-instalador/index.php': "<?php $_GESTOR_INSTALADOR['versao'] = '1.0.0';\n",
     'README.md': 'v1.0.0 instalador-v1.0.0\n', 'README-PT-BR.md': 'v1.0.0 instalador-v1.0.0\n', 'CHANGELOG.md': '[1.0.0]\n',
@@ -65,6 +62,7 @@ function core() {
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
     fs.writeFileSync(path.join(root, name), content, { mode: 0o755 });
   }
+  process.env[pathKey] = path.join(root, 'php');
   return root;
 }
 
@@ -108,12 +106,12 @@ async function execute(root, shellName, tagMessage, commitMessage, product = 'ma
   };
   Module._load = function (request, parent, isMain) {
     if (request === 'vscode') return fake;
-    if (request === 'child_process' && parent?.filename.startsWith(OUT)) return { ...childProcess, execFile: (file, ...rest) => { log.processes.push(file); execFile(file, ...rest); } };
+    if (request === 'child_process' && parent?.filename.startsWith(OUT)) return { execFile: (file, ...rest) => { log.processes.push(file); execFile(file, ...rest); } };
     return originalLoad.call(this, request, parent, isMain);
   };
   for (const id of Object.keys(require.cache)) if (id.startsWith(OUT)) delete require.cache[id];
   const from = name => require(path.join(OUT, 'providers', `${name}.js`));
-  const draft = { product, increment: 'patch', tagMessage, commitMessage, mode: 'manual', documentationFingerprint: '' };
+  const draft = { product, increment: 'patch', tagMessage, commitMessage, mode: 'manual', documentationFingerprint: '', coreRoot: root };
   const store = { get: (key, fallback) => (key === `conn2flow.release.draft.${product}` ? draft : fallback), update: async () => {} };
   const context = { workspaceState: store, globalState: store, subscriptions: [] };
   from('localizationManager').LocalizationManager.initialize(context, () => {});
@@ -122,81 +120,71 @@ async function execute(root, shellName, tagMessage, commitMessage, product = 'ma
   return log;
 }
 
-/** Substituição que o VS Code faz nos argumentos de qualquer tarefa, medida em host real. */
-const resolveVariables = (value, root) => value.replace(/\$\{workspaceFolder\}/g, root).replace(/\$\{env:(\w+)\}/g, (_, name) => process.env[name] || '');
+/** Programa que o PHP executa quando os argumentos seguem em Base64. Conferido com PHP real na REQ-120. */
+const RESTORE = "$argv=array_merge(['cli/c2f.php'],array_map('base64_decode',array_slice($argv,1)));$argc=count($argv);require './cli/c2f.php';";
 
-/** O terminal do VS Code parte nos espaços o argumento que começa e termina com aspas; medido em host real. */
-function assertTerminalKeeps(args) {
-  for (const value of args) assert.doesNotMatch(value, /^".*[ \t].*"$/s, 'argumento seria partido pelo terminal do VS Code');
-}
-
-function runTask({ execution }, root, shell) {
-  if (execution.file) assertTerminalKeeps(execution.args);
-  // No Windows, `./c2f` pelo PowerShell ou cmd não executa: abre o diálogo "Abrir com" na tela do operador.
-  // A linha é recusada antes de chegar ao shell e conta como falha.
-  if (WINDOWS && !execution.file && shell?.file !== BASH) {
-    assert.doesNotMatch(execution.commandLine, /(?:^|[\s;&|"'])\.[\\/]c2f(?![.\w])/, 'linha não executada: ./c2f abriria o diálogo "Abrir com"');
+/** Confere arquivo, pasta e transporte da tarefa e devolve o que o CLI receberia. */
+function delivered(log, root) {
+  assert.equal(log.tasks.length, 1, log.warnings.join('\n'));
+  const { execution } = log.tasks[0];
+  assert.equal(execution.commandLine, undefined, 'comando entregue a um shell');
+  assert.equal(execution.file, path.join(root, PHP));
+  assert.equal(execution.options.cwd, root);
+  for (const value of execution.args.filter(item => item !== RESTORE)) {
+    // Medido em host real: o VS Code troca `${...}` em qualquer tarefa, e o terminal dele
+    // parte nos espaços o argumento que começa e termina com aspas.
+    assert.doesNotMatch(value, /\$\{/, 'argumento seria alterado pelo VS Code');
+    assert.doesNotMatch(value, /^".*[ \t].*"$/s, 'argumento seria partido pelo terminal do VS Code');
   }
-  const output = path.join(root, 'cli', 'argv.json');
-  fs.rmSync(output, { force: true });
-  const result = execution.file
-    ? childProcess.spawnSync(execution.file, execution.args.map(value => resolveVariables(value, root)), { cwd: execution.options.cwd, encoding: 'utf8' })
-    : childProcess.spawnSync(shell.file, [...shell.args, resolveVariables(execution.commandLine, root)], { cwd: execution.options.cwd, encoding: 'utf8' });
-  assert.equal(fs.existsSync(output), true, `consumidor não executado: ${result.stderr}`);
-  return JSON.parse(fs.readFileSync(output, 'utf8')).map(value => Buffer.from(value, 'base64').toString('utf8'));
+  if (execution.args[0] !== '-r') {
+    assert.equal(execution.args[0], 'cli/c2f.php');
+    return execution.args.slice(1);
+  }
+  assert.equal(execution.args[1], RESTORE);
+  return execution.args.slice(2).map(value => {
+    assert.match(value, /^[A-Za-z0-9+/]+=*$/);
+    return Buffer.from(value, 'base64').toString('utf8');
+  });
 }
 
-const SHELLS = [
-  { name: 'PowerShell', file: POWERSHELL, args: ['-NoProfile', '-Command'] },
-  { name: 'Git Bash', file: BASH, args: ['-c'] }
-];
-
-for (const shell of SHELLS) {
+for (const shell of ['PowerShell', 'Git Bash', 'Command Prompt']) {
   for (const [title, message] of Object.entries(MESSAGES)) {
-    test(`release com perfil ${shell.name}: ${title}`, { skip: !(PHP && shell.file) && 'PHP ou shell ausente' }, async () => {
+    test(`release com perfil ${shell}: ${title}`, async () => {
       const root = core();
-      const log = await execute(root, shell.name, message, message);
-      assert.equal(log.tasks.length, 1, log.warnings.join('\n'));
-      assert.deepEqual(runTask(log.tasks[0], root, shell), ['manager:release', 'patch', message, message, 'manual']);
+      const log = await execute(root, shell, message, message);
+      assert.deepEqual(delivered(log, root), ['manager:release', 'patch', message, message, 'manual']);
     });
   }
 }
 
 for (const terminalName of ['powershell', 'pwsh', undefined]) {
-  test(`release no PowerShell nunca depende de ./c2f: terminal ${terminalName || 'não identificado'}`, { skip: !(PHP && POWERSHELL) && 'PHP ou PowerShell ausente' }, async () => {
+  test(`release no PowerShell nunca depende de ./c2f: terminal ${terminalName || 'não identificado'}`, async () => {
     const root = core();
     const log = await execute(root, '', 'tag', 'commit', 'manager', terminalName);
-    assert.deepEqual(runTask(log.tasks[0], root, SHELLS[0]), ['manager:release', 'patch', 'tag', 'commit', 'manual']);
+    assert.deepEqual(delivered(log, root), ['manager:release', 'patch', 'tag', 'commit', 'manual']);
   });
 }
 
-test('release do instalador usa o mesmo transporte', { skip: !PHP && 'PHP ausente' }, async () => {
+test('release do instalador usa o mesmo transporte', async () => {
   const root = core();
   const message = MESSAGES['apóstrofos tipográficos'];
   const log = await execute(root, 'cmd', message, message, 'installer');
-  assert.equal(log.tasks[0].execution.commandLine, undefined);
-  assert.deepEqual(runTask(log.tasks[0], root), ['installer:release', 'patch', message, message, 'manual']);
+  assert.deepEqual(delivered(log, root), ['installer:release', 'patch', message, message, 'manual']);
 });
 
-test('release usa o Bash do Git, e não o do WSL, nos scripts do Core', { skip: !(WINDOWS && PHP) && 'só no Windows, com PHP' }, async () => {
+test('release usa o Bash do Git, e não o do WSL, nos scripts do Core', { skip: !WINDOWS && 'só no Windows' }, async () => {
   const root = core();
   const git = path.join(root, 'Git');
   for (const file of ['cmd/git.exe', 'bin/bash.exe', 'usr/bin/bash.exe']) {
     fs.mkdirSync(path.dirname(path.join(git, file)), { recursive: true });
     fs.writeFileSync(path.join(git, file), '');
   }
-  const key = Object.keys(process.env).find(name => name.toUpperCase() === 'PATH');
-  const before = process.env[key];
-  process.env[key] = [path.dirname(PHP), path.join(git, 'cmd')].join(path.delimiter);
-  try {
-    const log = await execute(root, 'PowerShell', 'tag', 'commit');
-    assert.ok(log.tasks[0].execution.options.env[key].startsWith(path.join(git, 'bin') + path.delimiter));
-  } finally {
-    process.env[key] = before;
-  }
+  process.env[pathKey] += path.delimiter + path.join(git, 'cmd');
+  const log = await execute(root, 'PowerShell', 'tag', 'commit');
+  assert.ok(log.tasks[0].execution.options.env[pathKey].startsWith(path.join(git, 'bin') + path.delimiter));
 });
 
-test('mensagem iniciada por hífen não inicia o release', { skip: !PHP && 'PHP ausente' }, async () => {
+test('mensagem iniciada por hífen não inicia o release', async () => {
   for (const [tag, commit] of [['-x', 'ok'], ['ok', '--mode=manual']]) {
     const log = await execute(core(), 'bash', tag, commit);
     assert.equal(log.tasks.length, 0);
@@ -232,57 +220,59 @@ test('aviso de mensagem recusada existe em português e inglês', () => {
   }
 });
 
-/** CLI real do Core, copiado para a pasta temporária; o `release.sh` é falso e só grava o que recebeu. */
-const CORE_CLI = path.resolve(__dirname, '../../../conn2flow/cli');
-
-test('cadeia completa: o modo manual nunca chega como automatic', { skip: !(PHP && fs.existsSync(CORE_CLI)) && 'PHP ou Core ausente' }, async t => {
-  const root = core();
-  const releases = path.join(root, 'ai-workspace', 'en', 'scripts', 'releases');
-  const received = path.join(releases, 'recebido.bin');
-  fs.cpSync(CORE_CLI, path.join(root, 'cli'), { recursive: true, force: true });
-  fs.mkdirSync(releases, { recursive: true });
-  for (const name of ['release.sh', 'release-installer.sh']) {
-    fs.writeFileSync(path.join(releases, name), '#!/bin/bash\nprintf \'%s\\0\' "${4:-automatic}" "$@" > "$(dirname "$0")/recebido.bin"\n', { mode: 0o755 });
-  }
+test('modo e mensagens nunca trocam de posição: toda mensagem aceita segue em modo manual', async () => {
   const values = [...Object.values(MESSAGES), ...SEPARATORS.map(value => `a${value}b`), '', ' ', '\u00a0', '0', '"', '-x', '\t', 'x \\'];
-  let delivered = 0;
+  let accepted = 0;
   for (const value of values) {
     for (const [product, tag, commit] of [['manager', value, 'commit'], ['manager', 'tag', value], ['installer', 'tag', value]]) {
+      const root = core();
       const log = await execute(root, 'Git Bash', tag, commit, product);
       if (!log.tasks.length) continue;
-      const { file, args } = log.tasks[0].execution;
-      assertTerminalKeeps(args);
-      fs.rmSync(received, { force: true });
-      childProcess.spawnSync(file, args.map(item => resolveVariables(item, root)), { cwd: root, windowsHide: true });
-      if (!fs.existsSync(received)) continue; // O Core recusou antes do script.
-      const [mode, ...rest] = fs.readFileSync(received, 'utf8').split('\0').slice(0, -1);
-      assert.equal(mode, 'manual', JSON.stringify([product, tag, commit]));
-      assert.equal(rest.length, 4, JSON.stringify([product, tag, commit]));
-      delivered += 1;
+      assert.deepEqual(delivered(log, root), [`${product}:release`, 'patch', tag, commit, 'manual']);
+      accepted += 1;
     }
   }
-  t.diagnostic(`${delivered} de ${values.length * 3} combinações chegaram ao release.sh falso, todas em modo manual`);
-  assert.ok(delivered >= Object.keys(MESSAGES).length * 3);
+  assert.equal(accepted, (Object.keys(MESSAGES).length + 3) * 3);
 });
 
-const consumer = "require('fs').writeFileSync(process.argv[1],JSON.stringify(process.argv.slice(2)))";
-for (const shell of SHELLS) {
-  test(`quoteShellArg preserva as mensagens em ${shell.name} real`, { skip: !shell.file && 'shell ausente' }, () => {
-    const { quoteShellArg } = require(path.join(OUT, 'releasePolicy.js'));
-    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'quote '));
-    sandboxes.push(base);
-    const kind = shell.name === 'PowerShell' ? 'powershell' : 'bash';
-    const output = path.join(base, 'argv.json');
-    const script = path.join(base, 'argv.cjs');
-    fs.writeFileSync(script, consumer.replace(/argv\[1\]/, 'argv[2]').replace('slice(2)', 'slice(3)'));
-    const wrong = [];
-    for (const [title, message] of Object.entries({ ...MESSAGES, 'várias linhas': 'título\n\ncorpo "x"\nfim' })) {
-      fs.rmSync(output, { force: true });
-      const command = ['node', ...[script, output, message, 'FIM'].map(value => quoteShellArg(value, kind))].join(' ');
-      childProcess.spawnSync(shell.file, [...shell.args, command], { encoding: 'utf8' });
-      const received = fs.existsSync(output) ? JSON.parse(fs.readFileSync(output, 'utf8')) : undefined;
-      if (JSON.stringify(received) !== JSON.stringify([message, 'FIM'])) wrong.push(`${title}: ${JSON.stringify(received)}`);
+/** Leitura do texto pelo Bash: só aspas simples, aspas duplas sem expansão e trechos sem efeito. */
+function readBash(text) {
+  assert.match(text, /^(?:'[^']*'|"'")+$/);
+  return text.replace(/'([^']*)'|"'"/g, (_match, plain) => plain ?? "'");
+}
+
+/** Leitura pelo PowerShell 5.1 e, em seguida, pelo programa nativo do Windows (regras do CRT). */
+function readPowerShell(text) {
+  assert.match(text, /^'(?:[^'\u2018-\u201B]|(['\u2018-\u201B])\1)*'$/);
+  const raw = text.slice(1, -1).replace(/(['\u2018-\u201B])\1/g, '$1');
+  let quotes = 0;
+  const spaced = [...raw].some(char => { if (char === '"') quotes += 1; return /\s/.test(char) && quotes % 2 === 0; });
+  const line = spaced ? `"${raw}"` : raw;
+  let value = '';
+  let quoted = false;
+  for (let index = 0; index < line.length; index++) {
+    const slashes = /^\\*/.exec(line.slice(index))[0].length;
+    if (slashes && line[index + slashes] === '"') {
+      value += '\\'.repeat(slashes >> 1);
+      index += slashes;
+      if (slashes % 2) { value += '"'; continue; }
     }
-    assert.deepEqual(wrong, []);
+    if (line[index] !== '"') { assert.ok(quoted || !/\s/.test(line[index]), 'argumento partido'); value += line[index]; continue; }
+    if (quoted && line[index + 1] === '"') { value += '"'; index += 1; continue; }
+    quoted = !quoted;
+  }
+  return value;
+}
+
+for (const [kind, read] of [['bash', readBash], ['powershell', readPowerShell]]) {
+  test(`quoteShellArg preserva as mensagens pela regra de leitura do ${kind}`, () => {
+    const { quoteShellArg } = require(path.join(OUT, 'releasePolicy.js'));
+    for (const [title, message] of Object.entries({ ...MESSAGES, 'várias linhas': 'título\n\ncorpo "x"\nfim' })) {
+      assert.equal(read(quoteShellArg(message, kind)), message, title);
+    }
   });
 }
+
+// O que só um processo real provaria fica pulado e visível: a suíte não executa PHP nem shell (REQ-126).
+test('cadeia completa com o CLI do Core até o release.sh', { skip: 'exige PHP, Bash e o CLI do Core; a suíte não os executa' }, () => {});
+test('quoteShellArg em PowerShell e Git Bash reais', { skip: 'exige shell real; a regra de leitura é conferida acima' }, () => {});

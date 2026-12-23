@@ -132,6 +132,30 @@ class ProjectsManager {
     static remoteConfirmationArgument(projectId) {
         return this.isProjectVmLocal(projectId) ? ' --confirmar-remoto' : '';
     }
+    /** Destino e efeito reais de `project:sync-files`, lidos do arquivo que o Core em `root` usa. */
+    static reviewSyncFiles(root, projectId) {
+        let data;
+        try {
+            data = JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
+        }
+        catch {
+            return undefined;
+        }
+        const plan = (0, projectEnvironmentPolicy_1.planSyncFiles)(data, projectId, process.env.C2F_PROJECT_TRANSPORT);
+        if (!plan)
+            return undefined;
+        // O script roda na raiz do Core: é dela que parte um caminho relativo.
+        const place = (value) => (/^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value));
+        const kind = !plan.ssh ? 'projects.syncFilesFolder' : plan.local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer';
+        return {
+            summary: localizationManager_1.LocalizationManager.t('projects.syncFilesEffect'),
+            fields: [
+                { id: 'destination', label: localizationManager_1.LocalizationManager.t('projects.syncFilesDestination'), value: plan.ssh ? plan.destination : place(plan.destination) },
+                { id: 'destinationKind', label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: localizationManager_1.LocalizationManager.t(kind) },
+                { id: 'source', label: localizationManager_1.LocalizationManager.t('projects.syncFilesSource'), value: place(plan.source) }
+            ]
+        };
+    }
     static getTargetVmConnection() {
         const project = this.getProject(this.getTargetProject());
         return (0, vmDiagnosticsPolicy_1.normalizeVmConnection)(project ? {

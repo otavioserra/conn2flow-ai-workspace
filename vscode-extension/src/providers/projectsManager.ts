@@ -7,7 +7,8 @@ import { findExecutable } from '../executableLocator';
 import { cloneRepository, CloneResult, CloneStatus, isGithubOwner } from '../gitClone';
 import { TranslationKey } from '../localizationCatalog';
 import { PREFERENCE_KEYS, PREFERENCE_SECTION, recognizeProjectId } from '../workspacePreferencesPolicy';
-import { isLocalVmProject, isVmProject } from '../projectEnvironmentPolicy';
+import { isLocalVmProject, isVmProject, planSyncFiles } from '../projectEnvironmentPolicy';
+import { CommandReview } from './commandRunner';
 import { normalizeVmConnection, VmConnection } from '../vmDiagnosticsPolicy';
 import { extractProjectConfig, mergeProjectConfig, removeProjectConfig, scopedConfigFileName, serializeProjectConfig } from '../projectConfigEditorPolicy';
 
@@ -173,6 +174,29 @@ export class ProjectsManager {
 
   public static remoteConfirmationArgument(projectId: string | undefined): string {
     return this.isProjectVmLocal(projectId) ? ' --confirmar-remoto' : '';
+  }
+
+  /** Destino e efeito reais de `project:sync-files`, lidos do arquivo que o Core em `root` usa. */
+  public static reviewSyncFiles(root: string, projectId: string): CommandReview | undefined {
+    let data: unknown;
+    try {
+      data = JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
+    } catch {
+      return undefined;
+    }
+    const plan = planSyncFiles(data as Parameters<typeof planSyncFiles>[0], projectId, process.env.C2F_PROJECT_TRANSPORT);
+    if (!plan) return undefined;
+    // O script roda na raiz do Core: é dela que parte um caminho relativo.
+    const place = (value: string) => (/^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value));
+    const kind = !plan.ssh ? 'projects.syncFilesFolder' : plan.local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer';
+    return {
+      summary: LocalizationManager.t('projects.syncFilesEffect'),
+      fields: [
+        { id: 'destination', label: LocalizationManager.t('projects.syncFilesDestination'), value: plan.ssh ? plan.destination : place(plan.destination) },
+        { id: 'destinationKind', label: LocalizationManager.t('projects.syncFilesKind'), value: LocalizationManager.t(kind) },
+        { id: 'source', label: LocalizationManager.t('projects.syncFilesSource'), value: place(plan.source) }
+      ]
+    };
   }
 
   public static getTargetVmConnection(): VmConnection | undefined {

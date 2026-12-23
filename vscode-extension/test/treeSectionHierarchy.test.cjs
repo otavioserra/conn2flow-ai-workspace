@@ -1,3 +1,4 @@
+require('./support/processGuard.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');

@@ -1,3 +1,4 @@
+require('./support/processGuard.cjs').permit('mdd');
 // REQ-093 / BATCH-095: v1.2.1 polish (UTF-8, triage menu, progress, external hub) + ARCH-019 domain picker.
 const test = require('node:test');
 const assert = require('node:assert/strict');

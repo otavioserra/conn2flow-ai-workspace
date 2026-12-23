@@ -36,6 +36,19 @@ function foreignEnvironment(root: string): string | undefined {
 }
 
 /**
+ * O único Core que a janela permite usar, ou o motivo da recusa. Com `usesProject`,
+ * a lista de projetos que o painel leu também precisa ser a desse Core.
+ */
+export function selectCore(usesProject: boolean): { root: string } | { refusal: string } {
+  const roots = WorkspaceLocator.getCoreCliRoots();
+  if (roots.length === 0) return { refusal: LocalizationManager.t('command.cliMissing') };
+  if (roots.length > 1) return { refusal: LocalizationManager.t('command.cliAmbiguous', { roots: roots.join(' · ') }) };
+  const foreign = usesProject ? foreignEnvironment(roots[0]) : undefined;
+  if (foreign) return { refusal: LocalizationManager.t('command.environmentMismatch', { environment: foreign, root: roots[0] }) };
+  return { root: roots[0] };
+}
+
+/**
  * Monta a execução direta do CLI do Core: PHP e `cli/c2f.php` absolutos, um
  * argumento por item e nenhum shell. O terminal ativo não participa.
  * Quando algo impede a execução, avisa e devolve `undefined`.
@@ -57,18 +70,15 @@ export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command
   }
   args.push(...(call.flags ?? '').split(' ').filter(Boolean));
 
-  const roots = WorkspaceLocator.getCoreCliRoots();
-  if (roots.length === 0) return refuse(LocalizationManager.t('command.cliMissing'));
-  if (roots.length > 1) return refuse(LocalizationManager.t('command.cliAmbiguous', { roots: roots.join(' · ') }));
-  const foreign = call.project === undefined ? undefined : foreignEnvironment(roots[0]);
-  if (foreign) return refuse(LocalizationManager.t('command.environmentMismatch', { environment: foreign, root: roots[0] }));
+  const core = selectCore(call.project !== undefined);
+  if ('refusal' in core) return refuse(core.refusal);
 
   const php = findExecutable('php');
   if (!php) return refuse(LocalizationManager.t('command.phpMissing'));
 
   return {
     command: `php cli/c2f.php ${args.join(' ')}`,
-    process: { file: php, args: [path.join(roots[0], 'cli', 'c2f.php'), ...args], env: gitBashEnvironment() },
-    cwd: roots[0]
+    process: { file: php, args: [path.join(core.root, 'cli', 'c2f.php'), ...args], env: gitBashEnvironment() },
+    cwd: core.root
   };
 }

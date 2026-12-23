@@ -192,7 +192,7 @@ function activate(context) {
     context.subscriptions.push(vscode.window.onDidCloseTerminal(t => logFollowManager_1.LogFollowManager.handleTerminalClosed(t, refreshAll)));
     const interval = setInterval(refreshAll, 30000);
     context.subscriptions.push({ dispose: () => clearInterval(interval) });
-    const startCommand = (request, name = 'Conn2Flow', impact = 'mutating', target, exclusive = false, confirmationSatisfied = false, showProgress = false) => {
+    const startCommand = (request, name = 'Conn2Flow', impact = 'mutating', target, exclusive = false, confirmationSatisfied = false, showProgress = false, review) => {
         void commandRunner.run({
             ...request,
             label: name,
@@ -200,7 +200,8 @@ function activate(context) {
             target,
             exclusive,
             confirmationSatisfied,
-            progressTitle: showProgress ? localizationManager_1.LocalizationManager.t('command.progressTitle', { label: name }) : undefined
+            progressTitle: showProgress ? localizationManager_1.LocalizationManager.t('command.progressTitle', { label: name }) : undefined,
+            review
         });
     };
     const runInTerminal = (command, ...options) => {
@@ -213,6 +214,13 @@ function activate(context) {
         const request = (0, coreCli_1.coreCliRequest)(call);
         if (request)
             startCommand(request, ...options);
+    };
+    /** Sobrescreve arquivos no destino do projeto, que pode ser um servidor: só com confirmação explícita. */
+    const syncFiles = (project) => {
+        const request = (0, coreCli_1.coreCliRequest)({ command: 'project:sync-files', project });
+        if (!request)
+            return;
+        startCommand(request, localizationManager_1.LocalizationManager.t('projects.syncFiles', { target: project }), 'mutating', project, true, false, false, () => projectsManager_1.ProjectsManager.reviewSyncFiles(request.cwd, project));
     };
     // Markdown Opener com suporte a Modos: Código, Preview ou Ambos Lado a Lado
     const openMarkdownFile = async (relativePath) => {
@@ -571,7 +579,7 @@ function activate(context) {
         const target = projectsManager_1.ProjectsManager.getTargetProject();
         if (!target)
             return void vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('projects.noTargetWarning'));
-        runC2f({ command: 'project:sync-files', project: target }, localizationManager_1.LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
+        syncFiles(target);
     }), vscode.commands.registerCommand('conn2flow.projects.deployWithSelect', async () => {
         const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');
         if (projectId) {

@@ -12,6 +12,10 @@
 - Core commands (Core update, resources, CSS, deploy, project sync, project update, AI sync and memory check) now run PHP directly with separate arguments, whatever terminal is active. Before, with PowerShell or with no terminal, Windows could open the "Open with" dialog instead of running the command. Output still appears in the task terminal, where it can be interrupted.
 - Core commands and releases put Git Bash first on PATH on Windows, so the Core scripts no longer depend on opening VS Code from Git Bash.
 - Core commands are refused, with the reason, when the project identifier is invalid, PHP is missing, the Core CLI is missing, more than one Core could be used or the project comes from the `environment.json` of another Core.
+- Syncing project files now shows the source, the destination and what will change, and only starts after explicit confirmation. Cancelling or closing the form runs nothing.
+- Releases and delivery conflicts are refused when more than one Core could be used, before Git, GitHub or the Core CLI is called. A release only runs in the Core where its draft was prepared, so drafts saved by an earlier version must be prepared again.
+- An exclusive command no longer starts if another one began while its confirmation was open.
+- The skill validation command no longer shows a fixed number of skills.
 
 ## 1.2.4 — 2026-11-24
 

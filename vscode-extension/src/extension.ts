@@ -14,7 +14,7 @@ import { isScopedMemoryPath } from './memoryScopePolicy';
 import { GardeningManager } from './providers/gardeningManager';
 import { ShellHelper } from './providers/shellHelper';
 import { LocalizationManager } from './providers/localizationManager';
-import { CommandRunner, CommandImpact, CommandRequest } from './providers/commandRunner';
+import { CommandRunner, CommandImpact, CommandRequest, CommandReview } from './providers/commandRunner';
 import { CoreCliCall, coreCliRequest } from './providers/coreCli';
 import { WorkspaceLocator } from './providers/workspaceLocator';
 import { BacklogManager } from './providers/backlogManager';
@@ -240,7 +240,8 @@ export function activate(context: vscode.ExtensionContext) {
     target?: string,
     exclusive = false,
     confirmationSatisfied = false,
-    showProgress = false
+    showProgress = false,
+    review?: () => CommandReview | undefined
   ) => {
     void commandRunner.run({
       ...request,
@@ -249,7 +250,8 @@ export function activate(context: vscode.ExtensionContext) {
       target,
       exclusive,
       confirmationSatisfied,
-      progressTitle: showProgress ? LocalizationManager.t('command.progressTitle', { label: name }) : undefined
+      progressTitle: showProgress ? LocalizationManager.t('command.progressTitle', { label: name }) : undefined,
+      review
     });
   };
 
@@ -264,6 +266,14 @@ export function activate(context: vscode.ExtensionContext) {
   const runC2f = (call: CoreCliCall, ...options: CommandOptions) => {
     const request = coreCliRequest(call);
     if (request) startCommand(request, ...options);
+  };
+
+  /** Sobrescreve arquivos no destino do projeto, que pode ser um servidor: só com confirmação explícita. */
+  const syncFiles = (project: string) => {
+    const request = coreCliRequest({ command: 'project:sync-files', project });
+    if (!request) return;
+    startCommand(request, LocalizationManager.t('projects.syncFiles', { target: project }), 'mutating', project, true, false, false,
+      () => ProjectsManager.reviewSyncFiles(request.cwd, project));
   };
 
   // Markdown Opener com suporte a Modos: Código, Preview ou Ambos Lado a Lado
@@ -707,7 +717,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('conn2flow.projects.syncFilesTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      runC2f({ command: 'project:sync-files', project: target }, LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
+      syncFiles(target);
     }),
     vscode.commands.registerCommand('conn2flow.projects.deployWithSelect', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');

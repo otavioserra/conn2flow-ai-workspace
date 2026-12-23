@@ -1,3 +1,5 @@
+const guard = require('./support/processGuard.cjs');
+guard.permit('git');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const childProcess = require('node:child_process');
@@ -30,7 +32,7 @@ test.after(() => {
 });
 
 function git(cwd, ...args) {
-  childProcess.execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], { cwd, stdio: 'ignore' });
+  childProcess.execFileSync(guard.GIT, ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], { cwd, stdio: 'ignore' });
 }
 
 function sandbox({ remotes = REPOS, prefix = 'clone água ' } = {}) {

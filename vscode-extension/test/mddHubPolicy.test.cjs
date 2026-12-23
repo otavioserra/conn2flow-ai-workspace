@@ -1,3 +1,5 @@
+const guard = require('./support/processGuard.cjs');
+guard.permit('hub');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -48,11 +50,11 @@ test('hub handshake is a valid initialize request and the reply detector tolerat
   assert.ok(!policy.isHubHandshakeReply('{"jsonrpc":"2.0","id":2,"result":{}}'));
 });
 
-test('real hub dist answers the handshake the view sends', async () => {
+test('real hub dist answers the handshake the view sends', async t => {
   const dist = path.resolve(__dirname, '../../mcp-hub/dist/index.js');
-  if (!fs.existsSync(dist)) return;
+  if (!fs.existsSync(dist)) { t.skip('mcp-hub/dist not available'); return; }
   const { spawn } = require('node:child_process');
-  const child = spawn(process.execPath, [dist], { stdio: ['pipe', 'pipe', 'ignore'] });
+  const child = spawn(process.execPath, guard.HUB_ARGS, { stdio: ['pipe', 'pipe', 'ignore'] });
   const output = await new Promise((resolve, reject) => {
     let buffer = '';
     const timer = setTimeout(() => reject(new Error('timeout')), 5000);

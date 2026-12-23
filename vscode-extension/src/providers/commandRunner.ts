@@ -4,6 +4,12 @@ import { ActionFormPanel } from './actionFormPanel';
 
 export type CommandImpact = 'read-only' | 'local' | 'mutating' | 'remote' | 'destructive';
 
+/** Dados que o operador confere antes de um comando começar. */
+export interface CommandReview {
+  summary: string;
+  fields: ReadonlyArray<{ id: string; label: string; value: string }>;
+}
+
 export interface CommandRequest {
   /** Texto do comando. Só é executado em shell quando `process` está ausente. */
   command: string;
@@ -18,6 +24,13 @@ export interface CommandRequest {
   exclusive?: boolean;
   notifySuccess?: boolean;
   progressTitle?: string;
+  /**
+   * Exige confirmação explícita com estes dados, seja qual for o impacto e mesmo com
+   * `confirmationSatisfied`. É chamada
+   * de novo depois da confirmação, e uma diferença cancela o início.
+   * `undefined` significa que o efeito não é conhecido, e o comando é recusado.
+   */
+  review?: () => CommandReview | undefined;
 }
 
 export interface CommandResult {
@@ -40,14 +53,20 @@ export class CommandRunner {
       return { started: false, succeeded: false };
     }
 
+    const review = request.review?.();
+    if (request.review && !review) {
+      vscode.window.showErrorMessage(LocalizationManager.t('command.reviewUnavailable', { target: request.target || request.cwd }));
+      return { started: false, succeeded: false };
+    }
+
     const requiresConfirmation =
-      request.confirm || request.impact === 'remote' || request.impact === 'destructive';
-    if (requiresConfirmation && !request.confirmationSatisfied) {
-      if (request.impact === 'remote' || request.impact === 'destructive') {
+      request.confirm || review || request.impact === 'remote' || request.impact === 'destructive';
+    if (requiresConfirmation && (review || !request.confirmationSatisfied)) {
+      if (review || request.impact === 'remote' || request.impact === 'destructive') {
         const values = await ActionFormPanel.show({
           id: `confirm-${request.impact}`,
           title: LocalizationManager.t('command.formTitle', { label: request.label }),
-          impactSummary: LocalizationManager.t('command.impact', { impact: request.impact }),
+          impactSummary: review?.summary ?? LocalizationManager.t('command.impact', { impact: request.impact }),
           submitLabel: LocalizationManager.t('command.confirmButton'),
           cancelLabel: LocalizationManager.t('common.cancel'),
           validationErrorLabel: LocalizationManager.t('common.invalidForm'),
@@ -55,6 +74,7 @@ export class CommandRunner {
           fields: [
             { id: 'target', label: LocalizationManager.t('command.target'), type: 'readonly', value: request.target || request.cwd },
             { id: 'command', label: LocalizationManager.t('command.command'), type: 'readonly', value: request.command },
+            ...(review?.fields ?? []).map(field => ({ ...field, type: 'readonly' as const })),
             { id: 'acknowledged', label: LocalizationManager.t('command.acknowledge'), type: 'checkbox', required: true }
           ]
         });
@@ -66,6 +86,16 @@ export class CommandRunner {
           LocalizationManager.t('command.confirmButton')
         );
         if (!confirmed) return { started: false, succeeded: false };
+      }
+
+      // Enquanto o operador decide, a configuração pode mudar e outro comando pode começar.
+      if (review && JSON.stringify(request.review?.()) !== JSON.stringify(review)) {
+        vscode.window.showErrorMessage(LocalizationManager.t('command.reviewChanged', { target: request.target || request.cwd }));
+        return { started: false, succeeded: false };
+      }
+      if (request.exclusive && this.exclusiveActive) {
+        vscode.window.showWarningMessage(LocalizationManager.t('command.busy'));
+        return { started: false, succeeded: false };
       }
     }
 
