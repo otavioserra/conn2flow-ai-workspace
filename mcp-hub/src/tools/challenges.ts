@@ -1,8 +1,9 @@
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createFile, replaceFile, withFileLock } from './atomicFile.js';
 import { buildTaskKey, type QueueTaskRecord } from './taskQueue.js';
-import { emitSignal, isLockBusy, loadTask, type Signal } from './signals.js';
+import { emitSignal, loadTask, type Signal } from './signals.js';
 
 /**
  * Single-use pending challenge for the isolated queue (REQ-106 / BATCH-108, adendo 108C).
@@ -91,9 +92,9 @@ const REPLY_PATTERN = /^OK +([A-Za-z0-9]{6})$/i;
 const CHALLENGE_KEYS = ['schema', 'challengeId', 'taskId', 'taskKey', 'project', 'reqId', 'batchId', 'attempt', 'nonce', 'salt', 'codeHash', 'status', 'createdAt', 'expiresAt', 'attempts', 'answeredAt'];
 const LOCK_NAME = 'challenge__queue.lock';
 const LOCK_RETRIES = 500;
-const LOCK_WAIT_MS = 10;
+/** Longest section under this lock when Windows refuses every step: the signal (its own wait included), one record and the release, 32.5 s. */
+const LIVE_OWNER_MS = 35000;
 
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export function isChallengeId(value: unknown): value is string {
   return typeof value === 'string' && CHALLENGE_ID_PATTERN.test(value);
@@ -142,24 +143,12 @@ function generateCode(): string {
   return code;
 }
 
-function tempName(file: string): string {
-  return `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-}
-
 function writeNew(file: string, record: StoredChallenge): void {
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  try {
-    fs.linkSync(temp, file);
-  } finally {
-    fs.unlinkSync(temp);
-  }
+  if (!createFile(file, JSON.stringify(record, null, 2))) throw new Error(`Challenge ${record.challengeId} already exists`);
 }
 
 function replace(file: string, record: StoredChallenge): void {
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  replaceFile(file, JSON.stringify(record, null, 2));
 }
 
 /** Queue-wide lock: one mutation of challenges at a time; a stuck lock is reported, never removed. */
@@ -167,28 +156,8 @@ async function withChallengeLock<T>(queueDir: string, fn: () => Promise<T>): Pro
   const locksDir = path.join(queueDir, 'locks');
   fs.mkdirSync(locksDir, { recursive: true });
   const lockFile = assertInside(locksDir, path.join(locksDir, LOCK_NAME));
-  for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
-    let handle: number | null = null;
-    try {
-      handle = fs.openSync(lockFile, 'wx');
-    } catch (err: any) {
-      if (isLockBusy(err)) {
-        await sleep(LOCK_WAIT_MS);
-        continue;
-      }
-      throw err;
-    }
-    try {
-      fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
-      fs.closeSync(handle);
-      handle = null;
-      return await fn();
-    } finally {
-      if (handle !== null) fs.closeSync(handle);
-      fs.unlinkSync(lockFile);
-    }
-  }
-  throw new Error(`Challenges are locked by another operation (${lockFile}); inspect it before removing.`);
+  return withFileLock(lockFile, LOCK_RETRIES, LIVE_OWNER_MS,
+    `Challenges are locked by another operation (${lockFile}); inspect it before removing.`, fn);
 }
 
 /** Loads a stored challenge and rejects any content that diverges from its location or the schema. */

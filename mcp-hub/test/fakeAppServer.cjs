@@ -31,6 +31,12 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
   if (msg.method === 'initialize') return send({ id: msg.id, result: { userAgent: 'fake/0.0' } });
   if (msg.method === 'initialized') return;
   if (msg.method === 'thread/resume') {
+    if (mode === 'busy_after_resume') {
+      setTimeout(() => send({ method: 'thread/status/changed', params: { threadId: THREAD, status: { type: 'active', activeFlags: [] } } }), 200);
+    }
+    if (mode === 'request_after_resume') {
+      setTimeout(() => send({ method: 'item/commandExecution/requestApproval', id: 900, params: { threadId: THREAD } }), 200);
+    }
     return send({ id: msg.id, result: { thread: { id: msg.params.threadId, status: { type: 'idle' }, turns: [{ id: 'turn-old-1', status: 'completed', items: [] }] } } });
   }
   if (msg.method === 'turn/start') {

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const childProcess = require('node:child_process');
 
 const {
   runListener, parseCliArgs, classifySignal, evaluateCodexOutput, buildPrompt, CODEX_ARGS
@@ -86,6 +86,33 @@ process.stdin.on('end', () => {
     codex: { command: process.execPath, prefixArgs: [script] },
     calls: () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf-8').trim().split('\n').map(l => JSON.parse(l)) : [])
   };
+}
+
+/** Replaces a function of a module during the test. */
+function patch(t, target, name, replacement) {
+  const real = target[name];
+  target[name] = replacement(real);
+  const restore = () => { target[name] = real; };
+  t.after(restore);
+  return restore;
+}
+
+const block = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+/** Runs the action and tells how long the system held it in single file calls (over 50 ms), which nobody can interrupt. */
+async function holding(t, action) {
+  let held = 0;
+  const restore = ['mkdirSync', 'openSync', 'writeSync', 'closeSync', 'readFileSync', 'unlinkSync'].map(name => patch(t, fs, name, real => (...args) => {
+    const from = performance.now();
+    try { return real(...args); } finally { const spent = performance.now() - from; if (spent > 50) held += spent; }
+  }));
+  const started = performance.now();
+  try {
+    const result = await action();
+    return { result, held, elapsed: performance.now() - started };
+  } finally {
+    restore.reverse().forEach(undo => undo());
+  }
 }
 
 const opts = (queueDir, extra) => ({ taskId: TASK, nonce: NONCE, timeoutSeconds: 5, queueDir, pollMs: 20, ...extra });
@@ -169,12 +196,39 @@ test('limite total: sem sinal termina no prazo; codex travado é encerrado dentr
   assert.equal(fake.calls().length, 0);
 
   const hung = mockSignals([() => signal()]);
-  started = Date.now();
-  const result = await runListener(opts(queueDir, { signals: hung.api, codex: fake.codex, timeoutSeconds: 1 }));
-  assert.equal(result.outcome, 'timeout');
-  assert.equal(result.reason, 'timeout');
-  assert.ok(Date.now() - started < 1600);
+  // The system may hold this process for the whole second before the codex is started (next test). Then there is
+  // nothing stuck to end: only in that case the scenario is set up again. Every round has to respect the limit.
+  let run;
+  for (let round = 1; round <= 5; round += 1) {
+    run = await holding(t, () => runListener(opts(queueDir, { signals: hung.api, codex: fake.codex, timeoutSeconds: 1 })));
+    assert.deepEqual([run.result.outcome, run.result.reason], ['timeout', 'timeout']);
+    assert.ok(run.elapsed - run.held < 1600, `${run.elapsed} ms, ${run.held} ms retidos pelo sistema`);
+    if (run.result.codexMs !== undefined) break;
+  }
+  assert.equal(typeof run.result.codexMs, 'number', 'o codex travado foi iniciado');
   assert.equal(hung.state.acks.length, 0);
+});
+
+test('limite total: se o sistema retém a criação do lock até o prazo, o codex não é iniciado e o motivo é informado', async t => {
+  const queueDir = tempDir(t, 'queue');
+  const fake = fakeCodex(t, 'ok');
+  const { api, state } = mockSignals([() => signal()]);
+  patch(t, fs, 'mkdirSync', real => (dir, ...rest) => { if (String(dir).startsWith(queueDir)) block(1100); return real(dir, ...rest); });
+  const result = await runListener(opts(queueDir, { signals: api, codex: fake.codex, timeoutSeconds: 1 }));
+  assert.deepEqual([result.outcome, result.reason, result.codexMs], ['timeout', 'timeout', undefined]);
+  assert.equal(fake.calls().length, 0);
+  assert.equal(state.acks.length, 0);
+  assert.deepEqual(fs.readdirSync(path.join(queueDir, 'locks')), []);
+});
+
+test('limite total: o tempo gasto para iniciar o processo conta no prazo', async t => {
+  const queueDir = tempDir(t, 'queue');
+  const fake = fakeCodex(t, 'hang');
+  const { api } = mockSignals([() => signal()]);
+  patch(t, childProcess, 'spawn', real => (...args) => { const child = real(...args); block(1500); return child; });
+  const { result, held, elapsed } = await holding(t, () => runListener(opts(queueDir, { signals: api, codex: fake.codex, timeoutSeconds: 2 })));
+  assert.deepEqual([result.outcome, result.reason], ['timeout', 'timeout']);
+  assert.ok(elapsed - held < 2600, `${elapsed} ms`);
 });
 
 test('lock: lock alheio ou órfão impede consumo e é preservado; execuções simultâneas consomem uma vez', async t => {
@@ -223,7 +277,7 @@ test('validação estrita de argumentos e do sinal', async t => {
 
 function runCli(args, env) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [LISTENER, ...args], { env });
+    const child = childProcess.spawn(process.execPath, [LISTENER, ...args], { env });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', c => { stdout += c; });

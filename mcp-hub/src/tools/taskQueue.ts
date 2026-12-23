@@ -1,6 +1,7 @@
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createFile, replaceFile, withFileLock } from './atomicFile.js';
 
 /**
  * Isolated, correlated task queue (REQ-105 / BATCH-107 E3).
@@ -96,7 +97,8 @@ const TASK_ID_PATTERN = /^task-\d+-[a-z0-9]+$/;
 const ACTOR_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 ._@:-]{0,79}$/;
 const MAX_ATTEMPT = 99;
 const LOCK_RETRIES = 200;
-const LOCK_WAIT_MS = 10;
+/** Longest section under this lock when Windows refuses every step: a receipt, the record and the release, 12.5 s. */
+const LIVE_OWNER_MS = 15000;
 
 /** Absolute queue directory from the environment, or null for the historical mode. */
 export function resolveQueueDir(env: NodeJS.ProcessEnv = process.env): string | null {
@@ -149,28 +151,9 @@ function randomSuffix(bytes = 6): string {
   return crypto.randomBytes(bytes).toString('hex');
 }
 
-/** Writes a new file atomically and fails if it already exists (no overwrite). */
-function createExclusive(file: string, content: string): boolean {
-  const temp = `${file}.${process.pid}.${randomSuffix()}.tmp`;
-  fs.writeFileSync(temp, content, { encoding: 'utf-8', flag: 'wx' });
-  try {
-    fs.linkSync(temp, file);
-    return true;
-  } catch (err: any) {
-    if (err && err.code === 'EEXIST') {
-      return false;
-    }
-    throw err;
-  } finally {
-    fs.unlinkSync(temp);
-  }
-}
-
 /** Replaces an existing record atomically (temp file + rename). */
 function replaceRecord(file: string, record: QueueTaskRecord): void {
-  const temp = `${file}.${process.pid}.${randomSuffix()}.tmp`;
-  fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  replaceFile(file, JSON.stringify(record, null, 2));
 }
 
 function readRecord(file: string): QueueTaskRecord {
@@ -181,36 +164,14 @@ function readRecord(file: string): QueueTaskRecord {
   return parsed;
 }
 
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
 /**
  * Serializes mutations of one task across calls and processes. A lock left by a
  * crashed process is reported, never removed automatically.
  */
-async function withTaskLock<T>(queueDir: string, taskKey: string, fn: () => T): Promise<T> {
+function withTaskLock<T>(queueDir: string, taskKey: string, fn: () => T): Promise<T> {
   const lockFile = path.join(queuePaths(queueDir).locks, `${taskKey}.lock`);
-  for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
-    let handle: number | null = null;
-    try {
-      handle = fs.openSync(lockFile, 'wx');
-    } catch (err: any) {
-      if (err && err.code === 'EEXIST') {
-        await sleep(LOCK_WAIT_MS);
-        continue;
-      }
-      throw err;
-    }
-    try {
-      fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
-      fs.closeSync(handle);
-      handle = null;
-      return fn();
-    } finally {
-      if (handle !== null) fs.closeSync(handle);
-      fs.unlinkSync(lockFile);
-    }
-  }
-  throw new Error(`Task ${taskKey} is locked by another operation (${lockFile}); inspect it before removing.`);
+  return withFileLock(lockFile, LOCK_RETRIES, LIVE_OWNER_MS,
+    `Task ${taskKey} is locked by another operation (${lockFile}); inspect it before removing.`, fn);
 }
 
 function taskFileFor(queueDir: string, taskKey: string): string {
@@ -300,7 +261,7 @@ export async function queueDispatch(args: QueueDispatchArgs, queueDir: string): 
     history: [{ at: now, event: 'dispatched', by: null }]
   };
 
-  if (createExclusive(taskFile, JSON.stringify(record, null, 2))) {
+  if (createFile(taskFile, JSON.stringify(record, null, 2))) {
     return { ...record, idempotent: false };
   }
 
@@ -440,7 +401,7 @@ export async function queueReportCompletion(args: QueueReportArgs, queueDir: str
 
     const receiptDir = path.join(queuePaths(queueDir).receipts, record.taskKey);
     fs.mkdirSync(receiptDir, { recursive: true });
-    if (!createExclusive(path.join(receiptDir, `${receiptId}.json`), JSON.stringify(receipt, null, 2))) {
+    if (!createFile(path.join(receiptDir, `${receiptId}.json`), JSON.stringify(receipt, null, 2))) {
       throw new Error(`Receipt ${receiptId} already exists`);
     }
 

@@ -6,7 +6,8 @@ import {
   buildPrompt, classifySignal, expectedAck, resolveCodexCommand, MAX_TIMEOUT_SECONDS,
   type CodexCommand, type ListenerSignal, type SignalApi
 } from './signalListener.js';
-import { ackSignal, isLockBusy, readSignal } from './tools/signals.js';
+import { createFile, createLockFile, replaceFile, retryWindowsBusy } from './tools/atomicFile.js';
+import { ackSignal, readSignal } from './tools/signals.js';
 import { QUEUE_DIR_ENV, requireQueueDir } from './tools/taskQueue.js';
 
 /**
@@ -57,6 +58,8 @@ const TURN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const MAX_LINE_BYTES = 1024 * 1024;
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 const INTERRUPT_GRACE_MS = 1000;
+/** A write slower than this waited for Windows; also the time given to read what arrived meanwhile. */
+const SLOW_WRITE_MS = 50;
 const EXIT_GRACE_MS = 200;
 const KILL_WAIT_MS = 1000;
 const MAX_HISTORY = 20;
@@ -192,30 +195,14 @@ export function turnRecordPath(queueDir: string, taskKey: string, nonce: string)
   return assertInside(dir, path.join(dir, `${nonce}.json`));
 }
 
-function tempName(file: string): string {
-  return `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-}
-
 /** Atomic exclusive creation (temp + hard link); false when the record already exists. Never overwrites. */
 export function createTurnRecordExclusive(file: string, record: TurnRecord): boolean {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  try {
-    fs.linkSync(temp, file);
-    return true;
-  } catch (err: any) {
-    if (err && err.code === 'EEXIST') return false;
-    throw err;
-  } finally {
-    fs.unlinkSync(temp);
-  }
+  return createFile(file, JSON.stringify(record, null, 2));
 }
 
 function replaceTurnRecord(file: string, record: TurnRecord): void {
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  replaceFile(file, JSON.stringify(record, null, 2));
 }
 
 /** null = absent; 'unreadable' = exists but cannot be trusted. */
@@ -271,18 +258,14 @@ function acquireLock(queueDir: string, taskId: string, nonce: string): BridgeLoc
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `bridge__${taskId}__${nonce}.lock`);
   const token = crypto.randomBytes(16).toString('hex');
-  try {
-    fs.writeFileSync(file, `${process.pid} ${token}\n`, { encoding: 'utf-8', flag: 'wx' });
-  } catch (err: any) {
-    if (isLockBusy(err)) return null;
-    throw err;
-  }
-  return { file, token };
+  return createLockFile(file, `${process.pid} ${token}\n`) ? { file, token } : null;
 }
 
 function releaseLock(lock: BridgeLock): void {
   try {
-    if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token)) fs.unlinkSync(lock.file);
+    retryWindowsBusy(() => {
+      if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token)) fs.unlinkSync(lock.file);
+    });
   } catch {
     // Lock already gone or replaced: leave whatever is there untouched.
   }
@@ -580,7 +563,15 @@ async function deliver(
 
     // Synchronous from here to the write: re-check idle, persist "sent", then send exactly one turn/start.
     if (status !== 'idle' || blocked()) return fail('busy_timeout');
+    const persisting = performance.now();
     beforeTurnStart();
+    if (performance.now() - persisting > SLOW_WRITE_MS) {
+      // Windows held the record: read what arrived meanwhile and decide again before sending.
+      await client.waitFor(blocked, Date.now() + SLOW_WRITE_MS);
+      if (client.serverRequests > 0) return fail('server_request');
+      if (status !== 'idle' || blocked()) return fail('busy_timeout');
+      if (Date.now() >= deadline) return fail('timeout');
+    }
     sent = true;
     turnStartedAt = Date.now();
     const turnStart = await client.request('turn/start', {

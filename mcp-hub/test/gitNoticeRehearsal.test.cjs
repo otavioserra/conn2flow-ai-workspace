@@ -12,10 +12,11 @@ const PROGRAMS = path.join(__dirname, 'gitNoticeRehearsal');
 const TASK = { reqId: 'REQ-132', batchId: 'BATCH-134' };
 const REFERENCE = 'BATCH-134'; // record of a confirmation made outside the Hub
 const LIMIT = 60000; // a turn takes about one second; past this, the consumer is stuck and the test says where
+const GROUPS = process.platform !== 'win32';
 const CHANGE = { file: 'a.txt', message: 'operação do ensaio' };
 
 /** Two worktrees of one repository, another project, a queue and a notice folder. Everything disposable. */
-function rehearsal(t) {
+function rehearsal(t, { limit = LIMIT } = {}) {
   const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-git-rehearsal-')));
   const running = [];
   t.after(async () => {
@@ -49,7 +50,13 @@ function rehearsal(t) {
   function start(program, argument, extraEnv = {}) {
     const childEnv = { ...env, ...extraEnv };
     for (const key of Object.keys(childEnv)) if (childEnv[key] === undefined) delete childEnv[key];
-    const child = spawn(process.execPath, [path.join(PROGRAMS, program), argument], { env: childEnv, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, [path.join(PROGRAMS, program), argument], { env: childEnv, stdio: ['pipe', 'pipe', 'pipe'], detached: GROUPS });
+    // A frozen Hub outlives its consumer and keeps the error output open, so 'close' would never come. On Windows
+    // the Hub ends with the consumer; elsewhere the two are a process group and end together.
+    const kill = () => {
+      if (!GROUPS) return child.kill('SIGKILL');
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (err) { if (err.code !== 'ESRCH') throw err; }
+    };
     let stderr = '';
     child.stderr.on('data', chunk => { stderr += chunk; });
     const waiting = [];
@@ -65,20 +72,26 @@ function rehearsal(t) {
       turn: (name, args = {}) => new Promise((resolve, reject) => {
         if (ended) return reject(new Error(`turn '${name}': ${ended}: ${stderr}`));
         const timer = setTimeout(() => {
-          reject(new Error(`turn '${name}' of ${program} not answered in ${LIMIT} ms: ${stderr}`));
-          child.kill('SIGKILL');
-        }, LIMIT);
+          reject(new Error(`turn '${name}' of ${program} not answered in ${limit} ms: ${stderr}`));
+          kill();
+        }, limit);
         const settle = finish => value => { clearTimeout(timer); finish(value); };
         waiting.push({ resolve: settle(resolve), reject: settle(reject) });
         child.stdin.write(`${JSON.stringify({ turn: name, ...args })}\n`);
       }),
       stop: () => {
-        if (child.exitCode !== null || child.signalCode !== null) return closed;
+        if (ended) return closed;
         child.stdin.end();
-        const timer = setTimeout(() => child.kill('SIGKILL'), LIMIT);
+        const timer = setTimeout(kill, limit);
         return closed.then(() => clearTimeout(timer));
       },
-      crash: () => { child.kill('SIGKILL'); return closed; }
+      crash: () => { kill(); return closed; },
+      /** Goes on only from an answer of the Hub: without a session, the test would fail later and somewhere else. */
+      join: async args => {
+        const joined = await consumer.turn('join', args);
+        if (joined.outcome === 'failed') throw new Error(`turn 'join' of ${program} failed: ${joined.message}: ${stderr}`);
+        return Object.assign(consumer, { joined });
+      }
     };
     running.push(consumer);
     return consumer;
@@ -86,12 +99,12 @@ function rehearsal(t) {
 
   const participant = async (label, extra = {}, extraEnv) => {
     const consumer = start('participant.cjs', extra.owns ?? 'b.txt', extraEnv);
-    return Object.assign(consumer, { joined: await consumer.turn('join', { tree: repo, project: 'matriz', label, ...extra.join }) });
+    return consumer.join({ tree: repo, project: 'matriz', label, ...extra.join });
   };
   const coordinator = (name = 'master') => start('coordinator.cjs', place(`${name}.json`));
   const master = async (extra = {}) => {
     const consumer = coordinator(extra.label);
-    return Object.assign(consumer, { joined: await consumer.turn('join', { tree: repo, project: 'matriz', label: 'master', ...extra }) });
+    return consumer.join({ tree: repo, project: 'matriz', label: 'master', ...extra });
   };
 
   return {
@@ -101,7 +114,29 @@ function rehearsal(t) {
     change: (cwd = repo, content = 'mudança do Master\n') => fs.writeFileSync(path.join(cwd, 'a.txt'), content),
     /** Someone who does not use the Hub moves the base. */
     move: (cwd = repo) => { git(cwd, 'commit', '-q', '--allow-empty', '-m', 'commit de terceiro'); return git(cwd, 'rev-parse', 'HEAD'); },
-    pass: minutes => fs.writeFileSync(clock, String(minutes * 60000))
+    pass: minutes => fs.writeFileSync(clock, String(minutes * 60000)),
+    /** A Hub that obeys fault.cjs: `order` goes to its file, and its process number comes from another. */
+    fault() {
+      const file = place('defeito');
+      return {
+        env: { C2F_REHEARSAL_FAULT: file, NODE_OPTIONS: `${env.NODE_OPTIONS} --require "${path.join(PROGRAMS, 'fault.cjs').replaceAll('\\', '/')}"` },
+        order: what => fs.writeFileSync(file, what),
+        async frozen() {
+          while (!fs.existsSync(`${file}.frozen`)) await new Promise(resolve => setTimeout(resolve, 20));
+        },
+        /** Fails if the process is still there after a while. */
+        async assertGone() {
+          const pid = Number(fs.readFileSync(`${file}.pid`, 'utf8'));
+          for (let look = 0; look < 100; look++) {
+            try { process.kill(pid, 0); } catch (err) { if (err.code === 'ESRCH') return; throw err; }
+            await new Promise(resolve => setTimeout(resolve, 50));
+          }
+          process.kill(pid, 'SIGKILL');
+          assert.fail(`the Hub (pid ${pid}) was left running`);
+        }
+      };
+    },
+    stop: () => Promise.all(running.map(consumer => consumer.stop()))
   };
 }
 
@@ -442,3 +477,31 @@ test('nada chega sem consulta: o Hub só oferece ferramentas e não envia mensag
   assert.deepEqual([probe.capabilities, probe.subscribeError, probe.pushed], [{ tools: {} }, -32601, 0]);
   assert.deepEqual((await a.turn('status', { eventId })).recipients, [{ sessionId: b.joined.sessionId, state: 'pending', deliveredAt: null }]);
 });
+
+test('Hub que morre durante o join: o ensaio para ali e diz como o Hub terminou', async t => {
+  const r = rehearsal(t);
+  const fault = r.fault();
+  fault.order('exit');
+  await assert.rejects(r.participant('claude-code', {}, fault.env), /turn 'join' of participant\.cjs failed: the Hub ended \(code 7, signal null\)/);
+});
+
+test('Hub congelado durante um turno: o turno falha no limite e nenhum processo sobra', { timeout: 60000 }, async t => {
+  const r = rehearsal(t, { limit: 3000 });
+  const fault = r.fault();
+  fault.order('freeze');
+  await assert.rejects(r.participant('claude-code', {}, fault.env), /turn 'join' of participant\.cjs not answered in 3000 ms/);
+  await r.stop();
+  await fault.assertGone();
+});
+
+for (const [end, limit] of [['stop', 3000], ['crash', LIMIT]]) {
+  test(`Hub congelado entre turnos: ${end} termina e nenhum processo sobra`, { timeout: 30000 }, async t => {
+    const r = rehearsal(t, { limit });
+    const fault = r.fault();
+    const b = await r.participant('claude-code', {}, fault.env);
+    fault.order('freeze');
+    await fault.frozen();
+    await b[end]();
+    await fault.assertGone();
+  });
+}

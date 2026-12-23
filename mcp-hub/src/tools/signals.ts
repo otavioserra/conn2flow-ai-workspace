@@ -1,6 +1,6 @@
-import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createFile, replaceFile, withFileLock } from './atomicFile.js';
 import { buildTaskKey, queryTasks, type QueueTaskRecord } from './taskQueue.js';
 import { isChallengeNonce } from './challengeNonces.js';
 
@@ -78,19 +78,11 @@ const PARTIES: readonly SignalParty[] = ['codex', 'claude'];
 const MIN_TTL = 1;
 const MAX_TTL = 300;
 const LOCK_RETRIES = 200;
-const LOCK_WAIT_MS = 10;
+/** Longest section under this lock when Windows refuses every step: one record and the release of two locks, 10 s. */
+const LIVE_OWNER_MS = 15000;
 
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 const opposite = (party: SignalParty): SignalParty => (party === 'codex' ? 'claude' : 'codex');
-
-/**
- * Lock contention codes. On Windows a lock file that another process is
- * deleting can briefly answer EPERM/EACCES instead of EEXIST; both mean "busy".
- */
-export function isLockBusy(err: any): boolean {
-  return !!err && (err.code === 'EEXIST' || (process.platform === 'win32' && (err.code === 'EPERM' || err.code === 'EACCES')));
-}
 
 /** Accepts exactly the listed fields (plus the optional ones): missing or extra fields are rejected. */
 function strictArgs(args: unknown, fields: string[], optional: string[] = []): Record<string, unknown> {
@@ -158,55 +150,18 @@ function signalPaths(queueDir: string, task: QueueTaskRecord, nonce: string) {
   };
 }
 
-function tempName(file: string): string {
-  return `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-}
-
 /** Creates the file atomically; false when it already exists (never overwrites). */
 function createExclusive(file: string, signal: Signal): boolean {
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(signal, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  try {
-    fs.linkSync(temp, file);
-    return true;
-  } catch (err: any) {
-    if (err && err.code === 'EEXIST') return false;
-    throw err;
-  } finally {
-    fs.unlinkSync(temp);
-  }
+  return createFile(file, JSON.stringify(signal, null, 2));
 }
 
 function replaceSignal(file: string, signal: Signal): void {
-  const temp = tempName(file);
-  fs.writeFileSync(temp, JSON.stringify(signal, null, 2), { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  replaceFile(file, JSON.stringify(signal, null, 2));
 }
 
 /** Serializes mutations of one signal across calls and processes; stale locks are reported, never removed. */
-async function withSignalLock<T>(lockFile: string, fn: () => T | Promise<T>): Promise<T> {
-  for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
-    let handle: number | null = null;
-    try {
-      handle = fs.openSync(lockFile, 'wx');
-    } catch (err: any) {
-      if (isLockBusy(err)) {
-        await sleep(LOCK_WAIT_MS);
-        continue;
-      }
-      throw err;
-    }
-    try {
-      fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
-      fs.closeSync(handle);
-      handle = null;
-      return await fn();
-    } finally {
-      if (handle !== null) fs.closeSync(handle);
-      fs.unlinkSync(lockFile);
-    }
-  }
-  throw new Error(`Signal is locked by another operation (${lockFile}); inspect it before removing.`);
+function withSignalLock<T>(lockFile: string, fn: () => T | Promise<T>): Promise<T> {
+  return withFileLock(lockFile, LOCK_RETRIES, LIVE_OWNER_MS, `Signal is locked by another operation (${lockFile}); inspect it before removing.`, fn);
 }
 
 /** Takes several signal locks in a fixed (sorted) order so two emitters never wait on each other crosswise. */

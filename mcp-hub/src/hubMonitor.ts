@@ -6,6 +6,7 @@ import {
   type BridgeOptions, type BridgeOutcome, type BridgeResult
 } from './codexBridge.js';
 import type { CodexCommand } from './signalListener.js';
+import { createLockFile, isWindowsBusy, replaceFile, retryWindowsBusy } from './tools/atomicFile.js';
 import { findChallengeByNonce } from './tools/challenges.js';
 import { listSignals, type Signal } from './tools/signals.js';
 import { QUEUE_DIR_ENV, requireQueueDir } from './tools/taskQueue.js';
@@ -189,26 +190,29 @@ function acquireMonitorLock(queueDir: string, takeover: boolean, now: number): L
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'monitor.lock');
   const token = crypto.randomBytes(16).toString('hex');
-  try {
-    fs.writeFileSync(file, lockBody(token, now), { encoding: 'utf-8', flag: 'wx' });
-    return { kind: 'acquired', lock: { file, token }, tookOver: false };
-  } catch (err: any) {
-    if (!err || (err.code !== 'EEXIST' && !(process.platform === 'win32' && (err.code === 'EPERM' || err.code === 'EACCES')))) throw err;
-  }
+  if (createLockFile(file, lockBody(token, now))) return { kind: 'acquired', lock: { file, token }, tookOver: false };
+  // A busy file is not an abandoned one: its owner may be alive.
+  const read = (): string | null => {
+    try {
+      return fs.readFileSync(file, 'utf-8');
+    } catch (err) {
+      if (isWindowsBusy(err)) throw err;
+      return null;
+    }
+  };
+  const seen = retryWindowsBusy(read);
   let pid: unknown;
   try {
-    pid = JSON.parse(fs.readFileSync(file, 'utf-8')).pid;
+    pid = JSON.parse(seen ?? '').pid;
   } catch {
     pid = undefined;
   }
   if (pidAlive(pid)) return { kind: 'already_running' };
   if (!takeover) return { kind: 'stale_lock' };
-  // Atomic replacement, then verify we really own it (another takeover may have won).
-  const temp = `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-  fs.writeFileSync(temp, lockBody(token, now), { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  // Atomic replacement of the lock evaluated above, then verify we really own it (another takeover may have won).
+  if (!replaceFile(file, lockBody(token, now), () => read() === seen)) return { kind: 'already_running' };
   try {
-    if (JSON.parse(fs.readFileSync(file, 'utf-8')).token !== token) return { kind: 'already_running' };
+    if (JSON.parse(retryWindowsBusy(read) ?? '').token !== token) return { kind: 'already_running' };
   } catch {
     return { kind: 'already_running' };
   }
@@ -217,7 +221,9 @@ function acquireMonitorLock(queueDir: string, takeover: boolean, now: number): L
 
 function releaseMonitorLock(lock: MonitorLock): void {
   try {
-    if (JSON.parse(fs.readFileSync(lock.file, 'utf-8')).token === lock.token) fs.unlinkSync(lock.file);
+    retryWindowsBusy(() => {
+      if (JSON.parse(fs.readFileSync(lock.file, 'utf-8')).token === lock.token) fs.unlinkSync(lock.file);
+    });
   } catch {
     // Gone or replaced: leave whatever is there untouched.
   }
@@ -227,9 +233,7 @@ function releaseMonitorLock(lock: MonitorLock): void {
 
 function writeAtomic(file: string, content: string): void {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const temp = `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-  fs.writeFileSync(temp, content, { encoding: 'utf-8', flag: 'wx' });
-  fs.renameSync(temp, file);
+  replaceFile(file, content);
 }
 
 /** Keeps only closed codes, validated IDs and numbers. */

@@ -1,0 +1,186 @@
+import * as crypto from 'node:crypto';
+import * as fs from 'node:fs';
+
+/**
+ * Atomic replacement and lock files that survive a busy file on Windows (REQ-139 / BATCH-141).
+ *
+ * Windows answers EPERM, EACCES or EBUSY while an antivirus, an indexer or another process has
+ * the file open or is deleting it. The refusal is momentary, so the same step is tried again for
+ * a limited time. Trying again never decides who wins: exclusive creation still has one winner
+ * and EEXIST is never repeated. A refusal that lasts, and any refusal outside Windows, is an error.
+ */
+
+/** Measured refusals lasted up to 1.7 s. */
+export const BUSY_LIMIT_MS = 2500;
+const BUSY_PAUSE_MS = 15;
+const LOCK_WAIT_MS = 10;
+
+const pause = new Int32Array(new SharedArrayBuffer(4));
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+export function isWindowsBusy(err: any): boolean {
+  return process.platform === 'win32' && !!err && ['EPERM', 'EACCES', 'EBUSY'].includes(err.code);
+}
+
+/** Synchronous on purpose, to keep the caller's sequence of steps: it blocks the event loop, at most for the limit. */
+export function retryWindowsBusy<T>(action: () => T): T {
+  const deadline = performance.now() + BUSY_LIMIT_MS;
+  for (;;) {
+    try {
+      return action();
+    } catch (err) {
+      if (!isWindowsBusy(err) || performance.now() >= deadline) throw err;
+    }
+    Atomics.wait(pause, 0, 0, BUSY_PAUSE_MS);
+  }
+}
+
+/** Never throws: the caller is already reporting something more important. */
+function discard(file: string): void {
+  try {
+    retryWindowsBusy(() => fs.unlinkSync(file));
+  } catch {
+    // never created, or still refused at the limit
+  }
+}
+
+const tempName = (file: string) => `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+
+/**
+ * Creates a complete file atomically (temp file + hard link); false when it already exists. Never overwrites.
+ *
+ * The temp file stays open until its name is removed. Closed before that, Windows Defender starts to read it by
+ * that name, the removal stays pending, and Windows refuses to replace the new file for a second or much more.
+ */
+export function createFile(file: string, content: string): boolean {
+  const temp = tempName(file);
+  const handle = fs.openSync(temp, 'wx');
+  try {
+    fs.writeFileSync(handle, content, 'utf-8');
+    retryWindowsBusy(() => fs.linkSync(temp, file));
+    return true;
+  } catch (err: any) {
+    if (err && err.code === 'EEXIST') return false;
+    throw err;
+  } finally {
+    discard(temp);
+    fs.closeSync(handle);
+  }
+}
+
+/**
+ * Replaces the file atomically (temp file + rename). `stillValid` is asked before every try;
+ * when it says no, nothing is replaced and the answer is false.
+ */
+export function replaceFile(file: string, content: string, stillValid: () => boolean = () => true): boolean {
+  const temp = tempName(file);
+  let replaced = false;
+  try {
+    fs.writeFileSync(temp, content, { encoding: 'utf-8', flag: 'wx' });
+    replaced = retryWindowsBusy(() => {
+      if (!stillValid()) return false;
+      fs.renameSync(temp, file);
+      return true;
+    });
+    return replaced;
+  } finally {
+    if (!replaced) discard(temp);
+  }
+}
+
+/** Exclusive creation of a lock file; false when it already exists. */
+export function createLockFile(file: string, content: string): boolean {
+  const handle = retryWindowsBusy(() => {
+    try {
+      return fs.openSync(file, 'wx');
+    } catch (err: any) {
+      if (err && err.code === 'EEXIST') return null;
+      throw err;
+    }
+  });
+  if (handle === null) return false;
+  let written = false;
+  try {
+    fs.writeSync(handle, content);
+    written = true;
+  } finally {
+    fs.closeSync(handle);
+    if (!written) discard(file);
+  }
+  return true;
+}
+
+async function removeOwnLock(lockFile: string): Promise<void> {
+  const deadline = performance.now() + BUSY_LIMIT_MS;
+  for (;;) {
+    try {
+      fs.unlinkSync(lockFile);
+      return;
+    } catch (err) {
+      if (!isWindowsBusy(err) || performance.now() >= deadline) throw err;
+    }
+    await sleep(BUSY_PAUSE_MS);
+  }
+}
+
+/** False only when the lock names a process that is gone or is not in the known format; in doubt, it may be alive. */
+function ownerMayBeAlive(lockFile: string): boolean {
+  let content: string;
+  try {
+    content = fs.readFileSync(lockFile, 'utf-8');
+  } catch {
+    return true; // just released, or busy
+  }
+  if (content === '') return true; // just created
+  const pid = Number(/^(\d+) /.exec(content)?.[1]);
+  if (!pid) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err: any) {
+    return !!err && err.code === 'EPERM';
+  }
+}
+
+/**
+ * Runs `fn` alone among calls and processes that use the same lock file. A lock left by a crashed
+ * process is reported with `lockedMessage`, never removed. Windows may answer EPERM instead of
+ * EEXIST while the previous owner's file is being deleted, so it also waits; if the file was never
+ * there, creation is really being refused and the error says so.
+ *
+ * After `retries`, it goes on waiting only for an owner that may be alive, up to `liveOwnerMs` in all: that
+ * owner may be waiting for Windows too, so the limit has to exceed the longest section it protects.
+ */
+export async function withFileLock<T>(lockFile: string, retries: number, liveOwnerMs: number, lockedMessage: string, fn: () => T | Promise<T>): Promise<T> {
+  let refusal: any = null;
+  let existed = false;
+  const deadline = performance.now() + liveOwnerMs;
+  for (let attempt = 0; attempt < retries || (existed && performance.now() < deadline && ownerMayBeAlive(lockFile)); attempt += 1) {
+    let handle: number;
+    try {
+      handle = fs.openSync(lockFile, 'wx');
+    } catch (err: any) {
+      if (err && err.code === 'EEXIST') existed = true;
+      else if (isWindowsBusy(err)) refusal = err;
+      else throw err;
+      await sleep(LOCK_WAIT_MS);
+      continue;
+    }
+    let result: T;
+    try {
+      try {
+        fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
+      } finally {
+        fs.closeSync(handle);
+      }
+      result = await fn();
+    } catch (err) {
+      await removeOwnLock(lockFile).catch(() => undefined); // the first error is the one that explains
+      throw err;
+    }
+    await removeOwnLock(lockFile);
+    return result;
+  }
+  if (existed || !refusal) throw new Error(lockedMessage);
+  throw new Error(`Cannot create the lock file (${lockFile}): ${refusal.message}`, { cause: refusal });
+}

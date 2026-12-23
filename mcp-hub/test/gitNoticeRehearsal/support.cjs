@@ -82,7 +82,8 @@ function serveTurns(hub, turns) {
       try {
         answer = await turns[turn](args);
       } catch (err) {
-        answer = { outcome: 'refused_by_hub', code: err.code ?? 'unexpected', message: err.message };
+        // Only an answer of the Hub is a refusal: a Hub that ended is a failure of the rehearsal.
+        answer = { outcome: err instanceof HubRefusal ? 'refused_by_hub' : 'failed', code: err.code ?? 'unexpected', message: err.message };
       }
       process.stdout.write(`${JSON.stringify(answer)}\n`);
     });
