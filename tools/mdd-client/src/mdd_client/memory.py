@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from .core import indexer, receipts
 from .core.indexer import HEADER
 from .retention import HISTORIES, Guard, history_count, units, without
 from .storage import contained, is_link, lock, write
@@ -55,10 +56,8 @@ def active(path: Path, memory: Path) -> bool:
 def update_index(root: Path, directory: Path) -> None:
     """Maintain a generated region while retaining handwritten index content."""
     target = contained(root, directory / "index.md")
-    from .core import indexer, receipts
-
     if receipts.applies(root, directory):  # The Hub owns this format; a marked region would be foreign to it.
-        indexer.write_index(root, directory, indexer.render(root, directory))
+        indexer.write_index(root, directory)
         return
     rows = [
         "<!-- mdd:index:start -->",
@@ -441,6 +440,9 @@ def _apply(root: Path, plan: Plan) -> None:
             key=lambda p: len(p.parts),
             reverse=True,
         ):
+            if receipts.applies(root, directory):  # A note may arrive meanwhile: undo only what each write replaced.
+                indexer.write_index(root, directory, journal=journal)
+                continue
             target = directory / "index.md"
             before = _read(target)
             try:

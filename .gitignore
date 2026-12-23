@@ -39,3 +39,8 @@ mcp-hub/completions/
 .mdd.sqlite
 .mdd.sqlite-wal
 .mdd.sqlite-shm
+
+# MDD session locks and local watcher state (REQ-134); the rest of memory/ stays visible
+**/.mdd.lock
+memory/raw/archive/watcher-state/
+memory/raw/active/ai-watch/

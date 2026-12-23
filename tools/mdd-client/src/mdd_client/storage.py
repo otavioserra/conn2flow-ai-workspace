@@ -2,9 +2,14 @@
 
 import os
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
+
+
+class Changed(ValueError):
+    """The destination changed after it was read; nothing was written."""
+
 
 MOUNT_POINT = 0xA0000003  # stat.IO_REPARSE_TAG_MOUNT_POINT, which only exists on Windows.
 
@@ -44,7 +49,8 @@ def contained(root: Path, path: Path) -> Path:
     return absolute
 
 
-def write(root: Path, path: Path, content: str | bytes) -> None:
+def write(root: Path, path: Path, content: str | bytes, unchanged: Callable[[], bool] | None = None) -> None:
+    """Replace the file atomically; ``unchanged`` is asked at the last moment and may refuse."""
     path = contained(root, path)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = content.encode("utf-8") if isinstance(content, str) else content
@@ -54,6 +60,8 @@ def write(root: Path, path: Path, content: str | bytes) -> None:
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
+        if unchanged and not unchanged():
+            raise Changed(f"{path} was changed by another process")
         os.replace(name, path)
     finally:
         if os.path.exists(name):

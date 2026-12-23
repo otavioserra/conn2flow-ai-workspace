@@ -6,6 +6,7 @@ import html
 import importlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -14,7 +15,7 @@ from types import SimpleNamespace
 from urllib.parse import unquote
 
 import pytest
-from mdd_client import memory
+from mdd_client import memory, storage
 from mdd_client.cli import app
 from mdd_client.core import indexer, receipts
 from mdd_client.storage import lock
@@ -346,20 +347,40 @@ def test_leftovers_that_hide_each_other_leave_in_one_pass(repo, inbox):
 
 
 def test_index_that_never_settles_warns_without_failing(repo, inbox, monkeypatch, capsys):
-    original, count = indexer.write, iter(range(100))
+    original, count = indexer.write, iter(range(1000))
 
-    def busy(root, path, content):
-        original(root, path, content)
+    def busy(root, path, content, *guard, **options):
+        original(root, path, content, *guard, **options)
         (inbox / f"new-{next(count):03}.json").write_text("{}", encoding="utf-8")
 
     (inbox / "first.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(indexer, "write", busy)
+    append(inbox)
+    monkeypatch.setattr(receipts, "ATTEMPTS", 5)
     indexer.index(repo, "memory/raw/inbox")
     streams = capsys.readouterr()
     assert "[INDEX-WARNING]" in streams.err and streams.out == ""
+    assert read(inbox).endswith(MINE) and not (repo / "memory/.mdd.lock").exists()
     monkeypatch.setattr(indexer, "write", original)
     indexer.index(repo, "memory/raw/inbox")
-    assert capsys.readouterr().err == "" and read(inbox) == produced(inbox)
+    assert capsys.readouterr().err == "" and read(inbox) == produced(inbox) + MINE
+
+
+@pytest.mark.parametrize("route", ["index", "update_index", "meta"])
+def test_index_edited_without_pause_warns_and_keeps_every_note(repo, inbox, monkeypatch, capsys, route):
+    """An error would make set_metadata undo the document (deliberate difference from the Hub)."""
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    note = inbox / "note.md"
+    note.write_text("# Note\n", encoding="utf-8")
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+    before, runs = read(inbox), stage(monkeypatch, inbox, lambda: append(inbox), 1000)
+    if route == "meta":
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    else:
+        ROUTES[route if route != "index" else "explicit"](repo)
+    assert "[INDEX-WARNING]" in capsys.readouterr().err and len(runs) == receipts.ATTEMPTS + (route == "meta")
+    assert read(inbox) == before + MINE * len(runs)
+    assert ('status: "READ"' in note.read_text(encoding="utf-8")) == (route == "meta")
 
 
 def test_note_after_the_last_entry_without_final_newline(repo, inbox):
@@ -452,12 +473,12 @@ def test_lock_undecodable_index_and_links_refuse_without_writing(repo, inbox, tm
 def test_receipt_stored_during_the_write_is_not_lost(repo, inbox, monkeypatch, route):
     original, raced = indexer.write, []
 
-    def racing(root, path, content):
+    def racing(root, path, content, *guard, **options):
         if path == inbox / "index.md" and not raced:
             raced.append(1)  # The producer finishes a whole cycle between our render and our write.
             (inbox / "late-0123456789ab.json").write_text("{}", encoding="utf-8")
             (inbox / "index.md").write_bytes(produced(inbox).encode())
-        original(root, path, content)
+        original(root, path, content, *guard, **options)
 
     (inbox / "early-0123456789ab.json").write_text("{}", encoding="utf-8")
     (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
@@ -608,3 +629,267 @@ def test_escaped_target_in_a_note_does_not_count_as_a_link(posix, link, above, b
     kept = note if below else above + note
     assert text.endswith(kept) and targets(text.removesuffix(kept).rstrip("\n")) == names
     assert posix(names, text) == text
+
+
+# REQ-134: the Hub and editors write the index without memory/.mdd.lock.
+
+MINE = "\nMine: revisão ✅.\n"
+LATE = "late-0123456789ab.json"
+
+
+def stage(monkeypatch, inbox, action, times=1):
+    """Run ``action`` between the reading of the inbox index and its replacement."""
+    fsync, runs = os.fsync, []
+
+    def staged(descriptor):
+        fsync(descriptor)
+        if len(runs) < times and list(inbox.glob(".mdd-*")):
+            runs.append(1)
+            action()
+
+    monkeypatch.setattr(storage.os, "fsync", staged)
+    return runs
+
+
+def append(inbox, text=MINE):
+    (inbox / "index.md").write_bytes((inbox / "index.md").read_bytes() + text.encode())
+
+
+@pytest.mark.parametrize("route", [*ROUTES, "meta"])
+def test_note_written_before_the_replacement_is_kept_by_every_route(repo, inbox, monkeypatch, route):
+    if route == "compact":
+        memory.init(repo)
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+    runs = stage(monkeypatch, inbox, lambda: append(inbox, f"\nNote {len(runs)}.\n"), 3)
+    if route == "meta":  # The document of the same folder is written first: the hook sees that write too.
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    else:
+        ROUTES[route](repo)
+    assert len(runs) == 3 and read(inbox) == produced(inbox) + "\nNote 1.\n\nNote 2.\n\nNote 3.\n"
+    assert not list(inbox.glob(".mdd-*")) and not (repo / "memory/.mdd.lock").exists()
+
+
+@pytest.mark.parametrize("event", ["created", "removed", "undecodable", "receipt stored", "receipt removed"])
+def test_index_that_appears_vanishes_or_breaks_before_the_replacement(repo, inbox, monkeypatch, event):
+    index, broken = inbox / "index.md", b"# Review inbox\n\n\xff note\n"
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    if event == "created":
+        index.unlink()
+    actions = {"created": lambda: index.write_bytes(MINE.lstrip().encode()), "removed": index.unlink,
+               "undecodable": lambda: index.write_bytes(broken),
+               "receipt stored": lambda: (inbox / "zz.json").write_text("{}", encoding="utf-8"),
+               "receipt removed": (inbox / LATE).unlink}
+    runs = stage(monkeypatch, inbox, actions[event])
+    if event == "undecodable":
+        with pytest.raises(ValueError, match="not UTF-8 and was left untouched"):
+            indexer.index(repo, "memory/raw/inbox")
+        assert index.read_bytes() == broken
+    else:
+        indexer.index(repo, "memory/raw/inbox")
+        assert read(inbox) == produced(inbox) + (MINE if event == "created" else "")
+    assert runs
+
+
+@pytest.mark.parametrize("event", ["receipt stored", "stale index written", "note"])
+def test_change_right_after_the_replacement_is_picked_up(repo, inbox, monkeypatch, event):
+    replace, done, stale = os.replace, [], read(inbox)
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+
+    def followed(source, target):
+        replace(source, target)
+        if not done:
+            done.append(1)
+            if event == "receipt stored":
+                (inbox / "zz.json").write_text("{}", encoding="utf-8")
+            elif event == "note":
+                append(inbox)
+            else:
+                (inbox / "index.md").write_bytes((stale + MINE).encode())
+
+    monkeypatch.setattr(storage.os, "replace", followed)
+    indexer.index(repo, "memory/raw/inbox")
+    assert done and read(inbox) == produced(inbox) + ("" if event == "receipt stored" else MINE)
+
+
+@pytest.mark.parametrize("released", [True, False])
+def test_access_denied_is_tried_again_and_then_reported(repo, inbox, monkeypatch, released):
+    """What Windows answers while another program holds the file, on every system."""
+    append(inbox)
+    before, replace, denied = read(inbox), os.replace, []
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+
+    def busy(source, target):
+        if released and len(denied) == 3:
+            return replace(source, target)
+        denied.append(1)
+        raise PermissionError("held")
+
+    monkeypatch.setattr(storage.os, "replace", busy)
+    if released:
+        indexer.index(repo, "memory/raw/inbox")
+        assert read(inbox) == produced(inbox) + MINE
+    else:
+        with pytest.raises(PermissionError, match="held"):
+            indexer.index(repo, "memory/raw/inbox")
+        assert read(inbox) == before and len(denied) == receipts.ATTEMPTS
+    assert not list(inbox.glob(".mdd-*"))
+
+
+@pytest.mark.parametrize("route", ["explicit", "update_index", "meta"])
+def test_denied_reading_is_tried_again_after_a_pause(repo, inbox, monkeypatch, route):
+    append(inbox)
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    note = inbox / "note.md"
+    note.write_text("# Note\n", encoding="utf-8")
+    original, denied, pauses = Path.read_bytes, [], []
+
+    def busy(path):
+        if path == inbox / "index.md" and len(denied) < 3:
+            denied.append(1)
+            raise PermissionError("held")
+        return original(path)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_bytes", busy)
+        patch.setattr(indexer, "time", SimpleNamespace(sleep=pauses.append))
+        if route == "meta":
+            indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+        else:
+            ROUTES[route](repo)
+    assert len(denied) == 3 and pauses == [receipts.PAUSE] * 3  # Only after a refusal, never after a success.
+    assert read(inbox) == produced(inbox) + MINE
+    assert ('status: "READ"' in note.read_text(encoding="utf-8")) == (route == "meta")
+
+
+@pytest.mark.parametrize("failure", ["undecodable", "denied"])
+def test_metadata_is_undone_when_the_index_cannot_be_written(repo, inbox, monkeypatch, failure):
+    note, index = inbox / "note.md", inbox / "index.md"
+    note.write_bytes(b"# Note\r\n")
+    if failure == "undecodable":
+        index.write_bytes(b"\xff\n")
+    before, original = index.read_bytes(), Path.read_bytes
+
+    def busy(path):
+        if path == index and failure == "denied":
+            raise PermissionError("held")
+        return original(path)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_bytes", busy)
+        patch.setattr(receipts, "PAUSE", 0)
+        with pytest.raises(ValueError if failure == "undecodable" else PermissionError):
+            indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    assert note.read_bytes() == b"# Note\r\n" and index.read_bytes() == before
+
+
+@pytest.mark.skipif(os.name != "nt", reason="only Windows denies replacing an open file")
+def test_index_open_in_another_program(repo, inbox):
+    append(inbox)
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    with open(inbox / "index.md", "rb") as held:
+        threading.Timer(0.3, held.close).start()
+        indexer.index(repo, "memory/raw/inbox")
+        assert held.closed
+    assert read(inbox) == produced(inbox) + MINE
+
+
+def test_metadata_of_the_index_itself(repo, inbox, monkeypatch):
+    with monkeypatch.context() as patch:
+        runs = stage(patch, inbox, lambda: append(inbox))
+        with pytest.raises(ValueError, match="changed by another process"):
+            indexer.set_metadata(repo, "memory/raw/inbox/index.md", {"status": "READ"})
+    assert runs and read(inbox) == produced(inbox) + MINE
+    indexer.set_metadata(repo, "memory/raw/inbox/index.md", {"status": "READ"})
+    front, _, rest = read(inbox).partition("\n---\n")
+    assert 'status: "READ"' in front and rest == produced(inbox) + MINE
+
+
+def test_failed_index_does_not_restore_over_a_newer_edit(repo, inbox, monkeypatch):
+    note = inbox / "note.md"
+    note.write_text("# Note\n", encoding="utf-8")
+
+    def fail(*args):
+        note.write_bytes(note.read_bytes() + MINE.encode())
+        raise OSError("Injected")
+
+    monkeypatch.setattr(indexer, "write_index", fail)
+    with pytest.raises(OSError, match="Injected"):
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    assert note.read_bytes().endswith(MINE.encode())
+
+
+@pytest.mark.parametrize("noted", [True, False])
+def test_undone_compact_keeps_a_note_written_meanwhile(repo, inbox, monkeypatch, noted):
+    memory.init(repo)
+    before = read(inbox)
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    runs = stage(monkeypatch, inbox, lambda: append(inbox)) if noted else []
+    update = memory.update_index
+
+    def fail(root, directory):
+        if directory.name == "memory":  # The last one.
+            raise OSError("Injected")
+        update(root, directory)
+
+    monkeypatch.setattr(memory, "update_index", fail)
+    with pytest.raises(ValueError, match="Injected; every change was undone"):
+        memory.compact(repo, apply=True)
+    assert bool(runs) == noted and read(inbox) == before + (MINE if noted else "")
+
+
+def test_undone_compact_removes_the_index_it_created(repo, inbox, monkeypatch):
+    memory.init(repo)
+    (inbox / "index.md").unlink()
+    update, seen = memory.update_index, []
+
+    def fail(root, directory):
+        if directory.name == "memory":  # The last one.
+            seen.append((inbox / "index.md").exists())
+            raise OSError("Injected")
+        update(root, directory)
+
+    monkeypatch.setattr(memory, "update_index", fail)
+    with pytest.raises(ValueError, match="Injected; every change was undone"):
+        memory.compact(repo, apply=True)
+    assert seen == [True] and not (inbox / "index.md").exists()  # Absent, not empty.
+
+
+SCRIPTS = {
+    "note": lambda inbox: append(inbox),
+    "removed": lambda inbox: (inbox / "index.md").unlink(missing_ok=True),
+    "undecodable": lambda inbox: (inbox / "index.md").write_bytes(b"\xff\n"),
+    "receipt": lambda inbox: (inbox / f"r-{len(list(inbox.iterdir()))}.json").write_text("{}", encoding="utf-8"),
+    "raw entry": lambda inbox: append(inbox, "- [a b](a b.json)\n- [p\\!q](p\\!q.json)\n"),
+}
+
+
+@pytest.mark.parametrize("script", SCRIPTS)
+@pytest.mark.parametrize("times", [1, 3, 1000])
+def test_same_interleaving_ends_the_same_in_the_hub(repo, inbox, evolution, monkeypatch, capsys, script, times):
+    twin = importlib.import_module("mdd_hub.receipts")
+    assert (receipts.ATTEMPTS, receipts.PAUSE) == (twin.ATTEMPTS, twin.PAUSE)
+    (inbox / "a b.json").write_text("{}", encoding="utf-8")
+    other = repo.parent / "twin"
+    shutil.copytree(repo, other)
+    results = []
+    for module, call, root in ((receipts, lambda: indexer.index(repo, "memory/raw/inbox"), repo),
+                               (twin, lambda: twin.update(other, other / "memory/raw/inbox"), other)):
+        folder = root / "memory/raw/inbox"
+        monkeypatch.setattr(module, "PAUSE", 0)
+        monkeypatch.setattr(module, "ATTEMPTS", 5)
+        with monkeypatch.context() as patch:
+            runs = stage(patch, folder, lambda folder=folder: SCRIPTS[script](folder), times)
+            try:
+                call()
+                error = None
+            except ValueError as exc:
+                error = str(exc).replace(str(root), "")
+        results.append((error, len(runs), {p.name: p.read_bytes() for p in folder.iterdir()}))
+    client, hub = results
+    if times == 1000 and script in ("note", "receipt", "raw entry"):  # Deliberate: the Client warns where the Hub fails and tries later.
+        assert client[0] is None and "kept changing" in hub[0] and "[INDEX-WARNING]" in capsys.readouterr().err
+        client = (hub[0], *client[1:])
+    assert client == hub and client[1]

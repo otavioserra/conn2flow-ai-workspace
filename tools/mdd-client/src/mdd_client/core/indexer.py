@@ -10,10 +10,12 @@ import json
 import os
 import re
 import sys
+import time
+from contextlib import suppress
 from pathlib import Path
 from urllib.parse import quote
 
-from ..storage import contained, is_link, lock, write
+from ..storage import Changed, contained, is_link, lock, write
 from . import receipts
 
 FIELDS = ("id", "title", "status", "date", "author", "target_repo", "summary_short", "summary_medium")
@@ -201,7 +203,7 @@ def _cell(value: str) -> str:
 
 def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None) -> str:
     if receipts.applies(repo, directory):
-        return _render_receipts(repo, directory)
+        return _render_receipts(repo, directory, _read(contained(repo, directory / "index.md")))
     rows = [f"# Index — {directory.name}", "", "| ID | Title | Executive summary | Relative link | Status |", "| --- | --- | --- | --- | --- |"]
     overrides = overrides or {}
     children = []
@@ -237,30 +239,56 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
     return "\n".join(rows) + "\n"
 
 
-def _render_receipts(repo: Path, directory: Path) -> str:
+def _read(path: Path) -> bytes | None:
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        return None
+
+
+def _render_receipts(repo: Path, directory: Path, current: bytes | None) -> str:
     """Keep the generic guards: a linked entry aborts instead of being followed."""
     visible = [path for path in directory.iterdir() if not path.name.startswith(".")]
     for path in {*visible, *receipts.receipts(directory)}:
         contained(repo, path)
-    current = contained(repo, directory / "index.md")
-    return receipts.render(directory, current.read_bytes().decode("utf-8") if current.exists() else None)
+    return receipts.render(directory, None if current is None else current.decode("utf-8"))
 
 
-def write_index(repo: Path, directory: Path, text: str) -> None:
-    """Write a rendered index. The Hub does not share memory/.mdd.lock, so the
-    receipts index is rendered again until it matches the folder: a receipt
-    stored meanwhile is not left out."""
+def write_index(repo: Path, directory: Path, text: str | None = None,
+                journal: list[tuple[Path, bytes | None, bytes | None]] | None = None) -> None:
+    """Write an index, rendered now unless ``text`` is given.
+
+    The receipts index is shared with the Hub and with editors, which do not take
+    memory/.mdd.lock. It ignores ``text`` and follows ``mdd_hub.receipts.update``:
+    written only from the bytes just read, until it matches the folder. ``journal``
+    receives what each of those writes replaced. A few hundred microseconds remain
+    between the check and the replacement: an edit saved right there is lost silently.
+    Unlike the Hub, an index that keeps changing is a warning: an error would make
+    set_metadata undo the document, and the next run completes the list.
+    """
     target = directory / "index.md"
     if not receipts.applies(repo, directory):
-        write(repo, target, text)
+        write(repo, target, render(repo, directory) if text is None else text)
         return
-    for _ in range(5):
-        if not target.exists() or target.read_bytes() != text.encode("utf-8"):
-            write(repo, target, text)
-        latest = render(repo, directory)
-        if latest == text:
-            return
-        text = latest
+    cause = None
+    for _ in range(receipts.ATTEMPTS):
+        if cause:
+            time.sleep(receipts.PAUSE)
+        try:
+            current = _read(contained(repo, target))
+            data = _render_receipts(repo, directory, current).encode("utf-8")
+            if data == current:
+                return
+            write(repo, target, data, lambda seen=current: _read(target) == seen)
+            if journal is not None:
+                journal.append((target, current, data))
+            cause = None
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"{target} is not UTF-8 and was left untouched; save it as UTF-8") from exc
+        except (Changed, PermissionError) as exc:  # Windows denies access while another process holds the file.
+            cause = exc
+    if isinstance(cause, PermissionError):
+        raise cause
     print(f"[INDEX-WARNING] {target} kept changing; run mdd index memory/raw/inbox again.", file=sys.stderr)
 
 
@@ -269,7 +297,7 @@ def index(repo: Path, target: str | None = None) -> list[Path]:
     with lock(repo):
         directories = [resolve(repo, target, True)] if target else sorted({p.parent for p in _walk(repo) if p.name == "index.md"})
         for directory in directories:
-            write_index(repo, directory, render(repo, directory))
+            write_index(repo, directory)
     return [d / "index.md" for d in directories]
 
 
@@ -317,12 +345,14 @@ def set_metadata(repo: Path, target: str, updates: dict[str, str]) -> Path:
             header = "\n".join(f"{key}: {_quote(value)}" for key, value in meta.items())
         bom = "\ufeff" if content.startswith("\ufeff") else ""
         after = bom + "---" + newline + header.replace("\n", newline) + newline + "---" + newline + body
-        rendered = render(repo, path.parent, {path: after})
-        write(repo, path, after)
+        shared = receipts.applies(repo, path.parent)  # Only the inbox has writers that take no lock.
+        rendered = None if shared else render(repo, path.parent, {path: after})  # There write_index reads and retries.
+        write(repo, path, after, **({"unchanged": lambda: _read(path) == before} if shared else {}))
         try:
             write_index(repo, path.parent, rendered)
         except BaseException:
-            write(repo, path, before)
+            with suppress(Changed):  # Somebody else's edit stays.
+                write(repo, path, before, **({"unchanged": lambda: _read(path) == after.encode("utf-8")} if shared else {}))
             raise
     return path
 

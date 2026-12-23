@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote, unquote_to_bytes
 
+ATTEMPTS, PAUSE = 100, 0.05  # Of indexer.write_index, as in the Hub: five seconds of pauses, plus each reading of the folder.
 TITLE = "# Review inbox"
 SAFE = re.compile(r"[\w.~-]+")  # Same characters stay literal in a label and in a bare link target.
 HEADING = re.compile(r" {0,3}#{1,6}(?:[ \t]|\r?\n|$)")
