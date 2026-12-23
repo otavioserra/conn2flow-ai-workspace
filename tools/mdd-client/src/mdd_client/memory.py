@@ -398,6 +398,8 @@ def _prepare(root: Path, approved_only: bool, only: Sequence[str] | None) -> Pla
             after = relink(stubs.get(path) or before.decode("utf-8"), path, path, plan.moves, root).encode()
         except UnicodeDecodeError as exc:
             raise ValueError(f"Not UTF-8, its links cannot be repaired: {path}") from exc
+        if receipts.applies(root, path.parent) and path.name == "index.md":
+            continue  # Edited by people and by the Hub meanwhile: _apply repairs the text of that moment.
         if after != before and path not in plan.created:
             plan.edited[path] = (before, after)
     for path in [*plan.created, *plan.edited, *plan.removed]:
@@ -419,6 +421,12 @@ def _apply(root: Path, plan: Plan) -> None:
         else:
             write(root, path, after)
 
+    def inbox(directory: Path) -> None:
+        """A note may arrive meanwhile: repair and list from fresh bytes, and undo only what each write replaced."""
+        target = directory / "index.md"
+        indexer.write_index(root, directory, journal=journal,
+                            revise=(lambda text: relink(text, target, target, plan.moves, root)) if plan.moves else None)
+
     try:
         for path, data in plan.created.items():
             existing = _read(path)
@@ -428,6 +436,8 @@ def _apply(root: Path, plan: Plan) -> None:
                 put(path, None, data)
         for path, (before, after) in plan.edited.items():
             put(path, before, after)
+        if plan.moves and (root / "memory/raw/inbox/index.md").is_file():  # Before the documents leave, as every other link.
+            inbox(root / "memory/raw/inbox")
         if plan.removed:  # Originals are the last to go: ask once more, with what is on disk now.
             guard = Guard(root, files(root))
             for path in plan.removed:
@@ -440,8 +450,8 @@ def _apply(root: Path, plan: Plan) -> None:
             key=lambda p: len(p.parts),
             reverse=True,
         ):
-            if receipts.applies(root, directory):  # A note may arrive meanwhile: undo only what each write replaced.
-                indexer.write_index(root, directory, journal=journal)
+            if receipts.applies(root, directory):
+                inbox(directory)
                 continue
             target = directory / "index.md"
             before = _read(target)
@@ -454,7 +464,8 @@ def _apply(root: Path, plan: Plan) -> None:
         left = []
         for path, before, after in reversed(journal):
             try:
-                current = _read(path)
+                shared = path.name == "index.md" and receipts.applies(root, path.parent)
+                current = indexer.read_settled(path) if shared else _read(path)
                 if current == before:
                     continue
                 if current != after:
@@ -462,7 +473,7 @@ def _apply(root: Path, plan: Plan) -> None:
                 elif before is None:
                     path.unlink()
                 else:
-                    write(root, path, before)
+                    write(root, path, before, **({"unchanged": lambda path=path, seen=current: _read(path) == seen} if shared else {}))
             except (OSError, ValueError):
                 left.append(path)
         for folder in sorted(folders, key=lambda p: len(p.parts), reverse=True):

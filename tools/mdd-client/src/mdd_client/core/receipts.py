@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote_to_bytes
 
 ATTEMPTS, PAUSE = 100, 0.05  # Of indexer.write_index, as in the Hub: five seconds of pauses, plus each reading of the folder.
+GRACE = 40  # Readings, PAUSE apart, that an empty index is given before it counts as empty: two seconds.
 TITLE = "# Review inbox"
 SAFE = re.compile(r"[\w.~-]+")  # Same characters stay literal in a label and in a bare link target.
 HEADING = re.compile(r" {0,3}#{1,6}(?:[ \t]|\r?\n|$)")
@@ -40,6 +41,33 @@ GENERIC_TITLE = "# index — inbox"
 def applies(repo: Path, directory: Path) -> bool:
     """Only the repository's own memory/raw/inbox; other inbox or JSON folders keep the table."""
     return directory.resolve() == repo.resolve() / "memory/raw/inbox"
+
+
+def blank(current: bytes | None) -> bool:
+    """Whether the index exists without any text: nobody wrote it, or another program has just emptied it to save it."""
+    return current is not None and not current.strip(b"\xef\xbb\xbf \t\r\n")
+
+
+class Settling:
+    """Tells an empty index from one that another program is still saving, across consecutive readings.
+
+    Many programs empty the file and write it again. Read in between, the handwritten
+    text looks absent. So an empty index only counts after GRACE + 1 readings in a row,
+    and the text that returns only counts when two readings agree: it may be half written.
+    """
+
+    def __init__(self) -> None:
+        self.blanks, self.busy = 0, False
+        self.last: bytes | None = None
+
+    def settled(self, current: bytes | None) -> bool:
+        previous, self.last = self.last, current
+        if blank(current):
+            self.blanks, self.busy = self.blanks + 1, True
+            return self.blanks > GRACE
+        self.blanks = 0
+        self.busy = self.busy and current != previous
+        return not self.busy
 
 
 def receipts(directory: Path) -> list[Path]:

@@ -6,8 +6,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from mdd_client import bootstrap, memory, skill_eval, storage
+from mdd_client import bootstrap, feedback, memory, skill_eval, storage
 from mdd_client.core import indexer
+from mdd_client.db import SQLiteMDDDriver, sync
 from mdd_client.req_preflight import Root
 
 HOMOLOGATED = "---\nid: {0}\ntitle: {0}\nstatus: HOMOLOGATED\ndate: 2026-01-01\n---\n# {0}\n"
@@ -173,3 +174,48 @@ def test_skill_evaluation_refuses_or_skips_linked_folders(tmp_path, outside, jun
     junction(tmp_path / skill_eval.SKILLS / "sample/subskills/link", outside)
     with pytest.raises(ValueError, match="linked subskill"):
         skill_eval.load_corpus(tmp_path, "sample", set())
+
+
+FEEDBACK = dict(persona="executor", skill="c2f-persona-executor", kind="gap", severity="high", summary="Lock", evidence="x:1", scope="local")
+
+
+@pytest.mark.parametrize("place", ["feedback/shortcut", "shortcut", "feedback/archive/shortcut"])
+@pytest.mark.parametrize("inside", [True, False])
+def test_feedback_is_refused_before_the_first_write(repo, outside, junction, place, inside):
+    """REQ-136: the record was stored, the indexes refused the link and a repetition stored it again."""
+    target = repo / "memory/reports" if inside else outside
+    link = repo / "memory/inbox" / place
+    link.parent.mkdir(parents=True)
+    junction(link, target)
+    before = {path: path.read_bytes() for path in [*repo.rglob("*"), *outside.rglob("*")] if path.is_file()}
+    calls = []
+    for _ in range(2):
+        with pytest.raises(ValueError, match="Linked path|escapes project"):
+            feedback.submit(repo, FEEDBACK, github=True, runner=lambda command: calls.append(command) or "")
+    after = {path: path.read_bytes() for path in [*repo.rglob("*"), *outside.rglob("*")] if path.is_file()}
+    assert after == before and not calls
+
+
+def test_feedback_works_without_links(repo):
+    assert [feedback.submit(repo, FEEDBACK)["id"] for _ in range(2)] == ["FB-001", "FB-002"]
+
+
+def test_database_reads_each_document_by_its_own_path(repo, outside, junction):
+    """REQ-136: seen by two paths, the same document changed owner and was indexed again every time."""
+    (repo / "memory/reports/rep-01.md").write_text(HOMOLOGATED.format("REP-01"), encoding="utf-8")
+    junction(repo / "memory/area/shortcut", repo / "memory/reports")
+    junction(repo / "memory/area/foreign", outside)
+    with SQLiteMDDDriver(repo / "memory/.mdd.sqlite") as driver:
+        first = sync(repo, driver)
+        assert sync(repo, driver) == {"changed": 0, "unchanged": first["changed"]}
+        sources = [row[0] for row in driver.connection.execute("SELECT source_path FROM mdd_memories")]
+    assert "memory/reports/rep-01.md" in sources and not [s for s in sources if "shortcut" in s or "foreign" in s]
+
+
+def test_database_reads_the_extension_as_the_system_does(repo):
+    """Windows ignores the case of ``*.md``, POSIX does not: same selection as the previous ``rglob``."""
+    (repo / "memory/reports/UPPER.MD").write_text(HOMOLOGATED.format("REP-02"), encoding="utf-8")
+    with SQLiteMDDDriver(repo / "memory/.mdd.sqlite") as driver:
+        sync(repo, driver)
+        sources = [row[0] for row in driver.connection.execute("SELECT source_path FROM mdd_memories")]
+    assert ("memory/reports/UPPER.MD" in sources) == (os.name == "nt")

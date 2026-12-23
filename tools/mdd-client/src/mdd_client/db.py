@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
 from datetime import UTC, datetime
@@ -10,7 +11,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .core.indexer import INFRA, metadata, parse
-from .storage import lock, write
+from .storage import is_link, lock, write
 
 LAYERS = {"normative", "procedural", "episodic", "raw"}
 RELATIONS = {"implements", "depends_on", "supersedes", "references", "blocks"}
@@ -167,11 +168,23 @@ def classify(path: Path) -> str:
     return "episodic"
 
 
+def _documents(base: Path) -> list[Path]:
+    """Markdown below ``base``, never through a link (``rglob`` enters junctions).
+
+    A target inside ``base`` is read by its own path. One outside it is not indexed, as in ``mdd index``.
+    """
+    result = []
+    for directory, children, names in os.walk(base, followlinks=False):
+        children[:] = [child for child in children if not is_link(Path(directory) / child)]
+        result += [Path(directory) / name for name in names if os.path.normcase(name).endswith(".md")]
+    return result
+
+
 def sync(repo: Path, driver: SQLiteMDDDriver, *, include_skills=False, workspace_slug="default"):
     repo = repo.resolve()
-    files = list((repo / "memory").rglob("*.md"))
+    files = _documents(repo / "memory")
     if include_skills:
-        files += list((repo / ".gemini" / "skills").rglob("*.md"))
+        files += _documents(repo / ".gemini" / "skills")
     changed = unchanged = 0
     snapshots = {r['source_path']:r['checksum_sha256'] for r in driver.connection.execute('SELECT source_path,checksum_sha256 FROM mdd_memories WHERE workspace_slug=? AND source_path IS NOT NULL',(workspace_slug,))}
     parents = {}

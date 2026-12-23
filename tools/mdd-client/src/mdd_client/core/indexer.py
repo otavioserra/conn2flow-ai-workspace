@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import time
+from collections.abc import Callable
 from contextlib import suppress
 from pathlib import Path
 from urllib.parse import quote
@@ -246,6 +247,22 @@ def _read(path: Path) -> bytes | None:
         return None
 
 
+def read_settled(path: Path) -> bytes | None:
+    """The inbox index once it is neither empty nor half written, for who changes it outside ``write_index``."""
+    state, cause = receipts.Settling(), None
+    for _ in range(receipts.ATTEMPTS):
+        if cause:
+            time.sleep(receipts.PAUSE)
+        try:
+            current = _read(path)
+            if state.settled(current):
+                return current
+            cause = Changed(f"{path} is still being saved by another program")
+        except PermissionError as exc:
+            cause = exc
+    raise cause
+
+
 def _render_receipts(repo: Path, directory: Path, current: bytes | None) -> str:
     """Keep the generic guards: a linked entry aborts instead of being followed."""
     visible = [path for path in directory.iterdir() if not path.name.startswith(".")]
@@ -255,40 +272,54 @@ def _render_receipts(repo: Path, directory: Path, current: bytes | None) -> str:
 
 
 def write_index(repo: Path, directory: Path, text: str | None = None,
-                journal: list[tuple[Path, bytes | None, bytes | None]] | None = None) -> None:
+                journal: list[tuple[Path, bytes | None, bytes | None]] | None = None,
+                revise: Callable[[str], str] | None = None) -> None:
     """Write an index, rendered now unless ``text`` is given.
 
     The receipts index is shared with the Hub and with editors, which do not take
     memory/.mdd.lock. It ignores ``text`` and follows ``mdd_hub.receipts.update``:
     written only from the bytes just read, until it matches the folder. ``journal``
-    receives what each of those writes replaced. A few hundred microseconds remain
+    receives what each of those writes replaced; ``revise`` is applied to the text of
+    every reading. An empty index may be another program saving it: see
+    receipts.Settling. A few hundred microseconds remain
     between the check and the replacement: an edit saved right there is lost silently.
     Unlike the Hub, an index that keeps changing is a warning: an error would make
-    set_metadata undo the document, and the next run completes the list.
+    set_metadata undo the document, and the next run completes the list. Not when
+    ``revise`` still has something to change, because no later run would do it.
     """
     target = directory / "index.md"
     if not receipts.applies(repo, directory):
         write(repo, target, render(repo, directory) if text is None else text)
         return
-    cause = None
+    state, cause, unrevised = receipts.Settling(), None, revise is not None
     for _ in range(receipts.ATTEMPTS):
         if cause:
             time.sleep(receipts.PAUSE)
         try:
-            current = _read(contained(repo, target))
-            data = _render_receipts(repo, directory, current).encode("utf-8")
+            current = seen = _read(contained(repo, target))
+            if not state.settled(current):
+                raise Changed(f"{target} is empty or still being saved by another program")
+            if revise and current is not None:
+                seen = revise(current.decode("utf-8")).encode("utf-8")
+            unrevised = seen != current
+            data = _render_receipts(repo, directory, seen).encode("utf-8")
             if data == current:
                 return
             write(repo, target, data, lambda seen=current: _read(target) == seen)
             if journal is not None:
                 journal.append((target, current, data))
-            cause = None
+            if receipts.blank(current):
+                print(f"[INDEX-WARNING] {target} stayed empty and was rebuilt from the receipts; "
+                      "if it had notes, restore them.", file=sys.stderr)
+            cause, unrevised = None, False
         except UnicodeDecodeError as exc:
             raise ValueError(f"{target} is not UTF-8 and was left untouched; save it as UTF-8") from exc
         except (Changed, PermissionError) as exc:  # Windows denies access while another process holds the file.
             cause = exc
     if isinstance(cause, PermissionError):
         raise cause
+    if unrevised:
+        raise ValueError(f"{target} kept changing and still has links to repair")
     print(f"[INDEX-WARNING] {target} kept changing; run mdd index memory/raw/inbox again.", file=sys.stderr)
 
 
@@ -317,7 +348,8 @@ def set_metadata(repo: Path, target: str, updates: dict[str, str]) -> Path:
         raise ValueError("Supply valid metadata fields")
     with lock(repo):
         path = resolve(repo, target)
-        before = path.read_bytes()
+        shared = receipts.applies(repo, path.parent)  # Only the inbox has writers that take no lock.
+        before = (read_settled(path) if shared and path.name == "index.md" else None) or path.read_bytes()
         content = before.decode("utf-8")
         parsed, body, has, errors = parse(content)
         if errors:
@@ -345,7 +377,6 @@ def set_metadata(repo: Path, target: str, updates: dict[str, str]) -> Path:
             header = "\n".join(f"{key}: {_quote(value)}" for key, value in meta.items())
         bom = "\ufeff" if content.startswith("\ufeff") else ""
         after = bom + "---" + newline + header.replace("\n", newline) + newline + "---" + newline + body
-        shared = receipts.applies(repo, path.parent)  # Only the inbox has writers that take no lock.
         rendered = None if shared else render(repo, path.parent, {path: after})  # There write_index reads and retries.
         write(repo, path, after, **({"unchanged": lambda: _read(path) == before} if shared else {}))
         try:

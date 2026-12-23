@@ -4,7 +4,9 @@ import asyncio
 import hashlib
 import html
 import importlib
+import inspect
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -893,3 +895,292 @@ def test_same_interleaving_ends_the_same_in_the_hub(repo, inbox, evolution, monk
         assert client[0] is None and "kept changing" in hub[0] and "[INDEX-WARNING]" in capsys.readouterr().err
         client = (hub[0], *client[1:])
     assert client == hub and client[1]
+
+
+# REQ-136: many programs empty the index before writing it again.
+
+INDEX_ROUTES = ["explicit", "update_index", "meta"]
+
+
+def timeline(monkeypatch, module, index, frames):
+    """Replace the pauses: each one writes the next content (None: delete; "keep": nothing happens)."""
+    pauses, frames = [], iter(frames)
+
+    def sleep(seconds):
+        pauses.append(seconds)
+        frame = next(frames, "keep")
+        if frame is None:
+            index.unlink(missing_ok=True)
+        elif frame != "keep":
+            index.write_bytes(frame)
+
+    monkeypatch.setattr(module, "time", SimpleNamespace(sleep=sleep))
+    return pauses
+
+
+def run(repo, inbox, route):
+    if route == "meta":
+        (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+    else:
+        ROUTES[route](repo)
+
+
+@pytest.mark.parametrize("route", INDEX_ROUTES)
+@pytest.mark.parametrize("empty", [b"", b"\xef\xbb\xbf", b"\r\n \t\n"])
+@pytest.mark.parametrize("moment", ["before the reading", "before the replacement"])
+def test_index_emptied_by_another_program_keeps_the_notes(repo, inbox, monkeypatch, capsys, route, empty, moment):
+    append(inbox)
+    index, full = inbox / "index.md", (inbox / "index.md").read_bytes()
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    pauses = timeline(monkeypatch, indexer, index, ["keep", "keep", full[:20], full + b"More.\n"])
+    if moment == "before the reading":
+        index.write_bytes(empty)
+    elif route == "meta":  # The first write of this route is the document: empty the index right after it.
+        original = indexer.write_index
+        monkeypatch.setattr(indexer, "write_index", lambda *args, **options: (stage(monkeypatch, inbox, lambda: index.write_bytes(empty)),
+                                                                              original(*args, **options)))
+    else:
+        stage(monkeypatch, inbox, lambda: index.write_bytes(empty))
+    run(repo, inbox, route)
+    assert read(inbox) == produced(inbox) + MINE + "More.\n"  # Neither the empty file nor the first half was used.
+    assert len(pauses) >= 5 and capsys.readouterr().err == "" and not list(inbox.glob(".mdd-*"))
+
+
+@pytest.mark.parametrize("route", INDEX_ROUTES)
+@pytest.mark.parametrize("empty", [b"", b"\xef\xbb\xbf\r\n"])
+def test_index_that_stays_empty_is_rebuilt_with_a_warning(repo, inbox, monkeypatch, capsys, route, empty):
+    (inbox / "index.md").write_bytes(empty)
+    pauses = timeline(monkeypatch, indexer, inbox / "index.md", [])
+    run(repo, inbox, route)
+    assert read(inbox).removeprefix("\ufeff").split() == produced(inbox).split()
+    assert len(pauses) == receipts.GRACE + 1 < receipts.ATTEMPTS  # The last one confirms what was written.
+    streams = capsys.readouterr()
+    assert streams.err.count("[INDEX-WARNING]") == 1 and "stayed empty and was rebuilt" in streams.err and streams.out == ""
+    indexer.index(repo, "memory/raw/inbox")
+    assert capsys.readouterr().err == ""
+
+
+def test_notes_that_return_after_the_grace_are_kept(repo, inbox, monkeypatch, capsys):
+    index = inbox / "index.md"
+    append(inbox)
+    full = index.read_bytes()
+    index.write_bytes(b"")
+    timeline(monkeypatch, indexer, index, [])
+    runs = stage(monkeypatch, inbox, lambda: index.write_bytes(full))
+    indexer.index(repo, "memory/raw/inbox")
+    assert runs and read(inbox) == produced(inbox) + MINE and capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("target", ["note.md", "index.md"])
+def test_index_that_keeps_being_emptied_is_left_alone(repo, inbox, monkeypatch, capsys, target):
+    index = inbox / "index.md"
+    (inbox / "note.md").write_text("# Note\n", encoding="utf-8")
+    index.write_bytes(b"")
+    pauses = timeline(monkeypatch, indexer, index, [b"" if n % 2 else b"Part %d" % n for n in range(1000)])
+    if target == "note.md":
+        indexer.set_metadata(repo, "memory/raw/inbox/note.md", {"status": "READ"})
+        assert "[INDEX-WARNING]" in capsys.readouterr().err
+    else:
+        with pytest.raises(ValueError, match="still being saved"):
+            indexer.set_metadata(repo, "memory/raw/inbox/index.md", {"status": "READ"})
+    assert len(pauses) == receipts.ATTEMPTS - 1 and index.read_bytes() in (b"", b"Part %d" % (len(pauses) - 1))
+
+
+def test_metadata_of_an_emptied_index_waits_for_its_text(repo, inbox, monkeypatch):
+    append(inbox)
+    index, full, original, denied = inbox / "index.md", (inbox / "index.md").read_bytes(), Path.read_bytes, []
+
+    def busy(path):
+        if path == index and len(denied) < 2:
+            denied.append(1)
+            raise PermissionError("held")
+        return original(path)
+
+    index.write_bytes(b"")
+    timeline(monkeypatch, indexer, index, ["keep", "keep", "keep", full])
+    monkeypatch.setattr(Path, "read_bytes", busy)
+    indexer.set_metadata(repo, "memory/raw/inbox/index.md", {"status": "READ"})
+    front, _, rest = read(inbox).partition("\n---\n")
+    assert len(denied) == 2 and 'status: "READ"' in front and rest == produced(inbox) + MINE
+
+
+def test_hub_answers_the_same_to_every_timeline(repo, inbox, evolution, monkeypatch, capsys, caplog):
+    twin = importlib.import_module("mdd_hub.receipts")
+    assert receipts.GRACE == twin.GRACE and receipts.GRACE < receipts.ATTEMPTS
+    for name in ("blank", "Settling"):
+        assert inspect.getsource(getattr(receipts, name)) == inspect.getsource(getattr(twin, name))
+    monkeypatch.setattr(receipts, "GRACE", 3)
+    monkeypatch.setattr(twin, "GRACE", 3)
+    monkeypatch.setattr(receipts, "ATTEMPTS", 12)
+    monkeypatch.setattr(twin, "ATTEMPTS", 12)
+    source, index, seen = random.Random(136), inbox / "index.md", set()
+    full = produced(inbox).encode() + MINE.encode()
+    for _ in range(400):
+        frames = source.choices([b"", b"", b"\r\n", None, full, full[:40], b"Other.\n", "keep", "keep"], k=source.randint(1, 14))
+        results = []
+        for module, call in ((indexer, lambda: indexer.index(repo, "memory/raw/inbox")), (twin, lambda: twin.update(repo, inbox))):
+            index.write_bytes(b"")
+            caplog.clear()
+            with monkeypatch.context() as patch:
+                pauses = timeline(patch, module, index, frames)
+                try:
+                    call()
+                    failed = False
+                except ValueError as exc:
+                    assert "busy or kept changing" in str(exc)
+                    failed = True
+            messages = capsys.readouterr().err + caplog.text
+            failed = failed or "kept changing" in messages
+            results.append((failed, messages.count("stayed empty and was rebuilt"), len(pauses), index.read_bytes() if index.exists() else None))
+        assert results[0] == results[1], frames
+        seen.add(results[0][:2])
+    assert {(False, 0), (False, 1), (True, 0)} <= seen
+
+
+def leaving(repo):
+    """Twelve homologated reports: the two oldest leave, and the inbox index links to the first."""
+    memory.init(repo)
+    for n in range(12):
+        (repo / f"memory/reports/rep-{n:02}.md").write_text(
+            f"---\nid: REP-{n:02}\ntitle: R\nstatus: HOMOLOGATED\ndate: 2026-01-01\n---\n# R\n", encoding="utf-8")
+    append(repo / "memory/raw/inbox", LINK)
+
+
+LINK = "\nSee [the report](../../reports/rep-00.md).\n"
+MOVED = LINK.replace("rep-00", "archive/original/rep-00")
+
+
+@pytest.mark.parametrize("event", ["note", "emptied"])
+def test_compact_repairs_links_from_fresh_bytes(repo, inbox, monkeypatch, capsys, event):
+    leaving(repo)
+    index = inbox / "index.md"
+    full = index.read_bytes()
+    timeline(monkeypatch, indexer, index, ["keep", full[:30], full + MINE.encode()] if event == "emptied" else [])
+    runs = stage(monkeypatch, inbox, lambda: index.write_bytes(b"") if event == "emptied" else append(inbox, LINK + MINE))
+    memory.compact(repo, apply=True)
+    assert runs and read(inbox) == produced(inbox) + MOVED + (MOVED if event == "note" else "") + MINE
+    assert not (repo / "memory/reports/rep-00.md").exists() and capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("moment", ["first", "second"])
+def test_compact_starts_over_an_emptied_index(repo, inbox, monkeypatch, moment):
+    """Empty while the plan is made, whichever reading sees it."""
+    leaving(repo)
+    index, prepare, calls = inbox / "index.md", memory._prepare, []
+    full = index.read_bytes()
+
+    def emptied(*args):
+        calls.append(1)
+        index.write_bytes(b"" if len(calls) == ["first", "second"].index(moment) + 1 else full)
+        return prepare(*args)
+
+    timeline(monkeypatch, indexer, index, ["keep", full])
+    monkeypatch.setattr(memory, "_prepare", emptied)
+    memory.compact(repo, apply=True)
+    assert len(calls) == 2 and read(inbox) == produced(inbox) + MOVED
+
+
+def test_compact_is_undone_when_the_links_cannot_be_repaired(repo, inbox, monkeypatch):
+    leaving(repo)
+    before = {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()}
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+    runs = stage(monkeypatch, inbox, lambda: append(inbox), 1000)
+    with pytest.raises(ValueError, match="still has links to repair; every change was undone"):
+        memory.compact(repo, apply=True)
+    assert read(inbox).endswith(MOVED) is False and read(inbox) == produced(inbox) + LINK + MINE * len(runs)
+    after = {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()}
+    assert {path for path in after if after[path] != before.get(path)} == {inbox / "index.md"} and after.keys() == before.keys()
+
+
+def test_note_saved_while_compact_is_undone_is_kept(repo, inbox, monkeypatch):
+    leaving(repo)
+    update, runs = memory.update_index, []
+
+    def fail(root, directory):
+        if directory.name == "memory":  # The last one: from here on, only the undoing writes in the inbox.
+            runs.append(stage(monkeypatch, inbox, lambda: append(inbox)))
+            raise OSError("Injected")
+        update(root, directory)
+
+    monkeypatch.setattr(memory, "update_index", fail)
+    with pytest.raises(ValueError, match="not undone, check by hand: memory/raw/inbox/index.md"):
+        memory.compact(repo, apply=True)
+    assert runs[0] and read(inbox) == produced(inbox) + MOVED + MINE
+
+
+def test_old_link_that_arrives_after_the_first_repair_is_repaired(repo, inbox, monkeypatch):
+    leaving(repo)
+    write_index, calls = indexer.write_index, []
+
+    def followed(root, directory, *args, **options):
+        write_index(root, directory, *args, **options)
+        if directory == inbox:
+            calls.append(1)
+            if len(calls) == 1:
+                append(inbox, LINK)
+
+    monkeypatch.setattr(indexer, "write_index", followed)
+    memory.compact(repo, apply=True)
+    assert len(calls) == 2 and read(inbox) == produced(inbox) + MOVED * 2
+
+
+def test_links_are_repaired_before_any_document_leaves(repo, inbox, monkeypatch):
+    leaving(repo)
+    unlink, gone = Path.unlink, []
+
+    def recorded(path, **options):
+        gone.append(path.name)
+        unlink(path, **options)
+
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+    monkeypatch.setattr(Path, "unlink", recorded)
+    stage(monkeypatch, inbox, lambda: append(inbox), 1000)
+    with pytest.raises(ValueError, match="still has links to repair"):
+        memory.compact(repo, apply=True)
+    assert "rep-00.md" in {path.name for path in (repo / "memory/reports").iterdir()}
+    # Undoing removes the copies in archive/original, which have the same names: once each.
+    assert [gone.count(f"rep-{n:02}.md") for n in range(2)] == [1, 1]
+
+
+def test_absent_index_is_not_created_to_repair_links(repo, inbox):
+    leaving(repo)
+    for path in inbox.iterdir():
+        path.unlink()
+    memory.compact(repo, apply=True)
+    assert not list(inbox.iterdir()) and not (repo / "memory/reports/rep-00.md").exists()
+
+
+def test_links_repaired_in_the_last_attempt_count(repo, inbox, monkeypatch, capsys):
+    leaving(repo)
+    monkeypatch.setattr(receipts, "ATTEMPTS", 1)
+    memory.compact(repo, apply=True)
+    assert "[INDEX-WARNING]" in capsys.readouterr().err and read(inbox) == produced(inbox) + MOVED
+
+
+def test_busy_index_without_links_only_warns_in_compact(repo, inbox, monkeypatch, capsys):
+    leaving(repo)
+    (inbox / "index.md").write_bytes(produced(inbox).encode())
+    (inbox / LATE).write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(receipts, "PAUSE", 0)
+    stage(monkeypatch, inbox, lambda: append(inbox), 1000)
+    memory.compact(repo, apply=True)
+    assert "[INDEX-WARNING]" in capsys.readouterr().err and not (repo / "memory/reports/rep-00.md").exists()
+
+
+def test_undone_compact_waits_for_an_emptied_index(repo, inbox, monkeypatch):
+    leaving(repo)
+    index, before, update, repaired = inbox / "index.md", read(inbox), memory.update_index, []
+
+    def fail(root, directory):
+        if directory.name == "memory":  # The last one.
+            repaired.append(index.read_bytes())
+            timeline(monkeypatch, indexer, index, ["keep", repaired[0][:30], repaired[0]])
+            index.write_bytes(b"")
+            raise OSError("Injected")
+        update(root, directory)
+
+    monkeypatch.setattr(memory, "update_index", fail)
+    with pytest.raises(ValueError, match="Injected; every change was undone"):
+        memory.compact(repo, apply=True)
+    assert MOVED.encode() in repaired[0] and read(inbox) == before

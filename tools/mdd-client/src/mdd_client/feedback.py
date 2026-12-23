@@ -18,7 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .core.indexer import _quote, parse, render, set_metadata
-from .storage import contained, lock, write
+from .storage import contained, is_link, lock, write
 
 INBOX = Path("memory/inbox/feedback")
 PERSONAS = ("architect", "executor", "reviewer", "curator", "optimizer")
@@ -139,6 +139,18 @@ def _promote(root: Path, path: Path, promoted_by: str) -> None:
     write(root, path, newline.join(lines) + sep + rest)
 
 
+def _refuse_links(root: Path) -> None:
+    """Fail before the first write: the indexes refuse links, and a record already stored would be repeated."""
+    inbox = _inbox(root)
+    for folder in (inbox.parent, inbox):
+        if folder.is_dir():
+            render(root, folder)
+    for directory, children, names in os.walk(inbox, followlinks=False):  # Deeper links would lend their records and IDs.
+        for name in children + names:
+            if is_link(Path(directory) / name):
+                raise ValueError(f"Linked path in the feedback inbox, nothing was recorded: {Path(directory) / name}")
+
+
 def _ensure_inbox(root: Path) -> Path:
     inbox = _inbox(root)
     inbox.mkdir(parents=True, exist_ok=True)
@@ -223,6 +235,7 @@ def submit(root: Path | None, data: dict, *, github: bool = False, github_repo: 
         root = root.resolve()
         promoted: list[Path] = []
         with lock(root):
+            _refuse_links(root)
             inbox = _ensure_inbox(root)
             previous = _occurrences(inbox, skill, meta["kind"])
             meta["id"] = _next_id(inbox)

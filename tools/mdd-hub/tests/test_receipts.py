@@ -446,3 +446,54 @@ def test_escaped_target_in_a_note_does_not_count_as_a_link(posix, link, above, b
     kept = note if below else above + note
     assert text.endswith(kept) and targets(text.removesuffix(kept).rstrip("\n")) == names
     assert posix(names, text) == text
+
+
+# REQ-136: many programs empty the index before writing it again.
+
+
+def during_pauses(monkeypatch, inbox, frames):
+    """Replace the pauses: each one writes the next content; "keep" and the end of the list change nothing."""
+    pauses, frames = [], iter(frames)
+
+    def sleep(seconds):
+        pauses.append(seconds)
+        frame = next(frames, "keep")
+        if frame != "keep":
+            (inbox / "index.md").write_bytes(frame)
+
+    monkeypatch.setattr(receipts, "time", SimpleNamespace(sleep=sleep))
+    return pauses
+
+
+@pytest.mark.parametrize("empty", [b"", b"\xef\xbb\xbf", b"\r\n \t\n"])
+@pytest.mark.parametrize("moment", ["before the reading", "before the replacement"])
+def test_index_emptied_by_another_program_keeps_the_notes(tmp_path, inbox, change, monkeypatch, caplog, empty, moment):
+    full, fsync, emptied = f"# Review inbox\n\n{OLD}\n\nMine.\n".encode(), os.fsync, []
+    (inbox / "index.md").write_bytes(empty if moment == "before the reading" else full)
+
+    def staged(descriptor):
+        fsync(descriptor)
+        if moment == "before the replacement" and (inbox / "codex-aaaaaaaaaaaa.json").exists() and not emptied:
+            emptied.append(1)
+            (inbox / "index.md").write_bytes(empty)
+
+    monkeypatch.setattr(storage.os, "fsync", staged)
+    during_pauses(monkeypatch, inbox, ["keep", "keep", full[:20], full + b"More.\n"])
+    Evolution(tmp_path).handle(change)
+    assert read(inbox) == LIST + "\nMine.\nMore.\n" and not caplog.text and not list(inbox.glob(".mdd-*"))
+
+
+def test_index_that_stays_empty_is_rebuilt_with_a_warning(tmp_path, inbox, change, monkeypatch, caplog):
+    write(inbox, "")
+    pauses = during_pauses(monkeypatch, inbox, [])
+    Evolution(tmp_path).handle(change)
+    assert read(inbox) == LIST and caplog.text.count("stayed empty and was rebuilt") == 1
+    assert len(pauses) == receipts.GRACE + 1 < receipts.ATTEMPTS
+
+
+def test_index_that_keeps_being_emptied_is_an_error_without_loss(tmp_path, inbox, change, monkeypatch):
+    write(inbox, "")
+    pauses = during_pauses(monkeypatch, inbox, [b"" if n % 2 else b"Part %d" % n for n in range(1000)])
+    with pytest.raises(RuntimeError, match="Receipt kept .* still being saved"):
+        Evolution(tmp_path).handle(change)
+    assert len(pauses) == receipts.ATTEMPTS - 1 and read(inbox) in ("", f"Part {len(pauses) - 1}")

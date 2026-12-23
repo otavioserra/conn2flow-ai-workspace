@@ -7,6 +7,7 @@ here as a twin, and tests/test_receipts.py fails when the behaviors diverge.
 Change both together.
 """
 
+import logging
 import os
 import re
 import time
@@ -15,7 +16,9 @@ from urllib.parse import quote, unquote_to_bytes
 
 from .storage import Changed, safe, store
 
+logger = logging.getLogger(__name__)
 ATTEMPTS, PAUSE = 100, 0.05  # About five seconds.
+GRACE = 40  # Readings, PAUSE apart, that an empty index is given before it counts as empty: two seconds.
 TITLE = "# Review inbox"
 SAFE = re.compile(r"[\w.~-]+")  # Same characters stay literal in a label and in a bare link target.
 HEADING = re.compile(r" {0,3}#{1,6}(?:[ \t]|\r?\n|$)")
@@ -38,6 +41,33 @@ ROW = re.compile(
 )
 DIRECTORIES = re.compile(r"## Directories\r?\n\r?\n(?:- \[[^\n]*\]\(<[^<>/\n]*/index\.md>\)\s*)+")
 GENERIC_TITLE = "# index — inbox"
+
+
+def blank(current: bytes | None) -> bool:
+    """Whether the index exists without any text: nobody wrote it, or another program has just emptied it to save it."""
+    return current is not None and not current.strip(b"\xef\xbb\xbf \t\r\n")
+
+
+class Settling:
+    """Tells an empty index from one that another program is still saving, across consecutive readings.
+
+    Many programs empty the file and write it again. Read in between, the handwritten
+    text looks absent. So an empty index only counts after GRACE + 1 readings in a row,
+    and the text that returns only counts when two readings agree: it may be half written.
+    """
+
+    def __init__(self) -> None:
+        self.blanks, self.busy = 0, False
+        self.last: bytes | None = None
+
+    def settled(self, current: bytes | None) -> bool:
+        previous, self.last = self.last, current
+        if blank(current):
+            self.blanks, self.busy = self.blanks + 1, True
+            return self.blanks > GRACE
+        self.blanks = 0
+        self.busy = self.busy and current != previous
+        return not self.busy
 
 
 def receipts(directory: Path) -> list[Path]:
@@ -274,18 +304,23 @@ def update(root: Path, directory: Path) -> None:
     would make its commands fail at random, so a concurrent write is detected and
     everything is read again instead. A few hundred microseconds remain between
     that check and the replacement: an edit saved right there is lost silently.
+    An empty index may be another program saving it: see Settling.
     """
     target = safe(root, directory / "index.md")
-    cause = None
+    state, cause = Settling(), None
     for _ in range(ATTEMPTS):
         if cause:
             time.sleep(PAUSE)
         try:
             current = _read(target)
-            text = render(directory, current.decode("utf-8"))
+            if not state.settled(current):
+                raise Changed("empty or still being saved by another program")
+            text = render(directory, None if current is None else current.decode("utf-8"))
             if text.encode("utf-8") == current:
                 return
             store(root, target, text, lambda seen=current: _read(target) == seen)
+            if blank(current):
+                logger.warning("%s stayed empty and was rebuilt from the receipts; if it had notes, restore them", target)
             cause = None
         except UnicodeDecodeError as exc:
             raise ValueError(f"{target} is not UTF-8 and was left untouched; save it as UTF-8") from exc
@@ -294,9 +329,8 @@ def update(root: Path, directory: Path) -> None:
     raise ValueError(f"{target} is busy or kept changing: {cause or 'no stable result'}") from cause
 
 
-def _read(path: Path) -> bytes:
-    """An absent index is the same as an empty one."""
+def _read(path: Path) -> bytes | None:
     try:
         return path.read_bytes()
     except FileNotFoundError:
-        return b""
+        return None
