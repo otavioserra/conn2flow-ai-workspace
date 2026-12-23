@@ -33,11 +33,13 @@ test('confirmacao automatica e restrita a VM declarada como local', () => {
     devProjects: {
       localVm: { deploy_mode: 'ssh', local: true },
       remoteVm: { deploy_mode: 'ssh', local: false },
+      textVm: { deploy_mode: 'ssh', local: 'true' },
       docker: { deploy_mode: 'local', local: true }
     }
   };
 
   assert.equal(isLocalVmProject(data, 'localVm'), true);
   assert.equal(isLocalVmProject(data, 'remoteVm'), false);
+  assert.equal(isLocalVmProject(data, 'textVm'), false);
   assert.equal(isLocalVmProject(data, 'docker'), false);
 });

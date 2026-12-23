@@ -52,15 +52,17 @@ test('remote sync manager honors trust, mode, persisted intervals and manual syn
   });
   fs.mkdirSync(path.join(base, '.codex', 'skills'), { recursive: true });
   const folder = { name: 'workspace', uri: { scheme: 'file', fsPath: base, toString: () => 'file://' + base } };
-  const calls = [], notices = [], logs = [], storage = new Map();
+  const calls = [], notices = [], logs = [], forms = [], errors = [], storage = new Map();
+  let answer = () => ({ acknowledged: true });
+  let source;
   let mode = 'notify';
   let repaint = 0;
   const noopSubscription = () => ({ dispose() {} });
   const api = {
     workspace: { isTrusted: false, workspaceFolders: [folder], onDidGrantWorkspaceTrust: noopSubscription,
       onDidChangeWorkspaceFolders: noopSubscription, onDidChangeConfiguration: noopSubscription,
-      getConfiguration: () => ({ get: (key, fallback) => key === 'autoSyncSkills' ? mode : fallback }) },
-    window: { setStatusBarMessage: (...args) => notices.push(args),
+      getConfiguration: () => ({ get: (key, fallback) => key === 'autoSyncSkills' ? mode : key === 'remoteMatrixUrl' && source ? source : fallback }) },
+    window: { setStatusBarMessage: (...args) => notices.push(args), showErrorMessage: message => errors.push(message),
       withProgress: (_, run) => run() }
   };
   const cli = {
@@ -73,9 +75,10 @@ test('remote sync manager honors trust, mode, persisted intervals and manual syn
   const originalLoad = Module._load;
   let Manager;
   Module._load = function (request, parent, ...rest) {
-    if (parent?.filename.endsWith('mddRemoteSyncManager.js')) {
+    if (/(mddRemoteSyncManager|commandRunner)\.js$/.test(parent?.filename)) {
       if (request === 'vscode') return api;
       if (request === './mddHubManager') return { MddHubManager: cli };
+      if (request === './actionFormPanel') return { ActionFormPanel: { show: async form => { forms.push(form); return answer(); } } };
       if (request === './localizationManager') return { LocalizationManager: { t: key => key } };
     }
     return originalLoad.call(this, request, parent, ...rest);
@@ -101,6 +104,27 @@ test('remote sync manager honors trust, mode, persisted intervals and manual syn
   mode = 'off';
   await manager.tick();
   assert.equal(calls.length, 1);
+  assert.equal(forms.length, 0, 'a consulta automática não pergunta nada');
+
+  // Cancelar, não marcar, mudar a origem ou fechar a pasta durante a confirmação: nenhuma chamada.
+  source = 'https://usuario:segredo@matriz.invalid/skills.git';
+  const folders = api.workspace.workspaceFolders;
+  for (const [refusal, error] of [
+    [() => undefined], [() => ({ acknowledged: false })],
+    [() => { source = 'https://outra.invalid/skills.git'; return { acknowledged: true }; }, 'command.reviewChanged'],
+    [() => { api.workspace.workspaceFolders = []; return { acknowledged: true }; }, 'command.reviewChanged']
+  ]) {
+    answer = refusal;
+    await manager.runManual();
+    api.workspace.workspaceFolders = folders;
+    assert.equal(calls.length, 1);
+    assert.deepEqual(errors.splice(0), error ? [error] : []);
+  }
+  const shown = Object.fromEntries(forms[0].fields.map(field => [field.id, field.value]));
+  assert.deepEqual([shown.source, shown.destination, shown.domain], ['https://matriz.invalid/skills.git', base, 'auto']);
+  assert.equal(forms[0].impactSummary, 'mddHub.remoteSyncEffect');
+  source = undefined;
+  answer = () => ({ acknowledged: true });
   await manager.runManual();
   assert.ok(calls[1].args.includes('--apply'));
   assert.equal(manager.pendingUpdates(), 0);

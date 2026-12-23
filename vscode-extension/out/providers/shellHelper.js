@@ -28,31 +28,23 @@ class ShellHelper {
         }
         return 'bash';
     }
+    /** Caminho absoluto do script no workspace ou no ai-workspace. */
+    static findScript(scriptRelativePath) {
+        for (const f of vscode.workspace.workspaceFolders ?? []) {
+            const candidates = [
+                path.join(f.uri.fsPath, scriptRelativePath),
+                path.join(f.uri.fsPath, '..', 'conn2flow-ai-workspace', scriptRelativePath),
+                path.join(f.uri.fsPath, 'ai-workspace', scriptRelativePath)
+            ];
+            const found = candidates.find(c => fs.existsSync(c));
+            if (found)
+                return found;
+        }
+        return undefined;
+    }
     static formatPowerShellScript(scriptRelativePath, args = '') {
         const shell = this.getActiveShellType();
-        // Encontra o caminho absoluto do script no workspace ou ai-workspace
-        let absolutePath = '';
-        const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (workspaceFolders) {
-            for (const f of workspaceFolders) {
-                const candidates = [
-                    path.join(f.uri.fsPath, scriptRelativePath),
-                    path.join(f.uri.fsPath, '..', 'conn2flow-ai-workspace', scriptRelativePath),
-                    path.join(f.uri.fsPath, 'ai-workspace', scriptRelativePath)
-                ];
-                for (const c of candidates) {
-                    if (fs.existsSync(c)) {
-                        absolutePath = c;
-                        break;
-                    }
-                }
-                if (absolutePath)
-                    break;
-            }
-        }
-        if (!absolutePath) {
-            absolutePath = scriptRelativePath;
-        }
+        const absolutePath = this.findScript(scriptRelativePath) ?? scriptRelativePath;
         if (!(0, terminalTextPolicy_1.isSafeTerminalPath)(absolutePath))
             throw new Error(localizationManager_1.LocalizationManager.t('command.unsafeText'));
         if (shell === 'bash') {

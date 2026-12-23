@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const vscode = require("vscode");
 const mddRemoteSyncPolicy_1 = require("../mddRemoteSyncPolicy");
+const commandRunner_1 = require("./commandRunner");
 const localizationManager_1 = require("./localizationManager");
 const mddHubManager_1 = require("./mddHubManager");
 const skillKits = ['.gemini', '.claude', '.cursor', '.codex', '.github'];
@@ -57,8 +58,33 @@ class MddRemoteSyncManager {
         }
         const folders = vscode.workspace.workspaceFolders ?? [];
         const folder = folders.length === 1 ? folders[0] : await vscode.window.showWorkspaceFolderPick();
-        if (folder)
+        if (!folder)
+            return;
+        const confirmed = await (0, commandRunner_1.confirmReview)({
+            label: localizationManager_1.LocalizationManager.t('mddHub.remoteSyncAction'),
+            command: 'mdd sync --remote --apply',
+            cwd: folder.uri.fsPath,
+            impact: 'mutating',
+            review: () => this.review(folder)
+        });
+        if (confirmed)
             await this.sync(folder, false, true);
+    }
+    /** Origem e destino que `sync` vai usar. Pasta fechada durante a confirmação cancela o início. */
+    review(folder) {
+        if (!vscode.workspace.workspaceFolders?.some(value => value.uri.toString() === folder.uri.toString()))
+            return undefined;
+        const settings = vscode.workspace.getConfiguration('conn2flow', folder.uri);
+        const source = settings.get('remoteMatrixUrl', mddRemoteSyncPolicy_1.DEFAULT_REMOTE_MATRIX);
+        return {
+            summary: localizationManager_1.LocalizationManager.t('mddHub.remoteSyncEffect'),
+            fields: [
+                // Uma credencial embutida no endereço não vai para a tela.
+                { id: 'source', label: localizationManager_1.LocalizationManager.t('projects.syncFilesSource'), value: source.replace(/\/\/[^/]*@/, '//') },
+                { id: 'destination', label: localizationManager_1.LocalizationManager.t('projects.syncFilesDestination'), value: folder.uri.fsPath },
+                { id: 'domain', label: localizationManager_1.LocalizationManager.t('mddHub.remoteSyncDomain'), value: String(settings.get('projectDomain', 'auto')) }
+            ]
+        };
     }
     async tick() {
         if (this.disposed || !vscode.workspace.isTrusted)

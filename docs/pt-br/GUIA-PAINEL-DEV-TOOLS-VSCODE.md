@@ -75,9 +75,26 @@ O painel recusa o início e explica o motivo quando:
 | O workspace não é confiável | Confie no workspace. Só comandos de leitura dispensam isso |
 | Outro comando exclusivo está em andamento | Espere o término |
 
-**Sincronizar Arquivos** (`project:sync-files`) sobrescreve arquivos no destino, que pode ser uma pasta deste computador ou um servidor SSH. Antes de começar, o painel mostra a origem, o destino, se o servidor está marcado como local e o que será alterado. O comando só inicia com a caixa marcada e o botão **Executar**. Cancelar ou fechar o formulário não executa nada. Se o destino estiver ausente ou inválido no `environment.json`, ou mudar enquanto o formulário estiver aberto, o painel recusa.
+### Confirmação antes de gravar
 
-O deploy também pede confirmação, com o alvo e o comando. Atualizar o projeto e sincronizar o Core não pedem: confira o projeto alvo antes. Ctrl+C no terminal da tarefa interrompe um comando em andamento, e o painel informa a falha. O que já foi alterado até ali não é desfeito.
+Estes comandos abrem um formulário com a origem, o destino, o transporte e o que será alterado. Eles só iniciam com a caixa marcada e o botão **Executar**. Cancelar ou fechar a aba não executa nada.
+
+| Comando | O que observar no formulário |
+| --- | --- |
+| **Atualizar Projeto Alvo** e **Atualizar Outro Projeto** (`project:update-all`) | O site de destino fica em modo manutenção até o fim do comando |
+| **Sincronizar Core → Projeto** (`project:sync-core`) | Arquivos que só existem em `db/data` do destino são apagados |
+| **Sincronizar Arquivos** (`project:sync-files`) | Sobrescreve arquivos do destino, mesmo os mais novos |
+| **Atualizar Sistema Core** (`manager:update-all`) | Quem escolhe o destino é o Core: SSH, Docker, API do site ou só a compilação local. O painel lista os possíveis, na ordem de tentativa, e não sabe qual será usado |
+| **Reconstruir CSS** (`css:rebuild`) | Regrava o CSS derivado no banco definido pelo `.env` da pasta local do projeto, mesmo em projeto SSH. Sem `"local": true`, o Core recusa o comando |
+| Deploy (`project:deploy`) | Mostra o endereço do site que será atualizado por HTTP |
+| **Distribuir Skills para Repositórios** | Lista os repositórios. Se o script tiver um alvo que o painel não reconhece, o comando é recusado. Mudanças locais nos kits e nos arquivos de instrução dos agentes se perdem |
+| **Sincronizar Skills Remotas (GitHub)** | Mostra o endereço da matriz e a pasta que será atualizada |
+
+O aviso **ATENÇÃO: ALVO REMOTO** aparece no alto do formulário quando o destino é um servidor SSH, ou um site atualizado por HTTP, sem `"local": true` no `environment.json`. Para o painel, só o valor `true`, sem aspas, conta como local. Confira o servidor antes de marcar a caixa: pode ser produção. Nesse caso, o painel não envia `--confirmar-remoto`. Se `local` estiver ausente ou for `false`, em `project:update-all` o Core recusa as etapas de CSS e de assets depois de já ter gravado arquivos e banco. Em pasta deste computador, só a etapa de CSS é recusada. O formulário avisa nos dois casos. Com o texto `"true"`, entre aspas, o Core trata o projeto como local e executa essas etapas, inclusive no servidor, mesmo com o aviso de alvo remoto na tela.
+
+O painel relê o destino depois da confirmação. Se ele estiver ausente ou inválido no `environment.json`, ou mudar enquanto o formulário estiver aberto, o comando é recusado.
+
+Compilar recursos (`resources:sync`) não pede confirmação, porque só altera arquivos do Core neste computador. A atualização automática de skills remotas também não: com `conn2flow.autoSyncSkills` em `auto`, você já autorizou as atualizações ao ligar a opção. Ctrl+C no terminal da tarefa interrompe um comando em andamento, e o painel informa a falha. O que já foi alterado até ali não é desfeito.
 
 **Validar Skills** (`ai:sync`) confere as skills e seus contratos nos kits da pasta `conn2flow` e mostra uma tabela. Apesar do nome do comando, ele não altera arquivos.
 

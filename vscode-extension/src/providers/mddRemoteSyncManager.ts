@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import {
   buildRemoteSyncArgs, DEFAULT_REMOTE_MATRIX, parseRemoteSyncReport, remoteSyncDue
 } from '../mddRemoteSyncPolicy';
+import { CommandReview, confirmReview } from './commandRunner';
 import { LocalizationManager } from './localizationManager';
 import { MddHubManager } from './mddHubManager';
 
@@ -54,7 +55,31 @@ export class MddRemoteSyncManager implements vscode.Disposable {
     }
     const folders = vscode.workspace.workspaceFolders ?? [];
     const folder = folders.length === 1 ? folders[0] : await vscode.window.showWorkspaceFolderPick();
-    if (folder) await this.sync(folder, false, true);
+    if (!folder) return;
+    const confirmed = await confirmReview({
+      label: LocalizationManager.t('mddHub.remoteSyncAction'),
+      command: 'mdd sync --remote --apply',
+      cwd: folder.uri.fsPath,
+      impact: 'mutating',
+      review: () => this.review(folder)
+    });
+    if (confirmed) await this.sync(folder, false, true);
+  }
+
+  /** Origem e destino que `sync` vai usar. Pasta fechada durante a confirmação cancela o início. */
+  private review(folder: vscode.WorkspaceFolder): CommandReview | undefined {
+    if (!vscode.workspace.workspaceFolders?.some(value => value.uri.toString() === folder.uri.toString())) return undefined;
+    const settings = vscode.workspace.getConfiguration('conn2flow', folder.uri);
+    const source = settings.get<string>('remoteMatrixUrl', DEFAULT_REMOTE_MATRIX);
+    return {
+      summary: LocalizationManager.t('mddHub.remoteSyncEffect'),
+      fields: [
+        // Uma credencial embutida no endereço não vai para a tela.
+        { id: 'source', label: LocalizationManager.t('projects.syncFilesSource'), value: source.replace(/\/\/[^/]*@/, '//') },
+        { id: 'destination', label: LocalizationManager.t('projects.syncFilesDestination'), value: folder.uri.fsPath },
+        { id: 'domain', label: LocalizationManager.t('mddHub.remoteSyncDomain'), value: String(settings.get('projectDomain', 'auto')) }
+      ]
+    };
   }
 
   private async tick(): Promise<void> {

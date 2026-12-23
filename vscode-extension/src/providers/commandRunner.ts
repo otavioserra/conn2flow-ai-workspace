@@ -7,6 +7,8 @@ export type CommandImpact = 'read-only' | 'local' | 'mutating' | 'remote' | 'des
 /** Dados que o operador confere antes de um comando começar. */
 export interface CommandReview {
   summary: string;
+  /** Aviso em destaque, como o de alvo remoto. */
+  alert?: string;
   fields: ReadonlyArray<{ id: string; label: string; value: string }>;
 }
 
@@ -39,6 +41,50 @@ export interface CommandResult {
   succeeded: boolean;
 }
 
+type Confirmable = Pick<CommandRequest, 'command' | 'cwd' | 'label' | 'impact' | 'target' | 'review'>;
+
+/** Só devolve `true` com a caixa marcada. Cancelar e fechar a aba valem como recusa. */
+async function acknowledge(request: Confirmable, review?: CommandReview): Promise<boolean> {
+  const values = await ActionFormPanel.show({
+    id: `confirm-${request.impact}`,
+    title: LocalizationManager.t('command.formTitle', { label: request.label }),
+    alert: review?.alert,
+    impactSummary: review?.summary ?? LocalizationManager.t('command.impact', { impact: request.impact }),
+    submitLabel: LocalizationManager.t('command.confirmButton'),
+    cancelLabel: LocalizationManager.t('common.cancel'),
+    validationErrorLabel: LocalizationManager.t('common.invalidForm'),
+    language: LocalizationManager.currentLocale,
+    fields: [
+      { id: 'target', label: LocalizationManager.t('command.target'), type: 'readonly', value: request.target || request.cwd },
+      { id: 'command', label: LocalizationManager.t('command.command'), type: 'readonly', value: request.command },
+      ...(review?.fields ?? []).map(field => ({ ...field, type: 'readonly' as const })),
+      { id: 'acknowledged', label: LocalizationManager.t('command.acknowledge'), type: 'checkbox', required: true }
+    ]
+  });
+  return values?.acknowledged === true;
+}
+
+/**
+ * Mostra os dados de `request.review` e só devolve `true` com a confirmação
+ * explícita e com os mesmos dados na releitura. Também serve a ações que não são
+ * tarefas do VS Code.
+ */
+export async function confirmReview(request: Confirmable & Required<Pick<CommandRequest, 'review'>>): Promise<boolean> {
+  const target = request.target || request.cwd;
+  const review = request.review();
+  if (!review) {
+    vscode.window.showErrorMessage(LocalizationManager.t('command.reviewUnavailable', { target }));
+    return false;
+  }
+  if (!await acknowledge(request, review)) return false;
+  // Enquanto o operador decide, a configuração pode mudar.
+  if (JSON.stringify(request.review()) !== JSON.stringify(review)) {
+    vscode.window.showErrorMessage(LocalizationManager.t('command.reviewChanged', { target }));
+    return false;
+  }
+  return true;
+}
+
 export class CommandRunner {
   private exclusiveActive = false;
 
@@ -53,32 +99,12 @@ export class CommandRunner {
       return { started: false, succeeded: false };
     }
 
-    const review = request.review?.();
-    if (request.review && !review) {
-      vscode.window.showErrorMessage(LocalizationManager.t('command.reviewUnavailable', { target: request.target || request.cwd }));
-      return { started: false, succeeded: false };
-    }
-
-    const requiresConfirmation =
-      request.confirm || review || request.impact === 'remote' || request.impact === 'destructive';
-    if (requiresConfirmation && (review || !request.confirmationSatisfied)) {
-      if (review || request.impact === 'remote' || request.impact === 'destructive') {
-        const values = await ActionFormPanel.show({
-          id: `confirm-${request.impact}`,
-          title: LocalizationManager.t('command.formTitle', { label: request.label }),
-          impactSummary: review?.summary ?? LocalizationManager.t('command.impact', { impact: request.impact }),
-          submitLabel: LocalizationManager.t('command.confirmButton'),
-          cancelLabel: LocalizationManager.t('common.cancel'),
-          validationErrorLabel: LocalizationManager.t('common.invalidForm'),
-          language: LocalizationManager.currentLocale,
-          fields: [
-            { id: 'target', label: LocalizationManager.t('command.target'), type: 'readonly', value: request.target || request.cwd },
-            { id: 'command', label: LocalizationManager.t('command.command'), type: 'readonly', value: request.command },
-            ...(review?.fields ?? []).map(field => ({ ...field, type: 'readonly' as const })),
-            { id: 'acknowledged', label: LocalizationManager.t('command.acknowledge'), type: 'checkbox', required: true }
-          ]
-        });
-        if (!values?.acknowledged) return { started: false, succeeded: false };
+    const formRequired = request.impact === 'remote' || request.impact === 'destructive';
+    if (request.review || ((request.confirm || formRequired) && !request.confirmationSatisfied)) {
+      if (request.review) {
+        if (!await confirmReview({ ...request, review: request.review })) return { started: false, succeeded: false };
+      } else if (formRequired) {
+        if (!await acknowledge(request)) return { started: false, succeeded: false };
       } else {
         const confirmed = await vscode.window.showWarningMessage(
           LocalizationManager.t('command.confirm', { label: request.label, target: request.target || request.cwd }),
@@ -88,11 +114,7 @@ export class CommandRunner {
         if (!confirmed) return { started: false, succeeded: false };
       }
 
-      // Enquanto o operador decide, a configuração pode mudar e outro comando pode começar.
-      if (review && JSON.stringify(request.review?.()) !== JSON.stringify(review)) {
-        vscode.window.showErrorMessage(LocalizationManager.t('command.reviewChanged', { target: request.target || request.cwd }));
-        return { started: false, succeeded: false };
-      }
+      // Outro comando pode ter começado enquanto a confirmação estava aberta.
       if (request.exclusive && this.exclusiveActive) {
         vscode.window.showWarningMessage(LocalizationManager.t('command.busy'));
         return { started: false, succeeded: false };

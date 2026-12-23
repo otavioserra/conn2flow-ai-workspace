@@ -7,7 +7,7 @@ import { findExecutable } from '../executableLocator';
 import { cloneRepository, CloneResult, CloneStatus, isGithubOwner } from '../gitClone';
 import { TranslationKey } from '../localizationCatalog';
 import { PREFERENCE_KEYS, PREFERENCE_SECTION, recognizeProjectId } from '../workspacePreferencesPolicy';
-import { isLocalVmProject, isVmProject, planSyncFiles } from '../projectEnvironmentPolicy';
+import { coreTreatsAsLocal, isLocalVmProject, isVmProject, planCoreUpdate, planCssRebuild, planDeploy, planProjectDestination, planSyncFiles, ProjectEnvironmentData } from '../projectEnvironmentPolicy';
 import { CommandReview } from './commandRunner';
 import { normalizeVmConnection, VmConnection } from '../vmDiagnosticsPolicy';
 import { extractProjectConfig, mergeProjectConfig, removeProjectConfig, scopedConfigFileName, serializeProjectConfig } from '../projectConfigEditorPolicy';
@@ -24,6 +24,21 @@ export interface DevProject {
   ssh_host?: string;
   ssh_port?: number;
   ssh_target_path?: string;
+}
+
+/** Comandos que gravam no ambiente de um projeto e só começam após a conferência do destino. */
+const PROJECT_EFFECTS = {
+  'project:sync-files': 'projects.syncFilesEffect',
+  'project:sync-core': 'projects.syncCoreEffect',
+  'project:update-all': 'projects.updateAllEffect',
+  'project:deploy': 'projects.deployEffect',
+  'css:rebuild': 'core.cssRebuildEffect'
+} as const;
+
+export type ReviewedProjectCommand = keyof typeof PROJECT_EFFECTS;
+
+export function isReviewedProjectCommand(command: string): command is ReviewedProjectCommand {
+  return Object.prototype.hasOwnProperty.call(PROJECT_EFFECTS, command);
 }
 
 /** Motivo exibido para cada repositório que não foi clonado. */
@@ -176,25 +191,109 @@ export class ProjectsManager {
     return this.isProjectVmLocal(projectId) ? ' --confirmar-remoto' : '';
   }
 
-  /** Destino e efeito reais de `project:sync-files`, lidos do arquivo que o Core em `root` usa. */
-  public static reviewSyncFiles(root: string, projectId: string): CommandReview | undefined {
-    let data: unknown;
+  /** O arquivo que o Core em `root` vai ler, e não o que o painel leu. */
+  private static readCoreEnvironment(root: string): ProjectEnvironmentData | undefined {
     try {
-      data = JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
+      return JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
     } catch {
       return undefined;
     }
-    const plan = planSyncFiles(data as Parameters<typeof planSyncFiles>[0], projectId, process.env.C2F_PROJECT_TRANSPORT);
-    if (!plan) return undefined;
-    // O script roda na raiz do Core: é dela que parte um caminho relativo.
-    const place = (value: string) => (/^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value));
-    const kind = !plan.ssh ? 'projects.syncFilesFolder' : plan.local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer';
+  }
+
+  /** Transporte de um destino SSH e, sem `local: true`, o aviso de alvo remoto. */
+  private static describeSsh(local: boolean): string {
+    return LocalizationManager.t(local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer');
+  }
+
+  private static remoteAlert(destination: string): string {
+    return LocalizationManager.t('command.remoteAlert', { destination });
+  }
+
+  /** Origem, destino, transporte e efeito reais de um comando que grava no ambiente do projeto. */
+  public static reviewProjectCommand(command: ReviewedProjectCommand, root: string, projectId: string): CommandReview | undefined {
+    const data = this.readCoreEnvironment(root);
+    const transport = process.env.C2F_PROJECT_TRANSPORT;
+    if (command === 'css:rebuild') return this.reviewCssRebuild(data, root, projectId);
+    const deploy = command === 'project:deploy' ? planDeploy(data, projectId) : undefined;
+    const plan = command === 'project:deploy' ? deploy : planProjectDestination(data, projectId, transport);
+    // Só `project:sync-core` não lê a pasta do projeto; os outros não funcionam sem ela.
+    const source = (deploy ?? planSyncFiles(data, projectId, transport))?.source;
+    if (!plan || (!source && command !== 'project:sync-core')) return undefined;
+
+    const place = (value: string) => this.placeInCore(root, value);
+    const destinations = [plan.ssh || deploy ? plan.destination : place(plan.destination)];
+    const remote = (plan.ssh || !!deploy) && !plan.local;
+    const project = data?.devProjects?.[projectId] as { path_tests?: unknown; local?: unknown } | undefined;
+    if (command === 'project:update-all' && !plan.ssh && typeof project?.path_tests === 'string') {
+      // Os arquivos vão para `target`; manutenção e CSS usam `path_tests`, que pode ser outra pasta.
+      const tests = place(project.path_tests.replace(/\/$/, ''));
+      if (project.path_tests.trim() && !destinations.includes(tests)) destinations.push(tests);
+    }
+
+    const sourceLabel = LocalizationManager.t('projects.syncFilesSource');
+    const coreSource = path.join(root, 'gestor');
+    const sources = {
+      'project:sync-files': [{ id: 'source', label: sourceLabel, value: place(source ?? '') }],
+      'project:sync-core': [{ id: 'source', label: sourceLabel, value: coreSource }],
+      'project:update-all': [
+        { id: 'source', label: sourceLabel, value: place(source ?? '') },
+        { id: 'coreSource', label: LocalizationManager.t('projects.coreSource'), value: coreSource },
+        { id: 'maintenance', label: LocalizationManager.t('projects.maintenance'), value: LocalizationManager.t('projects.maintenanceOn') }
+      ],
+      'project:deploy': [{ id: 'source', label: sourceLabel, value: place(source ?? '') }]
+    };
     return {
-      summary: LocalizationManager.t('projects.syncFilesEffect'),
+      summary: LocalizationManager.t(PROJECT_EFFECTS[command]) +
+        // Em pasta local, os assets são publicados mesmo sem a marca; só o CSS é recusado.
+        (command === 'project:update-all' && !coreTreatsAsLocal(project?.local)
+          ? ` ${LocalizationManager.t(plan.ssh ? 'projects.updateAllRemote' : 'projects.updateAllNoCss')}` : ''),
+      ...(remote ? { alert: this.remoteAlert(plan.destination) } : {}),
       fields: [
-        { id: 'destination', label: LocalizationManager.t('projects.syncFilesDestination'), value: plan.ssh ? plan.destination : place(plan.destination) },
-        { id: 'destinationKind', label: LocalizationManager.t('projects.syncFilesKind'), value: LocalizationManager.t(kind) },
-        { id: 'source', label: LocalizationManager.t('projects.syncFilesSource'), value: place(plan.source) }
+        { id: 'destination', label: LocalizationManager.t('projects.syncFilesDestination'), value: destinations.join(' · ') },
+        { id: 'destinationKind', label: LocalizationManager.t('projects.syncFilesKind'), value: plan.ssh ? this.describeSsh(plan.local) : LocalizationManager.t(deploy ? 'core.updateApi' : 'projects.syncFilesFolder') },
+        ...sources[command]
+      ]
+    };
+  }
+
+  /** `css:rebuild` grava no banco do `.env` local, e o Core o recusa em projeto que não é local. */
+  private static reviewCssRebuild(data: ProjectEnvironmentData | undefined, root: string, projectId: string): CommandReview | undefined {
+    const plan = planCssRebuild(data, projectId, process.env.C2F_PROJECT_TRANSPORT);
+    if (!plan) return undefined;
+    const alerts = [
+      ...(plan.server && !plan.local ? [LocalizationManager.t('core.cssRebuildRemote', { destination: plan.server })] : []),
+      ...(coreTreatsAsLocal(data?.devProjects?.[projectId]?.local) ? [] : [LocalizationManager.t('core.cssRebuildRefused')])
+    ];
+    return {
+      summary: LocalizationManager.t(PROJECT_EFFECTS['css:rebuild']),
+      ...(alerts.length ? { alert: alerts.join(' ') } : {}),
+      fields: [
+        { id: 'destination', label: LocalizationManager.t('core.cssRebuildFolder'), value: this.placeInCore(root, plan.destination) },
+        ...(plan.server ? [{ id: 'server', label: LocalizationManager.t('core.cssRebuildServer'), value: plan.server }] : [])
+      ]
+    };
+  }
+
+  /** Os scripts rodam na raiz do Core: é dela que parte um caminho relativo. */
+  private static placeInCore(root: string, value: string): string {
+    return /^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value);
+  }
+
+  /** Destinos possíveis de `manager:update-all`, na ordem em que o Core tenta. */
+  public static reviewCoreUpdate(root: string): CommandReview | undefined {
+    const steps = planCoreUpdate(this.readCoreEnvironment(root), process.env.C2F_PROJECT_TRANSPORT);
+    if (!steps) return undefined;
+    const remote = steps.find(step => step.transport !== 'docker' && !step.local);
+    const transports = { docker: () => LocalizationManager.t('core.updateDocker'), api: () => LocalizationManager.t('core.updateApi') };
+    return {
+      summary: LocalizationManager.t('core.updateEffect'),
+      ...(remote ? { alert: this.remoteAlert(remote.destination) } : {}),
+      fields: [
+        { id: 'source', label: LocalizationManager.t('projects.syncFilesSource'), value: path.join(root, 'gestor') },
+        ...(steps.length ? steps.flatMap((step, index) => [
+          { id: `destination${index || ''}`, label: LocalizationManager.t(index ? 'core.updateFallback' : 'core.updatePossible'), value: `${step.destination} [${step.id === '__core__' ? 'devEnvironment' : step.id}]` },
+          { id: `destinationKind${index || ''}`, label: LocalizationManager.t('projects.syncFilesKind'), value: step.transport === 'ssh' ? this.describeSsh(step.local) : transports[step.transport]() }
+        ]) : [{ id: 'destination', label: LocalizationManager.t('core.updatePossible'), value: LocalizationManager.t('core.updateBuildOnly') }])
       ]
     };
   }

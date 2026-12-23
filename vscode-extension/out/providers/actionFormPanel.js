@@ -29,7 +29,7 @@ class ActionFormPanel {
                     panel.dispose();
                     return;
                 }
-                if (message?.type !== 'submit' || typeof message.values !== 'object')
+                if (message?.type !== 'submit' || !message.values || typeof message.values !== 'object')
                     return;
                 const values = this.validate(schema, message.values);
                 if (!values) {
@@ -50,7 +50,8 @@ class ActionFormPanel {
         for (const field of schema.fields) {
             const raw = submitted[field.id];
             if (field.type === 'checkbox') {
-                const checked = Boolean(raw);
+                // Só o booleano conta: `"false"` e `[]` também seriam verdadeiros.
+                const checked = raw === true;
                 if (field.required && !checked)
                     return undefined;
                 values[field.id] = checked;
@@ -84,6 +85,7 @@ class ActionFormPanel {
     h1 { font-size: 1.45rem; margin: 0 0 8px; }
     .description { color: var(--vscode-descriptionForeground); margin-bottom: 20px; }
     .impact { border-left: 3px solid var(--vscode-notificationsWarningIcon-foreground); background: var(--vscode-textBlockQuote-background); padding: 10px 12px; margin: 16px 0 20px; }
+    .alert { border: 2px solid var(--vscode-errorForeground); color: var(--vscode-foreground); background: var(--vscode-inputValidation-errorBackground); padding: 12px 14px; margin: 16px 0; font-weight: 700; }
     .field { margin-bottom: 16px; }
     label { display: block; font-weight: 600; margin-bottom: 6px; }
     input[type="text"], textarea, select { box-sizing: border-box; width: 100%; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); padding: 8px 10px; font: inherit; }
@@ -103,6 +105,7 @@ class ActionFormPanel {
 <body>
   <h1>${this.escape(schema.title)}</h1>
   ${schema.description ? `<div class="description">${this.escape(schema.description)}</div>` : ''}
+  ${schema.alert ? `<div class="alert" role="alert">${this.escape(schema.alert)}</div>` : ''}
   ${schema.impactSummary ? `<div class="impact">${this.escape(schema.impactSummary)}</div>` : ''}
   <form id="action-form">
     ${fields}

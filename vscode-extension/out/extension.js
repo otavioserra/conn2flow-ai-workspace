@@ -20,6 +20,7 @@ const shellHelper_1 = require("./providers/shellHelper");
 const localizationManager_1 = require("./providers/localizationManager");
 const commandRunner_1 = require("./providers/commandRunner");
 const coreCli_1 = require("./providers/coreCli");
+const skillDistribution_1 = require("./providers/skillDistribution");
 const workspaceLocator_1 = require("./providers/workspaceLocator");
 const backlogManager_1 = require("./providers/backlogManager");
 const releaseManager_1 = require("./providers/releaseManager");
@@ -192,7 +193,7 @@ function activate(context) {
     context.subscriptions.push(vscode.window.onDidCloseTerminal(t => logFollowManager_1.LogFollowManager.handleTerminalClosed(t, refreshAll)));
     const interval = setInterval(refreshAll, 30000);
     context.subscriptions.push({ dispose: () => clearInterval(interval) });
-    const startCommand = (request, name = 'Conn2Flow', impact = 'mutating', target, exclusive = false, confirmationSatisfied = false, showProgress = false, review) => {
+    const startCommand = (request, name = 'Conn2Flow', impact = 'mutating', target, exclusive = false, confirmationSatisfied = false, showProgress = false) => {
         void commandRunner.run({
             ...request,
             label: name,
@@ -200,8 +201,7 @@ function activate(context) {
             target,
             exclusive,
             confirmationSatisfied,
-            progressTitle: showProgress ? localizationManager_1.LocalizationManager.t('command.progressTitle', { label: name }) : undefined,
-            review
+            progressTitle: showProgress ? localizationManager_1.LocalizationManager.t('command.progressTitle', { label: name }) : undefined
         });
     };
     const runInTerminal = (command, ...options) => {
@@ -209,18 +209,11 @@ function activate(context) {
         if (cwd)
             startCommand({ command, cwd }, ...options);
     };
-    /** Comandos do CLI do Core: PHP direto, sem shell. */
+    /** Comandos do CLI do Core: PHP direto, sem shell. Os que gravam em um ambiente já trazem a conferência. */
     const runC2f = (call, ...options) => {
         const request = (0, coreCli_1.coreCliRequest)(call);
         if (request)
             startCommand(request, ...options);
-    };
-    /** Sobrescreve arquivos no destino do projeto, que pode ser um servidor: só com confirmação explícita. */
-    const syncFiles = (project) => {
-        const request = (0, coreCli_1.coreCliRequest)({ command: 'project:sync-files', project });
-        if (!request)
-            return;
-        startCommand(request, localizationManager_1.LocalizationManager.t('projects.syncFiles', { target: project }), 'mutating', project, true, false, false, () => projectsManager_1.ProjectsManager.reviewSyncFiles(request.cwd, project));
     };
     // Markdown Opener com suporte a Modos: Código, Preview ou Ambos Lado a Lado
     const openMarkdownFile = async (relativePath) => {
@@ -382,9 +375,9 @@ function activate(context) {
             id: p.id
         }));
         items.push({
-            label: '✍️ Digitar ID manualmente...',
+            label: localizationManager_1.LocalizationManager.t('projects.enterId'),
             description: '',
-            detail: 'Para projetos ainda não cadastrados no environment.json',
+            detail: localizationManager_1.LocalizationManager.t('projects.enterIdDetail'),
             id: '__manual__'
         });
         const sel = await vscode.window.showQuickPick(items, { placeHolder });
@@ -579,7 +572,7 @@ function activate(context) {
         const target = projectsManager_1.ProjectsManager.getTargetProject();
         if (!target)
             return void vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('projects.noTargetWarning'));
-        syncFiles(target);
+        runC2f({ command: 'project:sync-files', project: target }, localizationManager_1.LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
     }), vscode.commands.registerCommand('conn2flow.projects.deployWithSelect', async () => {
         const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');
         if (projectId) {
@@ -627,8 +620,13 @@ function activate(context) {
         runC2f({ command: 'ai:sync' });
     }), vscode.commands.registerCommand('conn2flow.ai.syncAllRepos', () => {
         const language = localizationManager_1.LocalizationManager.currentLocale === 'pt-BR' ? 'pt-br' : 'en';
+        const script = shellHelper_1.ShellHelper.findScript('scripts/sync-all-repos.ps1');
+        if (!script || !(0, skillDistribution_1.reviewDistribution)(script)) {
+            return void vscode.window.showErrorMessage(localizationManager_1.LocalizationManager.t('diagnostics.syncAllUnavailable'));
+        }
         const cmd = shellHelper_1.ShellHelper.formatPowerShellScript('scripts/sync-all-repos.ps1', `-Force -Language ${language}`);
-        runInTerminal(cmd);
+        const matrix = path.resolve(script, '..', '..');
+        startCommand({ command: cmd, cwd: matrix, review: () => (0, skillDistribution_1.reviewDistribution)(script) }, localizationManager_1.LocalizationManager.t('diagnostics.syncAll'), 'mutating', path.dirname(matrix), true);
     }), vscode.commands.registerCommand('conn2flow.ai.validateSkills', () => {
         runC2f({ command: 'ai:sync' });
     }), vscode.commands.registerCommand('conn2flow.ai.openPlaybook', () => {

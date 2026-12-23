@@ -22,7 +22,7 @@ Use MDD with Node.js, Python, PHP, Go, or any other stack. The `domains/` catalo
 
 In a trusted workspace, Conn2Flow Dev Tools checks the GitHub matrix for skill updates every 24 hours. The default `conn2flow.autoSyncSkills` mode, `notify`, shows a status bar notice and an **Update Skills from GitHub** action in the Hub when updates are available. Choose `auto` to apply safe updates and see the results in the **Conn2Flow MDD Hub** output, or choose `off` to disable background checks.
 
-Use **Sync Remote Skills (GitHub)** from the Hub or Command Palette to update on demand. Configure the interval with `conn2flow.autoSyncIntervalHours` and the HTTPS matrix source with `conn2flow.remoteMatrixUrl`. Install an MDD Client that supports `mdd sync --remote`. Your local skills and recognized customizations are preserved, and conflicts are reported for review.
+Use **Sync Remote Skills (GitHub)** from the Hub or Command Palette to update on demand. The panel shows the source and the folder, and only starts after confirmation. Configure the interval with `conn2flow.autoSyncIntervalHours` and the HTTPS matrix source with `conn2flow.remoteMatrixUrl`. Install an MDD Client that supports `mdd sync --remote`. Your local skills and recognized customizations are preserved, and conflicts are reported for review.
 
 ## Conn2Flow projects
 

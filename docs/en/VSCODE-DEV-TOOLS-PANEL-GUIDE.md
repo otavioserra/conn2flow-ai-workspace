@@ -75,9 +75,26 @@ The panel refuses to start and explains why when:
 | The workspace is not trusted | Trust the workspace. Only read-only commands work without it |
 | Another exclusive command is running | Wait for it to finish |
 
-**Sync Files** (`project:sync-files`) overwrites files at the destination, which can be a folder on this computer or an SSH server. Before starting, the panel shows the source, the destination, whether the server is marked as local and what will change. The command only starts with the checkbox ticked and the **Run** button. Cancelling or closing the form runs nothing. If the destination is missing or invalid in `environment.json`, or changes while the form is open, the panel refuses.
+### Confirmation before writing
 
-Deploy also asks for confirmation, with the target and the command. Updating the project and syncing the Core do not: check the target project first. Ctrl+C in the task terminal interrupts a running command, and the panel reports the failure. Changes made up to that point are not undone.
+These commands open a form with the source, the destination, the transport and what will change. They only start with the checkbox ticked and the **Run** button. Cancelling or closing the tab runs nothing.
+
+| Command | What to check in the form |
+| --- | --- |
+| **Update Target Project** and **Update Another Project** (`project:update-all`) | The destination site stays in maintenance mode until the command ends |
+| **Sync Core → Project** (`project:sync-core`) | Files that exist only in `db/data` at the destination are deleted |
+| **Sync Files** (`project:sync-files`) | Overwrites destination files, even newer ones |
+| **Update Core System** (`manager:update-all`) | The Core chooses the destination: SSH, Docker, the site API or only the local build. The panel lists the possible ones, in the order they are tried, and does not know which one will be used |
+| **Rebuild CSS** (`css:rebuild`) | Rewrites the derived CSS in the database set by the `.env` of the local project folder, even in an SSH project. Without `"local": true`, the Core refuses the command |
+| Deploy (`project:deploy`) | Shows the address of the site that will be updated over HTTP |
+| **Distribute Skills to Repositories** | Lists the repositories. If the script has a target the panel does not recognize, the command is refused. Local changes to the kits and to the agent instruction files are lost |
+| **Sync Remote Skills (GitHub)** | Shows the matrix address and the folder that will be updated |
+
+The **WARNING: REMOTE TARGET** notice appears at the top of the form when the destination is an SSH server, or a site updated over HTTP, without `"local": true` in `environment.json`. For the panel, only the value `true`, without quotes, counts as local. Check the server before ticking the checkbox: it may be production. In that case the panel does not send `--confirmar-remoto`. If `local` is missing or `false`, in `project:update-all` the Core refuses the CSS and asset stages after it has already written files and database. In a folder on this computer, only the CSS stage is refused. The form warns in both cases. With the text `"true"`, in quotes, the Core treats the project as local and runs those stages, including on the server, even with the remote target notice on screen.
+
+The panel reads the destination again after the confirmation. If it is missing or invalid in `environment.json`, or changes while the form is open, the command is refused.
+
+Compiling resources (`resources:sync`) does not ask for confirmation, because it only changes Core files on this computer. The automatic remote skill update does not either: with `conn2flow.autoSyncSkills` set to `auto`, you already authorized the updates when you turned the option on. Ctrl+C in the task terminal interrupts a running command, and the panel reports the failure. Changes made up to that point are not undone.
 
 **Validate Skills** (`ai:sync`) checks the skills and their contracts in the kits of the `conn2flow` folder and prints a table. Despite the command name, it does not change files.
 

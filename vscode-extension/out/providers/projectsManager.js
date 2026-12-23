@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProjectsManager = void 0;
+exports.isReviewedProjectCommand = isReviewedProjectCommand;
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
@@ -12,6 +13,17 @@ const workspacePreferencesPolicy_1 = require("../workspacePreferencesPolicy");
 const projectEnvironmentPolicy_1 = require("../projectEnvironmentPolicy");
 const vmDiagnosticsPolicy_1 = require("../vmDiagnosticsPolicy");
 const projectConfigEditorPolicy_1 = require("../projectConfigEditorPolicy");
+/** Comandos que gravam no ambiente de um projeto e só começam após a conferência do destino. */
+const PROJECT_EFFECTS = {
+    'project:sync-files': 'projects.syncFilesEffect',
+    'project:sync-core': 'projects.syncCoreEffect',
+    'project:update-all': 'projects.updateAllEffect',
+    'project:deploy': 'projects.deployEffect',
+    'css:rebuild': 'core.cssRebuildEffect'
+};
+function isReviewedProjectCommand(command) {
+    return Object.prototype.hasOwnProperty.call(PROJECT_EFFECTS, command);
+}
 /** Motivo exibido para cada repositório que não foi clonado. */
 const CLONE_REASONS = {
     cloned: 'projects.cloneDone',
@@ -132,27 +144,107 @@ class ProjectsManager {
     static remoteConfirmationArgument(projectId) {
         return this.isProjectVmLocal(projectId) ? ' --confirmar-remoto' : '';
     }
-    /** Destino e efeito reais de `project:sync-files`, lidos do arquivo que o Core em `root` usa. */
-    static reviewSyncFiles(root, projectId) {
-        let data;
+    /** O arquivo que o Core em `root` vai ler, e não o que o painel leu. */
+    static readCoreEnvironment(root) {
         try {
-            data = JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
+            return JSON.parse(fs.readFileSync(path.join(root, 'dev-environment', 'data', 'environment.json'), 'utf8'));
         }
         catch {
             return undefined;
         }
-        const plan = (0, projectEnvironmentPolicy_1.planSyncFiles)(data, projectId, process.env.C2F_PROJECT_TRANSPORT);
+    }
+    /** Transporte de um destino SSH e, sem `local: true`, o aviso de alvo remoto. */
+    static describeSsh(local) {
+        return localizationManager_1.LocalizationManager.t(local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer');
+    }
+    static remoteAlert(destination) {
+        return localizationManager_1.LocalizationManager.t('command.remoteAlert', { destination });
+    }
+    /** Origem, destino, transporte e efeito reais de um comando que grava no ambiente do projeto. */
+    static reviewProjectCommand(command, root, projectId) {
+        const data = this.readCoreEnvironment(root);
+        const transport = process.env.C2F_PROJECT_TRANSPORT;
+        if (command === 'css:rebuild')
+            return this.reviewCssRebuild(data, root, projectId);
+        const deploy = command === 'project:deploy' ? (0, projectEnvironmentPolicy_1.planDeploy)(data, projectId) : undefined;
+        const plan = command === 'project:deploy' ? deploy : (0, projectEnvironmentPolicy_1.planProjectDestination)(data, projectId, transport);
+        // Só `project:sync-core` não lê a pasta do projeto; os outros não funcionam sem ela.
+        const source = (deploy ?? (0, projectEnvironmentPolicy_1.planSyncFiles)(data, projectId, transport))?.source;
+        if (!plan || (!source && command !== 'project:sync-core'))
+            return undefined;
+        const place = (value) => this.placeInCore(root, value);
+        const destinations = [plan.ssh || deploy ? plan.destination : place(plan.destination)];
+        const remote = (plan.ssh || !!deploy) && !plan.local;
+        const project = data?.devProjects?.[projectId];
+        if (command === 'project:update-all' && !plan.ssh && typeof project?.path_tests === 'string') {
+            // Os arquivos vão para `target`; manutenção e CSS usam `path_tests`, que pode ser outra pasta.
+            const tests = place(project.path_tests.replace(/\/$/, ''));
+            if (project.path_tests.trim() && !destinations.includes(tests))
+                destinations.push(tests);
+        }
+        const sourceLabel = localizationManager_1.LocalizationManager.t('projects.syncFilesSource');
+        const coreSource = path.join(root, 'gestor');
+        const sources = {
+            'project:sync-files': [{ id: 'source', label: sourceLabel, value: place(source ?? '') }],
+            'project:sync-core': [{ id: 'source', label: sourceLabel, value: coreSource }],
+            'project:update-all': [
+                { id: 'source', label: sourceLabel, value: place(source ?? '') },
+                { id: 'coreSource', label: localizationManager_1.LocalizationManager.t('projects.coreSource'), value: coreSource },
+                { id: 'maintenance', label: localizationManager_1.LocalizationManager.t('projects.maintenance'), value: localizationManager_1.LocalizationManager.t('projects.maintenanceOn') }
+            ],
+            'project:deploy': [{ id: 'source', label: sourceLabel, value: place(source ?? '') }]
+        };
+        return {
+            summary: localizationManager_1.LocalizationManager.t(PROJECT_EFFECTS[command]) +
+                // Em pasta local, os assets são publicados mesmo sem a marca; só o CSS é recusado.
+                (command === 'project:update-all' && !(0, projectEnvironmentPolicy_1.coreTreatsAsLocal)(project?.local)
+                    ? ` ${localizationManager_1.LocalizationManager.t(plan.ssh ? 'projects.updateAllRemote' : 'projects.updateAllNoCss')}` : ''),
+            ...(remote ? { alert: this.remoteAlert(plan.destination) } : {}),
+            fields: [
+                { id: 'destination', label: localizationManager_1.LocalizationManager.t('projects.syncFilesDestination'), value: destinations.join(' · ') },
+                { id: 'destinationKind', label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: plan.ssh ? this.describeSsh(plan.local) : localizationManager_1.LocalizationManager.t(deploy ? 'core.updateApi' : 'projects.syncFilesFolder') },
+                ...sources[command]
+            ]
+        };
+    }
+    /** `css:rebuild` grava no banco do `.env` local, e o Core o recusa em projeto que não é local. */
+    static reviewCssRebuild(data, root, projectId) {
+        const plan = (0, projectEnvironmentPolicy_1.planCssRebuild)(data, projectId, process.env.C2F_PROJECT_TRANSPORT);
         if (!plan)
             return undefined;
-        // O script roda na raiz do Core: é dela que parte um caminho relativo.
-        const place = (value) => (/^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value));
-        const kind = !plan.ssh ? 'projects.syncFilesFolder' : plan.local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer';
+        const alerts = [
+            ...(plan.server && !plan.local ? [localizationManager_1.LocalizationManager.t('core.cssRebuildRemote', { destination: plan.server })] : []),
+            ...((0, projectEnvironmentPolicy_1.coreTreatsAsLocal)(data?.devProjects?.[projectId]?.local) ? [] : [localizationManager_1.LocalizationManager.t('core.cssRebuildRefused')])
+        ];
         return {
-            summary: localizationManager_1.LocalizationManager.t('projects.syncFilesEffect'),
+            summary: localizationManager_1.LocalizationManager.t(PROJECT_EFFECTS['css:rebuild']),
+            ...(alerts.length ? { alert: alerts.join(' ') } : {}),
             fields: [
-                { id: 'destination', label: localizationManager_1.LocalizationManager.t('projects.syncFilesDestination'), value: plan.ssh ? plan.destination : place(plan.destination) },
-                { id: 'destinationKind', label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: localizationManager_1.LocalizationManager.t(kind) },
-                { id: 'source', label: localizationManager_1.LocalizationManager.t('projects.syncFilesSource'), value: place(plan.source) }
+                { id: 'destination', label: localizationManager_1.LocalizationManager.t('core.cssRebuildFolder'), value: this.placeInCore(root, plan.destination) },
+                ...(plan.server ? [{ id: 'server', label: localizationManager_1.LocalizationManager.t('core.cssRebuildServer'), value: plan.server }] : [])
+            ]
+        };
+    }
+    /** Os scripts rodam na raiz do Core: é dela que parte um caminho relativo. */
+    static placeInCore(root, value) {
+        return /^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value);
+    }
+    /** Destinos possíveis de `manager:update-all`, na ordem em que o Core tenta. */
+    static reviewCoreUpdate(root) {
+        const steps = (0, projectEnvironmentPolicy_1.planCoreUpdate)(this.readCoreEnvironment(root), process.env.C2F_PROJECT_TRANSPORT);
+        if (!steps)
+            return undefined;
+        const remote = steps.find(step => step.transport !== 'docker' && !step.local);
+        const transports = { docker: () => localizationManager_1.LocalizationManager.t('core.updateDocker'), api: () => localizationManager_1.LocalizationManager.t('core.updateApi') };
+        return {
+            summary: localizationManager_1.LocalizationManager.t('core.updateEffect'),
+            ...(remote ? { alert: this.remoteAlert(remote.destination) } : {}),
+            fields: [
+                { id: 'source', label: localizationManager_1.LocalizationManager.t('projects.syncFilesSource'), value: path.join(root, 'gestor') },
+                ...(steps.length ? steps.flatMap((step, index) => [
+                    { id: `destination${index || ''}`, label: localizationManager_1.LocalizationManager.t(index ? 'core.updateFallback' : 'core.updatePossible'), value: `${step.destination} [${step.id === '__core__' ? 'devEnvironment' : step.id}]` },
+                    { id: `destinationKind${index || ''}`, label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: step.transport === 'ssh' ? this.describeSsh(step.local) : transports[step.transport]() }
+                ]) : [{ id: 'destination', label: localizationManager_1.LocalizationManager.t('core.updatePossible'), value: localizationManager_1.LocalizationManager.t('core.updateBuildOnly') }])
             ]
         };
     }

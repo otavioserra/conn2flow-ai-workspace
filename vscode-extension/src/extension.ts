@@ -14,8 +14,9 @@ import { isScopedMemoryPath } from './memoryScopePolicy';
 import { GardeningManager } from './providers/gardeningManager';
 import { ShellHelper } from './providers/shellHelper';
 import { LocalizationManager } from './providers/localizationManager';
-import { CommandRunner, CommandImpact, CommandRequest, CommandReview } from './providers/commandRunner';
+import { CommandRunner, CommandImpact, CommandRequest } from './providers/commandRunner';
 import { CoreCliCall, coreCliRequest } from './providers/coreCli';
+import { reviewDistribution } from './providers/skillDistribution';
 import { WorkspaceLocator } from './providers/workspaceLocator';
 import { BacklogManager } from './providers/backlogManager';
 import { ReleaseManager } from './providers/releaseManager';
@@ -234,14 +235,13 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push({ dispose: () => clearInterval(interval) });
 
   const startCommand = (
-    request: Pick<CommandRequest, 'command' | 'process' | 'cwd'>,
+    request: Pick<CommandRequest, 'command' | 'process' | 'cwd' | 'review'>,
     name = 'Conn2Flow',
     impact: CommandImpact = 'mutating',
     target?: string,
     exclusive = false,
     confirmationSatisfied = false,
-    showProgress = false,
-    review?: () => CommandReview | undefined
+    showProgress = false
   ) => {
     void commandRunner.run({
       ...request,
@@ -250,8 +250,7 @@ export function activate(context: vscode.ExtensionContext) {
       target,
       exclusive,
       confirmationSatisfied,
-      progressTitle: showProgress ? LocalizationManager.t('command.progressTitle', { label: name }) : undefined,
-      review
+      progressTitle: showProgress ? LocalizationManager.t('command.progressTitle', { label: name }) : undefined
     });
   };
 
@@ -262,18 +261,10 @@ export function activate(context: vscode.ExtensionContext) {
     if (cwd) startCommand({ command, cwd }, ...options);
   };
 
-  /** Comandos do CLI do Core: PHP direto, sem shell. */
+  /** Comandos do CLI do Core: PHP direto, sem shell. Os que gravam em um ambiente já trazem a conferência. */
   const runC2f = (call: CoreCliCall, ...options: CommandOptions) => {
     const request = coreCliRequest(call);
     if (request) startCommand(request, ...options);
-  };
-
-  /** Sobrescreve arquivos no destino do projeto, que pode ser um servidor: só com confirmação explícita. */
-  const syncFiles = (project: string) => {
-    const request = coreCliRequest({ command: 'project:sync-files', project });
-    if (!request) return;
-    startCommand(request, LocalizationManager.t('projects.syncFiles', { target: project }), 'mutating', project, true, false, false,
-      () => ProjectsManager.reviewSyncFiles(request.cwd, project));
   };
 
   // Markdown Opener com suporte a Modos: Código, Preview ou Ambos Lado a Lado
@@ -471,9 +462,9 @@ export function activate(context: vscode.ExtensionContext) {
     }));
 
     items.push({
-      label: '✍️ Digitar ID manualmente...',
+      label: LocalizationManager.t('projects.enterId'),
       description: '',
-      detail: 'Para projetos ainda não cadastrados no environment.json',
+      detail: LocalizationManager.t('projects.enterIdDetail'),
       id: '__manual__'
     });
 
@@ -717,7 +708,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('conn2flow.projects.syncFilesTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      syncFiles(target);
+      runC2f({ command: 'project:sync-files', project: target }, LocalizationManager.t('projects.syncFiles', { target }), 'mutating', target, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.deployWithSelect', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Deploy:');
@@ -777,8 +768,14 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('conn2flow.ai.syncAllRepos', () => {
       const language = LocalizationManager.currentLocale === 'pt-BR' ? 'pt-br' : 'en';
+      const script = ShellHelper.findScript('scripts/sync-all-repos.ps1');
+      if (!script || !reviewDistribution(script)) {
+        return void vscode.window.showErrorMessage(LocalizationManager.t('diagnostics.syncAllUnavailable'));
+      }
       const cmd = ShellHelper.formatPowerShellScript('scripts/sync-all-repos.ps1', `-Force -Language ${language}`);
-      runInTerminal(cmd);
+      const matrix = path.resolve(script, '..', '..');
+      startCommand({ command: cmd, cwd: matrix, review: () => reviewDistribution(script) },
+        LocalizationManager.t('diagnostics.syncAll'), 'mutating', path.dirname(matrix), true);
     }),
     vscode.commands.registerCommand('conn2flow.ai.validateSkills', () => {
       runC2f({ command: 'ai:sync' });

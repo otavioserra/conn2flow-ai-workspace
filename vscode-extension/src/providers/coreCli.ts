@@ -5,7 +5,7 @@ import { findExecutable, gitBashEnvironment } from '../executableLocator';
 import { isSafeSubcommand } from '../terminalTextPolicy';
 import { CommandRequest } from './commandRunner';
 import { LocalizationManager } from './localizationManager';
-import { ProjectsManager } from './projectsManager';
+import { isReviewedProjectCommand, ProjectsManager } from './projectsManager';
 import { WorkspaceLocator } from './workspaceLocator';
 
 export interface CoreCliCall {
@@ -49,17 +49,28 @@ export function selectCore(usesProject: boolean): { root: string } | { refusal: 
 }
 
 /**
+ * A conferência que o comando exige antes de começar. Fica aqui, e não em cada
+ * botão, para que nenhum ponto de entrada do painel consiga dispensá-la.
+ */
+function reviewFor(command: string, root: string, project: string | undefined): CommandRequest['review'] {
+  if (command === 'manager:update-all') return () => ProjectsManager.reviewCoreUpdate(root);
+  if (isReviewedProjectCommand(command)) return () => (project ? ProjectsManager.reviewProjectCommand(command, root, project) : undefined);
+  return undefined;
+}
+
+/**
  * Monta a execução direta do CLI do Core: PHP e `cli/c2f.php` absolutos, um
  * argumento por item e nenhum shell. O terminal ativo não participa.
  * Quando algo impede a execução, avisa e devolve `undefined`.
  */
-export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command' | 'process' | 'cwd'> | undefined {
+export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command' | 'process' | 'cwd' | 'review'> | undefined {
   const refuse = (message: string) => {
     void vscode.window.showErrorMessage(message);
     return undefined;
   };
 
   const args = [call.command];
+  let projectId: string | undefined;
   if (call.project !== undefined) {
     const project = call.project.replace(/^ +| +$/g, '');
     // Espaço interno ou hífen inicial fariam o CLI ler parte do identificador como opção.
@@ -67,6 +78,7 @@ export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command
       return refuse(LocalizationManager.t('command.invalidProject', { project: call.project }));
     }
     args.push((call.projectPrefix ?? '') + project);
+    projectId = project;
   }
   args.push(...(call.flags ?? '').split(' ').filter(Boolean));
 
@@ -79,6 +91,7 @@ export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command
   return {
     command: `php cli/c2f.php ${args.join(' ')}`,
     process: { file: php, args: [path.join(core.root, 'cli', 'c2f.php'), ...args], env: gitBashEnvironment() },
-    cwd: core.root
+    cwd: core.root,
+    review: reviewFor(call.command, core.root, projectId)
   };
 }
