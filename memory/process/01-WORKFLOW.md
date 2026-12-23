@@ -68,3 +68,28 @@ Para manter o modelo de Agente Duplo operando de forma resiliente:
 5. O Executor atualiza o status de progresso das tarefas no lote e adiciona a evidência do resultado dos testes em `memory/validation/VALIDATION-CHECKLIST.md`.
 6. O Executor avisa o usuário sobre a conclusão das modificações locais de baixo nível.
 7. O usuário inspeciona o Git Diff e faz o commit dos arquivos no repositório.
+
+---
+
+## 4. Caminhos locais em documentos publicados
+
+Arquivo rastreado não leva o nome de usuário da máquina (REQ-135):
+
+- **Texto e exemplos:** `%USERPROFILE%/OneDrive/Documentos/GIT/<projeto>`. Em PowerShell, `$env:USERPROFILE`.
+- **Links:** caminho relativo ao documento. `%USERPROFILE%` não resolve em link Markdown nem em `file:///`.
+- **Handoff no chat:** continua levando a raiz absoluta real, como pede o `AGENTS.md`. Ao gravar o handoff em arquivo, usar a forma acima.
+- **Prompt pronto:** Ao copiar um prompt pronto para o chat (por exemplo, de STARTER-PROMPTS.md), substitua %USERPROFILE% pelo caminho real: as ferramentas de leitura não expandem a variável.
+
+Check local obrigatório antes de commit que altere documentos, a partir da raiz:
+
+```bash
+node scripts/tests/check-public-paths.cjs --user "$USERNAME"        # Git Bash
+node scripts/tests/check-public-paths.cjs --user $env:USERNAME      # PowerShell
+node --test scripts/tests/check-public-paths.test.cjs               # ao alterar o verificador
+```
+
+O nome é o da pasta em `Users`, que pode diferir de `USERNAME`; nesse caso, informe o da pasta. Saída 0 aprova, 1 aponta ocorrências e 2 significa que nada foi comprovado. `--list` mostra também as exceções, por classe; cada uma tem o motivo no próprio script e sai da lista quando a origem for migrada. O script examina o disco e o que está preparado no índice, e reprova se qualquer das versões tiver ocorrência. Arquivo novo só entra depois do `git add`.
+
+`--allow-absent` fica fora do comando padrão: aceita um nome que não aparece nem nas exceções e só serve depois de conferir que o nome está certo.
+
+A CI não executa essa verificação, porque não conhece o nome procurado. CI verde não comprova ausência de caminhos locais.
