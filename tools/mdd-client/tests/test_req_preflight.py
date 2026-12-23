@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -9,9 +10,21 @@ from pathlib import Path
 import pytest
 from mdd_client import req_preflight
 from mdd_client.cli import app
+from typer import rich_utils
 from typer.testing import CliRunner
 
 runner = CliRunner()
+
+
+@pytest.fixture(params=[False, True], ids=["plain", "colors"])
+def help_text(request, monkeypatch) -> str:
+    """Help as a person reads it. Typer forces colors on GitHub Actions, and they split option names."""
+    monkeypatch.setenv("TERM", "xterm-256color")  # A dumb terminal never gets colors.
+    monkeypatch.setattr(rich_utils, "FORCE_TERMINAL", request.param)
+    result = runner.invoke(app, ["req", "preflight", "--help"], color=request.param)
+    assert result.exit_code == 0
+    assert ("\x1b[" in result.output) is request.param
+    return re.sub(r"\x1b\[[0-9;]*m", "", result.output)
 
 
 def put(root: Path, relative: str, content: str = "x\n") -> Path:
@@ -243,13 +256,15 @@ def test_read_only_and_repeatable(roots):
     assert after == snapshot  # no index.md, lock or cache written
 
 
-def test_target_option_and_help(roots):
+def test_target_option(roots):
     core, site = roots
     req(site, "req-906", "# T\n\n- `gestor/bibliotecas/modulo-distribuido-protocolo.php`\n", "conn2flow-site")
     result = run(site, "req-906", "--root", f"conn2flow={core}", "--target", "conn2flow", "--json")
     assert result.exit_code == 0 and states(json.loads(result.output)).popitem()[1] == "found"
     assert run(site, "req-906", "--target", "unknown").exit_code == 2
-    help_text = runner.invoke(app, ["req", "preflight", "--help"]).output
+
+
+def test_help_lists_the_options_and_examples(help_text):
     for word in ("--root", "--warn-only", "--target", "--json", "Examples", "planned-creation"):
         assert word in help_text
 
@@ -363,8 +378,8 @@ def test_r2_m3_anchor_backslash_and_percent_encoding(roots):
     assert [i["state"] for i in report["findings"]] == ["found"] * 4, report["findings"]
 
 
-def test_r2_m4_help_separates_state_groups():
-    help_text = " ".join(runner.invoke(app, ["req", "preflight", "--help"]).output.split())
+def test_r2_m4_help_separates_state_groups(help_text):
+    help_text = " ".join(help_text.split())
     assert "Ok: found, planned-creation" in help_text
     assert "Errors (exit 1): missing, other-repo, route-unmatched" in help_text
     assert "Warnings: ambiguous, dynamic, inconclusive, outside-roots" in help_text

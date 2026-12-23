@@ -21,8 +21,9 @@ PRODUCED = re.compile(r"- \[(?P<stem>[^/\\:]*)\]\((?P=stem)\.(?i:json)\)")
 ESCAPED = re.compile(r"- \[[^\]]*\]\(<(?P<target>[^<>/\\]*)>\)")
 LISTED = re.compile(
     r" ?[-*+][ \t]+(?:\[[ xX]\][ \t]+)?\[.*?\]\("
-    r"(?:<(?P<angle>[^<>&]*)>|(?P<bare>[^()\s&]*))(?:[ \t]+\"[^\"]*\")?\)"
+    r"(?:<(?P<angle>[^<>&]*)>|(?P<bare>(?!<)[^()\s&]*))(?:[ \t]+\"[^\"]*\")?\)"
 )
+ESCAPE = re.compile(r"\\[!-/:-@\[-`{-~]")  # Markdown reads the target without this backslash: another name.
 UNDERLINE = re.compile(r" {0,3}(?:=+|-+)")
 # Leftovers of the generic renderers (indexer.render and memory.update_index).
 START, END = "<!-- mdd:index:start -->", "<!-- mdd:index:end -->"
@@ -76,8 +77,11 @@ def _listed(line: str, names: list[str]) -> str | None:
     match = LISTED.match(line)
     if not match:
         return None
+    target = match["angle"] if match["angle"] is not None else match["bare"]
+    if ESCAPE.search(target):
+        return None
     try:
-        name = _decode(match["angle"] if match["angle"] is not None else match["bare"])
+        name = _decode(target)
     except UnicodeDecodeError:
         return None
     return name if name in names else None
@@ -162,6 +166,42 @@ def _repair(lines: list[str], opaque: list[bool], title: int) -> list[str]:
     return result
 
 
+def _remark(lines: list[str], n: int) -> bool:
+    """Whether something written by hand hangs from the entry that ends right before line ``n``."""
+    after = next((line for line in lines[n:] if line.strip()), "")
+    adjacent = lines[n] if n < len(lines) else ""
+    return after.startswith(("  ", "\t")) or bool(
+        adjacent.strip() and not ITEM.match(adjacent) and not HEADING.match(adjacent))
+
+
+def _upgrade(lines: list[str], title: int, names: list[str]) -> list[str]:
+    """Escape the raw entries that no line rule recognizes, such as names with a line break.
+
+    Old producers wrote names as they are. Inside the generated list (same limits as
+    ``_run``), the exact text of an entry for a receipt still in the folder is not
+    handwriting and must not hide the entries below it.
+    """
+    raw = {name: f"- [{Path(name).stem}]({name})" for name in names}
+    raw = {name: text for name, text in raw.items() if "\n" in name or _generated(text) is None}
+    first = next((n for n in range(title + 1, len(lines)) if lines[n].strip()), len(lines))
+    if not raw or first > title + 2:
+        return lines
+    result, n = lines[:first], first
+    while n < len(lines):
+        entry, size = lines[n], 1
+        for name, text in raw.items():
+            found = "".join(lines[n:n + text.count("\n") + 1])
+            body = found.rstrip("\r\n")
+            if body.replace("\r\n", "\n") == text:
+                entry, size = _entry(name) + found[len(body):], text.count("\n") + 1
+                break
+        if _generated(entry) is None or _remark(lines, n + size):
+            break
+        result.append(entry)
+        n += size
+    return result + lines[n:]
+
+
 def _run(section: list[str]) -> tuple[int, int]:
     """The generated list: entries right after the title, up to the first line of any other kind.
 
@@ -170,10 +210,8 @@ def _run(section: list[str]) -> tuple[int, int]:
     first = next((n for n, line in enumerate(section) if line.strip()), len(section))
     n = first
     while first < 2 and n < len(section) and _generated(section[n]) is not None:
-        after = next((line for line in section[n + 1:] if line.strip()), "")
-        adjacent = section[n + 1] if n + 1 < len(section) else ""
-        if after.startswith(("  ", "\t")) or (adjacent.strip() and not ITEM.match(adjacent)):
-            break  # A remark hangs from this entry.
+        if _remark(section, n + 1):
+            break
         n += 1
     return first, n
 
@@ -208,6 +246,7 @@ def render(directory: Path, current: str | None) -> str:
     else:  # Handwritten index without the producer's title: it goes on top.
         title = first
         lines[title:title] = [TITLE + newline, newline]
+    lines = _upgrade(lines, title, names)
     while (repaired := _repair(lines, opaque := scan(), title)) != lines:  # A leftover may hide another.
         lines = repaired
 
@@ -222,6 +261,8 @@ def render(directory: Path, current: str | None) -> str:
     if not "".join(notes).strip():
         return head + newline.join(entries) + newline + (newline + rest if rest and entries else rest)
     if entries:
-        glued = start < stop or (ITEM.match(notes[0]) and _generated(notes[0]) is None)
+        below = [lines[title], *lines[title + 1 + stop:]]
+        entry = _generated(notes[0]) is not None or _upgrade(below, 0, names) != below
+        glued = start < stop or (ITEM.match(notes[0]) and not entry)  # Else it would join the list next time.
         return head + "".join(entry + newline for entry in entries) + ("" if glued else newline) + "".join(notes) + rest
     return head + newline + "".join(notes).lstrip("\r\n") + rest if start < stop else bom + before + "".join(lines[title:])

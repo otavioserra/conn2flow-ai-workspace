@@ -46,8 +46,13 @@ def verify(live_docs: bool = False) -> dict:
         synced = json.loads(invoke("mdd_client.cli", "sync", "--path", str(root), "--matrix", str(matrix)))
         if synced["escritos"] or synced["rules_written"]:
             raise AssertionError("Second sync must be idempotent")
-        for number in range(12):
-            (root / "memory/reports" / f"event-{number:02}.md").write_text(f"# Event {number}\n", encoding="utf-8")
+        events = [root / "memory/reports" / f"event-{number:02}.md" for number in range(12)]
+        for path in events:
+            path.write_text(f"# {path.stem}\n", encoding="utf-8")
+        # Only a homologated document may leave, whatever the excess.
+        assert json.loads(invoke("mdd_client.cli", "compact", "--path", str(root)))["archive"] == []
+        for path in events:
+            path.write_text(f"---\nstatus: HOMOLOGATED\n---\n# {path.stem}\n", encoding="utf-8")
         plan = json.loads(invoke("mdd_client.cli", "compact", "--path", str(root)))
         assert len(plan["archive"]) == 2
         archived = json.loads(invoke("mdd_client.cli", "compact", "--path", str(root), "--apply"))

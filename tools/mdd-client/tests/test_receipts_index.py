@@ -9,13 +9,14 @@ import re
 import subprocess
 import sys
 import threading
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
 from urllib.parse import unquote
 
 import pytest
 from mdd_client import memory
 from mdd_client.cli import app
-from mdd_client.core import indexer
+from mdd_client.core import indexer, receipts
 from mdd_client.storage import lock
 from typer.testing import CliRunner
 
@@ -383,8 +384,7 @@ def test_hostile_names_make_one_valid_entry_each(repo, inbox):
     (inbox / "index.md").write_bytes(produced(inbox).encode())
     indexer.index(repo)
     text = read(inbox)
-    if os.name == "nt":  # A raw name with a line break cannot be told from handwritten lines.
-        assert text.count("\n") == len(NAMES) + len(HOSTILE) + 2
+    assert text.count("\n") == len(NAMES) + len(HOSTILE) + 2  # One line each: the dictionary below hides duplicates.
     entries = re.findall(r"^- \[([^\[\]]*)\]\((?:<([^<>\s]*)>|([\w.~-]*))\)$", text, re.M)
     found = {unquote(angle or bare): " ".join(html.unescape(label).split()) for label, angle, bare in entries}
     assert set(found) == {*NAMES, *HOSTILE}
@@ -394,9 +394,8 @@ def test_hostile_names_make_one_valid_entry_each(repo, inbox):
     assert read(inbox) == text
     for name in HOSTILE:
         (inbox / name).unlink()
-    if os.name == "nt":
-        indexer.index(repo)
-        assert read(inbox) == produced(inbox)
+    indexer.index(repo)
+    assert read(inbox) == produced(inbox)
 
 
 @pytest.mark.parametrize("folder", ["memory/inbox", "memory/inbox/feedback", "memory/raw/other", "memory/raw/active/raw/inbox",
@@ -514,3 +513,98 @@ def test_concurrent_producer_converges_with_every_receipt(repo, inbox, evolution
     assert not failures
     assert len(list(inbox.glob("race-*.json"))) == 40
     assert read(inbox) == produced(inbox)
+
+
+# Raw indexes of old producers. No file is created, so names that only POSIX accepts are checked on Windows too.
+RAW = ["a b.json", "a [b](c).json", "a'b;c.json", "codex-1.json", "x)y(.json", "zz top.json",
+       "line\nbreak.json", "a\n# b.json", "a\n```.json", "# title\n- [x](y).json", "pipe|back\\slash.json", "p\\!q.json",
+       "<script>.json", 'q"uote.json']
+
+
+def listing(names) -> str:
+    return "# Review inbox\n\n" + "\n".join(f"- [{n.removesuffix('.json')}]({n})" for n in sorted(names)) + "\n"
+
+
+@pytest.fixture
+def posix(monkeypatch):
+    """Render over a folder that only exists as a list of names, with POSIX rules for them."""
+    monkeypatch.setattr(receipts, "Path", PurePosixPath)
+
+    def render(names, text):
+        return receipts.render(SimpleNamespace(glob=lambda pattern: [PurePosixPath(n) for n in names]), text)
+
+    return render
+
+
+def targets(text: str) -> list[str]:
+    """One item per LINE of the list, so that a duplicate or a leftover shows up."""
+    lines = text.removeprefix("# Review inbox\n\n").splitlines()
+    matches = [re.fullmatch(r"- \[[^\[\]]*\]\((?:<([^<>\s]+)>|([\w.~-]+))\)", line) for line in lines]
+    assert all(matches), text
+    return [unquote(match[1] or match[2]) for match in matches]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+@pytest.mark.parametrize("names", [RAW, *([name, "zz top.json"] for name in RAW[:5] + RAW[6:])], ids=lambda names: repr(names[0]))
+def test_raw_index_of_an_old_producer_becomes_one_line_per_receipt(posix, names, newline):
+    names = sorted(set(names))
+    text = posix(names, listing(names).replace("\n", newline))
+    assert targets(text.replace(newline, "\n")) == names and text.count("\r") == (len(names) + 2) * (newline != "\n")
+    assert posix(names, text) == text
+    # The previous version left the raw list under the escaped one; that is repaired as well.
+    clean = posix(names, None)
+    assert posix(names, clean + listing(names).partition("\n\n")[2]) == clean
+    assert targets(posix(names[1:], text).replace(newline, "\n")) == names[1:]  # A receipt that left.
+    assert posix([], text) == f"# Review inbox{newline * 3}"
+
+
+def test_section_glued_below_the_raw_list_is_kept(posix):
+    names, section = ["codex-1.json", "line\nbreak.json"], "## Notes\n\nMine.\n"
+    text = posix(names, listing(names) + section)
+    assert text == posix(names, None) + "\n" + section and posix(names, text) == text
+
+
+REMARKS = {
+    "after a blank line": "\n{raw}\n",
+    "in a sentence": "\nI found this in the list:\n{raw}\nand kept it.\n",
+    "in a section": "## Notes\n\n{raw}\n",
+    "in a code block": "\n```\n{raw}\n```\n",
+    "in a comment": "\n<!--\n{raw}\n-->\n",
+    "with a nested remark": "{raw}\n  - decided on 20/12\n",
+    "with a remark glued below": "{raw}\nread on 20/12\n",
+}
+
+
+@pytest.mark.parametrize("name", ["line\nbreak.json", "pipe|back\\slash.json", "<script>.json"])
+@pytest.mark.parametrize("remark", REMARKS)
+def test_raw_text_of_a_receipt_inside_a_note_is_not_touched(posix, name, remark):
+    note = REMARKS[remark].format(raw=f"- [{name.removesuffix('.json')}]({name})")
+    names = [name, "codex-1.json"]
+    before = posix(["codex-1.json"], None)
+    text = posix(names, before + note)
+    head = text.removesuffix(note)
+    assert head + note == text and head.startswith("# Review inbox\n\n")
+    listed = targets(head.rstrip("\n"))  # A section keeps a blank line above it.
+    linked = name.startswith("pipe") and remark not in ("in a code block", "in a comment", "in a section")
+    assert sorted([*listed, *[name] * linked]) == sorted(names)  # That raw text already is a valid link.
+    assert posix(names, text) == text
+
+
+@pytest.mark.parametrize("blank", ["", "\n"])
+def test_raw_text_under_an_empty_list_is_a_note(posix, blank):
+    for name in ("line\nbreak.json", "a\n# b.json"):
+        note = f"\n{blank}- [{name.removesuffix('.json')}]({name})\n"
+        text = posix([name], "# Review inbox\n\n" + note)
+        assert text.endswith("\n\n" + note.lstrip("\n")) and text.count("](<") == 1
+        assert posix([name], text) == text
+
+
+@pytest.mark.parametrize("link", ["[p\\!q](p\\!q.json)", "[p\\!q](<p\\!q.json>)"])
+@pytest.mark.parametrize("above, below", [("- [a\n# b](a\n# b.json)\n", "<!-- note -->\n"), ("- [gone\nx](gone\nx.json)\n", "")])
+def test_escaped_target_in_a_note_does_not_count_as_a_link(posix, link, above, below):
+    """Markdown drops the backslash before punctuation, so that text points to ``p!q.json``."""
+    names, note = ["a\n# b.json", "p\\!q.json"], f"- {link}\n{below}"
+    text = posix(names, f"# Review inbox\n\n{above}{note}")
+    kept = note if below else above + note
+    assert text.endswith(kept) and targets(text.removesuffix(kept).rstrip("\n")) == names
+    assert posix(names, text) == text
