@@ -1,6 +1,19 @@
 # Batch Index
 
+## Onda 5 · Melhorias P0 (executar após Onda 4) · [Guia](../human-requests/melhorias-p0/README.md)
+
+- [BATCH-135](melhorias-p0/batch-135.md) · REQ-133 · Confirmação obrigatória para operações remotas SSH no painel VS Code (`FEAT-032`).
+- [BATCH-136](melhorias-p0/batch-136.md) · REQ-134 · Concorrência na inbox do `mdd-client` e `.gitignore` de travas/estado local (`FEAT-033`).
+
+## Onda 4 · CI Python e Coordenação MCP (executar 1º) · [Guia](../human-requests/coordenacao-mcp/README.md)
+
+- [BATCH-132](infra-agentes/batch-132.md) · REQ-130 · Recuperação da CI Python.
+- [BATCH-133](coordenacao-mcp/batch-133.md) · REQ-131 · `mcp-hub/` local e avisos de operação Git.
+- [BATCH-134](coordenacao-mcp/batch-134.md) · REQ-132 · Clientes e ensaio de coordenação Git.
+
 ## Terceira onda de 22/12/2026 · [Guia](../human-requests/onda-2212-r3/README.md)
+
+**Fechamento técnico do Master · 22/12.** Parecer documental favorável conforme [REP-033](../reports/REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md), com ressalvas na retenção e no verificador. Código da onda pendente de commit. Testes manuais da seção 6 e homologação individual por Otávio ao fim. Não arquivar documentos reais. Priorizar confirmação de destinos remotos e preservação de notas concorrentes no Client. [Continuidade preparada pelo novo Master](../human-requests/coordenacao-mcp/README.md), sem despacho.
 
 - [BATCH-128](onda-2212-r3/batch-128.md) · REQ-126 · Painel e isolamento.
 - [BATCH-129](onda-2212-r3/batch-129.md) · REQ-127 · Recibos do Hub Python.

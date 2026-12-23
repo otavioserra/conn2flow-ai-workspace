@@ -1,10 +1,11 @@
 # CURRENT ACTIVE REQUEST
 
-Proposta separada, sem despacho · [REQ-130](infra-agentes/req-130.md) / [BATCH-132](../implementation/infra-agentes/batch-132.md) · Duas falhas na CI do MDD Python em ca032aa. A terceira onda segue ativa.
+- **Onda 4 (executar 1º — conversa nova de Arquiteto de Execução)** · [Guia](coordenacao-mcp/README.md) · [REQ-130](infra-agentes/req-130.md) / BATCH-132 (CI Python), [REQ-131](coordenacao-mcp/req-131.md) / BATCH-133 (`mcp-hub/` local) e [REQ-132](coordenacao-mcp/req-132.md) / BATCH-134 (clientes e ensaio). Barreira de Fase 0 consolida a Onda 3 em `origin/main` sem `memory/raw/` bruto nem as 15 exclusões pendentes (`DEC-136`). Modelos por escolha de Otávio: `Opus 5.6 Medium` (padrão) e `Sonnet 5.6 Medium` (tarefas simples).
+- **Onda 5 (executar 2º — em conversa nova, SOMENTE após o fechamento da Onda 4)** · [Guia](melhorias-p0/README.md) · [REQ-133](melhorias-p0/req-133.md) / BATCH-135 (confirmação obrigatória de operações remotas SSH no painel VS Code) e [REQ-134](melhorias-p0/req-134.md) / BATCH-136 (concorrência na inbox do `mdd-client` + `.gitignore` de travas e estado local). Sequencial por compartilhamento de `tools/mdd-client/`, `vscode-extension/` e índice Git. Homologação humana pelo uso segue pendente.
 
-## Terceira onda de 22/12/2026 · aprovada por Otávio em 22/12/2026, em execução
+## Terceira onda de 22/12/2026 · executada, aguarda testes manuais e homologação
 
-[Guia](onda-2212-r3/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [REQ-126](onda-2212-r3/req-126.md) / BATCH-128 (painel), [REQ-127](onda-2212-r3/req-127.md) / BATCH-129 (recibos), [REQ-128](onda-2212-r3/req-128.md) / BATCH-130 (retenção, [CR-003](../change-requests/CR-003-retencao-segura.md)) e [REQ-129](onda-2212-r3/req-129.md) / BATCH-131 (kits). Sem arquivamento real. [Pendências do Core](onda-2212-r3/core-indice.md) ficam fora da onda. Testes manuais e homologação de Otávio ao fim.
+[Guia](onda-2212-r3/README.md) · conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [REQ-126](onda-2212-r3/req-126.md) / BATCH-128 (painel), [REQ-127](onda-2212-r3/req-127.md) / BATCH-129 (recibos), [REQ-128](onda-2212-r3/req-128.md) / BATCH-130 (retenção, [CR-003](../change-requests/CR-003-retencao-segura.md)) e [REQ-129](onda-2212-r3/req-129.md) / BATCH-131 (kits). Sem arquivamento real. [Pendências do Core](onda-2212-r3/core-indice.md) ficam fora da onda. Aprovada por Otávio em 22/12/2026 e executada no mesmo dia, com revisão independente: REQ-126 e REQ-127 favoráveis, REQ-128 e REQ-129 favoráveis com ressalvas. Aguarda testes manuais e homologação de Otávio; nada homologado. Retorno único: [REP-033](../reports/REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md).
 
 ## Segunda onda de 22/12/2026 · executada, aguarda testes manuais e homologação
 

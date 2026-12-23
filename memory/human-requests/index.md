@@ -21,9 +21,11 @@
 ## Directories
 
 - [archive](<archive/index.md>)
+- [coordenacao-mcp](<coordenacao-mcp/index.md>)
 - [devtools](<devtools/index.md>)
 - [infra-agentes](<infra-agentes/index.md>)
 - [kanban](<kanban/index.md>)
+- [melhorias-p0](<melhorias-p0/index.md>)
 - [onda-2212](<onda-2212/index.md>)
 - [onda-2212-r2](<onda-2212-r2/index.md>)
 - [onda-2212-r3](<onda-2212-r3/index.md>)

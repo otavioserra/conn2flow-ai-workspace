@@ -4,6 +4,39 @@ Este arquivo descreve o fluxo de transição dos artefatos MDD para o desenvolvi
 
 ---
 
+## Ondas de execução · orientação permanente de Otávio em 22/12/2026
+
+Cada bloco começa em conversa nova com um Arquiteto de Execução. Preferir três ou quatro REQs, admitir cinco ou até seis quando coesas. Separar blocos maiores e antecipar a divisão se houver contratos, repositórios ou riscos distintos. Entregar ao Master o estado persistido e encerrar a conversa ao fim do bloco. A próxima conversa retoma pelos documentos, sem depender do histórico do chat. O Master mantém a continuidade até a próxima transferência.
+
+Até quatro subagentes diretos simultâneos, inclusive um revisor independente e um responsável pelo Git. Sem redelegação. Opus 5.6 Medium como padrão, Sonnet 5.6 Medium para tarefas simples conforme disponibilidade verificada. A coordenação responde pela integração e ordem das operações. Por determinação expressa de Otávio, o subagente Git executa os comandos autorizados sob essa coordenação. Nenhum outro agente altera o índice Git ou a branch.
+
+### Abertura e fechamento de cada onda
+
+1. Antes de novas escritas, verificar raiz, branch, destino, HEAD local e remoto, CI, stage, diferenças e não rastreados. Classificar pendências por origem, revisão e REQ. Registrar a contagem inicial. Não esperar a árvore acumular arquivos para conferir.
+2. Na abertura, consolidar as entregas anteriores revisadas e ainda locais. Ao fechar, consolidar as entregas do bloco após revisão independente. Dividir por escopo e conferir o diff preparado. Usar caminhos explícitos. Preservar trabalho alheio, exclusões sem confirmação, dados privados, filas, recibos operacionais, travas e material sem origem comprovada. Evidências publicáveis exigem conferência de conteúdo. Não limpar a árvore por conveniência.
+3. Antes de alterar stage ou HEAD, identificar sessões afetadas e avisar autor, papel, projeto, branch, base, lote e operação. Até prova do MCP, coordenar manualmente. Com conversa encerrada e transferência registrada, usar o recibo de encerramento. Com sessão ativa, exigir prontidão explícita. Sem resposta de sessão afetada ou com divergência, suspender a operação conflitante. Revalidar a base imediatamente antes de publicar. Nunca forçar push.
+4. Commit e push seletivos estão autorizados na abertura e no fechamento das ondas da matriz na main para o remoto origin. Em outro projeto, observar o destino e a autorização do bloco. Verificar o hash remoto e a CI, comunicar o novo HEAD e exigir releitura da base por quem continua. Informar commits, resultado, pendências e contagem final. Se não houver conteúdo elegível, registrar o motivo. Não criar commit vazio.
+5. Parecer técnico favorável permite avançar com homologação humana pendente pelo uso. Somente Otávio homologa. Preservar falhas e ressalvas. Não arquivar pendentes, publicar releases ou executar deploy por força desta autorização.
+
+### Estratégia aprovada por Otávio em 22/12/2026
+
+As doze decisões abaixo orientam a fila. Cada projeto conserva seu escopo, evidências e pré-requisitos. A onda da matriz já acionável abrange somente REQs 130 a 132 e a consolidação Git.
+
+1. Corrigir o indexador PHP da inbox no Core em lote próprio.
+2. Priorizar a preservação do modo manual de release no Windows no Core.
+3. Após validar os kits, distribuir regras nos seis satélites com divergência, um projeto por vez.
+4. Ignorar travas temporárias de sessão no Git, com regra restrita ao padrão de trava.
+5. Listar e preservar arquivos exclusivos dos satélites no sync reverso, sem incorporação automática.
+6. Ensaiar a retenção em cópia. Manter arquivamento real suspenso conforme REP-033.
+7. Preparar o provisionamento do Gestor no Home e respeitar as provas de prontidão antes da instalação real.
+8. Compartilhar serviços entre Home e VS Code.
+9. Integrar o Kanban real em leitura após o protótipo.
+10. Coordenar commit e push seletivos na abertura e no encerramento das ondas.
+11. Planejar e provar privadamente a comunicação entre dois servidores MCP conforme ARCH-024.
+12. Adiar exposição pública até concluir a arquitetura de segurança e deliberar sobre abertura.
+
+Preservar a evolução contínua das skills e a portabilidade entre agentes e fornecedores. No bloco seguinte da matriz, priorizar as confirmações de destino remoto no painel e a preservação de anotações concorrentes no Client. Seguem a identificação estruturada de autor e data da homologação, a política da matriz e os boilerplates. Os dois falsos positivos do verificador ficam para depois. Ver [REP-033](../reports/REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md).
+
 ## 1. Fluxo de Estados
 
 ```

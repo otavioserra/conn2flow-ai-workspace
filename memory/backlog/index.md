@@ -16,6 +16,7 @@
 | ARCH-021 | Aprendizado contínuo e skills locais dos projetos | Transformar erros comprovados em habilidades reutilizáveis no projeto e medir a recorrência em sessões novas. | [source](<ARCH-021-evolucao-skills-locais.md>) | ICEBOX |
 | ARCH-022 | Continuidade entre agentes, clientes e fornecedores | Provar que modelos diferentes retomam a mesma tarefa pelo estado persistido, inclusive em um projeto externo. | [source](<ARCH-022-portabilidade-agentes-mdd.md>) | ICEBOX |
 | ARCH-023 | Home e extensão VS Code com serviços e telas compartilháveis | Avaliar a extensão como ponte para serviços comuns e medir o reaproveitamento de interface com o Home. | [source](<ARCH-023-home-vscode-ponte.md>) | ICEBOX |
+| ARCH-024 | Identidade e autorização na rede MCP | Definir identidade global, regras de despacho, acesso e auditoria antes de conectar vários servidores MCP. | [source](<ARCH-024-rede-mcp.md>) | ICEBOX |
 | BACKLOG-INDEX | Índice do Backlog |  | [source](<BACKLOG-INDEX.md>) | indexed |
 | FEAT-002 | FEAT-002: Esteira de CI/CD com Loop de Auto-Cura (Self-Healing Tests) | Implementar uma rotina automatizada no GitHub Actions ou runner local que: | [source](<FEAT-002-self-healing-ci-cd-loop.md>) | ICEBOX |
 | FEAT-007 | FEAT-007 — Integração e Curadoria da Documentação Ampla do AI Workspace (`ai-workspace/en/docs/`) | O diretório `ai-workspace/en/docs/` e `ai-workspace/pt-br/docs/` no repositório Core possui um acervo documental muit... | [source](<FEAT-007-integrate-core-ai-workspace-documentation.md>) | ICEBOX |
@@ -38,6 +39,8 @@
 | FEAT-029 | Minificação do JS de módulos de projeto no pipeline de deploy | assets:minify só cobre o Core; os .min.js dos módulos do conn2flow-site ficam velhos e o Lab serve código antigo. | [source](<FEAT-029-minificacao-do-js-de-modulos-de-projeto-no-pipeline.md>) | ICEBOX |
 | FEAT-030 | Doutrina do Arquiteto de Execução: quem fica em cima olhando, até 4 subagentes, pensar à frente, dinamicidade e modelo por perfil | Doutrina da skill c2f-persona-execution-architect: visão de topo, até 4 subagentes, método dinâmico de ondas, retomada flexível, 3 níveis de modelo sem versão fixa em effort medium e sync nos 8 satélites. | [source](<FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md>) | COMPLETED |
 | FEAT-031 | Higiene pós-REQ-116: padronizar gatilho em multilingual-skills, alinhar audit/rollout, templates mdd-coordinator e referências legadas nos satélites | Consolida as pendências residuais identificadas na REQ-116 / BATCH-118: padronização de gatilho, scripts de auditoria/rollout, templates do mdd-coordinator e referências legadas nos satélites. | [source](<FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md>) | ICEBOX |
+| FEAT-032 | Confirmação obrigatória para operações remotas e destrutivas no painel VS Code | Exigir confirmação explícita no painel VS Code antes de disparar project:update-all, project:sync-core e ações de impacto remoto SSH. | [source](<FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md>) | APPROVED |
+| FEAT-033 | Concorrência na inbox do mdd-client e .gitignore de travas e estado local | Proteger a escrita concorrente do índice da inbox no mdd-client com verificação de bytes e ignorar travas/estado operacional local no Git. | [source](<FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md>) | APPROVED |
 
 ## Directories
 

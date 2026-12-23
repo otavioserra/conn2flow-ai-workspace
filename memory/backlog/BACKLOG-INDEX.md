@@ -4,6 +4,9 @@
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [FEAT-032](FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md) | Feature | `APPROVED` | Confirmação obrigatória para operações remotas no painel VS Code | Executar na Onda 5 via `REQ-133` / `BATCH-135` (após Onda 4) | 2026-12-23 |
+| [FEAT-033](FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md) | Feature | `APPROVED` | Concorrência na inbox do `mdd-client` e `.gitignore` de travas e estado local | Executar na Onda 5 via `REQ-134` / `BATCH-136` (após Onda 4) | 2026-12-23 |
+| [ARCH-024](ARCH-024-rede-mcp.md) | Arquitetura | `ICEBOX` | Identidade e autorização na rede MCP | Após a prova local, desenhar o piloto privado entre dois servidores | 2026-12-22 |
 | [ARCH-021](ARCH-021-evolucao-skills-locais.md) | Arquitetura | `ICEBOX` | Aprendizado contínuo e skills locais dos projetos | Provar reutilização de skill local em nova sessão | 2026-12-14 |
 | [ARCH-022](ARCH-022-portabilidade-agentes-mdd.md) | Arquitetura | `ICEBOX` | Continuidade entre agentes, clientes e fornecedores | Ensaiar troca de fornecedor e depois projeto externo | 2026-12-14 |
 | [ARCH-023](ARCH-023-home-vscode-ponte.md) | Arquitetura | `ICEBOX` | Home e extensão VS Code com serviços e telas compartilháveis | Comparar ponte e componentes compartilhados em leitura | 2026-12-14 |

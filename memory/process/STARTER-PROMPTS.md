@@ -1,5 +1,9 @@
 ﻿# Starter Prompts — Inicialização Rápida de Conversas
 
+## Regra para cada novo acionamento de execução
+
+Abrir uma conversa nova por bloco, normalmente três ou quatro REQs, até seis. Incluir no prompt um subagente Git na abertura e no fechamento, com o revisor independente dentro do teto de quatro. Seguir o [procedimento de ondas](01-WORKFLOW.md) e entregar o retorno ao Master antes de encerrar a conversa. O próximo bloco começa em outra conversa.
+
 ## Escolha da persona MDD
 
 O Engenheiro Chefe é sempre o humano. A qualquer momento, siga a última escolha explícita do humano, inclusive no meio da conversa. A escolha independe do aplicativo, do modelo e da persona anterior. Carregue o SKILL.md correspondente no kit local ou em `.gemini/skills/` e preserve o lote, as pendências e as autorizações. Citar um papel não o ativa.
