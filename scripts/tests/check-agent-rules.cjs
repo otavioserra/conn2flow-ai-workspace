@@ -73,7 +73,9 @@ const EXISTS = '(?:(?:existir|existe|houver|h[áa]|tiver|tem|has|have|with|a|an|
 const ONLY_BEFORE = re(`(?:${WORD_START}(?:se|if|caso|quando|when)\\s[^,:§]*?${ONLY}|^\\W*(?:echo\\W+)?(?:s[óo]|only)|(?:projeto|project|reposit[óo]rio|repository)\\s+(?:que|that)\\s+${ONLY}|(?:encontrou|found)\\s+${ONLY})\\s+${EXISTS}$`);
 const WITH_WITHOUT = [/(projeto|project|reposit[óo]rio|repository)\s+(com|with)\s*$/iu, /^\s*(e sem|sem|and no|without)\s+µ/iu];
 const BOTH = [/(se (existir|houver)|if both)\s*$/iu, /^\s*(e|and)\s+µ[^:,]*,\s*(use|usa)\s+(somente|apenas|only)\s+µ/iu];
-const STOP_ACT = /(?<![\p{L}])(pare|interrompa|stop|halt|migre|migrate|(oriente|pe[çc]a|avise|guide|request|tell)\s+[^,:]*migra\p{L}*)(?![\p{L}])/iu;
+// Parar só conta quando é parar de fato: "pare de procurar", "stop looking" e "interrompa o alerta" param outra coisa.
+const STOP_TAIL = '(?=\\s*(?:[,:;.!?)\'"]|$)|\\s+(?:e|and|imediatamente|immediately|o\\s+trabalho|a\\s+execu[çc][ãa]o|work|execution)(?![\\p{L}]))';
+const STOP_ACT = re(`(?<![\\p{L}])(?:(?:pare|interrompa|stop|halt)${STOP_TAIL}|(?:migre|migrate|(?:oriente|pe[çc]a|avise|guide|request|tell)\\s+[^,:]*migra\\p{L}*)(?![\\p{L}]))`);
 const PENDING = [/(mant[êée]m|keeps)\s*$/iu, /^\s*\((migra[çc][ãa]o (mdd )?pendente|pending (mdd )?migration)\):\s*(rode|run)\s+(o|the)\s+(instalador|installer)\s+(com|with)\s+--migrate-sdd/iu];
 // (a) migração com a pasta como objeto.
 const MIGRATE_OBJECT = /(?<![\p{L}])(migre|migrar|migrou de|migrate|migrated from|converte|converts|converter|copia|copies|copiar|move|moves|leva|--migrate-sdd move o conte[úu]do de|--migrate-sdd moves the content of|(instalador|installer|migrador|migrator)\s+(l[êe]|reads))\s*$/iu;
@@ -83,7 +85,7 @@ const REPLACE_ORDER = [/(?<![\p{L}])(troque|substitua|replace)\s+((os|as|the)\s+
 const VERB = '(?:use|usar|utilize|leia|ler|consulte|trate|grave|gravar|escreva|escrever|crie|criar|recrie|edite|opere|execute|abra|mantenha|read|write|create|recreate|edit|operate|keep|open|follow|consult|check|touch|treat)';
 const GAP = `(?:(?:(?:nem|ou|e|or|nor|and)\\s+${VERB}|nada|em|na|no|nas|nos|de|da|do|from|to|in|into|on|under|inside|any)\\s+|\\()*`;
 const PROHIBITION = re(`${WORD_START}${NEGATOR}\\s+(?:(?:se|deve|devem|mais|ever|should|must)\\s+)*${VERB}(?:\\s+(?:nem|ou|or|nor)\\s+${VERB})*\\s+${GAP}$`);
-const CONDITION = /(?<![\p{L}])(sem|without|por|for|salvo|exceto|unless|except|antes de|before)(?![\p{L}])/iu;
+const CONDITION = /(?<![\p{L}])(sem|without|por|for|salvo|exceto|unless|except|antes de|before|durante|during|enquanto|while|at[ée]|until)(?![\p{L}])/iu;
 const IGNORE = /(?<![\p{L}])(ignore|ignorar)\s*$/iu;
 const FORBIDDEN_ACT = [/(writing|reading|gravar|escrever)\s+(to|in|em)?\s*$/iu, /^\s*(is|é)\s+(forbidden|proibido)/iu];
 const LEGACY_THEN_NO = /^\s*(é|is)\s+((uma?|a)\s+)?(pasta\s+)?(legad[ao]|legacy|antiga|old)(\s+(pasta|folder))?:\s*(n[ãa]o|nunca|do not|never)\s+(use|leia|read)(\s*(,|e|ou|nem|or|and)\s*((n[ãa]o|nunca)\s+)?(use|leia|grave|crie|read|write|create))*(\s+(arquivos|files))?(\s+(nela|nele|in it|it))?\s*[.)]*$/iu;
@@ -93,7 +95,7 @@ const PAST_PLACE = /(?<![\p{L}])(ficava|ficavam|vivia|viviam|usava|usavam|citava
 const PAST_READ = [/(?<![\p{L}])(historically|historicamente|previously|formerly|before)(?![\p{L}])/iu, /(?<![\p{L}])read\s+(its|the)\s+\S+\s+from\s*$/iu];
 const STILL = /(?<![\p{L}])(continu\p{L}*|segue\p{L}*|ainda|still|keeps?|remains?)(?![\p{L}])/iu;
 const ARCHIVED = /^\s*(em documentos arquivados\s+|in archived documents\s+)?(s[ãa]o hist[óo]ricos|are historical)/iu;
-const GONE = /^\s*(\([^)]*\)\s*)?((foi|was|está|is|has been)\s+)?(substitu[ií]d[ao]|replaced|descontinuad[ao]|deprecated|retirad[ao]|renomead[ao]|renamed|obsolet[ao]|virou|became)(?![\p{L}])/iu;
+const GONE = /^\s*(\([^)]*\)\s*)?((foi|was|está|is|has been)\s+)?(substitu[ií]d[ao]|replaced|descontinuad[ao]|deprecated|retirad[ao]|(?:renomead[ao]|renamed)(?!\s+(?:de|da|do|from|a partir))|obsolet[ao]|virou|became)(?![\p{L}])/iu;
 const MEMORY_BEFORE = /µ\s*(substitui|substituiu|replaces|replaced|,?\s*(n[ãa]o|not|em vez de|instead of|no lugar de|rather than))\s*$/iu;
 const WITHOUT_BOTH = /(sem|without)\s+µ\s+(e|nem|and|or)\s+((sem|without)\s+)?$/iu;
 // Descrição do gabarito legado (AGENTS.md e GEMINI.md da matriz).
@@ -101,9 +103,22 @@ const BOILERPLATE = /boilerplates? SDD (mant[êe]m|keeps?|retains?)\s*$/iu;
 const SDD_VOCAB = /(?<![-\p{L}])sdd[`'"]?\s+numerad|numerad[oa]s?\s+(d[eo]\s+)?sdd(?![-\p{L}\\/])|numbered\s+sdd(?![-\p{L}])|(?<![-:\p{L}])sdd\s+(artifacts|files|documents)(?![-\p{L}])|(artefatos|arquivos|documentos)\s+sdd(?![-:\p{L}\\/])/iu;
 const HISTORY = /(?<![\p{L}])(historicamente|historically|antigamente|formerly|previously|used to|antes do MDD|before (the )?MDD|substitu[ií]d[ao]|replaced|descontinuad[ao]|deprecated|obsolet[ao])(?![\p{L}])/iu;
 
+// REQ-129. O que vem depois da menção e mantém a pasta em uso anula qualquer isenção.
+const STILL_ACTIVE = [
+  // parar e, em seguida, mandar trabalhar
+  /(?<![\p{L}])(?:pare|interrompa|stop|halt)(?![\p{L}]).*?(?:[,:]|(?<![\p{L}])(?:e|and|depois|then))\s+(?:trabalhe|continue|prossiga|siga|registre|work|proceed|carry on|keep|start|record)(?![\p{L}])/iu,
+  // ressalva: "..., mas é a de contratos" / "but it is"
+  /(?<![\p{L}])(mas|por[ée]m|contudo|but|yet|however)\s+(?:(?:ainda|still|tamb[ée]m|it)\s+)?(é|são|is|are|use|usa|leia|read|vale|serve|segue|continua)(?![\p{L}])(?!\s+(?:not|n[ãa]o))/iu,
+  // a pasta segue guardando conteúdo
+  /(?<![\p{L}])(e|and)\s+(guarda|cont[ée]m|mant[ée]m|holds|contains|stores|é onde|is where)(?![\p{L}])/iu,
+  // o passado continua valendo
+  /(?<![\p{L}])(tamb[ée]m\s+(deve|devem|usa|vale)|(deve|devem)\s+(tamb[ée]m\s+)?(usar|ler|gravar|manter)|must\s+(too|also)|(should|must)\s+(also\s+)?(use|read|write|keep))(?![\p{L}])/iu,
+];
+
 // A menção entre `left` e `right` está ancorada numa forma segura?
 function safeMention(left, right) {
   const both = ([a, b]) => a.test(left) && b.test(right);
+  if (STILL_ACTIVE.some(p => affirmed(p, right))) return false;
   const stops = affirmed(STOP_ACT, right);
   return (stops && (ONLY_BEFORE.test(left) || both(WITH_WITHOUT)))
     || both(BOTH) || both(PENDING) || both(REPLACE_ORDER)
@@ -115,6 +130,8 @@ function safeMention(left, right) {
 }
 
 function legacyProblem(line) {
+  // "§" é o marcador interno: numa linha sem "sdd", um "§9" do texto não é menção à pasta.
+  if (!/sdd/i.test(line)) return null;
   const clauses = line.split(/(?<=[.;!])\s+|\s*\|\s*|\s+[—–]\s+/);
   const orderedByPronoun = clauses.some(c => normalize(c).includes('§'))
     && clauses.some(c => affirmed(PLACE_USE, normalize(c)));
@@ -583,6 +600,8 @@ function selfTest() {
   for (const rel of MATRIX_REQUIRED) {
     matrixCase(`ausente ${rel}`, base => fs.rmSync(path.join(base, rel)), 1, /arquivo esperado ausente/);
   }
+  matrixCase('política de boilerplate regredida', put('templates/pt-br/mdd-boilerplate/memory/02-policy.md',
+    '# MDD\n\n`memory/`; `sdd/` permanece apenas como fallback de projetos legados.\n'), 1, /FAIL boilerplate-pt-br/);
   matrixCase('entrada regredida', put('.claude/settings.json', hook('Trate sdd/README.md como normativo.')), 1, /FAIL matriz .*settings\.json/);
   matrixCase('JSON inválido', put('.claude/settings.json', '{"a":1,}'), 2, /Verificação incompleta/);
   matrixCase('BOM não esconde o conteúdo', put('.claude/settings.json', '\uFEFF' + hook('Trate sdd/README.md como normativo.')), 1, /FAIL matriz .*settings\.json/);
@@ -603,6 +622,35 @@ function selfTest() {
     selfOk = selfOk && ok;
     console.log(`${ok ? 'OK  ' : 'ERRO'} auto-teste: REQ-125 frases ${kind} (${phrases[kind].length - wrong.length}/${phrases[kind].length})`);
     wrong.forEach(line => console.log(`     - classificada errado: ${line}`));
+  }
+
+  // REQ-129: casos recuperados da onda r2, casos novos e textos dos kits antes e depois.
+  const cases = JSON.parse(fs.readFileSync(path.join(fx('req129'), 'casos.json'), 'utf8'));
+  for (const set of ['recuperados', 'novos']) {
+    for (const [kind, expected] of [['ruins', true], ['legitimas', false]].filter(([k]) => cases[set][k])) {
+      const list = cases[set][kind];
+      const wrong = list.filter(item => item.split('\n').some(line => Boolean(legacyProblem(line) || vocabProblem(line))) !== expected);
+      const ok = list.length > 0 && wrong.length === 0;
+      selfOk = selfOk && ok;
+      console.log(`${ok ? 'OK  ' : 'ERRO'} auto-teste: REQ-129 ${set} ${kind} (${list.length - wrong.length}/${list.length})`);
+      wrong.forEach(line => console.log(`     - classificada errado: ${line}`));
+    }
+  }
+  // Falsos positivos conhecidos: frases legítimas que o verificador reprova. Documenta o comportamento atual, não o correto.
+  const known = cases.falsosPositivosConhecidos;
+  const accepted = known.filter(item => !item.split('\n').some(line => legacyProblem(line)));
+  selfOk = selfOk && known.length > 0 && accepted.length === 0;
+  console.log(`${accepted.length ? 'ERRO' : 'OK  '} auto-teste: REQ-129 falsos positivos conhecidos ainda reprovados (${known.length - accepted.length}/${known.length})`);
+  accepted.forEach(item => console.log(`     - passou a ser aceita; rever a fixture: ${item}`));
+  for (const l of ['en', 'pt-br']) {
+    const policy = [l, 'mdd-boilerplate', 'memory', '02-policy.md'];
+    const kit = [l, 'templates', 'spec-driven-project-claude-kit'];
+    expectCase(`REQ-129 política ${l} antiga reprovada`, [path.join(fx('req129'), 'antes', ...policy)], 1, has(/02-policy\.md:4 cita sdd\//));
+    expectCase(`REQ-129 política ${l} atual aceita`, [path.join(root, 'templates', ...policy)], 0, totalIs(1));
+    for (const rel of [['CLAUDE.md'], ['.claude', 'rules', 'sdd.md']]) {
+      expectCase(`REQ-129 kit ${l} ${rel.at(-1)} antigo reprovado`, [path.join(fx('req129'), 'antes', ...kit, ...rel)], 1, has(/chama os artefatos normativos/));
+      expectCase(`REQ-129 kit ${l} ${rel.at(-1)} atual sem achado`, [path.join(root, 'templates', ...kit, ...rel)], 0, hasNot(/chama os artefatos|cita sdd/));
+    }
   }
 
   // Fixtures dos kits privados (frente B, private-kits/README.md): raiz instalada de cada kit.
@@ -760,6 +808,8 @@ function checkMatrix(base) {
       ['kit-' + l, path.join(kitDir(l, 'spec-driven-project-copilot-kit'), '.github', 'copilot-instructions.md')],
       ['kit-' + l, path.join(kitDir(l, 'spec-driven-project-codex-kit'), 'AGENTS.md')],
     ]),
+    // REQ-129: a política do boilerplate vai para todo projeto novo e não mora em pasta de regras.
+    ...['en', 'pt-br'].map(l => ['boilerplate-' + l, path.join(base, 'templates', l, 'mdd-boilerplate', 'memory', '02-policy.md')]),
   ].filter(([, d]) => fs.existsSync(d));
   let total = 0, warnings = 0;
   for (const [label, d] of targets) {

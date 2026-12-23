@@ -1,7 +1,7 @@
 # MDD Policy
 
 > [!IMPORTANT]
-> **MDD (Memory Driven Development) is the direct evolution of SDD (Spec-Driven Development)**: it fully preserves the discipline of normative specifications, contracts, atomic requests and validation that AI models already master in SDD, and extends it with persistent 4-layer memory, hierarchical indexing (`index.md`), dual compaction (`compacted`/`original`) and continuous feedback of learnings. Operational references use MDD and `memory/`; `sdd/` remains only as a fallback for legacy projects.
+> **MDD (Memory Driven Development) is the direct evolution of SDD (Spec-Driven Development)**: it fully preserves the discipline of normative specifications, contracts, atomic requests and validation that AI models already master in SDD, and extends it with persistent 4-layer memory, hierarchical indexing (`index.md`), dual compaction (`compacted`/`original`) and continuous feedback of learnings. Operational references use MDD and `memory/`, the only operational memory. A project that only has the legacy `sdd` folder: stop and ask for authorization to migrate with the kit installer (`--dry-run` first, `--migrate-sdd` once authorized); until then, no agent reads or writes the legacy memory.
 
 ## Five canonical root documents
 

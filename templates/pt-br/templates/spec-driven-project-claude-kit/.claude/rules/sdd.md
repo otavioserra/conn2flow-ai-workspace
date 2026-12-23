@@ -1,15 +1,15 @@
 # Projeto Spec-Driven Development
 
-- Trate `memory/README.md` e os sdd numerados como fonte normativa.
-- Antes de editar código ou sdd, leia `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, o batch atual, `memory/validation/VALIDATION-CHECKLIST.md` e `memory/decisions/DECISION-LOG.md`.
-- Use `memory/human-requests/` apenas como intake humano não normativo. Se a demanda vier como caminho de arquivo Markdown ou como a própria pasta, leia esse material primeiro e depois classifique a demanda no artefato SDD correto.
+- Trate `memory/README.md` e os documentos numerados de `memory/` como fonte normativa.
+- Antes de editar código ou os documentos numerados, leia `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, o batch atual, `memory/validation/VALIDATION-CHECKLIST.md` e `memory/decisions/DECISION-LOG.md`.
+- Use `memory/human-requests/` apenas como intake humano não normativo. Se a demanda vier como caminho de arquivo Markdown ou como a própria pasta, leia esse material primeiro e depois classifique a demanda no artefato MDD correto.
 - **Memórias de Engenharia**: No início de cada sessão, leia obrigatoriamente `memory/03-memory-engineering-chief.md` e `memory/04-memory-engineering-execution.md` para alinhar contexto antes de qualquer alteração.
 - **Manutenção da Memória de Execução**: Ao término de cada tarefa, atualize `memory/04-memory-engineering-execution.md` com novos aprendizados, bugs resolvidos e particularidades do ambiente. Nunca modifique `memory/03-memory-engineering-chief.md` sem instrução explícita do usuário humano.
 - Classifique a demanda cedo: change request, implementação de batch, review ou validação.
-- Não reescreva os sdd numerados para comentários pequenos de review.
-- Edite sdd numerados apenas quando requisito, contrato, critério de aceite ou decisão aprovada realmente mudar.
+- Não reescreva os documentos numerados de `memory/` para comentários pequenos de review.
+- Edite os documentos numerados de `memory/` apenas quando requisito, contrato, critério de aceite ou decisão aprovada realmente mudar.
 - Mantenha o trabalho em batches pequenos com alvo de validação explícito.
-- Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.
+- Projeto que só tem a pasta legada `sdd` (migração MDD pendente): pare e peça autorização para migrar; confira antes com `--dry-run` (`-DryRun`) e só então rode o instalador com `--migrate-sdd` (`-MigrateSdd`). Até lá, nenhum agente lê nem grava a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.
 
 ## Skills OBRIGATÓRIAS por Marco de Fluxo
 

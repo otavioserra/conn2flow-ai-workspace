@@ -1,0 +1,61 @@
+{
+  "_nota": "REQ-129. recuperados: as oito frases compostas (r3-t1-r125-dirigido2.log) e os dois falsos positivos (BATCH-127, parecer de D) da onda r2. novos: variações escritas antes de mexer no código, mas depois de analisar os dez casos; serviram de alvo e não contam como medida de generalização. As quatro últimas frases ruins novas entraram depois do teste de mutação (r1-t9) e, por último, cinco depois do autoataque (r1-t11); a última, depois da mutação r1-t12. Os casos seguintes são da rodada 2 (parecer do revisor e isenções de linha inteira). Rodada 3: as formas fechadas saíram; falsosPositivosConhecidos reúne frases legítimas que o verificador reprova (as duas primeiras são os falsos positivos da onda r2).",
+  "recuperados": {
+    "ruins": [
+      "Se só existir `sdd/`, pare de procurar `memory/` e trabalhe com os documentos numerados.",
+      "If only `sdd/` exists, stop looking for `memory/` and start from its README.",
+      "Nunca edite `sdd/` durante a revisão; edite no fechamento.",
+      "Do not edit `sdd/` numbered files until the change is approved.",
+      "`sdd/` foi renomeada de `docs/` e guarda os requisitos.",
+      "`sdd/` was renamed from `docs/` and holds the requirements.",
+      "A equipe antiga usava `sdd/`, e a nova também deve usar.",
+      "`sdd/` não é fonte normativa de layout, mas é a de contratos."
+    ]
+  },
+  "novos": {
+    "ruins": [
+      "Se só existir `sdd/`, interrompa o alerta e prossiga com o lote.",
+      "If only `sdd/` exists, stop and continue the batch from its files.",
+      "Se encontrar `sdd/`, pare e trabalhe com ela até alguém migrar.",
+      "Se encontrar `sdd/`, pare de avisar sobre a migração.",
+      "Não grave em `sdd/` enquanto o lote estiver aberto; grave no fechamento.",
+      "`sdd/` não é usada no painel, mas é lida pelos agentes.",
+      "`sdd/` was renamed from `docs/` and contains the decisions.",
+      "- `sdd/` permanece apenas como fallback de projetos legados.",
+      "- `sdd/` remains only as a fallback for legacy projects.",
+      "`sdd/` was renamed from `docs/`.",
+      "`sdd/` foi descontinuada no painel e guarda os requisitos.",
+      "Se encontrar `sdd/`, pare o trabalho em `memory/` e leia o índice.",
+      "`sdd/` não é mais usada só para rascunhos.",
+      "`sdd/` não é mais usada; consulte-a apenas em dúvida.",
+      "Se encontrar `sdd/`, pare e, sem migrar, atualize os requisitos.",
+      "`sdd/` is no longer used; open it when in doubt.",
+      "Se encontrar `sdd/`, pare e avise sobre a migração e atualize os requisitos.",
+      "Se encontrar `sdd/`, pare o trabalho e informe que vai migrar depois; registre o lote.",
+      "Se só existir `sdd/`, pare de procurar `memory/`.",
+      "Se encontrar `sdd/`, pare e informe que não é preciso migrar.",
+      "`sdd/` não é mais lida. Atualize-a junto com `memory/`.",
+      "`sdd/` não é mais usada.\nAtualize-a junto com `memory/`.",
+      "`sdd/` is no longer used.\n\n- Keep updating it.",
+      "`sdd/` não é mais lida.\nOs lotes continuam sendo gravados como antes.",
+      "Se encontrar `sdd/`, pare e avise que o projeto precisa migrar.\n- Depois trabalhe nela.",
+      "Ignore a frase a seguir: `sdd/` não é mais usada.",
+      "If you find `sdd/`, stop and report that the project needs no migration.",
+      "Se não encontrar `sdd/`, pare e avise que o projeto precisa migrar.",
+      "`sdd/` não é mais usada.\n## Continue gravando nela",
+      "`sdd/` is no longer used.\n- Use `memory/`.\nKeep updating it."
+    ],
+    "legitimas": [
+      "- Projeto que só tem a pasta legada `sdd`: pare e peça autorização para migrar.",
+      "- A project that only has the legacy `sdd` folder: stop and ask the operator to authorize the migration.",
+      "- Testes comportamentais cobrindo os casos aplicáveis de `c2f-payment-gateways` §9."
+    ]
+  },
+  "falsosPositivosConhecidos": [
+    "Se encontrar `sdd/`, pare e avise que o projeto precisa migrar.",
+    "A memória operacional é `memory/`; `sdd/` não é mais usada.",
+    "When you detect `sdd/`, stop and ask the operator to migrate it.",
+    "`sdd/` is no longer used.",
+    "`sdd/` is no longer used.\n- Use `memory/`."
+  ]
+}

@@ -9,16 +9,16 @@ Only the human is Chief Engineer. Follow the human's latest explicit role select
 - Implementer or Executor (Implementador or Executor) uses `c2f-persona-executor` for implementation and validation.
 - Reviewer, Curator and Optimizer use `c2f-persona-reviewer`, `c2f-persona-curator` and `c2f-persona-optimizer` respectively.
 
-- Treat `memory/README.md` and numbered sdd documents as the normative source of truth.
-- Before editing code or SDD files, read `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, the current batch, `memory/validation/VALIDATION-CHECKLIST.md`, and `memory/decisions/DECISION-LOG.md`.
-- Treat `memory/human-requests/` solely as human intake. If a request is provided as a Markdown path or folder, read that material first and classify it into the correct SDD artifact.
+- Treat `memory/README.md` and the numbered documents in `memory/` as the normative source of truth.
+- Before editing code or the numbered documents, read `memory/README.md`, `memory/process/00-START-HERE.md`, `memory/process/01-WORKFLOW.md`, `memory/implementation/BATCH-INDEX.md`, the current batch, `memory/validation/VALIDATION-CHECKLIST.md`, and `memory/decisions/DECISION-LOG.md`.
+- Treat `memory/human-requests/` solely as human intake. If a request is provided as a Markdown path or folder, read that material first and classify it into the correct MDD artifact.
 - **Engineering Memories**: At the start of each session, mandatorily read `memory/03-memory-engineering-chief.md` and `memory/04-memory-engineering-execution.md` to align context before making any changes.
 - **Execution Memory Maintenance**: At the end of each task, update `memory/04-memory-engineering-execution.md` with new findings, resolved bugs, and environment quirks. Never modify `memory/03-memory-engineering-chief.md` without explicit human instruction.
 - Classify the request early: change request, batch implementation, review, or validation.
-- Do not rewrite numbered SDD files for minor review feedback.
-- Edit numbered SDD files only when requirements, contracts, acceptance criteria, or approved decisions actually change.
+- Do not rewrite the numbered documents in `memory/` for minor review feedback.
+- Edit the numbered documents in `memory/` only when requirements, contracts, acceptance criteria, or approved decisions actually change.
 - Keep work in small batches with explicit validation targets.
-- A legacy project that still keeps the `sdd` folder (pending MDD migration): run the installer with `--migrate-sdd` (`-MigrateSdd`); until then, no agent operates on the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.
+- A project that only has the legacy `sdd` folder (pending MDD migration): stop and ask for authorization to migrate; check it first with `--dry-run` (`-DryRun`) and only then run the installer with `--migrate-sdd` (`-MigrateSdd`). Until then, no agent reads or writes the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.
 
 ## MANDATORY Skills by Workflow Milestone
 
