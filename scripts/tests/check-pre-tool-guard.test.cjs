@@ -1,0 +1,307 @@
+'use strict';
+// REQ-140 · trava PreToolUse (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
+// Os comandos proibidos são apenas texto no payload do hook; nenhum é executado.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn, spawnSync } = require('node:child_process');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const WIN = process.platform === 'win32';
+const KITS = ['pt-br', 'en'].flatMap((lang) => [
+  ['private-project-claude-kit', '.claude'], ['spec-driven-project-claude-kit', '.claude'],
+  ['spec-driven-project-codex-kit', '.codex'], ['spec-driven-project-gemini-kit', '.gemini'],
+].map(([kit, dir]) => ({ base: `templates/${lang}/templates/${kit}`, dir })));
+const MSG = {
+  add: "Bloqueado por Governança: É proibido 'git add -A', 'git add .' ou equivalente. Utilize 'git add <caminhos-especificos>'.",
+  commit: "Bloqueado por Governança: É proibido 'git commit -a' ou equivalente. Utilize 'git add <caminhos-especificos>' e depois 'git commit'.",
+  copy: "Bloqueado por Governança: É proibido sincronizar por cópia manual. Utilize 'c2f manager:update-all' (sistema) ou 'c2f project:deploy <id>' (projeto).",
+};
+
+// [comando, ferramenta]. Sem ferramenta vale Bash.
+const PS = 'PowerShell';
+const BLOCKED = {
+  add: [
+    'git add -A', 'git add .', 'git add -u', 'git add --all', 'git add --update', 'git add --al', 'git add --no-ignore-removal',
+    'git add ./', 'git add -- .', 'git add -Av', 'git add -vA', 'git add arquivo -A', 'git add README.md .', 'git add :/', "git add ':(top)'", 'git add "*"', 'git add ..',
+    'git add "."', "git add '-A'", 'git add $PWD', 'git add "$PWD/"', 'git add `pwd`', 'git add "$(git rev-parse --show-toplevel)"', 'git stage -A',
+    'git -C ../x add -A', 'git -C "pasta com espaço" add .', 'git --git-dir=x/.git add .', 'git --git-dir x/.git --work-tree x add -A',
+    'git -c core.autocrlf=false --no-pager add .', 'git.exe add -A', '/usr/bin/git add -A', '"C:\\Program Files\\Git\\cmd\\git.exe" add -A',
+    'VAR=x OUTRA="a b" git add .', 'sudo git add -A', 'sudo -u www-data git add .', 'env A=1 git add -A', 'timeout 10 git add -A', 'xargs -n 1 git add -A',
+    'cd x && git add -A', 'cd x&&git add .', 'ls; git add .;ls', 'false || git add -A', 'echo a | git add -A', 'git status & git add .', 'git status\ngit add -A', 'git status\r\ngit add .\r\n',
+    'git add \\\n  -A', '(cd x && git add -A)', '{ git add -A; }', 'f() { git add .; }', 'if true; then git add -A; fi', 'for d in a b; do git -C $d add .; done',
+    'echo "$(git add -A)"', 'x=`git add .`', 'bash -c "git add -A"', "bash -lc 'cd x && git add .'", 'eval "git add -A"', 'pwsh -NoProfile -Command "git add -A"', 'cmd /c git add .',
+    'git add -A > log.txt 2>&1', 'git add . &>/dev/null', '# comentário\ngit add -A', "cat <<'EOF' > x\ntexto\nEOF\ngit add -A", 'git commit -m "ação" && git add -A',
+    'echo $((1<<2)); git add -A', 'git commit -m "x" -- a.txt; git add .',
+    ['git add -A', PS], ['& "C:\\Program Files\\Git\\cmd\\git.exe" add -A', PS], ['if ($ok) { git add . }', PS], ['Set-Location "C:\\repo\\"; git add -A', PS],
+    ["$m = @'\nit's\n'@\ngit add -A", PS], ['$r = git add .', PS], ['git add $pwd', PS], ['git add (Get-Location)', PS], ['git add `\n  -A', PS], ['iex "git add -A"', PS], ['Set-Location "C:\\repo\\"; git add -A'],
+  ],
+  commit: [
+    'git commit -a', 'git commit -am "x"', 'git commit -am x', 'git commit --all -m x', 'git commit -sam "x"', 'git commit -ma "x"', 'git commit -m x -a', 'git commit -va',
+    'git commit --amend --all', 'git commit --amend -a --no-edit', 'git -C ../x commit -am x', 'git -c user.name=x commit -a', 'git commit -m "a b" -a', 'git add x.txt && git commit -am x',
+    ['git commit -am "x"', PS],
+  ],
+  copy: [
+    'cp a.php dev-environment/data/sites/localhost/x/', 'cp -r gestor/. ../conn2flow/dev-environment/data/sites', 'cp a "dev-environment/data/sites/x y"', 'cp a ./data/sites/localhost/',
+    'cp a.php /var/www/sites/localhost/conn2flow-gestor/', 'sudo cp -t dev-environment/data/sites/x a', 'cd x && cp a dev-environment//data/./sites/b',
+    'xcopy a dev-environment\\data\\sites\\x /E', 'robocopy a C:\\repo\\dev-environment\\data\\sites\\x /MIR', 'cmd /c copy a dev-environment\\data\\sites\\x',
+    'find . -name x | xargs -I{} cp {} dev-environment/data/sites/x',
+    ['Copy-Item a.php dev-environment\\data\\sites\\localhost\\', PS], ['copy-item -Path a -Destination "C:\\r\\dev-environment\\data\\sites\\x" -Recurse -Force', PS],
+    ["Copy-Item a (Join-Path $raiz 'dev-environment/data/sites/x')", PS], ['Get-ChildItem x | Copy-Item -Destination C:\\web\\sites\\conn2flow.local\\', PS],
+  ],
+};
+const ALLOWED = [
+  'git add README.md', 'git add .gemini/hooks.json', 'git add arquivo.txt', 'git add ./pasta/arquivo.txt', 'git add -- a.txt b.txt', 'git add -v a.txt', 'git add -p a.txt', 'git add -N a.txt',
+  'git add .claude/ .gitignore', 'git add ../x/a.txt', 'git add "*.md"', 'git add :/README.md', 'git add -f dist/a.js', 'git add -- -A', 'git -C ../x add a.txt', 'git add Av -n u',
+  'git commit -m "proibido git add -A"', 'git commit --amend -m "x"', 'git commit --author "Ana <a@x>" -m x', 'git commit --author="Ana <a@x>" -m "-a"', 'git commit -m "-a"', "git commit -m '-am'",
+  'git commit -mabc', 'git commit -C HEAD', 'git commit -F arquivo-a', 'git commit -F -a', 'git commit -Farquivo-a', 'git commit --message --all', 'git commit -sm "a"', 'git commit -uall -m x', 'git commit --allow-empty -m x',
+  'git commit --amend --no-edit', 'git commit -m x -- -a', 'git commit -m "a; git add -A; b"', 'git commit -m "linha\ngit add -A\nfim"', "git commit -m 'it'\\''s; git add .'",
+  "git commit -F - <<'EOF'\ntrava git add -A\ngit add .\ncp a dev-environment/data/sites/x\nEOF", "git commit -m \"$(cat <<'EOF'\nação: it's\ngit commit -am x\nEOF\n)\"", 'cat <<-FIM\n\tgit add -A\n\tFIM\nls',
+  'echo git add -A', 'echo "git add -A"', 'grep -rn "git add -A" .', "grep 'cp x dev-environment/data/sites' README.md", 'rg "git add \\." docs', 'printf "%s" "git commit -a"', 'ls # git add -A', 'git log --all', 'git log --grep "add -A"',
+  'git status -u', 'git branch -a', 'git diff -- .', 'git checkout -- a.txt', 'git config alias.x "add -A"', 'node x.js add -A', 'cd dev-environment/data/sites/x && ls', 'ls dev-environment/data/sites', 'git -C dev-environment/data/sites/x status',
+  'cp a.txt b.txt', 'cp nginx.conf /etc/nginx/sites-available/x', 'cp a src/sites/lista.js', 'cp -r a public/websites/', 'cp -r a meus-sites/localhost', 'cp a b && ls dev-environment/data/sites', 'git commit -m "cp x dev-environment/data/sites/"', 'rm -f a',
+  'git add a.txt # git add -A', 'git add $(pwd)/a.txt', 'git add $(git ls-files -m)', 'git add "$arquivo"', 'xargs git add < lista.txt', 'bash script.sh add -A', 'bash -c "echo git add -A"', 'echo "a > b" && git add a.txt', 'git add a.txt > . ',
+  ['git add README.md; git commit -m "it`"s -a"', PS], ["git commit -m @'\ngit add -A\nit's\n'@", PS], ['Copy-Item a.txt C:\\temp\\', PS], ["Write-Output 'git add -A'", PS], ['<# git add -A #> git status', PS],
+];
+
+// ---------------------------------------------------------------- motores
+function has(cmd, args = ['--version']) { const r = spawnSync(cmd, args, { timeout: 60000 }); return !r.error && r.status === 0; }
+function findBash() {
+  if (!WIN) return has('bash') ? 'bash' : null;
+  // O bash.exe de System32 é o do WSL: procura o do Git a partir do próprio git.
+  const res = spawnSync('git', ['--exec-path'], { encoding: 'utf8' });
+  for (let dir = (res.stdout || '').trim(); dir && path.dirname(dir) !== dir; dir = path.dirname(dir)) {
+    const exe = path.join(dir, 'bin', 'bash.exe');
+    if (fs.existsSync(exe)) return exe;
+  }
+  return null;
+}
+const PS_ARGS = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+const NULL_PS = ['-NoProfile', '-Command', 'exit 0'];
+const bash = findBash();
+const pwsh = process.env.C2F_TEST_PWSH || 'pwsh';
+const powershell = WIN && has('powershell', NULL_PS);
+const hasPwsh = has(pwsh, NULL_PS);
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pre-tool-guard-'));
+test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+const lf = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+// pwsh roda só uma amostra: o mesmo .ps1 passa inteiro no Windows PowerShell.
+// O checkout do Windows pode trazer CRLF; o .sh é testado como está no índice, em LF.
+const sh = path.join(tmp, 'pre-tool-guard.sh');
+fs.writeFileSync(sh, lf(path.join(ROOT, '.claude/hooks/pre-tool-guard.sh')));
+const ps1 = path.join(ROOT, '.claude/hooks/pre-tool-guard.ps1');
+const ENGINES = [
+  powershell && { name: 'ps1 · Windows PowerShell', cmd: 'powershell', args: [...PS_ARGS, ps1], full: true },
+  hasPwsh && { name: 'ps1 · pwsh', cmd: pwsh, args: [...PS_ARGS, ps1], full: false },
+  bash && { name: 'sh · bash', cmd: bash, args: [sh], full: true },
+].filter(Boolean);
+
+function run(cmd, args, input, opts = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, args, { ...opts, stdio: 'pipe' });
+    const out = [], err = [];
+    child.stdout.on('data', (b) => out.push(b));
+    child.stderr.on('data', (b) => err.push(b));
+    child.on('error', reject);
+    child.stdin.on('error', () => {});
+    child.on('close', (code) => resolve({ code, out: Buffer.concat(out), err: Buffer.concat(err) }));
+    child.stdin.end(input);
+  });
+}
+async function pool(items, fn) {
+  const queue = [...items], fails = [];
+  await Promise.all([1, 2, 3].map(async () => {
+    while (queue.length) { const item = queue.shift(); try { await fn(item); } catch (e) { fails.push(`${JSON.stringify(item)}\n    ${e.message}`); } }
+  }));
+  assert.equal(fails.length, 0, `${fails.length} caso(s):\n${fails.join('\n')}`);
+}
+const payload = {
+  claude: (command, tool = 'Bash') => ({ session_id: 's', hook_event_name: 'PreToolUse', tool_name: tool, tool_input: { command, description: 'git add -A' }, tool_use_id: 't' }),
+  codex: (command) => ({ session_id: 's', turn_id: 't', cwd: '/x', hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_use_id: 'c', tool_input: { command } }),
+  commandLine: (command) => ({ hook_event_name: 'PreToolUse', tool_name: 'run_command', tool_input: { CommandLine: command } }),
+  antigravity: (command) => ({ toolCall: { id: 't', name: 'run_command', args: { CommandLine: command, WaitMsBeforeAsync: 500 } }, stepIdx: 1, hookEventName: 'PreToolUse', cwd: '/x' }),
+};
+const utf8 = (buf) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
+const eq = (a, b, what) => assert.equal(a, b, `${what}: esperado ${JSON.stringify(b)}, obtido ${JSON.stringify(a)}`);
+function denied(res, kind) {
+  eq(res.code, 2, 'saída');
+  eq(utf8(res.err), `${MSG[kind]}\n`, 'stderr');
+  assert.deepEqual(JSON.parse(utf8(res.out)), { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: MSG[kind] } });
+}
+function silent(res) { eq(res.code, 0, 'saída'); eq(utf8(res.out), '', 'stdout'); eq(utf8(res.err), '', 'stderr'); }
+const list = (cases) => cases.map((c) => (Array.isArray(c) ? c : [c]));
+
+// ---------------------------------------------------------------- casos
+test('há motor para testar', () => {
+  assert.ok(ENGINES.length > 0);
+  if (WIN) assert.ok(powershell, 'Windows PowerShell ausente');
+  else assert.ok(bash, 'bash ausente');
+});
+
+for (const e of ENGINES) {
+  const call = (input) => run(e.cmd, e.args, typeof input === 'string' ? input : JSON.stringify(input));
+  const pick = (cases) => list(cases).filter((_, i) => e.full || i % 8 === 0);
+
+  for (const kind of Object.keys(BLOCKED)) {
+    test(`${e.name}: bloqueia ${kind}`, () => pool(pick(BLOCKED[kind]), async ([c, tool]) => denied(await call(payload.claude(c, tool)), kind)));
+  }
+  // No PowerShell, abrir um processo por comando é caro: vão em grupos, e um comando proibido no fim
+  // prova que nenhum anterior engoliu o resto.
+  test(`${e.name}: permite comandos legítimos`, () => {
+    const cases = pick(ALLOWED);
+    if (e.cmd === bash) return pool(cases, async ([c, tool]) => silent(await call(payload.claude(c, tool))));
+    const groups = ['Bash', PS].flatMap((tool) => {
+      const own = cases.filter(([, t = 'Bash']) => t === tool).map(([c]) => c);
+      return Array.from({ length: Math.ceil(own.length / 8) }, (_, i) => [own.slice(i * 8, i * 8 + 8).join('\n'), tool]);
+    });
+    return pool(groups, async ([c, tool]) => {
+      silent(await call(payload.claude(c, tool)));
+      denied(await call(payload.claude(`${c}\ngit add -A`, tool)), 'add');
+    });
+  });
+
+  test(`${e.name}: formatos de payload`, async () => {
+    denied(await call(payload.codex('git add -A')), 'add');
+    denied(await call(payload.commandLine('git commit -am "ação"')), 'commit');
+    denied(await call('\uFEFF' + JSON.stringify(payload.claude('git add .'))), 'add');
+    // Antigravity: exit 0 com decision; código diferente de zero liberaria o comando.
+    for (const [cmd, kind] of [['git add -A', 'add'], ['cp a dev-environment/data/sites/x', 'copy']]) {
+      const res = await call(payload.antigravity(cmd));
+      eq(res.code, 0, 'saída');
+      assert.deepEqual(JSON.parse(utf8(res.out)), { decision: 'deny', reason: MSG[kind] });
+    }
+    const ok = await call(payload.antigravity('git add a.txt'));
+    eq(ok.code, 0, 'saída'); eq(utf8(ok.out), '{}\n', 'stdout');
+  });
+
+  test(`${e.name}: payload inválido ou sem comando não trava`, () => pool(pick(
+    ['', '   ', 'git add -A', '{"tool_input":', '[]', '"x"', 'null', '{}', '{"tool_input":{}}', '{"tool_input":null}', '{"tool_input":"git add -A"}', '{"tool_input":{"command":["git","add","-A"]}}', '{"tool_input":{"command":""}}']),
+    async ([raw]) => silent(await call(raw))));
+
+  test(`${e.name}: comando longo`, async () => {
+    const body = "linha com 'aspas' e git add -A\n".repeat(1500);
+    const start = Date.now();
+    silent(await call(payload.claude(`cat > x <<'EOF'\n${body}EOF\n`)));
+    silent(await call(payload.claude(`git commit -m "${body}"`)));
+    denied(await call(payload.claude(`cat > x <<'EOF'\n${body}EOF\ngit add -A`)), 'add');
+    assert.ok(Date.now() - start < 60000, `${Date.now() - start} ms`);
+    // Acima do limite libera, com aviso.
+    const big = await call(payload.claude(`git status ${'a '.repeat(50001)}; git add -A`));
+    eq(big.code, 0, 'saída'); eq(utf8(big.out), '', 'stdout'); assert.match(utf8(big.err), /grande demais/);
+  });
+}
+
+test('checkout em CRLF bloqueia só o que deve', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'crlf '));
+  for (const e of ENGINES.filter((x) => x.full)) {
+    const src = e.args[e.args.length - 1];
+    const copy = path.join(dir, path.basename(src));
+    fs.writeFileSync(copy, lf(src).replace(/\n/g, '\r\n'));
+    const call = (p) => run(e.cmd, [...e.args.slice(0, -1), copy], JSON.stringify(p));
+    silent(await call(payload.claude('ls')));
+    denied(await call(payload.claude('git add -A')), 'add');
+  }
+});
+
+test('sh: cada leitor de JSON, e nenhum', { skip: WIN || !bash }, async (t) => {
+  const which = (cmd) => spawnSync('sh', ['-c', `command -v ${cmd}`], { encoding: 'utf8' }).stdout.trim();
+  for (const reader of ['jq', 'python3', 'php', 'node', null, 'sem awk']) {
+    if (reader === 'sem awk') {
+      const bin = fs.mkdtempSync(path.join(tmp, 'bin-'));
+      fs.symlinkSync(which('cat'), path.join(bin, 'cat')); fs.symlinkSync(process.execPath, path.join(bin, 'node'));
+      const res = await run(which('bash'), [sh], JSON.stringify(payload.claude('git add -A')), { env: { PATH: bin } });
+      eq(res.code, 0, 'saída'); assert.match(utf8(res.err), /sem awk/);
+      continue;
+    }
+    const real = reader === 'node' ? process.execPath : reader && which(reader);
+    if (reader && !real) { t.diagnostic(`${reader} ausente`); continue; }
+    const bin = fs.mkdtempSync(path.join(tmp, 'bin-'));
+    for (const c of ['cat', 'awk', 'grep']) fs.symlinkSync(which(c), path.join(bin, c));
+    if (reader) fs.symlinkSync(real, path.join(bin, reader));
+    const go = (p) => run(which('bash'), [sh], JSON.stringify(p), { env: { PATH: bin } });
+    const res = await go(payload.claude('echo "ação"\ngit add -A'));
+    if (reader) {
+      denied(res, 'add');
+      silent(await go(payload.claude('git add ação.txt')));
+      eq(JSON.parse(utf8((await go(payload.antigravity('git add .'))).out)).decision, 'deny', reader);
+    } else {
+      eq(res.code, 0, 'saída'); assert.match(utf8(res.err), /sem jq, python3, php ou node/);
+    }
+  }
+});
+
+test('paridade: scripts dos kits idênticos aos da matriz', () => {
+  for (const ext of ['ps1', 'sh']) {
+    const want = lf(path.join(ROOT, `.claude/hooks/pre-tool-guard.${ext}`));
+    for (const { base, dir } of KITS) assert.ok(lf(path.join(ROOT, base, dir, `hooks/pre-tool-guard.${ext}`)) === want, `${base} .${ext}`);
+  }
+  assert.ok(/^[\x00-\x7F]*$/.test(lf(ps1)), 'o .ps1 deve ficar só em ASCII (PowerShell 5.1 sem BOM)');
+});
+test('.sh em LF no índice do Git', (t) => {
+  const res = spawnSync('git', ['-C', ROOT, 'ls-files', '--eol', '--', '*pre-tool-guard.sh'], { encoding: 'utf8' });
+  if (res.status !== 0 || !res.stdout) return t.skip('fora de um repositório Git');
+  for (const line of res.stdout.trim().split('\n')) assert.match(line, /^i\/lf/);
+});
+
+// ---------------------------------------------------------------- configurações
+const read = (rel) => JSON.parse(lf(path.join(ROOT, rel)));
+const CONFIGS = [
+  { base: '', dir: '.claude', scripts: '.claude' }, { base: '', dir: '.codex', scripts: '.claude' }, { base: '', dir: '.gemini', scripts: '.claude' },
+  ...KITS.map((k) => ({ ...k, scripts: k.dir })),
+].map((c) => {
+  const rel = path.posix.join(c.base, c.dir, c.dir === '.claude' ? 'settings.json' : 'hooks.json');
+  const json = read(rel);
+  const groups = c.dir === '.gemini' ? json['governance-guard'].PreToolUse : json.hooks.PreToolUse;
+  return { ...c, rel, groups };
+});
+
+test('paridade: PreToolUse dos kits igual ao da matriz', () => {
+  for (const c of CONFIGS) {
+    const matrix = CONFIGS.find((m) => !m.base && m.dir === c.dir);
+    const same = JSON.stringify(c.groups).replaceAll(`${c.scripts}/hooks/`, '.claude/hooks/');
+    eq(same, JSON.stringify(matrix.groups), c.rel);
+    const matcher = { '.claude': 'Bash|PowerShell', '.codex': 'Bash|PowerShell|run_command', '.gemini': 'run_command' }[c.dir];
+    eq(c.groups.length, 1, c.rel); eq(c.groups[0].matcher, matcher, c.rel); eq(c.groups[0].hooks.length, 1, c.rel);
+  }
+});
+
+// Os kits repetem a linha da matriz (paridade acima): basta um de cada variante.
+const VARIANTS = CONFIGS.filter((c, i) => CONFIGS.findIndex((o) => o.dir === c.dir && o.scripts === c.scripts) === i);
+test('configurações executadas como cada cliente faz, em caminho com espaço e acento', { skip: !bash }, () => pool(VARIANTS, async (c) => {
+  const root = fs.mkdtempSync(path.join(tmp, 'projeto ção '));
+  const sub = path.join(root, 'a b', 'c');
+  fs.mkdirSync(sub, { recursive: true });
+  fs.mkdirSync(path.join(root, c.scripts, 'hooks'), { recursive: true });
+  for (const ext of ['ps1', 'sh']) fs.writeFileSync(path.join(root, c.scripts, 'hooks', `pre-tool-guard.${ext}`), lf(path.join(ROOT, c.base, c.scripts, `hooks/pre-tool-guard.${ext}`)));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CLAUDE_PROJECT_DIR$)/i.test(k)));
+  eq(spawnSync('git', ['init', '-q', root], { env }).status, 0, 'git init');
+  const h = c.groups[0].hooks[0];
+  const viaCmd = (line, cwd) => (p) => run(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], JSON.stringify(p), { cwd, env, windowsVerbatimArguments: true });
+  const viaSh = (line, cwd, extra = {}) => (p) => run(WIN ? bash : 'sh', ['-c', line], JSON.stringify(p), { cwd, env: { ...env, ...extra } });
+  if (c.dir === '.gemini') { // pasta de trabalho do processo não documentada: raiz do projeto
+    const go = WIN ? viaCmd(h.command, root) : viaSh(h.command, root);
+    const bad = await go(payload.antigravity('git add -A'));
+    eq(bad.code, 0, 'saída'); assert.deepEqual(JSON.parse(utf8(bad.out)), { decision: 'deny', reason: MSG.add });
+    const ok = await go(payload.antigravity('git add a.txt'));
+    eq(ok.code, 0, 'saída'); eq(utf8(ok.out), '{}\n', 'stdout');
+    return;
+  }
+  const ways = [];
+  if (c.dir === '.claude') {
+    ways.push(viaSh(h.command, sub, { CLAUDE_PROJECT_DIR: root }));
+    // Windows sem Git Bash: o cliente usa pwsh ou powershell e reescreve o placeholder para ${env:...}.
+    // Qualquer saída diferente de 0 e 2 poderia bloquear todos os comandos.
+    const line = h.command.replaceAll('${CLAUDE_PROJECT_DIR}', '${env:CLAUDE_PROJECT_DIR}');
+    for (const shell of WIN ? [powershell && 'powershell', hasPwsh && pwsh].filter(Boolean) : []) {
+      ways.push((p) => run(shell, ['-NoProfile', '-NonInteractive', '-Command', line], JSON.stringify(p), { cwd: sub, env: { ...env, CLAUDE_PROJECT_DIR: root } }));
+    }
+  } else if (WIN) ways.push(viaCmd(h.commandWindows, sub), viaCmd(h.commandWindows, root));
+  else ways.push(viaSh(h.command, sub), viaSh(h.command, root));
+  for (const go of ways) {
+    denied(await go(payload.claude('git add -A')), 'add');
+    silent(await go(payload.claude('git commit -m "ação: git add -A"')));
+  }
+}));

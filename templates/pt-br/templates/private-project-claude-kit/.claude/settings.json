@@ -21,7 +21,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1"
+            "command": "echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-guard.ps1\"; else bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-guard.sh\"; fi; exit $? #> > $null; powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:CLAUDE_PROJECT_DIR/.claude/hooks/pre-tool-guard.ps1\"; exit $LASTEXITCODE",
+            "timeout": 15,
+            "onFailure": "continue"
           }
         ]
       }
