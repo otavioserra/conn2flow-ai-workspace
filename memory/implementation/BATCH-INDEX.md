@@ -1,9 +1,15 @@
 # Batch Index
 
-## Onda 5 · Melhorias P0 (liberada para conversa nova, ainda não acionada) · [Guia](../human-requests/melhorias-p0/README.md)
+## Onda 6 · Sanitização de caminhos (engatilhada, após a Onda 5) · [Guia](../human-requests/onda-6-sanitizacao/README.md)
 
-- [BATCH-135](melhorias-p0/batch-135.md) · REQ-133 · Confirmação obrigatória para operações remotas SSH no painel VS Code (`FEAT-032`).
-- [BATCH-136](melhorias-p0/batch-136.md) · REQ-134 · Concorrência na inbox do `mdd-client` e `.gitignore` de travas/estado local (`FEAT-033`).
+- [BATCH-137](onda-6-sanitizacao/batch-137.md) · REQ-135 · Sanitização de caminhos com nome de usuário e barreira contra reincidência.
+
+## Onda 5 · Melhorias P0 (encerrada tecnicamente) · [Guia](../human-requests/melhorias-p0/README.md)
+
+**Fechamento técnico · 23/12.** Código publicado em `origin/main` em `20ab20a`, com [CI 51345381904](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51345381904) verde nos quatro ambientes. Ela não cobre a REQ-133. Homologação de Otávio pendente. Retorno: [REP-035](../reports/REP-035-onda-5-melhorias-p0.md).
+
+- [BATCH-135](melhorias-p0/batch-135.md) · REQ-133 · Confirmação obrigatória para operações remotas SSH no painel VS Code (`FEAT-032`). Favorável com ressalvas na rodada 2. Commit `bb41a01`.
+- [BATCH-136](melhorias-p0/batch-136.md) · REQ-134 · Concorrência na inbox do `mdd-client`, `.gitignore` de travas/estado local e `fail-fast: false` na CI Python (`FEAT-033`). Parecer favorável na rodada 2. Commit `20ab20a`.
 
 ## Onda 4 · CI Python e Coordenação MCP (encerrada tecnicamente) · [Guia](../human-requests/coordenacao-mcp/README.md)
 

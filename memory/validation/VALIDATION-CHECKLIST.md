@@ -1,5 +1,13 @@
 # Validation Checklist
 
+## Onda 5 · 23/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-135](../implementation/melhorias-p0/batch-135.md) · Parecer favorável com ressalvas na rodada 2. Suíte da extensão com 414 aprovados, 0 falhas e 2 pulados, em prova local no Windows. Sem janela real. Homologação de Otávio pendente.
+- [x] [BATCH-136](../implementation/melhorias-p0/batch-136.md) · Parecer favorável na rodada 2, sem impeditivos. Windows com Python 3.12: 1.048 aprovados, 0 falhas, 96,29%, em prova local. Homologação de Otávio pendente.
+- [x] BATCH-136 · [CI 51345381904](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51345381904) verde em Ubuntu e Windows, Python 3.11 e 3.12, com Ruff e smoke. Não cobre o BATCH-135.
+
+Resumo e roteiro manual: [REP-035](../reports/REP-035-onda-5-melhorias-p0.md).
+
 ## Onda 4 · 23/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-132](../implementation/infra-agentes/batch-132.md) · Parecer favorável, inclusive na rodada 3. [CI 51312701100](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51312701100) verde em Ubuntu e Windows, Python 3.11 e 3.12, com Ruff e smoke. Homologação de Otávio pendente.

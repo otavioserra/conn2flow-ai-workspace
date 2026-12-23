@@ -198,7 +198,7 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Verificador:** toda exceção nova é comparada linha a linha contra a versão anterior; as duas primeiras tentativas da REQ-129 criaram escapes.
 - **Retenção:** decidir pela estrutura do documento e, na dúvida, manter. Ler o documento, não só `items`, antes de aplicar.
 - **`mdd compact` na matriz:** não rodar, nem em simulação (cria `memory/.mdd.lock`); usar cópia.
-- **Painel e Core:** `project:update-all` e `project:sync-core` por SSH não conferem `local` e iniciam sem confirmação.
+- **Painel e Core:** `project:update-all` e `project:sync-core` por SSH não conferem `local`. O painel confirma desde a REQ-133; o Core, chamado por fora dele, não.
 
 ## 23/12/2026 · REQ-130 a REQ-132 · Arquiteto de Execução
 
@@ -211,3 +211,13 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Estado entre avisos:** testar a sequência seguinte, não só o aviso atual. A baixa de uma sessão expirada sumia no aviso posterior, que saía `confirmed`.
 - **Avisos Git no Hub:** canal desligado e sem notificação automática. Coordenar manualmente até a prova com clientes reais.
 - **Links públicos:** relatório e lote não devem apontar para `memory/raw/`, que não é publicado.
+
+## 23/12/2026 · REQ-133 e REQ-134 · Arquiteto de Execução
+
+- Confirmação no painel VS Code e notas concorrentes na inbox do `mdd-client`. Código publicado em `20ab20a`, com CI Python verde; homologação pendente. Retorno em [REP-035](reports/REP-035-onda-5-melhorias-p0.md).
+- **Extensão instalada:** mudar `vscode-extension/out/` não altera o painel em uso. Só vale após novo pacote instalado ou em janela de desenvolvimento.
+- **Alvo local no painel:** em SSH, só `"local": true` booleano conta como local, embora o Core aceite o texto `"true"`. `--confirmar-remoto` nunca vai para servidor remoto.
+- **Regras de destino:** `projectEnvironmentPolicy.ts` repete regras do Core. Mudou lá, rever aqui e conferir no código PHP, não pelo nome do comando: `css:rebuild` usa o `.env` local mesmo em projeto SSH.
+- **Arquivo que outro programa também grava:** conferir os bytes logo antes da troca e recomeçar se mudou. Montar o texto antes do ciclo, ou desfazer com cópia antiga, traz a perda de volta.
+- **Arquivo zerado:** pode ser uma gravação alheia pela metade, e não arquivo vazio. Pendente no Client e no Hub Python; mudar os dois juntos.
+- **Teste de concorrência:** forçar a intercalação nos testes e usar o estresse só como medida. Medir também a base e o Hub sozinho.

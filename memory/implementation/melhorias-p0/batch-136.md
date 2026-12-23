@@ -12,14 +12,14 @@ request: "REQ-134"
 
 # BATCH-136 · Concorrência na inbox do `mdd-client` e `.gitignore` de travas
 
-[REQ-134](../../human-requests/melhorias-p0/req-134.md) · [Guia da Onda 5](../../human-requests/melhorias-p0/README.md). Implementado; aguarda revisão independente e homologação de Otávio.
+[REQ-134](../../human-requests/melhorias-p0/req-134.md) · [Guia da Onda 5](../../human-requests/melhorias-p0/README.md). Implementado, com parecer final favorável. Commit `20ab20a`. Aguarda homologação de Otávio.
 
 - [x] Confirmar base publicada pós-Onda 4 (`REQ-130` concluída) e rodar preflight. Base `0c704cb`; preflight feito pela coordenação.
 - [x] Implementar verificação de bytes/re-leitura no `mdd-client` + regras restritas no `.gitignore` + `fail-fast: false`.
 - [x] Provar ensaio concorrente, Ruff, Pytest (`>=95%`) e smoke.
 - [x] Revisão independente da rodada 1: favorável com ressalvas, sem impeditivos.
 - [x] Reconferência do revisor sobre a rodada 2: parecer final favorável.
-- [ ] CI remota verde nos quatro ambientes, após a publicação.
+- [x] CI remota verde nos quatro ambientes, em `20ab20a`: [CI 51345381904](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51345381904).
 - [ ] Homologação humana. Só Otávio homologa.
 
 ## Rodada 1 · Executor B · 23/12/2026
@@ -161,4 +161,4 @@ Segue como encaminhamento ao Master, para Client e Hub juntos.
 - Documento restaurado idêntico em 20 de 20 casos.
 - A perda isolada do estresse é a janela residual: 19 de 19 perdas medidas caíram entre a última conferência e a troca, com mediana de 0,33 a 0,42 ms.
 - **Ressalva:** a restauração do documento por `meta set` não insiste se o próprio documento estiver em uso. Não há perda de texto; o comando termina com erro e o documento pode ficar com o status novo.
-- Continuam abertas a CI remota e a homologação humana.
+- Na data do parecer, estavam abertas a CI remota e a homologação humana. A CI ficou verde depois, em `20ab20a`.

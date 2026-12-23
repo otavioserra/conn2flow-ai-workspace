@@ -4,8 +4,11 @@
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [FEAT-032](FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md) | Feature | `APPROVED` | Confirmação obrigatória para operações remotas no painel VS Code | Executar na Onda 5 via `REQ-133` / `BATCH-135` (após Onda 4) | 2026-12-23 |
-| [FEAT-033](FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md) | Feature | `APPROVED` | Concorrência na inbox do `mdd-client` e `.gitignore` de travas e estado local | Executar na Onda 5 via `REQ-134` / `BATCH-136` (após Onda 4) | 2026-12-23 |
+| [FEAT-032](FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md) | Feature | `APPROVED` | Confirmação obrigatória para operações remotas no painel VS Code | Implementada na Onda 5 (`REQ-133` / `BATCH-135`); aguarda homologação de Otávio ([REP-035](../reports/REP-035-onda-5-melhorias-p0.md)) | 2026-12-23 |
+| [FEAT-033](FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md) | Feature | `APPROVED` | Concorrência na inbox do `mdd-client` e `.gitignore` de travas e estado local | Implementada na Onda 5 (`REQ-134` / `BATCH-136`); aguarda homologação de Otávio ([REP-035](../reports/REP-035-onda-5-melhorias-p0.md)) | 2026-12-23 |
+| [FEAT-034](FEAT-034-junctions-residuais-mdd-client-feedback-db.md) | Feature | `ICEBOX` | Defeitos residuais de junction no `mdd-client` (`feedback.py` e `db.py`) | Agrupar na próxima REQ de manutenção do `mdd-client` | 2026-12-23 |
+| [FEAT-035](FEAT-035-retencao-avisos-git-notice-mcp-hub.md) | Feature | `ICEBOX` | Retenção de avisos encerrados no canal `git_notice` do `mcp-hub` | Desenhar retenção segura antes do uso contínuo do canal | 2026-12-23 |
+| [FEAT-036](FEAT-036-suite-mcp-hub-ci-multiplataforma.md) | Feature | `ICEBOX` | Suíte automatizada do `mcp-hub` na CI multiplataforma | Criar workflow Ubuntu/Windows com `fail-fast: false` e cuidado de CRLF | 2026-12-23 |
 | [ARCH-024](ARCH-024-rede-mcp.md) | Arquitetura | `ICEBOX` | Identidade e autorização na rede MCP | Após a prova local, desenhar o piloto privado entre dois servidores | 2026-12-22 |
 | [ARCH-021](ARCH-021-evolucao-skills-locais.md) | Arquitetura | `ICEBOX` | Aprendizado contínuo e skills locais dos projetos | Provar reutilização de skill local em nova sessão | 2026-12-14 |
 | [ARCH-022](ARCH-022-portabilidade-agentes-mdd.md) | Arquitetura | `ICEBOX` | Continuidade entre agentes, clientes e fornecedores | Ensaiar troca de fornecedor e depois projeto externo | 2026-12-14 |

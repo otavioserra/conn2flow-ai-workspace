@@ -12,12 +12,13 @@ request: "REQ-133"
 
 # BATCH-135 · Painel VS Code · Confirmação obrigatória para operações remotas
 
-[REQ-133](../../human-requests/melhorias-p0/req-133.md) · [Guia da Onda 5](../../human-requests/melhorias-p0/README.md). Implementado pelo Executor A em 23/12/2026; aguarda revisão independente. Homologação humana pendente.
+[REQ-133](../../human-requests/melhorias-p0/req-133.md) · [Guia da Onda 5](../../human-requests/melhorias-p0/README.md). Implementado pelo Executor A em 23/12/2026, com parecer favorável com ressalvas na rodada 2. Commit `bb41a01`. A CI Python não roda a suíte da extensão. Homologação humana pendente.
 
 - [x] Confirmar base publicada pós-Onda 4 e rodar preflight.
 - [x] Implementar confirmações de `project:update-all`, `project:sync-core` e alvos remotos SSH + compilar `out/`.
 - [x] Provar em suíte isolada com `processGuard.cjs` e atualizar guias PT/EN.
-- [ ] Obter revisão independente de D.
+- [x] Obter revisão independente de D.
+- [ ] Homologação humana. Só Otávio homologa.
 
 ## Rodada 1 · Executor A · 23/12/2026
 
