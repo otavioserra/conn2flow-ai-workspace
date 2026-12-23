@@ -44,6 +44,9 @@
 | FEAT-034 | Defeitos residuais de junction no mdd-client (feedback.py e db.py) | Corrigir dois defeitos antigos com junctions do Windows encontrados na revisão da Onda 4 em feedback.py e db.py. | [source](<FEAT-034-junctions-residuais-mdd-client-feedback-db.md>) | ICEBOX |
 | FEAT-035 | Retenção de avisos encerrados no canal git_notice do mcp-hub | Definir política de retenção/compactação dos avisos encerrados no canal git_notice do mcp-hub antes do uso contínuo. | [source](<FEAT-035-retencao-avisos-git-notice-mcp-hub.md>) | ICEBOX |
 | FEAT-036 | Suíte automatizada do mcp-hub na CI multiplataforma | Executar a suíte de testes do mcp-hub (incluindo gitNotices e gitNoticeRehearsal) no GitHub Actions em Ubuntu e Windows. | [source](<FEAT-036-suite-mcp-hub-ci-multiplataforma.md>) | ICEBOX |
+| FEAT-037 | Proteção contra índice zerado na inbox e janela do mdd compact (Client + Hub) | Impedir que um arquivo de índice temporariamente vazio apague notas humanas da inbox e fechar a janela de perda no mdd compact. | [source](<FEAT-037-protecao-indice-zerado-e-compact-client-hub.md>) | ICEBOX |
+| FEAT-038 | Sanitização de caminhos em skills, templates, mcp-hub, scripts e mdd doctor | Eliminar as 105 exceções restantes da REQ-135 (91 skills/templates e 14 arquivos individuais), incluindo correção do gerador mdd doctor. | [source](<FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md>) | ICEBOX |
+| FEAT-039 | Auditoria e desrastreamento seletivo de memory/raw/ já versionado no Git | Avaliar os 284 arquivos já públicos em memory/raw/ que expõem caminho com nome de usuário e definir o que desrastrear com confirmação humana (DEC-136). | [source](<FEAT-039-limpeza-desrastreamento-memory-raw-git.md>) | ICEBOX |
 
 ## Directories
 
