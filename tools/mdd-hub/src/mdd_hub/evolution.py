@@ -6,13 +6,17 @@ are not rewritten by heuristics.
 """
 
 import json
+import logging
 import re
 import subprocess
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from .storage import exclusive, store
+from . import receipts
+from .storage import exclusive, safe, store
+
+logger = logging.getLogger(__name__)
 
 MODES = {
     "headless": "headless",
@@ -62,14 +66,11 @@ class Evolution:
         with exclusive(self.root, "evolution"):
             if self.mode == "reviewer":
                 path = self.root / "memory/raw/inbox" / f"{name}.json"
-                store(self.root, path, {"status": "awaiting-review", **change})
-                store(
-                    self.root,
-                    path.parent / "index.md",
-                    "# Review inbox\n\n"
-                    + "\n".join(f"- [{p.stem}]({p.name})" for p in sorted(path.parent.glob("*.json")))
-                    + "\n",
-                )
+                self._receipt(path, change)
+                try:
+                    receipts.update(self.root, path.parent)
+                except (OSError, ValueError) as exc:
+                    raise RuntimeError(f"Receipt kept in {path}, but the index was not updated: {exc}") from exc
                 return {"mode": self.mode, "queued": str(path)}
             changes = artifacts(change)
             if self.mode == "monitored":
@@ -78,6 +79,20 @@ class Evolution:
                 self._index(self.root)
                 return {"mode": self.mode, "files": list(changes)}
             return self._headless(change, changes)
+
+    def _receipt(self, path: Path, change: dict) -> None:
+        """Store once: a retry must not undo the reviewer's edits to an earlier receipt."""
+        if not safe(self.root, path).exists():
+            store(self.root, path, {"status": "awaiting-review", **change})
+            return
+        try:
+            stored = json.loads(path.read_text(encoding="utf-8-sig"))
+            same = stored["source"] == change["source"] and stored["digest"] == change["digest"]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f"Existing receipt is unreadable and was left untouched: {path}") from exc
+        if not same:
+            raise ValueError(f"Existing receipt belongs to another update and was left untouched: {path}")
+        logger.warning("Receipt already exists for this version; the first one was kept: %s", path)
 
     @staticmethod
     def _index(root: Path) -> None:

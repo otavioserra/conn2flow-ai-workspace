@@ -3,9 +3,13 @@
 import json
 import os
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
+
+
+class Changed(ValueError):
+    """The destination changed after it was read; nothing was written."""
 
 
 def safe(root: Path, path: Path) -> Path:
@@ -22,7 +26,8 @@ def safe(root: Path, path: Path) -> Path:
     return absolute
 
 
-def store(root: Path, path: Path, value: dict | str) -> None:
+def store(root: Path, path: Path, value: dict | str, unchanged: Callable[[], bool] | None = None) -> None:
+    """Replace the file atomically; ``unchanged`` is asked at the last moment and may refuse."""
     path = safe(root, path)
     path.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(value, indent=2, ensure_ascii=False) + "\n" if isinstance(value, dict) else value
@@ -32,6 +37,8 @@ def store(root: Path, path: Path, value: dict | str) -> None:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())
+        if unchanged and not unchanged():
+            raise Changed(f"{path} was changed by another process")
         os.replace(name, path)
     finally:
         if os.path.exists(name):
