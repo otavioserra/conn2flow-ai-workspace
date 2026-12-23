@@ -11,6 +11,10 @@ Esta onda **NÃO deve rodar em paralelo** com a [Onda 4](../coordenacao-mcp/READ
 
 **Disparar em conversa nova de Arquiteto de Execução somente após o fechamento e push da Onda 4.**
 
+## Nota de 23/12/2026 (DEC-006)
+
+A Onda 5 (REQ-133 e REQ-134) já estava em execução quando Otávio aprovou a sanitização. Para não colidir com a árvore em uso, a sanitização de caminhos (REQ-135) e o commit das 15 exclusões `sdd-*` formam a **Onda 6**, em [onda-6-sanitizacao](../onda-6-sanitizacao/README.md), que só parte depois do fechamento desta onda (REP-035).
+
 ## Escopo e distribuição
 
 | Frente | REQ / BATCH | Escopo principal (arquivos disjuntos) | Responsável sugerido |

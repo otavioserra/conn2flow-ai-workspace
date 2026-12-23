@@ -41,6 +41,9 @@
 | FEAT-031 | Higiene pós-REQ-116: padronizar gatilho em multilingual-skills, alinhar audit/rollout, templates mdd-coordinator e referências legadas nos satélites | Consolida as pendências residuais identificadas na REQ-116 / BATCH-118: padronização de gatilho, scripts de auditoria/rollout, templates do mdd-coordinator e referências legadas nos satélites. | [source](<FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md>) | ICEBOX |
 | FEAT-032 | Confirmação obrigatória para operações remotas e destrutivas no painel VS Code | Exigir confirmação explícita no painel VS Code antes de disparar project:update-all, project:sync-core e ações de impacto remoto SSH. | [source](<FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md>) | APPROVED |
 | FEAT-033 | Concorrência na inbox do mdd-client e .gitignore de travas e estado local | Proteger a escrita concorrente do índice da inbox no mdd-client com verificação de bytes e ignorar travas/estado operacional local no Git. | [source](<FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md>) | APPROVED |
+| FEAT-034 | Defeitos residuais de junction no mdd-client (feedback.py e db.py) | Corrigir dois defeitos antigos com junctions do Windows encontrados na revisão da Onda 4 em feedback.py e db.py. | [source](<FEAT-034-junctions-residuais-mdd-client-feedback-db.md>) | ICEBOX |
+| FEAT-035 | Retenção de avisos encerrados no canal git_notice do mcp-hub | Definir política de retenção/compactação dos avisos encerrados no canal git_notice do mcp-hub antes do uso contínuo. | [source](<FEAT-035-retencao-avisos-git-notice-mcp-hub.md>) | ICEBOX |
+| FEAT-036 | Suíte automatizada do mcp-hub na CI multiplataforma | Executar a suíte de testes do mcp-hub (incluindo gitNotices e gitNoticeRehearsal) no GitHub Actions em Ubuntu e Windows. | [source](<FEAT-036-suite-mcp-hub-ci-multiplataforma.md>) | ICEBOX |
 
 ## Directories
 
