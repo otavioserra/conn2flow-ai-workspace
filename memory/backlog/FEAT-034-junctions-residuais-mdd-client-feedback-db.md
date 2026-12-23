@@ -1,7 +1,7 @@
 ---
 id: "FEAT-034"
 title: "Defeitos residuais de junction no mdd-client (feedback.py e db.py)"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

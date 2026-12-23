@@ -1,7 +1,7 @@
 ---
 id: "FEAT-036"
 title: "Suíte automatizada do mcp-hub na CI multiplataforma"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

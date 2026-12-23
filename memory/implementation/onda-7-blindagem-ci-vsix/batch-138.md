@@ -1,25 +1,25 @@
 ---
 id: "BATCH-138"
 title: "Blindagem da inbox (índice zerado e compact) e junctions residuais (Client + Hub)"
-status: "planned"
+status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Proteger Client e Hub Python contra índice zerado, alinhar mdd compact e corrigir junctions em feedback.py e db.py."
-summary_medium: "Proteger Client e Hub Python contra índice zerado, alinhar mdd compact e corrigir junctions em feedback.py e db.py.\nReserva de lote da Onda 7."
+summary_medium: "Proteger Client e Hub Python contra índice zerado, alinhar mdd compact e corrigir junctions em feedback.py e db.py.\nParecer favorável na rodada 2, com 1.113 testes aprovados no Windows; a leitura do índice pela metade segue aberta para o Master."
 request: "REQ-136"
 ---
 
 # BATCH-138 · Blindagem da inbox e junctions residuais
 
-[REQ-136](../../human-requests/onda-7-blindagem-ci-vsix/req-136.md) · [Guia da Onda 7](../../human-requests/onda-7-blindagem-ci-vsix/README.md). Implementado pelo Executor A; revisão independente favorável com ressalvas, tratadas na rodada 2.
+[REQ-136](../../human-requests/onda-7-blindagem-ci-vsix/req-136.md) · [Guia da Onda 7](../../human-requests/onda-7-blindagem-ci-vsix/README.md). Implementado pelo Executor A, com parecer final favorável na rodada 2. Commit `17b2b75`. Aguarda homologação de Otávio.
 
 - [x] Confirmar a base `46a2ec3`. O preflight é da coordenação.
 - [x] Tratar índice zerado em Client e Hub juntos + alinhar `mdd compact` + corrigir junctions em `feedback.py` e `db.py`.
 - [x] Ruff, Pytest (`>=95%`) e smoke.
-- [x] Revisão independente (Revisor D2): favorável com ressalvas.
+- [x] Revisão independente (Revisor D2): favorável com ressalvas na rodada 1 e favorável na rodada 2.
 - [x] Ajustes pedidos pela revisão e bloco de verificações repetido (rodada 2).
-- [ ] CI Python 4/4 verde.
+- [x] CI Python 4/4 verde em `17b2b75`: [run 51404880270](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51404880270).
 - [ ] Homologação humana. Só Otávio homologa.
 
 ## Rodada 1 · Executor A · 23/12/2026
@@ -94,14 +94,17 @@ No Linux o ensaio não serve de prova: a base perdeu 92 de 300 (Hub) e 43 de 300
 
 ## Revisão independente · Revisor D2
 
-Parecer: **favorável com ressalvas**. Não houve mudança de comportamento do código depois dele.
+Parecer: **favorável com ressalvas** na rodada 1 e **favorável** na rodada 2. Não houve mudança de comportamento do código depois da rodada 1.
 
-- **A1 · Metade do texto sem leitura vazia.** Em `Settling.settled`, a exigência de duas leituras iguais só vale depois de uma leitura vazia. Se o índice é lido inteiro e a conferência antes da troca já encontra só a metade, o código aceita essa metade na leitura seguinte, sem aviso no Client. Não é regressão, segundo as medições do revisor, em 40 tentativas:
+- **A1 · Metade do texto sem leitura vazia.** Em `Settling.settled`, a exigência de duas leituras iguais só vale depois de uma leitura vazia. Se o índice é lido inteiro e a conferência antes da troca já encontra só a metade, o código aceita essa metade na leitura seguinte, sem aviso no Client. Não é regressão pela lógica do código: a regra nova só acrescenta espera, e a base aceitava a metade na hora. As medições do revisor não provam isso sozinhas (ver a linha de 10 ms). Os números são notas perdidas, de 40 gravadas por linha:
 
   | O outro programa segura a metade por | Base perdeu | Código novo perdeu |
   | --- | --- | --- |
+  | 10 ms | 0 (1 rodada) | 0 e 11 (2 rodadas) |
   | 40 ms | 38 | 39 |
   | 120 ms | 40 | 40 |
+
+  Medição só do Client, em Linux com Python 3.11 e um escritor propositalmente lento.
 
   Exigir sempre duas leituras iguais zera a perda em 40 ms, mas não em 120 ms, e quebra 19 testes. **Decisão da coordenação:** não mudar agora e propor requisição ao Master.
 - **A2 · `compact` desfeito depois de chegar uma nota.** A nota fica, mas o índice pode manter o link para `archive/original/` de um documento que voltou ao lugar. O comando avisa: `not undone, check by hand`.

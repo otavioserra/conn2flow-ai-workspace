@@ -1,10 +1,12 @@
 # Batch Index
 
-## Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 (ATIVA — aprovada pós-`46a2ec3`) · [Guia](../human-requests/onda-7-blindagem-ci-vsix/README.md)
+## Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 (encerrada tecnicamente) · [Guia](../human-requests/onda-7-blindagem-ci-vsix/README.md)
 
-- [BATCH-138](onda-7-blindagem-ci-vsix/batch-138.md) · REQ-136 · Índice zerado, `mdd compact` e junctions residuais em Client + Hub Python (`FEAT-037`, `FEAT-034`).
-- [BATCH-139](onda-7-blindagem-ci-vsix/batch-139.md) · REQ-137 · CI multiplataforma Node/TS para `mcp-hub`, `vscode-extension` e verificadores (`FEAT-036`).
-- [BATCH-140](onda-7-blindagem-ci-vsix/batch-140.md) · REQ-138 · Empacotamento do VSIX `v1.2.5` da extensão VS Code (`DEC-007`).
+**Fechamento técnico · 23/12.** Resultado das duas CIs, decisões e roteiro manual: [REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md). Homologação de Otávio pendente.
+
+- [BATCH-138](onda-7-blindagem-ci-vsix/batch-138.md) · REQ-136 · Índice zerado, `mdd compact` e junctions residuais em Client + Hub Python (`FEAT-037`, `FEAT-034`). Parecer favorável na rodada 2. Commit `17b2b75`.
+- [BATCH-139](onda-7-blindagem-ci-vsix/batch-139.md) · REQ-137 · CI multiplataforma Node/TS para `mcp-hub`, `vscode-extension` e verificadores (`FEAT-036`). Favorável com ressalvas nas duas rodadas. Commits `b86362a` e `c223fc6`.
+- [BATCH-140](onda-7-blindagem-ci-vsix/batch-140.md) · REQ-138 · Empacotamento do VSIX `v1.2.5` da extensão VS Code (`DEC-007`). Favorável com ressalvas; falta instalar. Commit `59f9b88`.
 
 ## Onda 6 · Sanitização de caminhos (encerrada tecnicamente) · [Guia](../human-requests/onda-6-sanitizacao/README.md)
 

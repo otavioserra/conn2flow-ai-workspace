@@ -228,3 +228,12 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Antes de commit com documentos:** `node scripts/tests/check-public-paths.cjs --user $env:USERNAME`, depois do `git add`. A CI não executa essa verificação.
 - **`git grep -I` não lê UTF-16:** dois logs ficaram fora da contagem. Ler o BOM quando a contagem precisa ser completa.
 - **Filtro de caminhos da CI:** commit só de documentos ou `scripts/tests/` não dispara o `MDD Python`; não prometer CI verde.
+
+## 23/12/2026 · REQ-136 a REQ-138 · Arquiteto de Execução
+
+- Inbox protegida contra índice zerado (`17b2b75`), CI Node/TS (`b86362a` e `c223fc6`) e pacote 1.2.5 da extensão (`59f9b88`); homologação pendente. Retorno em [REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md).
+- **Índice zerado:** resolvido no Client e no Hub Python com a mesma regra. Índice lido pela metade, sem passar por vazio, continua aberto.
+- **Hub no Windows:** `fs.renameSync` sem nova tentativa falha com `EPERM` se outro programa segura o arquivo. Uma rodada verde não prova estabilidade; repetir a suíte.
+- **Subir a versão da extensão** desatualiza `tools/devtools-catalog` (`reviewedFor`) e os README da raiz. Não regenerar o catálogo sem revisão humana.
+- **TEMP com nome curto no Windows (`~1`):** a extensão recusa a pasta. Em teste, usar `fs.realpathSync.native`.
+- **`npm test` no Linux:** o `sh` trata `**` como `*`. Passar o padrão entre aspas para o Node expandir.

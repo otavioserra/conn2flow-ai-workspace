@@ -45,6 +45,7 @@
 | [human-requests/onda-2212-r2](<human-requests/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · painel, índices e instruções |
 | [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
 | [human-requests/onda-6-sanitizacao](<human-requests/onda-6-sanitizacao/README.md>) | Onda 6 · Sanitização de caminhos e retirada dos perfis `sdd-*` |
+| [human-requests/onda-7-blindagem-ci-vsix](<human-requests/onda-7-blindagem-ci-vsix/README.md>) | Onda 7 · Blindagem Python, CI Node/TS Multiplataforma e Pacote VSIX v1.2.5 |
 | [human-reviews](<human-reviews/README.md>) | Human Reviews |
 | [implementation](<implementation/index.md>) | Index — implementation |
 | [implementation/coordenacao-mcp](<implementation/coordenacao-mcp/index.md>) | Index — coordenacao-mcp |
@@ -56,6 +57,7 @@
 | [implementation/onda-2212-r2](<implementation/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · evidências |
 | [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |
 | [implementation/onda-6-sanitizacao](<implementation/onda-6-sanitizacao/index.md>) | Index — onda-6-sanitizacao |
+| [implementation/onda-7-blindagem-ci-vsix](<implementation/onda-7-blindagem-ci-vsix/README.md>) | Lotes da Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 |
 | [inbox](<inbox/index.md>) | Index — inbox |
 | [inbox/feedback](<inbox/feedback/README.md>) | Inbox de Feedback de Skills (ARCH-018 Fase 2) |
 | [learnings](<learnings/README.md>) | Memória Evolutiva de Aprendizados (`memory/learnings/`) |

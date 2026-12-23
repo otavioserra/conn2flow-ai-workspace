@@ -1,7 +1,7 @@
 ---
 id: "FEAT-037"
 title: "Proteção contra índice zerado na inbox e janela do mdd compact (Client + Hub)"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

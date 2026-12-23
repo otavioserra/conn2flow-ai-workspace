@@ -1,5 +1,15 @@
 # Validation Checklist
 
+## Onda 7 · 23/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-138](../implementation/onda-7-blindagem-ci-vsix/batch-138.md) · Parecer favorável na rodada 2. Windows com Python 3.12.4: Ruff aprovado, 1.113 aprovados, 0 falhas, 96,45%, `verify_mdd` PASS. Homologação de Otávio pendente.
+- [x] [BATCH-139](../implementation/onda-7-blindagem-ci-vsix/batch-139.md) · Favorável com ressalvas. Prova local em clone limpo: extensão 413/0/3 no Windows e 411/0/5 no Linux; Hub 216/0/2 no Linux. No Windows, o Hub alterna entre 218/0/0 e falhas por arquivo em uso (`EPERM`), defeito antigo. Homologação de Otávio pendente.
+- [x] [BATCH-140](../implementation/onda-7-blindagem-ci-vsix/batch-140.md) · Favorável com ressalvas. 414 aprovados, 0 falhas, 2 pulados; pacote 1.2.5 auditado. Sem janela real. Instalação e homologação de Otávio pendentes.
+- [x] BATCH-138 · [CI Python 51404880270](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51404880270) verde em Ubuntu e Windows, Python 3.11 e 3.12.
+- [x] BATCH-139 · [CI Node/TS 51417382890](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51417382890) verde em Ubuntu e Windows, 6 de 6 jobs, em `c223fc6`. A [primeira execução](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51404880238) reprovou em dois dos seis jobs; correção na rodada 2 do lote, com parecer favorável com ressalvas.
+
+Resumo e roteiro manual: [REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md).
+
 ## Onda 6 · 23/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-137](../implementation/onda-6-sanitizacao/batch-137.md) · Fase 0 e sanitização com parecer favorável: 218 arquivos, 0 restantes no escopo; preflight das REQs 133 a 135 com 0 erros. Restam 14 arquivos individuais justificados. Homologação de Otávio pendente.

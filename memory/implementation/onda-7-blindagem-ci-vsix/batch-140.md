@@ -1,18 +1,18 @@
 ---
 id: "BATCH-140"
 title: "Empacotamento do VSIX v1.2.5 da extensão VS Code"
-status: "planned"
+status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Atualizar extensão VS Code para 1.2.5, gerar conn2flow-tools-1.2.5.vsix e auditar conteúdo e testes."
-summary_medium: "Atualizar extensão VS Code para 1.2.5, gerar conn2flow-tools-1.2.5.vsix e auditar conteúdo e testes.\nReserva de lote da Onda 7."
+summary_medium: "Atualizar extensão VS Code para 1.2.5, gerar conn2flow-tools-1.2.5.vsix e auditar conteúdo e testes.\nPacote gerado e auditado, com parecer favorável com ressalvas; falta instalar."
 request: "REQ-138"
 ---
 
 # BATCH-140 · Empacotamento do VSIX `v1.2.5`
 
-[REQ-138](../../human-requests/onda-7-blindagem-ci-vsix/req-138.md) · [Guia da Onda 7](../../human-requests/onda-7-blindagem-ci-vsix/README.md). Executado em 23/12/2026 pelo Executor C, a partir de `46a2ec3`, e revisado. Faltam a instalação e a homologação por Otávio.
+[REQ-138](../../human-requests/onda-7-blindagem-ci-vsix/req-138.md) · [Guia da Onda 7](../../human-requests/onda-7-blindagem-ci-vsix/README.md). Executado em 23/12/2026 pelo Executor C, a partir de `46a2ec3`, e revisado. Commit `59f9b88`. Faltam a instalação e a homologação por Otávio.
 
 - [x] Confirmar a base `46a2ec3`. O preflight ficou com a coordenação.
 - [x] Atualizar versão para `1.2.5`, compilar `out/`, rodar suíte sob `processGuard.cjs` e gerar `conn2flow-tools-1.2.5.vsix`.
