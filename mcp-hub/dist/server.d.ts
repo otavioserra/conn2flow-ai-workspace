@@ -1,4 +1,5 @@
 import { type BoardQueryConfig } from './tools/boardQuery.js';
+import { type GitNoticeConfig } from './tools/gitNotices.js';
 export interface McpTool {
     name: string;
     description: string;
@@ -10,10 +11,16 @@ export interface McpServerOptions {
      * constructed with this option (test servers) exposes `query_mdd_board`.
      */
     boardQuery?: BoardQueryConfig;
+    /**
+     * REQ-131 / BATCH-133: local presence and notices before a Git operation. Off by default; the stdio
+     * entry fills it from C2F_HUB_GIT_NOTICE_DIR.
+     */
+    gitNotices?: GitNoticeConfig;
 }
 export declare class McpServer {
     private tools;
     private readonly boardQuery;
+    private readonly gitNotices;
     constructor(options?: McpServerOptions);
     private registerTools;
     handleRequest(request: Record<string, any>): Promise<Record<string, any>>;

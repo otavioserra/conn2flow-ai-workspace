@@ -284,6 +284,72 @@ Chamada: `{ "organization": "conn2flow", "projects": ["workspace"], "columns": [
 - **Privacidade e mutação.** As raízes do servidor e os caminhos absolutos (`C:\…`, UNC, `/home/…`) são
   trocados por `[path]` como segunda camada. A tool não grava arquivo, não toma trava e não lê nem escreve a fila.
 
+### Presença e avisos antes de uma operação Git (REQ-131 / BATCH-133, protótipo desligado)
+
+Canal local para avisar as outras sessões da mesma raiz Git antes de um commit, push ou merge e saber quem respondeu.
+**Não aparece por padrão.** As ferramentas só existem quando o processo do Hub recebe `C2F_HUB_GIT_NOTICE_DIR`, caminho
+absoluto de uma pasta exclusiva, em disco local (não de rede), fora do OneDrive e de repositórios. Todos os Hubs da máquina devem usar a
+mesma pasta. Valor inválido, ou pasta que se sobrepõe a `C2F_HUB_QUEUE_DIR`, mantém tudo desligado e avisa no stderr.
+
+O Hub não executa Git, não aprova tarefa e não abre rede. Toda resposta traz `authorizesGit: false`. A fila e os sinais
+(`task_notice`, `mobile_reply`) não são usados nem alterados.
+
+| Ferramenta | Descrição |
+|---|---|
+| `git_notice_join` | Registra a sessão na raiz e devolve, uma única vez, `sessionToken`. Em disco fica só o hash. A presença vale 900 s (60 a 3600) e é renovada a cada chamada da sessão. |
+| `git_notice_list` | Lê os avisos da raiz. Só aqui ou no `join` um aviso conta como entregue. |
+| `git_notice_open` | O autor anuncia a operação. Um aviso aberto por raiz, somando todas as worktrees. Repetir o mesmo `request_id` devolve o mesmo aviso. |
+| `git_notice_respond` | A sessão responde por si: `received` (ciente), `ready` (não vai gravar até o fim) ou `busy`. |
+| `git_notice_advance` | Só o autor: `begin`, `conclude` ou `cancel`. |
+| `git_notice_leave` | Encerra a própria sessão ou dá baixa em outra já expirada, com `evidence_ref` (`REQ`, `BATCH`, `REP` ou `REV`). |
+
+Estados: `announced → started → concluded | cancelled`.
+
+Passo a passo, modelos de aviso e alternativa manual estão no guia, em [português](../docs/pt-br/GUIA-RAPIDO-CLI-E-MCP.md#aviso-antes-de-uma-operação-git) e
+[inglês](../docs/en/QUICKSTART-CLI-AND-MCP.md#notice-before-a-git-operation). Exemplo de consumidores do contrato: `test/gitNoticeRehearsal/`.
+
+- **`begin` é o único ponto de decisão.** Sob a trava, relê branch e HEAD e confere cada resposta. Sessão sem resposta,
+  apenas ciente, ocupada ou expirada bloqueia, inclusive a que entrou depois da abertura. Se a base mudou, o aviso é
+  cancelado (`base_changed`), e as respostas não passam para o próximo.
+- **Repetir `begin`** não é nova liberação. Aja só com `newStart: true`: a repetição relê a árvore e devolve `idempotent: true` e `newStart: false`. Se a base mudou, o erro é
+  `base_changed_after_begin`, e o aviso continua iniciado, à espera de `conclude` ou `cancel`.
+- **`readiness.basis`** é `confirmed` só quando a prontidão vem inteira de respostas das sessões. Com baixa, saída sem estar pronta,
+  sessão sem suporte ou ninguém para responder, é `manual`, e o retorno lista o motivo. As duas últimas situações exigem
+  `manual_evidence_ref`.
+- **Os fatos acompanham os avisos seguintes.** Baixa, saída sem estar pronta e sessão sem suporte continuam listadas, com base `manual`,
+  em todo aviso novo da raiz, até ser concluído um cujo `begin` as listou. Cancelamento, `base_changed` e expiração não as retiram. `retired`
+  traz a última resposta e `interruptedOperation`, quando a sessão era autora de uma operação iniciada e não concluída.
+- **Saída (`leave`)** não bloqueia. Se a última resposta àquele aviso não era `ready`, ou se a sessão saiu depois de responder `busy` ao
+  último aviso, ela aparece em `left` com `settled: false`.
+- **`conclude`** grava o HEAD anterior e o novo. HEAD igual só é aceito em `push`; nos demais casos, use `cancel`.
+- **Baixa** é ato declarado de quem pediu, nunca resposta da ausente. Sessão ativa, ou que respondeu `busy` ao aviso, não recebe baixa.
+- **Autor ausente:** antes do `begin` o Hub cancela o aviso. Depois, a raiz continua ocupada até o autor voltar ou receber baixa.
+- **Autoria:** `verified` traz o que o Hub conferiu (credencial, raiz, árvore, branch, HEAD). `declared` traz projeto, agente,
+  papel, REQ e lote, que o Hub não tem como provar. O papel não dá direito algum.
+- **Privacidade:** `worktree_path` é usado só na chamada. A raiz vira um HMAC com sal local. Não há campo de texto livre.
+- **Registro ilegível ou apagado** bloqueia só aquela raiz (`state_corrupt`), e nada é reparado sozinho. A única recuperação hoje é
+  restaurar o arquivo original. Não apague arquivos avulsos da pasta.
+- **`write_uncertain`:** a trava foi perdida durante a gravação. Releia o aviso e não execute Git com base nessa chamada. Um `begin` nessa
+  situação é cancelado (`lock_lost`).
+
+Limitações:
+
+- Não há notificação: cada sessão precisa consultar. Quem não fez `join` é invisível para o Hub e precisa de aviso manual. É o caso
+  de cliente sem a variável, terminal, IDE, tarefa agendada, outro clone e outra máquina. Hub de outro sistema operacional
+  (WSL, contêiner) na mesma pasta é recusado (`platform_mismatch`).
+- O Hub não detém um Git em execução, não identifica quem moveu o HEAD e não confirma o hash remoto de um `push`.
+- A credencial evita resposta trocada entre agentes, não um processo local mal-intencionado com acesso à pasta.
+- Caminho de rede do Windows (UNC ou unidade mapeada) é recusado com `unsupported_path`: aberto pelos dois caminhos, o mesmo repositório pareceria
+  duas raízes. `\\?\C:\…` local é aceito. Repositório com `reftable` ou sem commit recebe `head_unresolved`.
+- Avisos encerrados ficam guardados, sem retenção automática, e são relidos a cada chamada. No Windows, `git_notice_list` levou 88 ms com 200 avisos,
+  479 ms com 1.000 e 1.458 ms com 4.000. Perto de 3 s, a trava passa a parecer abandonada para outro processo.
+- Se um processo congelar por mais de 3 s exatamente entre a conferência da trava e a gravação, ele ainda pode sobrescrever uma mudança do novo dono. O Hub
+  detecta depois e devolve `write_uncertain`, mas não recupera o que foi coberto: um aviso `started` pode voltar a `announced`. `begin` recusa se houver mais de um aviso aberto na raiz.
+- Worktree do autor removida depois do `begin`: `conclude` e `cancel` recebem `not_a_worktree`. A raiz só é liberada quando a presença do autor expira e
+  outra sessão dá baixa nele. Cada chamada do autor renova a presença.
+- Quem sai depois de um aviso cancelado, sem ter respondido `busy`, não conta no aviso seguinte.
+- Ao recuperar uma trava órfã, o stderr mostra o PID e o nome da máquina que a criou.
+
 ### Ordem das requisições (stdio)
 
 O transporte stdio processa as linhas em **fila serial**: cada requisição termina, e sua resposta é escrita,

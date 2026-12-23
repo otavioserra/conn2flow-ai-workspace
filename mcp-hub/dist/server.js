@@ -44,15 +44,20 @@ const skillFeedback_js_1 = require("./tools/skillFeedback.js");
 const publicSignals_js_1 = require("./tools/publicSignals.js");
 const challenges_js_1 = require("./tools/challenges.js");
 const boardQuery_js_1 = require("./tools/boardQuery.js");
+const gitNotices_js_1 = require("./tools/gitNotices.js");
 class McpServer {
     tools = new Map();
     boardQuery;
+    gitNotices;
     constructor(options = {}) {
         this.boardQuery = options.boardQuery ? (0, boardQuery_js_1.createBoardQuery)(options.boardQuery) : null;
         this.registerTools();
         if (this.boardQuery) {
             this.tools.set(boardQuery_js_1.BOARD_QUERY_TOOL.name, boardQuery_js_1.BOARD_QUERY_TOOL);
         }
+        this.gitNotices = options.gitNotices ? (0, gitNotices_js_1.createGitNotices)(options.gitNotices) : null;
+        for (const tool of this.gitNotices?.tools ?? [])
+            this.tools.set(tool.name, tool);
     }
     registerTools() {
         this.tools.set('c2f_run_command', {
@@ -396,6 +401,9 @@ class McpServer {
                     }
                     else if (toolName === boardQuery_js_1.BOARD_QUERY_TOOL.name && this.boardQuery) {
                         contentResult = await this.boardQuery.query(params?.arguments);
+                    }
+                    else if (this.gitNotices?.tools.some(tool => tool.name === toolName)) {
+                        contentResult = await this.gitNotices.call(toolName, toolArgs);
                     }
                     else {
                         return {

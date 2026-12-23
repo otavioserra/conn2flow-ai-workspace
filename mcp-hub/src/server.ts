@@ -22,6 +22,7 @@ import { type AckSignalArgs, type EmitSignalArgs } from './tools/signals.js';
 import { publicAckSignal, publicEmitSignal } from './tools/publicSignals.js';
 import { openChallenge, type OpenChallengeArgs } from './tools/challenges.js';
 import { BOARD_QUERY_TOOL, createBoardQuery, type BoardQuery, type BoardQueryConfig } from './tools/boardQuery.js';
+import { createGitNotices, type GitNoticeConfig, type GitNotices } from './tools/gitNotices.js';
 
 export interface McpTool {
   name: string;
@@ -35,11 +36,17 @@ export interface McpServerOptions {
    * constructed with this option (test servers) exposes `query_mdd_board`.
    */
   boardQuery?: BoardQueryConfig;
+  /**
+   * REQ-131 / BATCH-133: local presence and notices before a Git operation. Off by default; the stdio
+   * entry fills it from C2F_HUB_GIT_NOTICE_DIR.
+   */
+  gitNotices?: GitNoticeConfig;
 }
 
 export class McpServer {
   private tools: Map<string, McpTool> = new Map();
   private readonly boardQuery: BoardQuery | null;
+  private readonly gitNotices: GitNotices | null;
 
   constructor(options: McpServerOptions = {}) {
     this.boardQuery = options.boardQuery ? createBoardQuery(options.boardQuery) : null;
@@ -47,6 +54,8 @@ export class McpServer {
     if (this.boardQuery) {
       this.tools.set(BOARD_QUERY_TOOL.name, BOARD_QUERY_TOOL);
     }
+    this.gitNotices = options.gitNotices ? createGitNotices(options.gitNotices) : null;
+    for (const tool of this.gitNotices?.tools ?? []) this.tools.set(tool.name, tool);
   }
 
   private registerTools(): void {
@@ -397,6 +406,8 @@ export class McpServer {
             contentResult = await listSkillFeedback(toolArgs as ListSkillFeedbackArgs);
           } else if (toolName === BOARD_QUERY_TOOL.name && this.boardQuery) {
             contentResult = await this.boardQuery.query(params?.arguments);
+          } else if (this.gitNotices?.tools.some(tool => tool.name === toolName)) {
+            contentResult = await this.gitNotices.call(toolName, toolArgs);
           } else {
             return {
               jsonrpc: '2.0',
