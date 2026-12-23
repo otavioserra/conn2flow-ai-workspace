@@ -221,3 +221,10 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Arquivo que outro programa também grava:** conferir os bytes logo antes da troca e recomeçar se mudou. Montar o texto antes do ciclo, ou desfazer com cópia antiga, traz a perda de volta.
 - **Arquivo zerado:** pode ser uma gravação alheia pela metade, e não arquivo vazio. Pendente no Client e no Hub Python; mudar os dois juntos.
 - **Teste de concorrência:** forçar a intercalação nos testes e usar o estresse só como medida. Medir também a base e o Hub sozinho.
+
+## 23/12/2026 · REQ-135 · Arquiteto de Execução
+
+- Caminhos com nome de usuário retirados dos documentos vigentes (`393b542`) e verificador local criado (`9d225b3`); homologação pendente. Retorno em [REP-036](reports/REP-036-onda-6-sanitizacao.md).
+- **Antes de commit com documentos:** `node scripts/tests/check-public-paths.cjs --user $env:USERNAME`, depois do `git add`. A CI não executa essa verificação.
+- **`git grep -I` não lê UTF-16:** dois logs ficaram fora da contagem. Ler o BOM quando a contagem precisa ser completa.
+- **Filtro de caminhos da CI:** commit só de documentos ou `scripts/tests/` não dispara o `MDD Python`; não prometer CI verde.

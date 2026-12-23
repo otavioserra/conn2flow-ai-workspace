@@ -25,6 +25,7 @@
 | REP-033 | Onda 22/12 (3) · painel, recibos do Hub, retenção segura e kits | Retorno consolidado das REQ-126 a REQ-129 ao Arquiteto Master. | [source](<REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md>) | ready-for-review |
 | REP-034 | Onda 4 · CI Python e avisos de operação Git | REQ-130 a REQ-132 publicadas, com pareceres favoráveis e CI Python verde. Falta a homologação de Otávio. | [source](<REP-034-onda-4-ci-python-e-avisos-git.md>) | ready-for-review |
 | REP-035 | Onda 5 · Confirmação no painel e notas preservadas na inbox | Retorno das REQ-133 e REQ-134: confirmação no painel VS Code e notas preservadas no índice da inbox. Falta a homologação de Otávio. | [source](<REP-035-onda-5-melhorias-p0.md>) | ready-for-review |
+| REP-036 | Onda 6 · Caminhos com nome de usuário fora dos documentos vigentes | Retorno da REQ-135: documentos sanitizados, verificador criado e exceções justificadas. A CI não roda nesta onda. Falta a homologação de Otávio. | [source](<REP-036-onda-6-sanitizacao.md>) | ready-for-review |
 
 ## Directories
 

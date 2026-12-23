@@ -1,5 +1,14 @@
 # Validation Checklist
 
+## Onda 6 · 23/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-137](../implementation/onda-6-sanitizacao/batch-137.md) · Fase 0 e sanitização com parecer favorável: 218 arquivos, 0 restantes no escopo; preflight das REQs 133 a 135 com 0 erros. Restam 14 arquivos individuais justificados. Homologação de Otávio pendente.
+- [x] BATCH-137 · Verificador favorável na rodada 2: 17/17 no Windows e no Linux/WSL; repositório aprovado, em prova local.
+- [x] BATCH-137 · Windows com Python 3.12.4: Ruff aprovado, 1.048 aprovados, 0 falhas, 96,29%, `verify_mdd` PASS.
+- [ ] BATCH-137 · CI: não disparada, porque os filtros do workflow não cobrem estes arquivos.
+
+Resumo e roteiro manual: [REP-036](../reports/REP-036-onda-6-sanitizacao.md).
+
 ## Onda 5 · 23/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-135](../implementation/melhorias-p0/batch-135.md) · Parecer favorável com ressalvas na rodada 2. Suíte da extensão com 414 aprovados, 0 falhas e 2 pulados, em prova local no Windows. Sem janela real. Homologação de Otávio pendente.

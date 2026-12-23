@@ -1,8 +1,10 @@
 # Batch Index
 
-## Onda 6 · Sanitização de caminhos (engatilhada, após a Onda 5) · [Guia](../human-requests/onda-6-sanitizacao/README.md)
+## Onda 6 · Sanitização de caminhos (encerrada tecnicamente) · [Guia](../human-requests/onda-6-sanitizacao/README.md)
 
-- [BATCH-137](onda-6-sanitizacao/batch-137.md) · REQ-135 · Sanitização de caminhos com nome de usuário e barreira contra reincidência.
+**Fechamento técnico · 23/12.** Commits `185b60f`, `393b542` e `9d225b3`. A CI não dispara para estes arquivos; a prova é local, no Windows. Homologação de Otávio pendente. Retorno: [REP-036](../reports/REP-036-onda-6-sanitizacao.md).
+
+- [BATCH-137](onda-6-sanitizacao/batch-137.md) · REQ-135 · Sanitização de caminhos com nome de usuário e barreira contra reincidência. Parecer favorável na rodada 2 do verificador. Restam 14 arquivos individuais justificados.
 
 ## Onda 5 · Melhorias P0 (encerrada tecnicamente) · [Guia](../human-requests/melhorias-p0/README.md)
 
