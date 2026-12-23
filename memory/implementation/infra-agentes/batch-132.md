@@ -1,7 +1,7 @@
 ---
 id: "BATCH-132"
 title: "MDD Python · Índice de recibos e ajuda do CLI em Linux"
-status: "ready-for-review"
+status: "in-progress"
 date: "2026-12-22"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
@@ -11,11 +11,13 @@ summary_medium: "Investigar duas falhas do MDD Python em Linux sem reduzir a cob
 
 # BATCH-132 · Validação do MDD Python
 
-[REQ-130](../../human-requests/infra-agentes/req-130.md) · Acionada por Otávio, revisada, aguarda publicação, CI e homologação. Registrar aqui a base conferida pelo subagente Git na abertura e os commits, hashes remotos, CI e resíduos ao fechar a onda. Base ca032aa, [CI 51112657276](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51112657276).
+[REQ-130](../../human-requests/infra-agentes/req-130.md) · Acionada por Otávio, publicada até a rodada 2; rodada 3 em execução. Registrar aqui a base conferida pelo subagente Git na abertura e os commits, hashes remotos, CI e resíduos ao fechar a onda. Base ca032aa, [CI 51112657276](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51112657276).
 
 - [x] Reproduzir e diagnosticar os dois casos.
 - [x] Registrar correções, testes e cobertura.
 - [x] Revisão independente. Rodada 1: favorável com ressalvas. Parecer final, após o ajuste B1: favorável, sem impeditivos.
+- [x] Rodada 3: corrigir a falha do Windows com Python 3.11.
+- [ ] Revisão independente da rodada 3.
 - [ ] Conferir matriz remota após publicação autorizada e devolver para homologação.
 
 ## Rodada 1 · Implementador B · 23/12/2026
@@ -117,3 +119,52 @@ Na árvore real rodaram somente Ruff e os três arquivos de teste alterados: 314
 | Smoke, Linux e Windows | PASS |
 
 A reconferência acrescentou a limitação da lista vazia (rodada 1). Faltam Python 3.11, a matriz remota e a homologação de Otávio.
+
+## Rodada 3 · Junctions no Python 3.11 · 23/12/2026
+
+### Base
+
+- Rodadas 1 e 2 publicadas no commit `fdcd96b`; HEAD e `origin/main` em `9fefa82f59ba5cd5cf47b5f07b680fe4f54b6adf`.
+- [CI 51302630474](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51302630474): Ubuntu 3.11 e 3.12 verdes (980 aprovados, 2 pulados, 96,02%, smoke PASS). Windows 3.12 com 982 aprovados, cancelado no smoke. Windows 3.11 com 981 aprovados e 1 falha.
+- Falha: `test_junction_or_symlink_escape_is_not_followed`. O `mdd req preflight` achou um arquivo que só existe do outro lado de uma junction.
+
+### Causa
+
+`os.path.isjunction` só existe a partir do Python 3.12, e o projeto aceita 3.11. O código usava uma alternativa que respondia sempre "não é junction". O defeito é anterior a esta onda (commit `9775a54`) e apareceu agora porque nas duas CIs anteriores citadas neste lote o job do Windows 3.11 foi cancelado antes de terminar. Reproduzido com o Python 3.11.9 oficial, portátil: o mesmo teste falha no 3.11 e passa no 3.12.
+
+### Correção
+
+Uma regra única, `is_link`: link simbólico ou item cuja etiqueta de reparse é a de junction. Dá a mesma resposta em 3.11 e 3.12. O Hub tem uma cópia, porque os pacotes não dependem um do outro, e um teste compara as duas.
+
+| Ponto | Efeito anterior com junction |
+| --- | --- |
+| `req_preflight.py`, varredura das raízes | No 3.11, entrava na junction. É a falha da CI |
+| `core/indexer.py`, varredura e catálogo | No 3.11, `mdd index` parava com erro |
+| `memory.py`, lista usada pelo `compact` | No 3.11, até a simulação parava com erro |
+| `mdd_hub/storage.py`, gravação | No 3.11, gravava através de junction que apontasse para dentro da raiz |
+| `bootstrap.py`, cópia de skills | Em 3.11 e 3.12, copiava o conteúdo da junction |
+| `skill_eval.py`, subskills e traduções | Em 3.11 e 3.12, lia o conteúdo da junction |
+| `storage.py` do Client, gravação | Já recusava; passou a usar a mesma regra |
+
+**OneDrive:** só a etiqueta de junction conta; as 16 etiquetas de nuvem são tratadas como conteúdo comum, com teste para cada uma. Na árvore real, uma leitura sem gravação de 11.240 itens não encontrou nenhum ponto de reparse, e a regra coincidiu com `os.path.isjunction` em todos.
+
+### Provas
+
+| Versão final, em cópias isoladas, com `CI` e `GITHUB_ACTIONS` ativos | pytest | Cobertura | Smoke |
+| --- | --- | --- | --- |
+| Windows, Python 3.11.9 | 999 aprovados, 0 falhas, 1 pulado | 96,27% | PASS |
+| Windows, Python 3.12.4 | 1000 aprovados, 0 falhas | 96,27% | PASS |
+| Linux, Python 3.13 | 998 aprovados, 0 falhas, 2 pulados | 96,10% | PASS |
+
+- Ruff aprovado nas três. A suíte completa no 3.11 não mostrou outra diferença entre as versões.
+- O teste pulado no 3.11 compara a regra com `os.path.isjunction`, que não existe nele. Os 2 do Linux são exclusivos do Windows.
+- Testes novos em `test_links.py` e em `test_failures.py` do Hub. Cada ponto é testado com link real e com junction simulada, que também roda no Linux, sempre sem `os.path.isjunction`.
+- Mutações: 15 de 15 detectadas, também usando só os casos simulados. Retirar a regra de link simbólico, no Client ou no Hub, também faz os testes falharem no Linux.
+- Na árvore real rodaram somente Ruff e os testes focados: 51 aprovados no Windows 3.12; 50 aprovados e 1 pulado no 3.11.
+
+### Limitações
+
+- Se a pasta que contém a junction precisar ter o índice refeito, `mdd index` e `compact --apply` continuam parando com erro, sem alterar nada do outro lado. Já era assim no 3.12.
+- `db.py` e `feedback.py` ainda listam arquivos através de junction, em qualquer versão. O primeiro ignora o que sai do projeto. No segundo, a listagem recusa, mas a contagem de repetições pode ler registros do outro lado. Fora desta correção.
+- `remote_sync.py` recusa cache em qualquer ponto de reparse, inclusive de nuvem. Mantido por ser mais restritivo.
+- O smoke no Windows ainda não foi concluído na CI.

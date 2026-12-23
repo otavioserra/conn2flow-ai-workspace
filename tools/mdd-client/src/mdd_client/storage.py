@@ -1,11 +1,32 @@
 """Contained, atomic filesystem operations; no traversal through links."""
 
 import os
-import stat
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+
+MOUNT_POINT = 0xA0000003  # stat.IO_REPARSE_TAG_MOUNT_POINT, which only exists on Windows.
+
+
+def is_link(path: Path) -> bool:
+    """A symbolic link or a Windows junction, the same on every supported Python.
+
+    ``os.path.isjunction`` only exists since 3.12. OneDrive also marks files and
+    folders as reparse points, with other tags: those are ordinary content.
+    """
+    if path.is_symlink():
+        return True
+    try:
+        return getattr(os.lstat(path), "st_reparse_tag", 0) == MOUNT_POINT
+    except (OSError, ValueError):
+        return False
+
+
+def linked(base: Path, path: Path) -> bool:
+    """Whether ``path`` is, or was reached through, a link below ``base`` (``rglob`` enters junctions)."""
+    parts = path.relative_to(base).parts
+    return any(is_link(base.joinpath(*parts[:n])) for n in range(1, len(parts) + 1))
 
 
 def contained(root: Path, path: Path) -> Path:
@@ -16,9 +37,7 @@ def contained(root: Path, path: Path) -> Path:
     if not absolute.resolve().is_relative_to(root):
         raise ValueError(f"Path escapes project: {path}")
     for node in (absolute, *absolute.parents):
-        if node.is_symlink():
-            raise ValueError(f"Linked path is not writable: {node}")
-        if os.name == "nt" and node.exists() and node.lstat().st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT:
+        if is_link(node):
             raise ValueError(f"Linked path is not writable: {node}")
         if node.resolve() == root:
             break

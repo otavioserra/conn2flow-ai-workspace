@@ -16,7 +16,7 @@ import shutil
 from pathlib import Path
 
 from . import memory
-from .storage import contained, lock, write
+from .storage import contained, linked, lock, write
 
 DOMAIN_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 SKILL_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
@@ -282,7 +282,7 @@ def _copy_tree(root: Path, source: Path, destination: Path) -> int:
     """Copy a skill folder file by file; refuses links and never replaces a file."""
     copied = 0
     for file in sorted(source.rglob("*")):
-        if file.is_dir() or file.is_symlink() or any(part in IGNORED_DIRS for part in file.relative_to(source).parts):
+        if file.is_dir() or linked(source, file) or any(part in IGNORED_DIRS for part in file.relative_to(source).parts):
             continue
         target = contained(root, destination / file.relative_to(source))
         if target.exists():

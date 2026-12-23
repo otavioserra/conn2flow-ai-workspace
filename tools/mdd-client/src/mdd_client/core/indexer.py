@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-from ..storage import contained, lock, write
+from ..storage import contained, is_link, lock, write
 from . import receipts
 
 FIELDS = ("id", "title", "status", "date", "author", "target_repo", "summary_short", "summary_medium")
@@ -148,7 +148,7 @@ def _memory(repo: Path) -> Path:
 
 def _walk(repo: Path):
     for directory, children, names in os.walk(_memory(repo), followlinks=False):
-        children[:] = sorted(c for c in children if not c.startswith(".") and not (Path(directory) / c).is_symlink() and not getattr(os.path, "isjunction", lambda _: False)(Path(directory) / c))
+        children[:] = sorted(c for c in children if not c.startswith(".") and not is_link(Path(directory) / c))
         for name in sorted(names):
             if name.lower().endswith(".md"):
                 yield contained(repo, Path(directory) / name)
@@ -224,8 +224,7 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
                  "| Folder | Purpose |", "| --- | --- |"]
         for current, dirs, names in os.walk(directory, followlinks=False):
             dirs[:] = sorted(name for name in dirs if not name.startswith(".") and name != "archive"
-                             and not name.startswith("archive-") and not (Path(current) / name).is_symlink()
-                             and not getattr(os.path, "isjunction", lambda _: False)(Path(current) / name))
+                             and not name.startswith("archive-") and not is_link(Path(current) / name))
             folder = Path(current)
             if folder == directory:
                 continue

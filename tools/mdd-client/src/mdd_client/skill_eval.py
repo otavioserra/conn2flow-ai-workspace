@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
+from .storage import is_link, linked
+
 SCENARIOS = Path("tools/mdd-client/evals/skills")
 SKILLS = Path(".gemini/skills")
 TEMPLATES = Path("templates")
@@ -206,7 +208,7 @@ def load_corpus(matrix: Path, skill: str, languages: set[str]) -> Corpus:
     subskills = {}
     if (base / "subskills").is_dir():
         for path in sorted((base / "subskills").rglob("*")):
-            if path.is_symlink():
+            if is_link(path):
                 raise ValueError(f"Refusing linked subskill: {path}")
             if path.is_file():
                 subskills[path.relative_to(base).as_posix()] = _text(path)
@@ -218,7 +220,7 @@ def load_corpus(matrix: Path, skill: str, languages: set[str]) -> Corpus:
             extra = path.parent / "subskills"
             parts = [_text(path)]
             if extra.is_dir():
-                parts += [_text(p) for p in sorted(extra.rglob("*")) if p.is_file() and not p.is_symlink()]
+                parts += [_text(p) for p in sorted(extra.rglob("*")) if p.is_file() and not linked(extra, p)]
             copies[path.relative_to(matrix).as_posix()] = "\n".join(parts)
         translations[language] = copies
     return Corpus(skill=skill, text=text, lines=_lines(text), subskills=subskills, translations=translations)

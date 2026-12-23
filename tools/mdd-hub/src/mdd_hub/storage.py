@@ -12,6 +12,24 @@ class Changed(ValueError):
     """The destination changed after it was read; nothing was written."""
 
 
+# Twin of the MDD Client's rule: the packages share no dependency, a test compares both.
+MOUNT_POINT = 0xA0000003  # stat.IO_REPARSE_TAG_MOUNT_POINT, which only exists on Windows.
+
+
+def is_link(path: Path) -> bool:
+    """A symbolic link or a Windows junction, the same on every supported Python.
+
+    ``os.path.isjunction`` only exists since 3.12. OneDrive also marks files and
+    folders as reparse points, with other tags: those are ordinary content.
+    """
+    if path.is_symlink():
+        return True
+    try:
+        return getattr(os.lstat(path), "st_reparse_tag", 0) == MOUNT_POINT
+    except (OSError, ValueError):
+        return False
+
+
 def safe(root: Path, path: Path) -> Path:
     root = root.resolve()
     absolute = Path(os.path.abspath(path))
@@ -21,7 +39,7 @@ def safe(root: Path, path: Path) -> Path:
     for node in (absolute, *absolute.parents):
         if node.resolve() == root:
             break
-        if node.is_symlink() or getattr(os.path, "isjunction", lambda _: False)(node):
+        if is_link(node):
             raise ValueError("Storage cannot traverse a linked path")
     return absolute
 

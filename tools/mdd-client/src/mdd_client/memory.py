@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 from .core.indexer import HEADER
 from .retention import HISTORIES, Guard, history_count, units, without
-from .storage import contained, lock, write
+from .storage import contained, is_link, lock, write
 
 LIMIT = 50 * 1024
 AREAS = (
@@ -39,12 +39,7 @@ def files(root: Path) -> list[Path]:
     memory = contained(root, root / "memory")
     result: list[Path] = []
     for directory, children, names in os.walk(memory, followlinks=False):
-        children[:] = sorted(
-            c
-            for c in children
-            if not (Path(directory) / c).is_symlink()
-            and not getattr(os.path, "isjunction", lambda _: False)(Path(directory) / c)
-        )
+        children[:] = sorted(c for c in children if not is_link(Path(directory) / c))
         for name in sorted(names):
             path = Path(directory) / name
             if path.suffix in {".md", ".json"}:

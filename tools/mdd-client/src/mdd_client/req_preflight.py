@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from .core import indexer
-from .storage import contained
+from .storage import contained, is_link
 
 SCHEMA = "mdd-req-preflight/v1"
 ERROR_STATES = ("missing", "other-repo", "route-unmatched")
@@ -79,10 +79,6 @@ class Finding:
         return "error" if self.state in ERROR_STATES else "warning" if self.state in WARNING_STATES else "ok"
 
 
-def _is_link(path: Path) -> bool:
-    return path.is_symlink() or bool(getattr(os.path, "isjunction", lambda _: False)(path))
-
-
 class Root:
     """A declared, read-only root with a lazily built file and route index."""
 
@@ -105,7 +101,7 @@ class Root:
                 children[:] = sorted(
                     child for child in children
                     if (not child.startswith(".") or child in KIT_DIRS) and child not in SKIP_DIRS
-                    and not _is_link(base / child)
+                    and not is_link(base / child)
                 )
                 for name in sorted(names):
                     if not (base / name).is_symlink():
