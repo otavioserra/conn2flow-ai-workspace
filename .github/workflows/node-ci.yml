@@ -7,6 +7,11 @@ on:
       - 'vscode-extension/**'
       - 'scripts/tests/**'
       - 'templates/**'
+      - 'tools/**'
+      - '.claude/hooks/**'
+      - '.claude/settings.json'
+      - '.gemini/hooks.json'
+      - '.codex/hooks.json'
       - '.github/workflows/node-ci.yml'
   pull_request:
     paths:
@@ -14,6 +19,11 @@ on:
       - 'vscode-extension/**'
       - 'scripts/tests/**'
       - 'templates/**'
+      - 'tools/**'
+      - '.claude/hooks/**'
+      - '.claude/settings.json'
+      - '.gemini/hooks.json'
+      - '.codex/hooks.json'
       - '.github/workflows/node-ci.yml'
   workflow_dispatch:
 
@@ -33,11 +43,11 @@ jobs:
       run:
         working-directory: mcp-hub
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       # O `mdd` do próprio repositório, em .venv-mdd, onde o Hub o procura.
@@ -67,11 +77,11 @@ jobs:
       run:
         working-directory: vscode-extension
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       # O `mdd` do próprio repositório, em .venv-mdd, onde a suíte o procura.
@@ -82,12 +92,7 @@ jobs:
       - run: npm ci
       - run: npm run compile
       # O comando do `npm test`, com a trava de processos da suíte, mais o limite por arquivo do job do Hub.
-      # O TEMP padrão do runner Windows é um nome curto (RUNNER~1). A extensão recusa `~` na raiz do
-      # projeto, e três testes de memoryScope.test.cjs criam o projeto no temporário.
       - run: node --require ./test/support/processGuard.cjs --test --test-timeout=240000 "test/*.test.cjs"
-        env:
-          TEMP: ${{ runner.temp }}
-          TMP: ${{ runner.temp }}
 
   scripts-tests:
     strategy:
@@ -95,13 +100,24 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    # Os dois arquivos de teste podem chegar a 4 e 8 minutos; o job precisa durar mais que a soma.
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: node --test --test-timeout=240000 scripts/tests/check-public-paths.test.cjs
-      # Roda mesmo se o passo anterior falhar.
+      # Os passos seguintes rodam mesmo se um anterior falhar.
       - if: ${{ !cancelled() }}
         run: node scripts/tests/check-agent-rules.cjs
+      - if: ${{ !cancelled() }}
+        run: node --test --test-timeout=480000 scripts/tests/check-pre-tool-guard.test.cjs
+      # O catálogo não tem dependências: dispensa npm ci. Se `check` falhar porque a extensão mudou,
+      # revise as regras e rode `npm run generate` em tools/devtools-catalog.
+      - if: ${{ !cancelled() }}
+        run: npm test
+        working-directory: tools/devtools-catalog
+      - if: ${{ !cancelled() }}
+        run: npm run check
+        working-directory: tools/devtools-catalog

@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const { buildCatalog, findForbidden } = require('../src/build');
 const { validateCatalog } = require('../src/validate');
-const { main } = require('../bin/generate');
+const { main, normalizeEol } = require('../bin/generate');
 
 const ROOT = path.resolve(__dirname, '..');
 const REAL_EXTENSION = path.resolve(ROOT, '..', '..', 'vscode-extension');
@@ -24,7 +24,7 @@ function tempDir() {
 test.after(() => { for (const dir of created) fs.rmSync(dir, { recursive: true, force: true }); });
 
 /** Extensão fictícia mínima: commands = [{ id, key }], registros por padrão iguais aos ids. */
-function fakeExtension({ version = '1.2.4', commands, nls = true, nlsPt = true, src = true, registrations, extraSrc = '' }) {
+function fakeExtension({ version = RULES.reviewedFor, commands, nls = true, nlsPt = true, src = true, registrations, extraSrc = '' }) {
   const dir = tempDir();
   const pkg = { name: 'fake', version, contributes: { commands: commands.map(c => ({ command: c.id, title: `%${c.key || `command.${c.id}`}%`, category: 'Conn2Flow' })) } };
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(pkg));
@@ -45,9 +45,9 @@ const DOC = 'conn2flow.docs.openIndex';
 const DEPLOY = 'conn2flow.projects.deployTarget';
 const RELEASE = 'conn2flow.release.manager';
 
-test('extensão real 1.2.4: 101 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
+test('extensão real 1.2.5: 101 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
   const { catalog, blocking, forbidden } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
-  assert.equal(catalog.version, '1.2.4');
+  assert.equal(catalog.version, '1.2.5');
   assert.equal(catalog.actions.length, 101);
   assert.equal(new Set(catalog.actions.map(a => a.id)).size, 101);
   assert.deepEqual(blocking, []);
@@ -86,11 +86,63 @@ test('política conservadora de disponibilidade e confirmação', { skip: !hasRe
   assert.equal(catalog.actions.find(a => a.id === 'conn2flow.projects.openActive').available, false);
 });
 
+test('comandos que gravam em ambiente: formulário na extensão e nunca leitura de dados', { skip: !hasRealExtension }, () => {
+  const { catalog } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
+  const byId = Object.fromEntries(catalog.actions.map(a => [a.id, a]));
+  const reviewed = [
+    'manager.updateAll', 'manager.cssRebuild', 'projects.deployTarget', 'projects.deployWithSelect', 'projects.deployOther',
+    'projects.syncCoreTarget', 'projects.syncFilesTarget', 'projects.updateAllTarget', 'projects.updateAllWithSelect',
+    'ai.syncAllRepos', 'mddHub.syncRemoteSkills'
+  ];
+  for (const id of reviewed) {
+    const a = byId[`conn2flow.${id}`];
+    assert.deepEqual([a.extensionConfirms, a.confirmation, a.reuseBasis, a.available], ['impact-form', true, 'future-adapter', false], id);
+  }
+  // O destino vem do environment.json: o efeito não pode ser dado como local.
+  for (const id of reviewed.filter(name => /^(manager|projects)\./.test(name))) assert.match(byId[`conn2flow.${id}`].effect, /^(remote|unknown)$/, id);
+  for (const a of catalog.actions) if (a.reuseBasis === 'data-read') assert.equal(a.effect, 'read', a.id);
+});
+
+test('ações que exigem confirmação no consumidor: lista fechada, por forma de confirmação da extensão', { skip: !hasRealExtension }, () => {
+  // Trava a regra curada, não o código da extensão: mudar esta lista pede nova leitura do comando.
+  const { catalog } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
+  const actual = {};
+  for (const a of catalog.actions) if (a.confirmation) (actual[a.extensionConfirms] ??= []).push(a.id.replace('conn2flow.', ''));
+  for (const ids of Object.values(actual)) ids.sort();
+  assert.deepEqual(actual, {
+    'final-modal': [
+      'release.executeInstaller', 'release.executeManager'
+    ],
+    'impact-form': [
+      'ai.syncAllRepos', 'docker.truncatePhpLog', 'manager.cssRebuild', 'manager.updateAll',
+      'mddHub.syncRemoteSkills', 'projects.deployOther', 'projects.deployTarget', 'projects.deployWithSelect',
+      'projects.syncCoreTarget', 'projects.syncFilesTarget', 'projects.updateAllTarget', 'projects.updateAllWithSelect'
+    ],
+    'intake-modal': [
+      'sdd.browseBacklog'
+    ],
+    'modal': [
+      'mdd.syncConflicts', 'projects.deleteProjectSelect'
+    ],
+    'none': [
+      'bridge.launchClaudeGoal', 'modes.selectAutonomy', 'modes.selectMode', 'modes.setHeadless',
+      'modes.setMonitored', 'projects.syncTemplate', 'release.installer', 'release.manager',
+      'sdd.createGardeningRequest', 'sdd.runGardening'
+    ],
+    'quick-pick': [
+      'projects.listConflicts'
+    ],
+    'trust-gate': [
+      'mdd.initProject'
+    ]
+  });
+});
+
 test('catálogo gravado está em dia e é determinístico', { skip: !hasRealExtension }, () => {
   const first = JSON.stringify(buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES }).catalog, null, 2);
   const second = JSON.stringify(buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES }).catalog, null, 2);
   assert.equal(first, second);
-  assert.equal(fs.readFileSync(COMMITTED, 'utf8'), `${first}\n`);
+  assert.equal(normalizeEol(fs.readFileSync(COMMITTED, 'utf8')), `${first}\n`);
   assert.doesNotMatch(first, /[A-Za-z]:\\\\|\/Users\/|generatedAt/);
 });
 
@@ -102,7 +154,18 @@ test('políticas independentes de vscode', { skip: !hasRealExtension }, () => {
     assert.ok(byName[name].notes, name);
   }
   assert.deepEqual(byName.projectConflictsPolicy.runtimeImports, ['fs', 'path']);
-  assert.deepEqual(byName.agentPromptPolicy.runtimeImports, ['path']);
+  assert.deepEqual(byName.agentPromptPolicy.runtimeImports, ['./memoryScopePolicy', 'path']);
+  // Um módulo só é independente de vscode se os que ele importa também forem.
+  for (const { file } of catalog.policies) {
+    const visited = new Set([file]);
+    for (const current of visited) {
+      const text = fs.readFileSync(path.join(REAL_EXTENSION, current), 'utf8');
+      for (const [, name] of text.matchAll(/^(?:import|export)\s+(?!type\s)[^;]*?from\s+['"]([^'"]+)['"]/gm)) {
+        assert.notEqual(name, 'vscode', `${file} -> ${current}`);
+        if (name.startsWith('.')) visited.add(path.posix.join(path.posix.dirname(current), `${name}.ts`));
+      }
+    }
+  }
   assert.ok(byName.releasePolicy.exports.includes('evaluateReleaseGate'));
 });
 
@@ -160,7 +223,7 @@ test('entrada incompleta: arquivos e campos ausentes', () => {
   fs.writeFileSync(path.join(empty, 'package.json'), '{ quebrado');
   assert.throws(() => buildCatalog({ extensionDir: empty, rules: RULES }), e => e.code === 'invalid-package');
 
-  fs.writeFileSync(path.join(empty, 'package.json'), JSON.stringify({ version: '1.2.4', contributes: {} }));
+  fs.writeFileSync(path.join(empty, 'package.json'), JSON.stringify({ version: RULES.reviewedFor, contributes: {} }));
   assert.throws(() => buildCatalog({ extensionDir: empty, rules: RULES }), e => e.code === 'incomplete-package');
 
   const noSrc = fakeExtension({ commands: [{ id: DOC }], src: false });
@@ -194,6 +257,8 @@ test('CLI: --check, --strict e erro de entrada', () => {
   const silence = fn => { const w = process.stdout.write; const e = process.stderr.write; process.stdout.write = () => true; process.stderr.write = () => true; try { return fn(); } finally { process.stdout.write = w; process.stderr.write = e; } };
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--strict'])), 0);
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--check'])), 0);
+  fs.writeFileSync(out, fs.readFileSync(out, 'utf8').replace(/\n/g, '\r\n'));
+  assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--check'])), 0, 'CRLF do checkout no Windows');
   fs.appendFileSync(out, ' ');
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--check'])), 1);
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--strict'])), 1, 'contagem 101 esperada diverge');
@@ -254,8 +319,8 @@ test('rodada 2: leitura de dados, interface do VS Code e adaptação futura', { 
   ]);
   assert.equal(catalog.summary.available, 15);
   assert.deepEqual(catalog.summary.byReuseBasis, { 'data-read': 19, 'editor-ui': 16, 'future-adapter': 66 });
-  assert.deepEqual(catalog.summary.byEffect, { local: 48, read: 41, remote: 5, unknown: 7 });
-  assert.equal(catalog.source.rulesVersion, '1.1.0');
+  assert.deepEqual(catalog.summary.byEffect, { local: 47, read: 41, remote: 5, unknown: 8 });
+  assert.equal(catalog.source.rulesVersion, '1.2.0');
 });
 
 test('validador rejeita disponível sem equivalente de leitura de dados', () => {
@@ -269,7 +334,7 @@ test('validador rejeita disponível sem equivalente de leitura de dados', () => 
   assert.deepEqual(schema.$defs.action.properties.reuseBasis.enum, require('../src/build').REUSE_BASES);
 });
 
-test('compatibilidade com o leitor da Frente F (somente leitura)', { skip: !fs.existsSync(FRONT_F_READER) }, async () => {
+test('compatibilidade com o leitor da Frente F (somente leitura)', { skip: !fs.existsSync(FRONT_F_READER) && 'exige o repositório vizinho conn2flow-home, ausente em clone limpo' }, async () => {
   const { pathToFileURL } = require('node:url');
   const { lerCatalogoAcoes } = await import(pathToFileURL(FRONT_F_READER).href);
   const minimal = fs.readFileSync(path.join(ROOT, 'examples', 'home-actions.minimal.json'), 'utf8');
@@ -277,9 +342,9 @@ test('compatibilidade com o leitor da Frente F (somente leitura)', { skip: !fs.e
   assert.deepEqual([fromMinimal.ok, fromMinimal.avisos], [true, []]);
   const committed = lerCatalogoAcoes(fs.readFileSync(COMMITTED, 'utf8'));
   assert.deepEqual([committed.ok, committed.avisos, committed.acoes.length], [true, [], 101]);
-  assert.equal(committed.acoes.filter(a => a.available).length, 15);
+  assert.equal(committed.acoes.filter(a => a.disponivel).length, 15);
   assert.ok(committed.acoes.every(a => a.autorizada === false));
   const release = committed.acoes.find(a => a.id === RELEASE);
   assert.deepEqual(release, { ...fromMinimal.acoes[0], label: release.label });
-  assert.equal(committed.acoes.find(a => a.id === 'conn2flow.bridge.notifyArchitect').available, false);
+  assert.equal(committed.acoes.find(a => a.id === 'conn2flow.bridge.notifyArchitect').disponivel, false);
 });

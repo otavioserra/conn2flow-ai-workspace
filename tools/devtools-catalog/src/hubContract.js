@@ -242,7 +242,7 @@ function watcherGlobOf(observedPath) {
 }
 
 /**
- * Reprodução da observação da extensão 1.2.4, em quatro etapas separadas:
+ * Reprodução da observação da extensão 1.2.5, em quatro etapas separadas:
  * arquivo dentro da raiz observada, correspondência do glob, aceitação da política
  * (evaluateTaskEvent / evaluateCompletionEvent) e aviso realmente exibido na barra de status.
  * options: boolean (compatibilidade: observador ligado) ou { enabled, root }, em que root é a

@@ -4,11 +4,11 @@
 
 [Português](README-PT-BR.md) · [Documentation](docs/en/README.md)
 
-![48 canonical skills](https://img.shields.io/badge/skills-48-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![VS Code extension](https://img.shields.io/badge/editor-VS%20Code-blue) ![Multi-model ecosystem](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
+![50 canonical skills](https://img.shields.io/badge/skills-50-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![VS Code extension](https://img.shields.io/badge/editor-VS%20Code-blue) ![Multi-model ecosystem](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
 
 Long-running AI projects lose context between sessions. **Memory-Driven Development (MDD)** keeps specifications, decisions, execution evidence and reusable procedures in Git so the next agent can resume from a small index and verified sources.
 
-**MDD is the foundation of Conn2Flow.** The file layout follows Spec-Driven Development (SDD) conventions. Persistent memory connects specifications, decisions, implementation and validation across sessions. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.4 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
+**MDD is the foundation of Conn2Flow.** The file layout follows Spec-Driven Development (SDD) conventions. Persistent memory connects specifications, decisions, implementation and validation across sessions. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.5 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
 
 ## How it fits together
 
@@ -43,7 +43,15 @@ Verified lessons live in [`memory/learnings/`](memory/learnings/index.md), and i
 ## Quickstart in three steps
 
 1. **Install the Client.** From the root, with Python 3.11+ and an activated virtual environment, run `python -m pip install -e tools/mdd-client`. To set up a project, run `mdd bootstrap --path ./my-project`.
-2. **Install the extension.** In VS Code, choose **Extensions → Install from VSIX** and select `vscode-extension/conn2flow-tools-1.2.4.vsix`. The [panel guide](docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) explains configuration and controls.
+2. **Build and install the extension.** The `.vsix` package is not stored in Git, and this repository has no GitHub release with it yet, so build it from your clone. With Node.js 22+, run from the root:
+
+   ```sh
+   cd vscode-extension
+   npm ci
+   npx @vscode/vsce package --no-dependencies
+   ```
+
+   This compiles the extension and creates `vscode-extension/conn2flow-tools-1.2.5.vsix` without changing the version. Do not use `npm run package` here, because it raises the version first. In VS Code, open **Extensions**, choose **Install from VSIX...** in the `...` menu, select that file and reload the window. The [panel guide](docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) explains configuration and controls.
 3. **Open the request and activate a persona.** Read `memory/human-requests/CURRENT.md` when available and the relevant `index.md`. Select repository scope, topology and autonomy, invoke the persona by skill name and record the checks before review.
 
 ## Keep project skills up to date
@@ -59,7 +67,7 @@ Add `--with-ci-sync` to `mdd bootstrap --path ./my-project` to generate the opti
 | [Memory mechanics and retention](docs/en/MDD-FRAMEWORK-SPECIFICATION.md) | Four layers, 10 active items, 50 KB and archives. |
 | [Python Client and Hub](docs/en/MDD-PYTHON-ECOSYSTEM-GUIDE.md) | Client commands and Hub evolution modes. |
 | [Architect, Executor, Reviewer](docs/en/DOUBLE-AGENT-ARCHITECTURE.md) | Responsibilities and independent review. |
-| [48 canonical skills](docs/en/SKILLS-CATALOG.md) | When to load each procedure. |
+| [50 canonical skills](docs/en/SKILLS-CATALOG.md) | When to load each procedure. |
 | [Core CLI and MCP](docs/en/QUICKSTART-CLI-AND-MCP.md) | Available tools and configuration. |
 | [VS Code panel](docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) | Controls, conflicts and MDD Hub & Skills Control. |
 | [Multi-agent workflow](docs/en/MULTI-AGENT-ORCHESTRATION-PLAYBOOK.md) | From briefing to verifiable receipt. |

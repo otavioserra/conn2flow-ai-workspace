@@ -1,6 +1,6 @@
 {
   "schema": "home-actions/1",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "actions": [
     {
       "id": "conn2flow.release.manager",

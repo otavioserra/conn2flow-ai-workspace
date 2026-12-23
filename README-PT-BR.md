@@ -4,11 +4,11 @@
 
 [English](README.md) · [Documentação](docs/pt-br/README.md)
 
-![50 skills canônicas](https://img.shields.io/badge/skills-48-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![Extensão VS Code](https://img.shields.io/badge/editor-VS%20Code-blue) ![Ecossistema multimodelo](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
+![50 skills canônicas](https://img.shields.io/badge/skills-50-blue) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-yellow) ![Extensão VS Code](https://img.shields.io/badge/editor-VS%20Code-blue) ![Ecossistema multimodelo](https://img.shields.io/badge/ecosystem-Gemini%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-purple)
 
 Projetos longos com IA perdem contexto entre sessões. **Memory-Driven Development (MDD)** mantém especificações, decisões, evidências de execução e procedimentos reutilizáveis no Git para que o próximo agente retome o trabalho por um índice pequeno e fontes verificadas.
 
-**MDD é a base do Conn2Flow.** A estrutura de arquivos segue convenções do Spec-Driven Development (SDD). A memória persistente conecta especificações, decisões, execução e validação entre sessões. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.4 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
+**MDD é a base do Conn2Flow.** A estrutura de arquivos segue convenções do Spec-Driven Development (SDD). A memória persistente conecta especificações, decisões, execução e validação entre sessões. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.5 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
 
 ## Como as partes se conectam
 
@@ -43,7 +43,15 @@ Aprendizados verificados ficam em [`memory/learnings/`](memory/learnings/index.m
 ## Quickstart em três passos
 
 1. **Instale o Client.** Na raiz, com Python 3.11+ e um ambiente virtual ativo, rode `python -m pip install -e tools/mdd-client`. Para provisionar um projeto, rode `mdd bootstrap --path ./meu-projeto`.
-2. **Instale a extensão.** Abra o VS Code e use **Extensões → Instalar do VSIX** com `vscode-extension/conn2flow-tools-1.2.4.vsix`. O [guia do painel](docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md) descreve a configuração e os controles.
+2. **Gere e instale a extensão.** O pacote `.vsix` não é versionado no Git, e este repositório ainda não tem release no GitHub com ele. Gere o pacote a partir do seu clone. Com Node.js 22+, rode na raiz:
+
+   ```sh
+   cd vscode-extension
+   npm ci
+   npx @vscode/vsce package --no-dependencies
+   ```
+
+   Os comandos compilam a extensão e criam `vscode-extension/conn2flow-tools-1.2.5.vsix` sem mudar a versão. Não use `npm run package` neste passo, porque ele sobe a versão antes de empacotar. No VS Code, abra **Extensões**, escolha **Instalar do VSIX...** no menu `...`, selecione esse arquivo e recarregue a janela. O [guia do painel](docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md) descreve a configuração e os controles.
 3. **Abra a requisição e ative a persona.** Leia `memory/human-requests/CURRENT.md` quando disponível e o `index.md` da área. Selecione escopo, topologia e autonomia, invoque a persona pelo nome da skill e registre as verificações antes da revisão.
 
 ## Mantenha as skills do projeto atualizadas

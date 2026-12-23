@@ -14,6 +14,11 @@ const DEFAULTS = {
   out: path.join(ROOT, 'catalog', 'home-actions.v1.json')
 };
 
+/** O Git pode entregar o catálogo em CRLF no Windows; o conteúdo comparado é o mesmo. */
+function normalizeEol(text) {
+  return text.replace(/\r\n/g, '\n');
+}
+
 function parseArgs(argv) {
   const args = { ...DEFAULTS, check: false, strict: false, expectedCount: undefined };
   for (let i = 0; i < argv.length; i += 1) {
@@ -48,7 +53,7 @@ function main(argv) {
   for (const problem of result.blocking) process.stdout.write(`[devtools-catalog] aviso: ${problem}\n`);
 
   if (args.check) {
-    const current = fs.existsSync(args.out) ? fs.readFileSync(args.out, 'utf8') : '';
+    const current = fs.existsSync(args.out) ? normalizeEol(fs.readFileSync(args.out, 'utf8')) : '';
     if (current !== text) {
       process.stdout.write('[devtools-catalog] catálogo desatualizado\n');
       return 1;
@@ -63,4 +68,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
-module.exports = { main, parseArgs };
+module.exports = { main, parseArgs, normalizeEol };

@@ -1,5 +1,22 @@
 # Conn2Flow AI Workspace changelog
 
+## 1.2.5 — 2026-12-23
+
+VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.
+
+- These panel commands now show the source and destination and start only after you tick a confirmation box: project and Core updates, file and Core sync to a project, CSS rebuild, skill distribution and the manual remote skill sync. Other commands that write, such as resource sync, still start without this form. Deploy already asked and now also shows the source and the site address.
+- Servers that are not marked as local in `environment.json` get a remote target warning. The panel refuses to start when the destination is unknown or changes while the form is open.
+- The [extension changelog](vscode-extension/CHANGELOG.md) lists the other changes, such as MDD scope, repository cloning and release messages.
+
+Workspace tools
+
+- Notes written in the inbox index while `mdd` or the Python MDD Hub updates it are much less likely to be lost. If another program empties the index, both tools wait up to about two seconds for its text to return.
+- `mdd` and the Python MDD Hub no longer read or write project files through Windows junctions on Python 3.11, and the receipts index handles unusual file names.
+- `conn2flow-hub` has a local channel for agents to warn each other before a Git operation. It is off by default.
+- Current documents no longer show local paths with a user name, and `scripts/tests/check-public-paths.cjs` checks for new ones. Some skills, templates and configuration files still have them.
+- Continuous integration now also tests `conn2flow-hub`, the VS Code extension, the repository checks and the action catalog on Ubuntu and Windows. The Python tests already ran on both systems, and one failure no longer cancels the others.
+- The catalog in `tools/devtools-catalog` now describes the actions of extension 1.2.5, including which ones ask for confirmation.
+
 ## 1.2.4 — 2026-11-24
 
 - Added mdd sync --remote and the mdd update alias, with a shallow shared cache and seed hashes for preserving local skill changes.

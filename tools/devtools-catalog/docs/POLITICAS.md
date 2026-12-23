@@ -1,12 +1,13 @@
 # Políticas independentes de `vscode` — análise REQ-111
 
-Leitura estática da extensão `vscode-extension` 1.2.4. Os 18 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As quatro políticas abaixo receberam revisão manual.
+Leitura estática da extensão `vscode-extension` 1.2.5. Os 20 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As cinco políticas abaixo receberam revisão manual.
 
 | Política | Imports em runtime | Reuso | O que reaproveitar | Cuidados |
 | --- | --- | --- | --- | --- |
 | `releasePolicy` | nenhum | portable | `evaluateReleaseGate`, `createReleaseDraftSuggestion`, `bumpSemver`, `classifyViewerPermission`, `githubRepositoryUrl`, inspeção de documentos | `canPrepare` é sempre `true`; só `canExecute` depende dos bloqueios. `quoteShellArg` monta linha de shell e não deve chegar ao consumidor do catálogo. |
 | `projectConflictsPolicy` | `fs`, `path` | adaptable | Parsers `parseConflictList`/`parseConflictDetails`/`parseMemorySyncReport` e montagem de argumentos | `resolveMddExecutable` toca o disco. Montar argumentos não autoriza executá-los; resolver choque continua exigindo confirmação e respeito à DEC-136. |
-| `agentPromptPolicy` | `path` | portable | `buildAgentPromptIdentity`, `resolvePromptModeKeys`, `findOrphanPlaceholders` | Importa só o tipo `TranslationKey`. Os textos traduzidos ficam no catálogo de localização da extensão. |
+| `agentPromptPolicy` | `path`, `memoryScopePolicy` | portable | `buildAgentPromptIdentity`, `resolvePromptModeKeys`, `findOrphanPlaceholders` | Importa o tipo `TranslationKey` e, desde a 1.2.5, o nome da pasta de memória de `memoryScopePolicy`: leve os dois módulos juntos. Os textos traduzidos ficam no catálogo de localização da extensão. |
+| `memoryScopePolicy` | `fs`, `path`, `url` | adaptable | `inspectMemoryState`, `resolveActiveRequest`, `listMarkdownFiles` | Lê o disco e não grava. A raiz do projeto precisa chegar por parâmetro. |
 | `hubTaskWatcherPolicy` | nenhum | portable | `evaluateTaskEvent`, `evaluateCompletionEvent`, `parseHubPayload` | Avalia a **observação de arquivos**, não o contrato do Hub. Ver abaixo. |
 
 ## Observação de arquivos × contrato real do Hub
@@ -54,8 +55,13 @@ Limites desta análise: a reprodução do glob assume que `**` aceita zero pasta
 
 - Há 103 registros para 101 declarações. Os dois a mais são internos e não declarados: `conn2flow.custom.runTerminal` executa a linha do manifesto com impacto `destructive`, e `conn2flow.custom.openFile` abre arquivos.
 - Três comandos têm destino divergente do rótulo: `docs.openTailwindGuide`, `docs.openDockerGuide` e `docs.openResourcesGuide`. Ficam com `certainty: low` e indisponíveis.
-- `ai.validateSkills` executa a mesma sincronização de `ai.sync`, então o rótulo não corresponde ao comportamento.
+- `ai.sync`, `ai.syncSkills` e `ai.validateSkills` executam o mesmo `ai:sync` do Core. No Core conferido em 23/12/2026 ele só lê as skills, valida os contratos e mostra uma tabela: quem diverge do comportamento é o rótulo de sincronizar, não o de validar.
+- `sdd.runGardening` executa `ai:prune-memories`, que no mesmo Core só mede a memória e avisa. O rótulo fala em executar a poda, mas nada é podado.
+- Esses quatro comandos continuam `local` e indisponíveis: o Core é outro repositório e pode mudar sem que este catálogo perceba.
 - Vários comandos são aliases do mesmo handler: `ai.sync`/`ai.syncSkills`, `projects.addNew`/`registerExisting`, `scaffoldProject`/`scaffoldNew`, `cloneRepository`/`cloneMissing`, `deployWithSelect`/`deployOther` e `openPanelGuide`/`openDevToolsGuide`.
 - `docker.status` só lê, mas a extensão o executa com o impacto padrão `mutating`.
-- 13 ações exigem confirmação no consumidor, embora a extensão não confirme: elevação de autonomia, poda de memória, alteração de `CURRENT.md`, pipelines do Core e de projeto, mescla de template e distribuição de skills a todos os repositórios.
+- 12 ações exigem confirmação no consumidor, embora a extensão não peça confirmação ou só peça em parte: elevação de autonomia (quatro), medição da memória (`sdd.runGardening`), requisição de poda, início de agente, choques de entrega, mescla de template, preparo de release (duas) e inicialização do MDD. Desde a 1.2.5, os pipelines do Core e de projeto, a distribuição de skills e a sincronização manual de skills remotas confirmam na própria extensão.
+- Um teste trava a lista completa das ações que exigem confirmação no consumidor e a forma como a extensão confirma cada uma. Ele confere a **regra curada** em `rules/classification.v1.json`, não o código da extensão: se o comando mudar e a regra não, o teste continua passando. Quem pega essa diferença é a releitura exigida a cada `reviewedFor`.
+- `projects.listConflicts` só abre modal na mesclagem. Sobrescrever e manter seguem direto após a escolha na lista.
+- `release.manager` e `release.installer` são classificados como `local`, como fixa o contrato mínimo da REQ-111, mas o formulário também oferece salvar e executar, que publica depois do gate e do modal final. O formulário não tem caixa de confirmação e o rascunho é salvo no estado do workspace antes de ele abrir; por isso `extensionConfirms` é `none` e a confirmação fica com o consumidor.
 - O rótulo PT-BR de `sdd.runGardening` traz a linha do CLI entre parênteses. O gerador remove esse trecho e registra a remoção em `diagnostics.sanitizedLabels`.

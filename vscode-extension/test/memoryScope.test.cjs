@@ -24,7 +24,7 @@ test.after(() => {
 
 /** Cria a árvore `{ 'caminho/relativo.md': 'conteúdo' }`. O prefixo tem espaços de propósito. */
 function sandbox(files) {
-  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'mdd escopo ')));
+  const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'mdd escopo ')));
   sandboxes.push(base);
   for (const [name, content] of Object.entries(files)) {
     const full = path.join(base, name);
@@ -433,6 +433,7 @@ async function launch(ext) {
   await ext.bridge.launchClaudeGoal(command => sent.push(command));
   return sent;
 }
+// Os dois testes seguintes tiram `base` do comando: o sufixo sorteado da pasta temporária pode conter `INJ`.
 const pickAction = action => items => items.find(item => item.action === action);
 
 test('comando do agente nunca leva ao terminal texto livre do CURRENT.md', async () => {
@@ -446,7 +447,7 @@ test('comando do agente nunca leva ao terminal texto livre do CURRENT.md', async
         const [command, ...rest] = await launch(loadExtension({ folders: [path.join(base, CORE)], pick: pickAction(action) }));
         assert.deepEqual(rest, []);
         assert.match(command, /^(?:claude|npx -y @anthropic-ai\/claude-code) "[^"$`%!\r\n]*"$/);
-        assert.doesNotMatch(command, /INJ/, content);
+        assert.doesNotMatch(command.replaceAll(base, ''), /INJ/, content);
       }
     }
   }
@@ -459,7 +460,7 @@ test('uma REQ em pasta existente com metacaracteres vai ao terminal só pelo ró
     const ext = loadExtension({ folders: [path.join(base, CORE)], pick: pickAction('cli') });
     assert.equal(ext.bridge.getActiveRequestFile().content, 'corpo');
     const [command] = await launch(ext);
-    assert.doesNotMatch(command, /INJ/);
+    assert.doesNotMatch(command.replaceAll(base, ''), /INJ/);
     assert.match(command, /\(REQ-1\)/);
   }
 });

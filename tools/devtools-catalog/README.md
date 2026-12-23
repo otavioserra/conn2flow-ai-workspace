@@ -22,7 +22,7 @@ Dois campos respondem a perguntas diferentes:
   - `editor-ui`: o resultado é o próprio efeito de interface do VS Code (visões, barra de status, árvore, estado do workspace). Não há equivalente. Toda ação `reuse: editor-only` sem base explícita cai aqui.
   - `future-adapter`: o equivalente exige um adaptador com parâmetro explícito, como escopo SDD/MDD vindo do `workspaceState`, remoto Git, navegador externo, área de transferência, CLI ou processo.
 
-Só `data-read` pode ficar disponível. Os bloqueios correspondentes são `editor-ui-only` e `needs-adapter`. Na 1.2.4, ficam 19 `data-read`, 16 `editor-ui` e 66 `future-adapter`, com 15 disponíveis (antes, 24). `bridge.notifyArchitect` só abre o handoff, mostra a visão de controle de versão e um aviso local. Não envia nada ao Master e ficou `editor-ui`.
+Só `data-read` pode ficar disponível. Os bloqueios correspondentes são `editor-ui-only` e `needs-adapter`. Na 1.2.5, ficam 19 `data-read`, 16 `editor-ui` e 66 `future-adapter`, com 15 disponíveis. `bridge.notifyArchitect` só abre o handoff, mostra a visão de controle de versão e um aviso local. Não envia nada ao Master e ficou `editor-ui`.
 
 ## Uso
 
@@ -39,13 +39,15 @@ Códigos de saída: `0` ok; `1` com problema bloqueante (`--strict`) ou catálog
 
 `diagnostics` traz contagem esperada × declarada × registrada, declarações e registros duplicados, comandos declarados sem registro, registrados sem declaração (os internos ficam marcados), registros não resolvidos, comandos sem classificação, regras órfãs, rótulos e traduções ausentes e rótulos saneados.
 
-Ao trocar a versão da extensão, as regras deixam de bater com a versão lida. Todas as ações ficam indisponíveis e aparece o aviso `rules-version-mismatch` até que as regras sejam revisadas e `reviewedFor` seja atualizado.
+O catálogo guarda a linha de cada registro em `src/`. Por isso, qualquer mudança na extensão que desloque essas linhas exige `npm run generate`; a CI (`.github/workflows/node-ci.yml`) roda `npm test` e `npm run check`. A comparação ignora só a diferença entre LF e CRLF.
+
+Ao trocar a versão da extensão, as regras deixam de bater com a versão lida. Todas as ações ficam indisponíveis e aparece o aviso `rules-version-mismatch` até que as regras sejam revisadas e `reviewedFor` seja atualizado. Esse campo atesta a revisão: compare as ações entre as duas versões e corrija a classificação antes de trocar o número. A revisão da 1.2.5 foi feita por agente e aguarda a conferência de Otávio.
 
 ## Arquivos
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `catalog/home-actions.v1.json` | Catálogo gerado para a extensão 1.2.4 |
+| `catalog/home-actions.v1.json` | Catálogo gerado para a extensão 1.2.5 |
 | `schema/home-actions.v1.schema.json` | JSON Schema (2020-12); campos além do mínimo são opcionais |
 | `src/validate.js` | Validador do contrato mínimo, que avisa quando a versão do esquema é incompatível |
 | `src/hubContract.js` | Contrato real do MCP Hub nos dois layouts (diretório histórico e fila isolada `C2F_HUB_QUEUE_DIR`) comparado com a observação da extensão |
