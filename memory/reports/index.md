@@ -22,6 +22,7 @@
 | REP-030 | Onda de 21/12/2026 · Memória única no Hub, na extensão e no sync reverso | REQ-115, REQ-118 e REQ-119 concluídas: Hub, extensão e sync reverso usam só memory/. Três pareceres favoráveis com ressalvas. | [source](<REP-030-onda-2112-memoria-unica.md>) | ready-for-review |
 | REP-031 | Onda de 22/12/2026 · Clonagem, Hub no Docker e memória única nas skills | REQ-120, REQ-121 e REQ-122 concluídas, com parecer favorável da revisão independente e ressalvas registradas. | [source](<REP-031-onda-2212-clonagem-hub-docker-e-skills.md>) | ready-for-review |
 | REP-032 | Segunda onda de 22/12/2026 · Painel, índice de recibos e regras de entrada | REQ-123, REQ-124 e REQ-125 concluídas, com parecer técnico favorável; a REQ-125 tem ressalvas. Falta a homologação de Otávio. | [source](<REP-032-onda-2212-r2-painel-indices-e-regras.md>) | ready-for-review |
+| REP-033 | Onda 22/12 (3) · painel, recibos do Hub, retenção segura e kits | Retorno consolidado das REQ-126 a REQ-129 ao Arquiteto Master. | [source](<REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md>) | ready-for-review |
 
 ## Directories
 

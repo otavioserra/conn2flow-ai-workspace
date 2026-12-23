@@ -1,6 +1,6 @@
 # Terceira onda de 22/12 · preservação da memória e operação do painel
 
-Projeto conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [CURRENT](../CURRENT.md) · [REP-032](../../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md) · [lotes](../../implementation/onda-2212-r3/README.md). Onda aprovada por Otávio em 22/12/2026, em execução. As aprovações da onda anterior não autorizam esta. Testes manuais e homologação humana ao fim da sequência.
+Projeto conn2flow-ai-workspace em ~/OneDrive/Documentos/GIT/conn2flow-ai-workspace, main, dupla supervisionada, categoria B. [CURRENT](../CURRENT.md) · [REP-032](../../reports/REP-032-onda-2212-r2-painel-indices-e-regras.md) · [lotes](../../implementation/onda-2212-r3/README.md). Onda aprovada por Otávio em 22/12/2026 e executada, com revisão independente: REQ-126 e REQ-127 favoráveis, REQ-128 e REQ-129 favoráveis com ressalvas. Aguarda testes manuais e homologação de Otávio; nada homologado. Retorno: [REP-033](../../reports/REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md). As aprovações da onda anterior não autorizam esta. Testes manuais e homologação humana ao fim da sequência.
 
 | Frente | Escopo | REQ e BATCH |
 | --- | --- | --- |

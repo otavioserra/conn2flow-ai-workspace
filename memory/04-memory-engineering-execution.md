@@ -189,3 +189,13 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Conjunto cego do revisor:** o implementador não o lê antes de fechar; depois de lido, o número deixa de medir (REQ-125: 15/36 cego, 36/36 já conhecido; conjunto novo, 25/27).
 - **Inbox:** `memory/raw/inbox` tem índice próprio. O Client foi corrigido; `c2f memory:index` do Core ainda apaga a lista na matriz.
 - **Fim de linha:** preservar LF nos arquivos editados e conferir depois de editar por script no Windows.
+
+## 22/12/2026 · REQ-126 a REQ-129 · Arquiteto de Execução
+
+- Painel VS Code, recibos do Hub, retenção segura no `compact` e kits. Lotes 128 a 131 aguardam testes manuais e homologação; o `compact` não arquivou nada real. Retorno em [REP-033](reports/REP-033-onda-2212-r3-painel-recibos-retencao-e-kits.md).
+- **Testes:** variável de ambiente (`MDD_TEST_NO_PHP`) não isola; usar trava de processos que recusa por padrão, atacada também por `process.binding`, `Worker` e executável de nome falso.
+- **`cmd` nos testes:** usar `cmd /d /c`; sem `/d`, roda o AutoRun do perfil do operador.
+- **Verificador:** toda exceção nova é comparada linha a linha contra a versão anterior; as duas primeiras tentativas da REQ-129 criaram escapes.
+- **Retenção:** decidir pela estrutura do documento e, na dúvida, manter. Ler o documento, não só `items`, antes de aplicar.
+- **`mdd compact` na matriz:** não rodar, nem em simulação (cria `memory/.mdd.lock`); usar cópia.
+- **Painel e Core:** `project:update-all` e `project:sync-core` por SSH não conferem `local` e iniciam sem confirmação.
