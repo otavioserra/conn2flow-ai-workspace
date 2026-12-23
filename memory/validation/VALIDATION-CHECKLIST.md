@@ -1,5 +1,13 @@
 # Validation Checklist
 
+## Onda 4 · 23/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-132](../implementation/infra-agentes/batch-132.md) · Parecer favorável, inclusive na rodada 3. [CI 51312701100](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51312701100) verde em Ubuntu e Windows, Python 3.11 e 3.12, com Ruff e smoke. Homologação de Otávio pendente.
+- [x] [BATCH-133](../implementation/coordenacao-mcp/batch-133.md) · Rodada 1 desfavorável; rodada 2 favorável com ressalvas. Windows 199 aprovados e Linux 197, 0 falhas, em prova local. Homologação de Otávio pendente.
+- [x] [BATCH-134](../implementation/coordenacao-mcp/batch-134.md) · Parecer favorável, com E1 a E5 fechados. Ensaio 16/16; suíte do Hub com 215 aprovados no Windows e 213 no Linux, 0 falhas, em prova local. Nenhum cliente real usou o canal. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-034](../reports/REP-034-onda-4-ci-python-e-avisos-git.md).
+
 ## Onda de 22/12/2026
 
 - [x] [BATCH-122](../implementation/onda-2212/batch-122.md) · Parecer favorável com ressalvas. Homologação de Otávio pendente.

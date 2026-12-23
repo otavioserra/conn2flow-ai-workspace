@@ -42,7 +42,7 @@
 ## Decisões operacionais vigentes
 
 - O Intake Gate continua obrigatório: itens de `sdd/backlog/` não são executáveis até promoção humana para uma requisição e associação a um batch.
-- **Diretriz de Comunicação Multi-Repositório**: Ao gerar instruções prontas para o Humano-no-Loop colar no prompt dos executores ou revisores, SEMPRE incluir explicitamente o identificador do projeto e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) para evitar ambiguidades com múltiplos repositórios abertos simultaneamente.
+- **Diretriz de Comunicação Multi-Repositório**: Ao gerar instruções prontas para o Humano-no-Loop colar no prompt dos executores ou revisores, SEMPRE incluir explicitamente o identificador do projeto e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `~/OneDrive/Documentos/GIT/conn2flow-ai-workspace`) para evitar ambiguidades com múltiplos repositórios abertos simultaneamente.
 
 ## Particularidades do ambiente
 
@@ -199,3 +199,15 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Retenção:** decidir pela estrutura do documento e, na dúvida, manter. Ler o documento, não só `items`, antes de aplicar.
 - **`mdd compact` na matriz:** não rodar, nem em simulação (cria `memory/.mdd.lock`); usar cópia.
 - **Painel e Core:** `project:update-all` e `project:sync-core` por SSH não conferem `local` e iniciam sem confirmação.
+
+## 23/12/2026 · REQ-130 a REQ-132 · Arquiteto de Execução
+
+- CI Python, canal de avisos Git no `mcp-hub` e ensaio. Publicados até `c36d615`, com CI verde; homologação pendente. Retorno em [REP-034](reports/REP-034-onda-4-ci-python-e-avisos-git.md).
+- **CI vermelha esconde falhas:** o pytest falhou antes do smoke, quebrado desde a REQ-128, e o `fail-fast` cancelou os outros jobs. Rodar localmente todos os passos do workflow.
+- **`fail-fast` esconde outras plataformas:** o Windows com Python 3.11 falhava desde `9775a54`, mas seu job era cancelado antes de terminar. Conferir cada job, não só o primeiro vermelho.
+- **Versão mínima do Python precisa de prova própria:** `os.path.isjunction` só existe no 3.12, e a alternativa para 3.11 respondia sempre "não". Rodar a suíte também no 3.11.
+- **Ajuda do Typer em teste:** no GitHub Actions as cores partem o nome das opções. Retirar ANSI antes de comparar e testar com e sem cor.
+- **Recibos:** Client e Hub Python usam a mesma regra em `receipts.py`; mudar e testar os dois juntos.
+- **Estado entre avisos:** testar a sequência seguinte, não só o aviso atual. A baixa de uma sessão expirada sumia no aviso posterior, que saía `confirmed`.
+- **Avisos Git no Hub:** canal desligado e sem notificação automática. Coordenar manualmente até a prova com clientes reais.
+- **Links públicos:** relatório e lote não devem apontar para `memory/raw/`, que não é publicado.

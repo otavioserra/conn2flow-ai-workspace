@@ -195,4 +195,7 @@ Os roteiros de D foram repetidos na versão nova. As sequências de A1 saem com 
 | N4 | Se o processo morre entre o `write_uncertain` e a reversão do início, o aviso fica `started`, e repetir `begin` devolve `started: true` com `newStart: false`. Por isso, agir só com `newStart: true`. Deduzido do código por D, não reproduzido | Documentada e aplicada no consumidor do [BATCH-134](batch-134.md) |
 | A4, residual | Um aviso `started` pode voltar a `announced` se um processo congelar mais de 3 s ao gravar | Documentada |
 
-Homologação humana pendente pelo uso.
+## Fechamento · 23/12/2026
+
+Publicado em `origin/main` no commit `302baec6c290a7dc83e9e0b7b66c98246c13c714`, sem push forçado. O README do Hub nesse commit também traz texto da [REQ-132](../../human-requests/coordenacao-mcp/req-132.md).
+A CI do repositório não roda a suíte do `mcp-hub`: a prova é local, em Windows e Linux. Homologação humana pendente pelo uso.

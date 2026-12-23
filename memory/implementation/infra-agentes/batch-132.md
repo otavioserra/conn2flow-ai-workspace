@@ -1,7 +1,7 @@
 ---
 id: "BATCH-132"
 title: "MDD Python · Índice de recibos e ajuda do CLI em Linux"
-status: "in-progress"
+status: "ready-for-review"
 date: "2026-12-22"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
@@ -11,14 +11,15 @@ summary_medium: "Investigar duas falhas do MDD Python em Linux sem reduzir a cob
 
 # BATCH-132 · Validação do MDD Python
 
-[REQ-130](../../human-requests/infra-agentes/req-130.md) · Acionada por Otávio, publicada até a rodada 2; rodada 3 em execução. Registrar aqui a base conferida pelo subagente Git na abertura e os commits, hashes remotos, CI e resíduos ao fechar a onda. Base ca032aa, [CI 51112657276](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51112657276).
+[REQ-130](../../human-requests/infra-agentes/req-130.md) · Acionada por Otávio, publicada em `origin/main` e com a CI verde. Aguarda homologação de Otávio. Base inicial: ca032aa, [CI 51112657276](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51112657276).
 
 - [x] Reproduzir e diagnosticar os dois casos.
 - [x] Registrar correções, testes e cobertura.
 - [x] Revisão independente. Rodada 1: favorável com ressalvas. Parecer final, após o ajuste B1: favorável, sem impeditivos.
 - [x] Rodada 3: corrigir a falha do Windows com Python 3.11.
-- [ ] Revisão independente da rodada 3.
-- [ ] Conferir matriz remota após publicação autorizada e devolver para homologação.
+- [x] Revisão independente da rodada 3: favorável.
+- [x] Conferir a matriz remota após a publicação: verde nos quatro ambientes.
+- [ ] Homologação humana. Só Otávio homologa.
 
 ## Rodada 1 · Implementador B · 23/12/2026
 
@@ -66,7 +67,7 @@ Mutações: 23 de 23 detectadas. Cada correção foi desfeita separadamente, inc
 
 ### Limitações
 
-- Python 3.11 não foi executado localmente; depende da CI.
+- Python 3.11 não foi executado nas rodadas 1 e 2. Coberto na rodada 3 e na CI.
 - Uma entrada crua colada na lista gerada, sem comentário junto, é tratada como gerada, mesmo que uma pessoa a tenha digitado. Fora da lista, ou com comentário, o texto não muda.
 - Se o recibo com quebra de linha no nome já saiu da pasta, o texto cru dele permanece como anotação, e entradas cruas que estavam abaixo podem ficar repetidas.
 - Barra invertida antes de pontuação em nota de uma pessoa: a nota não muda, então o link escrito nela continua apontando para outro nome no Markdown. O recibo ganha entrada própria, com link válido.
@@ -87,7 +88,7 @@ Mutações: 23 de 23 detectadas. Cada correção foi desfeita separadamente, inc
 | Windows, suíte completa | 970 aprovados, 0 falhas; 96,21% |
 | Smoke, Linux e Windows | PASS |
 
-Faltam Python 3.11 e a matriz remota.
+Python 3.11 e a matriz remota foram cobertos na rodada 3.
 
 **Ajuste B1, no Client e no Hub:** um destino com barra invertida antes de pontuação ASCII, como `p\!q.json`, não conta mais como recibo listado, porque o Markdown lê `p!q.json`. Antes, o recibo podia ficar sem link válido. A nota da pessoa não muda e repetir não altera o índice. Testes novos nos dois lados, inclusive no Windows.
 
@@ -118,7 +119,7 @@ Na árvore real rodaram somente Ruff e os três arquivos de teste alterados: 314
 | Windows, Python 3.12, suíte completa | 982 aprovados, 0 falhas; 96,21% |
 | Smoke, Linux e Windows | PASS |
 
-A reconferência acrescentou a limitação da lista vazia (rodada 1). Faltam Python 3.11, a matriz remota e a homologação de Otávio.
+A reconferência acrescentou a limitação da lista vazia (rodada 1). Python 3.11 e a matriz remota foram cobertos na rodada 3.
 
 ## Rodada 3 · Junctions no Python 3.11 · 23/12/2026
 
@@ -167,4 +168,24 @@ Uma regra única, `is_link`: link simbólico ou item cuja etiqueta de reparse é
 - Se a pasta que contém a junction precisar ter o índice refeito, `mdd index` e `compact --apply` continuam parando com erro, sem alterar nada do outro lado. Já era assim no 3.12.
 - `db.py` e `feedback.py` ainda listam arquivos através de junction, em qualquer versão. O primeiro ignora o que sai do projeto. No segundo, a listagem recusa, mas a contagem de repetições pode ler registros do outro lado. Fora desta correção.
 - `remote_sync.py` recusa cache em qualquer ponto de reparse, inclusive de nuvem. Mantido por ser mais restritivo.
-- O smoke no Windows ainda não foi concluído na CI.
+- Arquivos do OneDrive que estão só na nuvem foram provados por simulação.
+
+## Fechamento · 23/12/2026
+
+**Parecer do revisor D sobre a rodada 3: favorável.** 16 de 16 mutações detectadas, sem perda de desempenho. Registro feito a partir do resumo transmitido pelo Arquiteto de Execução.
+
+Commits em `origin/main`, sem push forçado: `fdcd96b44e2815be5b1d074dda829c5a2449f5d1` (rodadas 1 e 2) e `c36d615589bd1fea0c4d99dc89f149951f6f37f2` (rodada 3).
+
+[CI 51312701100](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51312701100) em `c36d615`: verde. Ruff e smoke, com 11 verificações, aprovados nos quatro jobs.
+
+| Job | Aprovados | Falhas | Pulados | Cobertura |
+| --- | --- | --- | --- | --- |
+| Ubuntu, Python 3.11 | 997 | 0 | 3 | 96,10% |
+| Ubuntu, Python 3.12 | 998 | 0 | 2 | 96,10% |
+| Windows, Python 3.11 | 999 | 0 | 1 | 96,27% |
+| Windows, Python 3.12 | 1000 | 0 | 0 | 96,25% |
+
+Achados de D anteriores à onda, encaminhados ao Master no [REP-034](../../reports/REP-034-onda-4-ci-python-e-avisos-git.md):
+
+- `feedback.py:104` e `:111`: com junction na caixa de feedback, `mdd feedback submit` grava o registro e termina com erro; repetir duplica. Nada é gravado fora do projeto.
+- `db.py:172`: arquivos vistos por junction interna são reindexados sem necessidade.

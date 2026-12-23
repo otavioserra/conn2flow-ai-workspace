@@ -6,7 +6,7 @@ date: "2026-12-22"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Comprovar o aviso entre clientes, testar mudanças de base e documentar a alternativa manual."
-summary_medium: "Comprovar o aviso entre clientes, testar mudanças de base e documentar a alternativa manual.\nEnsaio com programas de teste e guias PT e EN prontos. Nenhum cliente real usou o canal. Parecer favorável com ressalvas, ajustes da rodada 2 em reconferência."
+summary_medium: "Comprovar o aviso entre clientes, testar mudanças de base e documentar a alternativa manual.\nEnsaio com programas de teste e guias PT e EN prontos. Nenhum cliente real usou o canal. Parecer favorável, com os cinco achados corrigidos e reconferidos."
 request: "REQ-132"
 branch: "main"
 category: "B"
@@ -16,18 +16,18 @@ autonomy: "autonomo_monitorado"
 
 # BATCH-134 · Clientes e ensaio de coordenação Git
 
-[REQ-132](../../human-requests/coordenacao-mcp/req-132.md). Implementação: E (Opus 5.6 Medium). Revisão independente: D, favorável com ressalvas. D ainda reconfere os ajustes da rodada 2.
+[REQ-132](../../human-requests/coordenacao-mcp/req-132.md). Implementação: E (Opus 5.6 Medium). Revisão independente: D, favorável com ressalvas na rodada 1 e favorável na reconferência da rodada 2.
 
 - [x] Confirmar atribuição e base.
 - [x] Registrar provas e limitações.
-- [x] Revisão independente por D: favorável com ressalvas. Reconferência dos ajustes da rodada 2 em andamento.
+- [x] Revisão independente por D: favorável com ressalvas. Reconferência da rodada 2 favorável, com E1 a E5 fechados.
 - [ ] Homologação humana pelo uso. Só Otávio homologa.
 
 ## Rodada 1 · E · 23/12/2026
 
 ### Base
 
-main em `1e70554ef63e1a3958ba033bf24a06b0404dc36e`, com a REQ-131 aplicada na árvore e ainda sem commit ([BATCH-133](batch-133.md), parecer favorável com ressalvas na
+main em `1e70554ef63e1a3958ba033bf24a06b0404dc36e`, com a REQ-131 aplicada na árvore, então sem commit ([BATCH-133](batch-133.md), parecer favorável com ressalvas na
 rodada 2). O contrato, `mcp-hub/src` e `mcp-hub/dist` não foram alterados. `dist` é igual a uma compilação nova feita em pasta temporária.
 
 ### O que mudou
@@ -135,4 +135,9 @@ O ensaio passou de 13 para 16 cenários. `src` e `dist` do Hub não mudaram.
 Mutações nos consumidores: 22 (as 19 da rodada 1 e 3 novas), todas detectadas com os testes finais. Links, âncoras e estrutura PT/EN conferidos de novo. O validador
 mantém somente as três falhas anteriores a este lote.
 
-A reconferência de D e a homologação humana estão pendentes.
+## Fechamento · 23/12/2026
+
+**Reconferência do revisor D: favorável.** E1 a E5 fechados. Registro feito a partir do resumo transmitido pelo Arquiteto de Execução.
+
+Publicado em `origin/main` no commit `9fefa82f59ba5cd5cf47b5f07b680fe4f54b6adf`, sem push forçado. O README do Hub entrou no commit da REQ-131, `302baec`.
+A CI do repositório não roda a suíte do `mcp-hub`: a prova é local, em Windows e Linux. Homologação humana pendente pelo uso.
