@@ -1,6 +1,6 @@
 # Conn2Flow Tools changelog
 
-## Unreleased
+## 1.2.5 — 2026-12-23
 
 - `memory/` is now the only MDD folder the extension reads or writes. Projects that only have `sdd/` get migration guidance, and projects with neither folder get initialization guidance. No files are created in either case.
 - The selected scope is never swapped for another open project. Folders that are not in `environment.json` can now be selected as a scope, and the selection is remembered.
@@ -12,8 +12,8 @@
 - Core commands (Core update, resources, CSS, deploy, project sync, project update, AI sync and memory check) now run PHP directly with separate arguments, whatever terminal is active. Before, with PowerShell or with no terminal, Windows could open the "Open with" dialog instead of running the command. Output still appears in the task terminal, where it can be interrupted.
 - Core commands and releases put Git Bash first on PATH on Windows, so the Core scripts no longer depend on opening VS Code from Git Bash.
 - Core commands are refused, with the reason, when the project identifier is invalid, PHP is missing, the Core CLI is missing, more than one Core could be used or the project comes from the `environment.json` of another Core.
-- Syncing project files now shows the source, the destination and what will change, and only starts after explicit confirmation. Cancelling or closing the form runs nothing.
-- Updating a project, sending the Core to a project, updating the Core, rebuilding the project CSS, distributing skills to the repositories and the manual remote skill sync now show the source, the destination and what will change, and only start after explicit confirmation. Updating a project also warns about maintenance mode. Before, one click started them.
+- Syncing project files (`project:sync-files`) now shows the source, the destination and what will change, and only starts after explicit confirmation. Cancelling or closing the form runs nothing.
+- Updating a project (`project:update-all`), sending the Core to a project (`project:sync-core`), updating the Core, rebuilding the project CSS, distributing skills to the repositories and the manual remote skill sync now show the source, the destination and what will change, and only start after explicit confirmation. Updating a project also warns about maintenance mode. Before, one click started them.
 - Confirmations highlight remote targets in text: SSH servers, and sites updated over HTTP, without `"local": true` in `environment.json`. Any other value, including the text `"true"`, counts as remote.
 - The confirmation tells in advance when the Core will refuse the CSS rebuild, or stages of the project update, because the project is not marked as local.
 - The deploy form now shows the source and the site address.
@@ -23,6 +23,7 @@
 - Releases and delivery conflicts are refused when more than one Core could be used, before Git, GitHub or the Core CLI is called. A release only runs in the Core where its draft was prepared, so drafts saved by an earlier version must be prepared again.
 - An exclusive command no longer starts if another one began while its confirmation was open.
 - The skill validation command no longer shows a fixed number of skills.
+- Development only: the extension test suite runs under a process guard (`test/support/processGuard.cjs`) that refuses any process not explicitly allowed. It is not part of the installed extension.
 
 ## 1.2.4 — 2026-11-24
 
