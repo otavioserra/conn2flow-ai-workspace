@@ -27,3 +27,7 @@ Em 23/12/2026, Otávio confirmou a retirada de `BATCH-078-site-css-preimage.zip`
 2. Bloquear no verificador público arquivos compactados e evidências acima de um tamanho definido.
 3. Guardar evidência bruta fora do repositório público e versionar só a síntese.
 4. Decidir com Otávio sobre o histórico do Git, que ainda contém o arquivo retirado. Reescrevê-lo exige push forçado e autorização própria.
+
+## Situação após a Onda 8 (23/12/2026)
+
+Itens 1 e 2 feitos (`REQ-141` / `BATCH-143`): inventário no [REP-038](../reports/REP-038-inventario-completions-e-memory-raw.md) e recusa de pacotes e arquivos novos acima de 256 KB em `completions/` e `memory/raw/`. A guarda roda só no comando local, não na CI. Faltam a decisão de Otávio, a retirada (Onda 9) e a decisão sobre o histórico do Git.

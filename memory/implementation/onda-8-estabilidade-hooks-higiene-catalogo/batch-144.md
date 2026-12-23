@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-142 executada: catálogo revisto para a 1.2.5, memoryScope corrigido, Node CI ampliada e READMEs/CHANGELOG em 1.2.5. Revisão independente favorável na rodada 2; faltam a CI publicada e a homologação."
+summary_short: "Catálogo 1.2.5, Node CI ampliada e README/CHANGELOG atualizados. Revisão favorável e CI verde; falta a homologação."
 summary_medium: "REQ-142 (Onda 8) implementada e provada em clones limpos no Windows e no Linux.\nPreserva intactos vscode-extension/src/ e vscode-extension/package.json (conn2flow-tools-1.2.5.vsix)."
 request: "REQ-142"
 ---
@@ -25,7 +25,7 @@ Executado em 23/12/2026 pelo Executor E, a partir de `81618d5`. Sem commit: o co
 - [x] Atualizar `README.md`, `README-PT-BR.md` e `CHANGELOG.md` para `v1.2.5` e `50` skills canônicas.
 - [x] Corrigir os achados da rodada 1 da revisão independente (favorável com ressalvas).
 - [x] Revisão independente: parecer favorável na rodada 2.
-- [ ] Node CI 6/6 verde em Ubuntu e Windows.
+- [x] Node CI 6/6 verde em Ubuntu e Windows, em `0bb1b9b`: [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996). Também verde em `ad7da8e`: [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963).
 - [ ] Conferência da classificação das ações por Otávio (ver abaixo).
 - [ ] Homologação humana (Otávio).
 
@@ -81,7 +81,7 @@ Fonte: API do GitHub (`gh api`), em 23/12/2026. Em cada uma, `v7` aponta para a 
 
 - **Caminhos novos** em `push` e `pull_request`: `tools/**`, `.claude/hooks/**`, `.claude/settings.json`, `.gemini/hooks.json` e `.codex/hooks.json`. O `settings.json` não estava na REQ: entrou por decisão da coordenação, porque registra a trava da REQ-140 e `check-agent-rules.cjs` o examina.
 - **`scripts-tests`** ganhou três passos com `!cancelled()`: o teste da trava `PreToolUse` e, no catálogo, `npm test` e `npm run check`. O catálogo não tem dependências, então dispensa `npm ci`.
-- **`timeout-minutes` do job: 10 → 15.** Dois arquivos podem gastar 4 minutos cada; com 10, o job poderia cair antes de o limite por arquivo dizer qual travou.
+- **`timeout-minutes` do job: 10 → 20** (ajustado na REQ-140, cuja suíte tem limite próprio de 8 minutos). Com 10, o job poderia cair antes de o limite por arquivo dizer qual travou.
 - **O contorno de `TEMP`/`TMP` saiu** do job da extensão: a suíte inteira passa com nome curto.
 - `mdd-python.yml` não foi alterado e segue com `checkout@v4`, `setup-python@v5` e `setup-node@v4`.
 
@@ -126,10 +126,13 @@ Clones limpos com estas mudanças, Node 22.24.0, limite de 4 núcleos na suíte 
 
 ## Limitações
 
-- O workflow depende de `scripts/tests/check-pre-tool-guard.test.cjs`, da REQ-140, ainda não rastreado. Os dois precisam ir no mesmo push; sem o arquivo, `scripts-tests` reprova nos dois sistemas.
+- O workflow depende de `scripts/tests/check-pre-tool-guard.test.cjs`, da REQ-140, publicado antes dele em `b3c9e8a`.
 - Os efeitos dos comandos do Core foram lidos no Core local em 23/12/2026. O catálogo não percebe se ele mudar.
-- A CI publicada ainda não rodou com estas mudanças. As actions v7 foram conferidas pela documentação e pelo `actionlint`, não em um runner.
 - A revisão das ações é leitura estática: nenhum comando foi executado em uma janela do VS Code.
 - Qualquer mudança em `vscode-extension/src/` que desloque os registros reprova a CI até alguém rodar `npm run generate` no catálogo.
 - O guia de publicação do Marketplace, fora deste escopo, ainda cita a 1.2.0.
 - Pendência fora do escopo: `docs/pt-br/` e `docs/en/` ainda citam 48 skills.
+
+## CI publicada · 23/12/2026
+
+Commit `0bb1b9b`, tentativa 1: [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) com 6 de 6 jobs verdes, já com as actions v7, e [MDD Python 51443532146](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443532146) com 4 de 4. Catálogo com 28 / 0 / 1 e extensão com 413 / 0 / 3 no Windows e 411 / 0 / 5 no Ubuntu. Retorno: [REP-039](../../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).

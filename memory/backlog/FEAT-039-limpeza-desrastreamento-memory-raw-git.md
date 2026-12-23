@@ -16,3 +16,7 @@ Origem: [REP-036](../reports/REP-036-onda-6-sanitizacao.md) §2.1 e [DEC-007](..
 Existem 284 arquivos já rastreados em `memory/raw/` contendo caminho com nome de usuário (oriundos de ondas anteriores, como `9775a54`). Pela `DEC-136`, nenhum arquivo é removido ou desrastreado (`git rm --cached`) sem inventário prévio e confirmação nominal de Otávio. O histórico antigo do Git não será reescrito.
 
 **Complemento de 23/12/2026 (segunda opinião):** `git ls-files memory/raw` conta 626 arquivos rastreados, dos quais 402 são `.log`. A busca literal por caminho com o nome de usuário achou 228; o critério difere do usado para os 284. Otávio confirmou nominalmente só a retirada do zip de `completions/` ([FEAT-042](FEAT-042-evidencias-pesadas-completions-repo-publico.md)); para `memory/raw/`, apresentar o inventário e pedir a confirmação.
+
+## Situação após a Onda 8 (23/12/2026)
+
+Inventário concluído no [REP-038](../reports/REP-038-inventario-completions-e-memory-raw.md) (`REQ-141` / `BATCH-143`), sem retirada. Os 228 e os 284 arquivos medem o mesmo padrão: a diferença são 56 logs em UTF-16, que o `git grep` não lê. Falta a decisão nominal de Otávio; a retirada fica para a Onda 9.

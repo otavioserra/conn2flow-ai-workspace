@@ -237,3 +237,12 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Subir a versão da extensão** desatualiza `tools/devtools-catalog` (`reviewedFor`) e os README da raiz. Não regenerar o catálogo sem revisão humana.
 - **TEMP com nome curto no Windows (`~1`):** a extensão recusa a pasta. Em teste, usar `fs.realpathSync.native`.
 - **`npm test` no Linux:** o `sh` trata `**` como `*`. Passar o padrão entre aspas para o Node expandir.
+
+## 23/12/2026 · REQ-139 a REQ-142 · Arquiteto de Execução
+
+- Hub sem `EPERM` (`ad7da8e`), trava de Git que bloqueia (`b3c9e8a`), inventário e guarda pública (`b996e5f`) e catálogo 1.2.5 na CI (`0bb1b9b`); homologação pendente. Retorno em [REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).
+- **`EPERM` no Windows ao regravar arquivo recém-criado por hard link:** apagar o temporário antes de fechá-lo. Medido: 14 recusas em 800 na ordem antiga, 0 na nova. Só tentar de novo não bastou.
+- **`PreToolUse` por cliente:** Claude Code e Codex bloqueiam com saída 2; Antigravity só com saída 0 e `decision: deny`, e lê `.agents/hooks.json`; Gemini CLI usa `BeforeTool` em `.gemini/settings.json`. Detalhes no [lote 142](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md).
+- **Windows sem Git Bash:** o Claude Code roda o hook no PowerShell, e uma linha só de `sh` bloquearia todos os comandos. Testar a linha do `settings.json` nos dois shells.
+- **Teste que refaz a rodada:** conferir também a rodada descartada; senão ele esconde o defeito que deveria acusar.
+- **`mcp-hub/dist/` é versionado e a CI o recompila:** ela fica verde mesmo com o `dist/` do Git desatualizado.

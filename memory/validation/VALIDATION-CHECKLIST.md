@@ -1,5 +1,14 @@
 # Validation Checklist
 
+## Onda 8 · 23/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-141](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · Favorável na rodada 2. Cinco rodadas completas seguidas em cada sistema: 260/0/0 no Windows e 258/0/2 no Linux. [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963) verde, 6 de 6 jobs. Homologação de Otávio pendente.
+- [x] [BATCH-142](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) · Rodada 1 reprovada, rodada 2 favorável. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde: 27/0/1 no Windows e 21/0/0 no Ubuntu. Sem sessão real de Codex, Antigravity e Gemini CLI. Homologação de Otávio pendente.
+- [x] [BATCH-143](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) · Favorável na rodada 3. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde: 32/0/0 nos dois sistemas. Nada retirado do Git. Decisão e homologação de Otávio pendentes.
+- [x] [BATCH-144](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) · Favorável na rodada 2. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde, 6 de 6 jobs, e [MDD Python 51443532146](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443532146) verde, 4 de 4. Conferência do catálogo e homologação de Otávio pendentes.
+
+Resumo e roteiro manual: [REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).
+
 ## Onda 7 · 23/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-138](../implementation/onda-7-blindagem-ci-vsix/batch-138.md) · Parecer favorável na rodada 2. Windows com Python 3.12.4: Ruff aprovado, 1.113 aprovados, 0 falhas, 96,45%, `verify_mdd` PASS. Homologação de Otávio pendente.

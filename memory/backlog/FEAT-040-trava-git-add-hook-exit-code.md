@@ -29,3 +29,7 @@ Origem: parecer de segunda opinião pedido por Otávio em 23/12/2026. Rascunho p
 1. Bloquear com o contrato oficial de cada cliente e cobrir `git commit -a/-am` e `git -C <pasta> add -A`.
 2. Testar o script e provar o bloqueio em uma sessão real, em repositório descartável.
 3. Propagar à matriz, aos 8 satélites e aos kits PT/EN.
+
+## Situação após a Onda 8 (23/12/2026)
+
+Itens 1 e 2 feitos na matriz e nos kits PT/EN (`REQ-140` / `BATCH-142`, commit `b3c9e8a`). A prova em sessão real existe só no Claude Code. Falta levar aos 8 satélites (Onda 10) e decidir o registro da trava em Antigravity e Gemini CLI ([REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md), seção 2).

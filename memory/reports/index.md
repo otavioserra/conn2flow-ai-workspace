@@ -27,6 +27,8 @@
 | REP-035 | Onda 5 · Confirmação no painel e notas preservadas na inbox | Retorno das REQ-133 e REQ-134: confirmação no painel VS Code e notas preservadas no índice da inbox. Falta a homologação de Otávio. | [source](<REP-035-onda-5-melhorias-p0.md>) | ready-for-review |
 | REP-036 | Onda 6 · Caminhos com nome de usuário fora dos documentos vigentes | Retorno da REQ-135: documentos sanitizados, verificador criado e exceções justificadas. A CI não roda nesta onda. Falta a homologação de Otávio. | [source](<REP-036-onda-6-sanitizacao.md>) | ready-for-review |
 | REP-037 | Onda 7 · Notas da inbox protegidas, CI Node/TS e pacote 1.2.5 da extensão | Retorno das REQ-136, REQ-137 e REQ-138: proteção da inbox, CI Node/TS e pacote 1.2.5 pronto para instalar. Falta a homologação de Otávio. | [source](<REP-037-onda-7-blindagem-ci-vsix.md>) | ready-for-review |
+| REP-038 | Inventário de completions/ e memory/raw/ para decisão de Otávio | 805 arquivos inventariados em blocos para confirmação nominal: recomenda-se retirar 384 do índice e manter 421. Nada foi removido. | [source](<REP-038-inventario-completions-e-memory-raw.md>) | ready-for-review |
+| REP-039 | Onda 8 · Hub estável no Windows, trava de Git que bloqueia, inventário público e catálogo 1.2.5 | Hub no Windows, trava de Git, inventário público e catálogo 1.2.5. Faltam as decisões e a homologação de Otávio. | [source](<REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md>) | ready-for-review |
 
 ## Directories
 

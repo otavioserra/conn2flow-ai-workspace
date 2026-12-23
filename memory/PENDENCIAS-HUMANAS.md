@@ -16,12 +16,21 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 - [ ] Instalar a extensão 1.2.5, que pede confirmação antes de gravar em um ambiente ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md), seção 5).
 - [ ] Autorizar a atualização da [memória do Chefe](03-memory-engineering-chief.md), que ainda cita `sdd/`, 45 skills e a extensão 1.1.3.
-- [ ] Decidir se `memory/raw/` bruto sai do Git ([FEAT-039](backlog/FEAT-039-limpeza-desrastreamento-memory-raw-git.md)).
-- [ ] Decidir se o histórico do Git será reescrito para eliminar o arquivo já retirado ([FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md)).
+- [ ] Decidir quais blocos de `completions/` e `memory/raw/` saem do Git. O inventário e as respostas prontas estão no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md), seção 1. Responde o [FEAT-039](backlog/FEAT-039-limpeza-desrastreamento-memory-raw-git.md) e a parte de inventário do [FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md).
+- [ ] Decidir se o histórico do Git será reescrito para eliminar o arquivo já retirado ([FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md)). A decisão do REP-038 não inclui isso: o que for retirado também continua no histórico.
+- [ ] Aprovar de novo o hook da trava de Git no Codex, em `/hooks` ([REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md), seção 2).
+- [ ] Conferir a classificação das ações do catálogo para a 1.2.5 ([BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md)).
 
-## Homologações: 33 lotes em 23/12/2026
+## Homologações: 37 lotes em 23/12/2026, após a Onda 8
 
 A lista vem do `status` de cada lote. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 8
+
+- [ ] [BATCH-141](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) / REQ-139 · Hub no Windows sem falha por arquivo em uso · roteiro no [REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)
+- [ ] [BATCH-142](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) / REQ-140 · Trava de `git add -A`, `git commit -a` e cópia manual · roteiro no [REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)
+- [ ] [BATCH-143](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) / REQ-141 · Inventário dos arquivos públicos e guarda no verificador · roteiro no [REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)
+- [ ] [BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) / REQ-142 · Catálogo de ações 1.2.5, Node CI e README · roteiro no [REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)
 
 ### Ondas 4 a 7
 

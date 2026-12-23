@@ -28,3 +28,7 @@ A Onda 7 constava como encerrada tecnicamente com a Node CI vermelha na `main` (
 1. Exigir, no fechamento, o run verde do commit final, com link.
 2. Fazer o preflight ou o `mdd` recusar `[[PENDENTE` em relatório de onda encerrada.
 3. Avaliar os testes de Node antes do push.
+
+## Situação após a Onda 8 (23/12/2026)
+
+Regra cumprida à mão no fechamento: CIs verdes com link e relatório sem marcador pendente ([REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)). Falta a recusa automática no `mdd` ou no preflight e a regra nas skills (Onda 9).

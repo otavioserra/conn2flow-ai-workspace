@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REP-038 pronto para decisão de Otávio, sem remoção; verificador recusa pacotes e arquivos acima de 256 KB e corrige o B2. Revisão da rodada 3 favorável; falta a homologação."
+summary_short: "Inventário REP-038 e guarda contra arquivos pesados prontos. Nada retirado do Git; faltam a decisão e a homologação."
 summary_medium: "REQ-141 implementada: inventário REP-038 com 179 e 626 arquivos em blocos, nota do zip e guarda no verificador público.\nNenhum arquivo saiu do Git (DEC-136).\nAs rodadas 2 e 3 atendem os achados da revisão.\nA revisão da rodada 3 foi favorável; falta a homologação."
 request: "REQ-141"
 ---
@@ -21,6 +21,7 @@ request: "REQ-141"
 - [x] Registrar nota factual sobre `BATCH-078-site-css-preimage.zip` (`030299b`) em `memory/implementation/batch-078.md` e `memory/human-reviews/rev-078.md`.
 - [x] Corrigir achado `B2` e adicionar bloqueio de pacotes compactados e arquivos `> 256 KB` em `scripts/tests/check-public-paths.cjs` + testes em `scripts/tests/check-public-paths.test.cjs`.
 - [x] Revisão independente favorável.
+- [x] Node CI 6/6 verde em `0bb1b9b`, com os testes do verificador: [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996).
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 (Executor C, 23/12/2026)
@@ -80,7 +81,7 @@ Parecer: **favorável com ressalvas**. O R1 bloqueia o commit do REP-038.
 
 - **REP-038:** a recomendação passou de 363 para **384 arquivos a retirar (17,9 MB)** e **421 a manter (2,1 MB)**. Foram refeitos totais, bytes, hashes das listas, anexos, frase de decisão e resumos.
 - **A4a, 19 arquivos:** os 14 da revisão e mais 5 achados na varredura: `BATCH-068-executor-receipt.json`, `BATCH-075-worktree-cleanup.json`, `BATCH-076-test-summary.json`, `BATCH-077-before-propagation.json` e `BATCH-078-maintenance.py`.
-- **A4c, 17 arquivos:** 15 XML e 2 resumos JSON. `BATCH-076-test-summary.json` também o traz.
+- **A4c, 17 arquivos:** 15 XML e 2 resumos JSON.
 - **Varredura:** commits, branches, caminhos, títulos e assuntos de commit dos repositórios privados vizinhos, só leitura. Nenhum sinal em A5, B2, B3a, B3b e B4.
 - **Fora do inventário:** parte da informação do B3c também está em documentos de `memory/` fora das duas pastas. O REP-038 avisa; o tratamento exige item próprio.
 - **Verificador:** retirada a checagem `isFile` do aviso de não rastreados. Ela não mudava o resultado em pastas e escondia do aviso um link simbólico com nome de pacote, que é recusado depois do `git add`.
@@ -138,3 +139,7 @@ Revisor D, 23/12/2026. Parecer: **favorável, sem bloqueio**.
 - Em aberto, cosmético: trocar `lstat` por `stat` no aviso de não rastreados não reprova teste.
 - Não verificado: CI publicada e link simbólico real no Windows.
 - A homologação humana segue aberta.
+
+## CI publicada · 23/12/2026
+
+[Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996), commit `0bb1b9b`, tentativa 1: 6 de 6 jobs verdes. Testes do verificador com 32 / 0 / 0 no Windows e no Ubuntu; o teste do link simbólico, pulado no computador local, rodou nos dois. A CI não examina o repositório com a guarda. Retorno: [REP-039](../../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).

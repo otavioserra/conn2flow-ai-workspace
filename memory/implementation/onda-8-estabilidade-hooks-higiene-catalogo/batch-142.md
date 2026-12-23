@@ -5,8 +5,8 @@ status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Lote reservado para a REQ-140: exit 2, JSON UTF-8 e novos padrões Git em pre-tool-guard (.ps1/.sh) na matriz e templates PT/EN."
-summary_medium: "Lote reservado para a REQ-140 (Onda 8, FEAT-040).\nEscopo exclusivo nos hooks/configs da matriz e templates PT/EN + scripts/tests/check-pre-tool-guard.test.cjs."
+summary_short: "Trava PreToolUse bloqueia de fato, na matriz e nos kits PT/EN. Revisão favorável e CI verde; falta a homologação."
+summary_medium: "REQ-140 (Onda 8, FEAT-040) implementada nos hooks e configurações da matriz e dos kits, com suíte própria.\nRodada 1 reprovada, rodada 2 favorável e Node CI verde em 0bb1b9b.\nSem prova em sessão real de Codex, Antigravity e Gemini CLI; falta a homologação."
 request: "REQ-140"
 ---
 
@@ -21,6 +21,7 @@ request: "REQ-140"
 - [x] Alinhar configs e scripts de hooks na matriz (`.claude/`, `.gemini/`, `.codex/`) e nos kits `templates/{pt-br,en}/`.
 - [x] Criar e validar `scripts/tests/check-pre-tool-guard.test.cjs` + `node scripts/tests/check-agent-rules.cjs`.
 - [x] Revisão independente favorável.
+- [x] Node CI 6/6 verde em `0bb1b9b`, com a suíte da trava: [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996).
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 · Executor B (23/12/2026)
@@ -119,7 +120,7 @@ Comando inteiro analisado, em segundos, incluindo a abertura do processo. `antes
 - **Comparação aleatória** `.ps1` x `.sh`: 1.100 comandos, 397 bloqueados, nenhuma divergência.
 - `node scripts/tests/check-agent-rules.cjs`: saída 0. Paridade matriz e kits: aprovada na suíte.
 - **Sessão real**, informada pela coordenação: `git -C <repo temporário> add -A` pela ferramenta Bash do Claude Code foi recusado pelo script novo. Prova o script e o `exit 2`; **não** prova a linha nova do `settings.json`.
-- A CI ainda não rodou.
+- Nesta rodada, a CI ainda não tinha rodado (resultado no fim do lote).
 
 ## Revisão independente · rodada 2 (23/12/2026)
 
@@ -129,3 +130,7 @@ Comando inteiro analisado, em segundos, incluindo a abertura do processo. `antes
 - 208 comandos sem falso positivo novo; suíte de 72 s com 2 núcleos.
 - Não verificado: máquina real sem Git Bash, linha nova carregada por uma sessão, sessões reais de Codex, Antigravity e Gemini CLI, macOS e CI.
 - A homologação segue aberta; status `ready-for-review`.
+
+## CI publicada · 23/12/2026
+
+[Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996), commit `0bb1b9b`, tentativa 1: 6 de 6 jobs verdes. Suíte da trava com 27 / 0 / 1 no Windows e 21 / 0 / 0 no Ubuntu; `check-agent-rules.cjs` aprovado nos dois. Retorno: [REP-039](../../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).

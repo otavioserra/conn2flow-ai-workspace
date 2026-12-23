@@ -31,3 +31,7 @@ Cópias e números mantidos à mão divergem da matriz.
 3. Informar onde obter o `.vsix`, por exemplo em uma release do GitHub.
 
 Relacionados: [FEAT-031](FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md), [FEAT-038](FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md) e decisão 4 do Master no [REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md).
+
+## Situação após a Onda 8 (23/12/2026)
+
+README, `README-PT-BR.md` e `CHANGELOG.md` da raiz corrigidos para a 1.2.5 e 50 skills, com a forma de obter o `.vsix` (`REQ-142` / `BATCH-144`). Continuam abertos o gerador, os kits e os satélites; `docs/` ainda cita 48 skills, e os guias do Marketplace, a 1.2.0.

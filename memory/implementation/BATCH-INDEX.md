@@ -1,13 +1,13 @@
 # Batch Index
 
-## Onda 8 · Estabilidade Windows do `mcp-hub`, Hooks `PreToolUse`, Higiene Pública e Catálogo/Docs `v1.2.5` (preparada) · [Guia](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/README.md)
+## Onda 8 · Estabilidade Windows do `mcp-hub`, Hooks `PreToolUse`, Higiene Pública e Catálogo/Docs `v1.2.5` (encerrada tecnicamente) · [Guia](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/README.md)
 
-**Preparada em 23/12/2026 (`HEAD f738943`).** Escopos 100% disjuntos, preservando `conn2flow-tools-1.2.5.vsix` e `DEC-136`.
+**Fechamento técnico · 23/12.** [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) e [MDD Python 51443532146](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443532146) verdes em `0bb1b9b`; [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963) verde em `ad7da8e`. Decisões e roteiro manual: [REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md). Homologação de Otávio pendente.
 
-- [BATCH-141](onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · [REQ-139](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-139.md) · Resiliência Windows (`EPERM`) no `mcp-hub`, `signalListener` e achados `M1`/`B1` do ensaio `gitNoticeRehearsal`.
-- [BATCH-142](onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) · [REQ-140](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-140.md) · Bloqueio real na trava `PreToolUse` (`exit 2`, UTF-8, `git add -A/.`, `git commit -a/-am`) nos hooks e kits PT/EN (`FEAT-040`).
-- [BATCH-143](onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) · [REQ-141](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-141.md) · Inventário `DEC-136` (`REP-038`) de `completions/` e `memory/raw/` + correção `B2` e guarda de tamanho/pacotes em `check-public-paths.cjs` (`FEAT-042`, `FEAT-039`).
-- [BATCH-144](onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) · [REQ-142](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-142.md) · Catálogo `devtools-catalog` para `v1.2.5`, `realpathSync.native` em `memoryScope`, Node CI ampliada e `README*`/`CHANGELOG.md` em `v1.2.5` e `50` skills.
+- [BATCH-141](onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · [REQ-139](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-139.md) · Hub sem falha por arquivo em uso (`EPERM`) no Windows, `signalListener` e ensaio de avisos Git. Favorável na rodada 2. Commit `ad7da8e`.
+- [BATCH-142](onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) · [REQ-140](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-140.md) · Bloqueio real na trava `PreToolUse`, na matriz e nos kits PT/EN (`FEAT-040`). Favorável na rodada 2. Commit `b3c9e8a`.
+- [BATCH-143](onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) · [REQ-141](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-141.md) · Inventário [REP-038](../reports/REP-038-inventario-completions-e-memory-raw.md) de `completions/` e `memory/raw/` e guarda contra pacotes e arquivos pesados (`FEAT-042`, `FEAT-039`). Favorável na rodada 3; nada retirado. Commit `b996e5f`.
+- [BATCH-144](onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) · [REQ-142](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/req-142.md) · Catálogo de ações para a 1.2.5, Node CI ampliada e README/CHANGELOG (`FEAT-044`, parte). Favorável na rodada 2. Commit `0bb1b9b`.
 
 ## Onda 7 · Blindagem Python, CI Node/TS e VSIX v1.2.5 (encerrada tecnicamente) · [Guia](../human-requests/onda-7-blindagem-ci-vsix/README.md)
 

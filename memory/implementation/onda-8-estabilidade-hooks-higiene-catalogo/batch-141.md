@@ -5,8 +5,8 @@ status: "ready-for-review"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Lote reservado para a REQ-139: retry Windows EPERM/EBUSY nos 6 pontos de mcp-hub/src, signalListener e achados M1/B1 do ensaio Git."
-summary_medium: "Lote reservado para a REQ-139 (Onda 8).\nEscopo exclusivo em mcp-hub/src/ e mcp-hub/test/."
+summary_short: "Hub sem falhas por arquivo em uso (EPERM) no Windows. Revisão favorável na rodada 2 e CI verde; falta a homologação."
+summary_medium: "REQ-139 (Onda 8) implementada em mcp-hub/src/ e mcp-hub/test/.\nCinco rodadas completas sem falha no Windows e no Linux, parecer favorável na rodada 2 e Node CI verde em ad7da8e.\nO Hub em uso só muda após recompilar o dist/; falta a homologação."
 request: "REQ-139"
 ---
 
@@ -22,6 +22,7 @@ request: "REQ-139"
 - [x] Resolver achados `M1` e `B1` em `mcp-hub/test/gitNoticeRehearsal.test.cjs`.
 - [x] Provar `npm run build` e 5 rodadas consecutivas da suíte completa no Windows + Linux/WSL.
 - [x] Revisão independente favorável.
+- [x] Node CI 6/6 verde em `ad7da8e`: [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963).
 - [ ] Homologação humana (Otávio).
 
 ## O que causava o `EPERM`
@@ -101,7 +102,7 @@ No código novo, 26 das 1.500 rodadas ainda precisaram de nova tentativa.
 - Se a operação foi gravada mas a trava não pôde ser solta, a chamada ainda devolve erro, como antes.
 - No monitor, continua existindo o intervalo mínimo, já antigo, entre conferir a trava e substituí-la.
 - `channel.ts` ainda cria registros da forma antiga. Eles nunca são regravados, então a recusa medida aqui não os atinge.
-- A Node CI remota ainda não rodou com estas mudanças.
+- `mcp-hub/dist/`, versionado, não foi recompilado neste lote. O Hub em uso só muda depois disso ([REP-039](../../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md), seção 5).
 - **N1.** Com a trava dos desafios em nome de um processo vivo, o hook que processa "OK CÓDIGO" (`challengeHook`, teto de 35 s) passou de 35 s na medição, e o prazo padrão de um hook `UserPromptSubmit` no Claude Code é 30 s. Nesse caso raro a resposta não é processada e pode sobrar uma trava órfã. Sugestão ao Master: teto próprio de cerca de 20 s ou `timeout: 60` na configuração do hook.
 - **N2.** Emitir sinal com `reply_to` pode segurar a primeira trava além dos 15 s, e o concorrente recebe o aviso de trava presa com o dono vivo.
 - **N3.** Falta teste para trava vazia e para falta de permissão ao consultar o dono; o código foi conferido à parte.
@@ -147,3 +148,7 @@ No código novo, 26 das 1.500 rodadas ainda precisaram de nova tentativa.
 - Ensaio do `taskQueue`: 300 rodadas em cada sistema, sem erro.
 - Mutações: 16 de 18 acusadas.
 - Não verificado: Node CI remota, dois hosts ou contêineres na mesma pasta, cancelamento do hook dentro do Claude Code, Codex real.
+
+## CI publicada · 23/12/2026
+
+[Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963), commit `ad7da8e`, tentativa 1: 6 de 6 jobs verdes. Hub com 260 / 0 / 0 no Windows e 258 / 0 / 2 no Ubuntu. A MDD Python não dispara para `mcp-hub/`. Retorno: [REP-039](../../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).
