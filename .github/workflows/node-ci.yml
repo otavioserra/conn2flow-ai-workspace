@@ -1,0 +1,105 @@
+name: Node CI
+
+on:
+  push:
+    paths:
+      - 'mcp-hub/**'
+      - 'vscode-extension/**'
+      - 'scripts/tests/**'
+      - 'templates/**'
+      - '.github/workflows/node-ci.yml'
+  pull_request:
+    paths:
+      - 'mcp-hub/**'
+      - 'vscode-extension/**'
+      - 'scripts/tests/**'
+      - 'templates/**'
+      - '.github/workflows/node-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um job por suíte: a falha de uma não esconde o resultado das outras.
+jobs:
+  mcp-hub:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mcp-hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # O `mdd` do próprio repositório, em .venv-mdd, onde o Hub o procura.
+      - run: python -m venv .venv-mdd
+        working-directory: .
+      - run: python -m pip --python .venv-mdd install -e tools/mdd-client
+        working-directory: .
+      - run: npm ci
+      - run: npm run build
+      # O padrão vai entre aspas para o Node expandi-lo. No `npm test`, o sh do Linux trata `**`
+      # como `*` e, se existir um teste em subpasta, roda só ele.
+      - run: node --test "test/**/*.test.cjs"
+        env:
+          # Liga boardQuery.realCli.test.cjs, que sem isto é pulado.
+          C2F_BOARD_REAL_CLI: '1'
+
+  vscode-extension:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: vscode-extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # O `mdd` do próprio repositório, em .venv-mdd, onde a suíte o procura.
+      - run: python -m venv .venv-mdd
+        working-directory: .
+      - run: python -m pip --python .venv-mdd install -e tools/mdd-client
+        working-directory: .
+      - run: npm ci
+      - run: npm run compile
+      # `npm test` carrega test/support/processGuard.cjs, a trava de processos da suíte.
+      # O TEMP padrão do runner Windows é um nome curto (RUNNER~1). A extensão recusa `~` na raiz do
+      # projeto, e três testes de memoryScope.test.cjs criam o projeto no temporário.
+      - run: npm test
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+
+  scripts-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/tests/check-public-paths.test.cjs
+      # Roda mesmo se o passo anterior falhar.
+      - if: ${{ !cancelled() }}
+        run: node scripts/tests/check-agent-rules.cjs

@@ -1,0 +1,3 @@
+# O teste "fixture is the frozen BATCH-111 example" confere o SHA-256 dos bytes deste arquivo.
+# Sem conversão de fim de linha, o checkout entrega em qualquer sistema os bytes versionados.
+example.json -text
