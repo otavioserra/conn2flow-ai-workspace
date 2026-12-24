@@ -104,9 +104,25 @@ Resultado igual no `.ps1` e no `.sh`.
 | Suíte da trava, Ubuntu (WSL), com pwsh | 40 / 0 / 5 |
 | `check-agent-rules.cjs`, Windows e Ubuntu | saída 0 |
 
-### Limites anteriores a este lote, não corrigidos
+### Limites não corrigidos (anteriores a este lote, salvo indicação)
 
 - **Fugas em modo PowerShell:** `$x=git add -A` sem espaços, `return` ou `.` antes do `git`, `git add ., b`, `@(".")`, `("-A")`, aspas curvas, `Start-Process`, `'...' | iex`, `git` ou argumento em variável e crase no meio de `git`.
-- **Tempo:** milhares de parênteses ou `$(` aninhados. Milhares de `$(...)` em sequência também custam: 19 mil levam 13 s em `@"..."@` e 18 s em `"..."`, que já era assim.
+- **Tempo:** milhares de parênteses ou `$(` aninhados. Milhares de `$(...)` em sequência também: 19 mil levam 18 s em `"..."`.
+- **Custo novo deste lote:** os mesmos 19 mil `$(...)` em `@"..."@` levam 13 s no `.ps1`. Na ferramenta `PowerShell` eram 0,4 s, porque o corpo era pulado.
 - **Recusa sem motivo:** `Copy-Item` que tira arquivo do espelho.
 - **Tamanho no Git Bash:** o `jq` do Windows grava CRLF, e cada quebra conta em dobro no limite de 100 mil caracteres. Acima dele, o comando segue, com aviso.
+
+## Rodada 3 · Executor C (24/12/2026) · falha na Node CI
+
+Publicado em `b3d3a1a`. A [Node CI 51678497323](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51678497323) falhou só em `scripts-tests (windows-latest)`: 51 / 3 / 2.
+
+- **Causa:** defeito do teste, não dos instaladores. No Node 22.24.0 do Windows, `fs.cpSync` grava um destino com acento em outra pasta (`área` vira `Ã¡rea`), sem erro. A área de teste ficava sem `mdd-boilerplate/memory`. O Node 24.21.0, usado nas rodadas 1 e 2, não tem o problema.
+- **Reprodução:** as mesmas três falhas, no Windows com Node 22.24.0.
+- **Correção:** cópia arquivo a arquivo em `check-pre-tool-guard.test.cjs`, mantendo a pasta com espaço e acento. Era o único `cpSync` da suíte. O teste da simulação passou a mostrar o `stderr` quando falha.
+
+| Suíte da trava | Aprovados / falhas / pulados |
+| --- | --- |
+| Windows, Node 22.24.0, iniciada de um pwsh 7.7.1, como na CI | 54 / 0 / 2 |
+| Windows, Node 24.21.0, iniciada de um pwsh 7.7.1 | 54 / 0 / 2 |
+| Ubuntu (WSL), Node 22.24.0, sem pwsh | 30 / 0 / 4 |
+| Ubuntu (WSL), Node 22.24.0, com pwsh | 40 / 0 / 5 |

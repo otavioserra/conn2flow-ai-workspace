@@ -543,7 +543,14 @@ function workspace() {
     const kit = `templates/${lang}/templates/spec-driven-project-gemini-kit`;
     // Checkout do Windows pode trazer os JSON em CRLF: o kit EN fica assim, para os dois scripts.
     for (const rel of ['GEMINI.md', '.geminiignore', '.aiexclude', '.gemini/settings.json', '.gemini/hooks.json', '.gemini/hooks/pre-tool-guard.ps1', '.gemini/hooks/pre-tool-guard.sh', '.agents/hooks.json']) put(`${kit}/${rel}`, lang === 'en' && rel.endsWith('.json'));
-    fs.cpSync(path.join(ROOT, `templates/${lang}/mdd-boilerplate/memory`), path.join(area, `templates/${lang}/mdd-boilerplate/memory`), { recursive: true });
+    // Sem fs.cpSync: no Node 22 do Windows, ele grava um destino com acento em outra pasta ("Ã¡rea"), sem erro.
+    const memory = `templates/${lang}/mdd-boilerplate/memory`;
+    for (const entry of fs.readdirSync(path.join(ROOT, memory), { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const from = path.join(entry.parentPath, entry.name), to = path.join(area, path.relative(ROOT, from));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(from, to);
+    }
   }
   return area;
 }
@@ -622,7 +629,7 @@ test('instaladores Gemini: registram a trava e preservam o que é do usuário', 
 test('instaladores Gemini: simulação não grava', { skip: !bash }, async () => {
   const dir = path.join(tmp, 'só simulação');
   const res = await run(bash, [path.join(workspace(), `${INSTALLER}.sh`).replaceAll('\\', '/'), dir.replaceAll('\\', '/'), '--dry-run'], '');
-  eq(res.code, 0, 'saída'); eq(fs.existsSync(dir), false, 'pasta criada');
+  eq(res.code, 0, `saída: ${utf8(res.err)}`); eq(fs.existsSync(dir), false, 'pasta criada');
 });
 
 // O script resolve os satélites como pastas irmãs da sua: na área descartável, só existem os repositórios criados aqui.
