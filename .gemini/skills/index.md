@@ -29,10 +29,10 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | [`c2f-docker-environment`](c2f-docker-environment/SKILL.md) | 51 | 1843 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-documentation`](c2f-documentation/SKILL.md) | 119 | 9501 | 300 | OK | yes | — | en 2026-11-24 |
 | [`c2f-documentation-governance`](c2f-documentation-governance/SKILL.md) | 77 | 4108 | 300 | OK | no | — | en 2026-11-24 |
-| [`c2f-environment-configuration`](c2f-environment-configuration/SKILL.md) | 121 | 6877 | 300 | OK | no | — | en 2026-11-27 |
+| [`c2f-environment-configuration`](c2f-environment-configuration/SKILL.md) | 121 | 7056 | 300 | OK | no | — | en 2026-12-24 |
 | [`c2f-gd-image-safety`](c2f-gd-image-safety/SKILL.md) | 21 | 1415 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-gestor-functions`](c2f-gestor-functions/SKILL.md) | 138 | 7426 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-global-variables`](c2f-global-variables/SKILL.md) | 79 | 4248 | 300 | OK | no | — | en 2026-12-01 |
+| [`c2f-global-variables`](c2f-global-variables/SKILL.md) | 79 | 4460 | 300 | OK | no | — | en 2026-12-24 |
 | [`c2f-hooks-system`](c2f-hooks-system/SKILL.md) | 165 | 9894 | 300 | OK | no | — | en 2026-12-10 |
 | [`c2f-html-css-pages-and-components`](c2f-html-css-pages-and-components/SKILL.md) | 103 | 6446 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-interface-v2-architecture`](c2f-interface-v2-architecture/SKILL.md) | 79 | 4481 | 300 | OK | no | — | en 2026-11-05 |
@@ -46,7 +46,7 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | [`c2f-payment-gateways`](c2f-payment-gateways/SKILL.md) | 211 | 11237 | 300 | OK | yes | [mercadopago-webhook-hmac.md](c2f-payment-gateways/subskills/mercadopago-webhook-hmac.md) (27)<br>[order-token-hmac.md](c2f-payment-gateways/subskills/order-token-hmac.md) (27)<br>[paypal-autorizacao-e-captura.md](c2f-payment-gateways/subskills/paypal-autorizacao-e-captura.md) (34)<br>[sdk-loading.md](c2f-payment-gateways/subskills/sdk-loading.md) (27)<br>[testes-de-gateways.md](c2f-payment-gateways/subskills/testes-de-gateways.md) (60) | en 2026-12-14 |
 | [`c2f-plugin-architecture`](c2f-plugin-architecture/SKILL.md) | 60 | 2219 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-preview-modals-system`](c2f-preview-modals-system/SKILL.md) | 47 | 2583 | 300 | OK | no | — | en 2026-11-05 |
-| [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 216 | 17605 | 300 | OK | no | [api-memory-diagnosis.md](c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md) (21)<br>[deployment-verification.md](c2f-project-pipeline-and-tasks/subskills/deployment-verification.md) (33)<br>[tasks-cli.md](c2f-project-pipeline-and-tasks/subskills/tasks-cli.md) (19) | en 2026-12-10 |
+| [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 217 | 17867 | 300 | OK | no | [api-memory-diagnosis.md](c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md) (21)<br>[deployment-verification.md](c2f-project-pipeline-and-tasks/subskills/deployment-verification.md) (33)<br>[tasks-cli.md](c2f-project-pipeline-and-tasks/subskills/tasks-cli.md) (19) | en 2026-12-24 |
 | [`c2f-projects-system`](c2f-projects-system/SKILL.md) | 95 | 4381 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-resources-system`](c2f-resources-system/SKILL.md) | 132 | 10823 | 300 | OK | no | [project-tables-sync-resources.md](c2f-resources-system/subskills/project-tables-sync-resources.md) (203) | en 2026-12-01 |
 | [`c2f-shell-and-windows-traps`](c2f-shell-and-windows-traps/SKILL.md) | 202 | 16988 | 300 | OK | no | [cli-e-ssh.md](c2f-shell-and-windows-traps/subskills/cli-e-ssh.md) (92)<br>[scripts-e-caminhos-msys.md](c2f-shell-and-windows-traps/subskills/scripts-e-caminhos-msys.md) (148)<br>[worktrees-e-junctions.md](c2f-shell-and-windows-traps/subskills/worktrees-e-junctions.md) (71) | en 2026-11-24 |

@@ -41,8 +41,8 @@
       "translator": "mdd-agent"
     },
     "c2f-environment-configuration": {
-      "source_sha256": "dc8c24363ee71f981c656796ea4dd8ce7f7aee31e4e51ece90addd02c7aeacc7",
-      "translated_at": "2026-11-27",
+      "source_sha256": "18c58c84b63d557f48a00a0a7140c5c69347cee081bed641c2d7699484aa0881",
+      "translated_at": "2026-12-24",
       "translator": "mdd-agent"
     },
     "c2f-gd-image-safety": {
@@ -56,8 +56,8 @@
       "translator": "mdd-agent"
     },
     "c2f-global-variables": {
-      "source_sha256": "8fc12dcb07c4860855da5e2fca7348f6d2146530d7c72f22a3279a9ed4ba8efd",
-      "translated_at": "2026-12-01",
+      "source_sha256": "32430a396c51399c91c052551513028df0063f043f990bb7c1f2155709a219cc",
+      "translated_at": "2026-12-24",
       "translator": "mdd-agent"
     },
     "c2f-hooks-system": {
@@ -161,9 +161,9 @@
       "translator": "mdd-agent"
     },
     "c2f-project-pipeline-and-tasks": {
-      "source_sha256": "06cad551972dc8ede8016b829ad963d21b4333b6bb58489d219d39cb5f285bee",
-      "translated_at": "2026-12-10",
-      "translator": "executor-req103"
+      "source_sha256": "3b5162daa558acf070497d0d4c55bbaf0f35866fbf841d10c352a9a014ffdee7",
+      "translated_at": "2026-12-24",
+      "translator": "mdd-agent"
     },
     "c2f-projects-system": {
       "source_sha256": "ea20533a3928f4d36ccfee1eb3575754ca8eef2a40a6d87a9a4cb94cc6cbd069",

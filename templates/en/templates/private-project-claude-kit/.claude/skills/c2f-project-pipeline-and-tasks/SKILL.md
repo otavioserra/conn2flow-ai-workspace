@@ -54,6 +54,7 @@ Deploy publishes project via `deploy-project-v2.sh`. Do not assign to it the eig
 
 - **Lab (`local: true`) or remote with SSH (`deploy_mode="ssh"` + `ssh_public_path`):** `c2f css:rebuild --project=<id>` and `c2f assets:publish --project=<id>` apply normally when needed (or via `project:update-all` when the Core changed).
 - **Remote HTTP-only (`local: false`, no SSH — `project:deploy <id>` via `/_api/project/update`):**
+  - Any project without `local: true` (boolean) requires `--confirmar-remoto` in `project:deploy` and `project:update-system`, including the default project (Core `REQ-437`). The flag states an authorization the operator has already given; never add it on your own.
   - **Forbidden** to require or run `c2f css:rebuild --project=<id>` or `c2f assets:publish --project=<id>` against the remote server (they need a local `.env` or `ssh_public_path` and fail on HTTP-only).
   - Derivatives (`*.precompiled.css`, `*.min.js`) are compiled/minified locally beforehand (Category C or JS) and packaged in the `project:deploy` ZIP.
   - On the target, `public_html/dist/` is resynchronized inside `/_api/project/update` itself (no online CLI or SSH), with a summary in `installation.dist` (`criado`, `verificados`, `publicados`, `atualizados`, `inalterados`, `falhas`), per Core `REQ-306` (base PHP library that creates and updates `dist/`).
