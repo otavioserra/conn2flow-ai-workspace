@@ -1,7 +1,7 @@
 ---
 id: "FEAT-028"
 title: "Orientação ao Arquiteto Master: blocos de 6 a 8 itens por repositório"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-14"
 author: "architect-execution"
 target_repo: "conn2flow-ai-workspace"

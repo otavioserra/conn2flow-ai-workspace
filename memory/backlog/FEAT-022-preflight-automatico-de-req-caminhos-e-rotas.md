@@ -1,7 +1,7 @@
 ---
 id: "FEAT-022"
 title: "Preflight automático de REQ: validar caminhos e rotas citados antes da execução"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-14"
 author: "architect-execution"
 target_repo: "conn2flow-ai-workspace"

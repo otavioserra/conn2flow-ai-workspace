@@ -1,7 +1,7 @@
 ---
 id: "FEAT-039"
 title: "Auditoria e desrastreamento seletivo de memory/raw/ já versionado no Git"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

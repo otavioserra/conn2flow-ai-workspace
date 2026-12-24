@@ -16,7 +16,7 @@ sources:
 
 ## Fundação entregue
 
-A matriz possui memory/, política de quatro camadas, índices hierárquicos, nós de arquivo dual e **48 skills canônicas**, incluindo c2f-ai-features. O MCP Hub TypeScript implementa execução de comandos, registros de tarefas, recibos e eventos de sessão. O painel VS Code suporta controles de topologia/autonomia, escopo de repositório, observação de tarefas e choques de entrega.
+A matriz possui memory/, política de quatro camadas, índices hierárquicos, nós de arquivo dual e **50 skills canônicas**, incluindo c2f-ai-features. O MCP Hub TypeScript implementa execução de comandos, registros de tarefas, recibos e eventos de sessão. O painel VS Code suporta controles de topologia/autonomia, escopo de repositório, observação de tarefas e choques de entrega.
 
 ## Frentes aprovadas
 
@@ -34,4 +34,4 @@ ARCH-014 propõe modos mais amplos de Cliente/Desenvolvedor no VS Code. O ARCH-0
 
 ## Trilha de aprendizado
 
-Comece pela [especificação de memória](ESPECIFICACAO-FRAMEWORK-MDD.md), aprenda a [tríade](ARQUITETURA-AGENTE-DUPLO.md) e consulte as [48 skills](CATALOGO-DE-SKILLS.md). Em seguida, use o [guia CLI/MCP](GUIA-RAPIDO-CLI-E-MCP.md), o [guia do painel](GUIA-PAINEL-DEV-TOOLS-VSCODE.md) e o [guia Python](GUIA-ECOSSISTEMA-PYTHON-MDD.md).
+Comece pela [especificação de memória](ESPECIFICACAO-FRAMEWORK-MDD.md), aprenda a [tríade](ARQUITETURA-AGENTE-DUPLO.md) e consulte as [50 skills](CATALOGO-DE-SKILLS.md). Em seguida, use o [guia CLI/MCP](GUIA-RAPIDO-CLI-E-MCP.md), o [guia do painel](GUIA-PAINEL-DEV-TOOLS-VSCODE.md) e o [guia Python](GUIA-ECOSSISTEMA-PYTHON-MDD.md).

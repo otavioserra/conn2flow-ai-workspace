@@ -218,6 +218,13 @@ req_app = typer.Typer(no_args_is_help=True, help="Read-only checks of human requ
 app.add_typer(req_app, name="req")
 
 
+def _echo_text(*lines: str) -> None:
+    """Escape what the output encoding cannot write: a redirected cp1252 output must not change the exit code."""
+    encoding = sys.stdout.encoding or "utf-8"
+    for line in lines:
+        typer.echo(line.encode(encoding, "backslashreplace").decode(encoding))
+
+
 @req_app.command("preflight")
 def req_preflight(
     req: str = typer.Argument(..., help="REQ path under memory/ or unique ID (same resolution as meta get)."),
@@ -248,13 +255,13 @@ def req_preflight(
     try:
         report = preflight(path, req, root, target)
     except (OSError, ValueError) as exc:
-        console.print(f"[red]Read failure: {type(exc).__name__}: {exc}[/red]", markup=False)
+        _echo_text(f"Read failure: {type(exc).__name__}: {exc}")
         raise typer.Exit(2) from exc
     if as_json:
-        typer.echo(json.dumps(report | {"exit_code": exit_code(report, warn_only)}, ensure_ascii=False, indent=2))
+        # ASCII escapes suit any output encoding.
+        typer.echo(json.dumps(report | {"exit_code": exit_code(report, warn_only)}, indent=2))
     else:
-        for line in render(report):
-            typer.echo(line)
+        _echo_text(*render(report))
     code = exit_code(report, warn_only)
     if code:
         raise typer.Exit(code)
@@ -292,9 +299,7 @@ def req_report_gate(
     if as_json:
         typer.echo(json.dumps(report | {"exit_code": code}, indent=2))  # ASCII escapes suit any output encoding.
     else:
-        encoding = sys.stdout.encoding or "utf-8"  # A redirected cp1252 output cannot write every status or path.
-        for line in render(report):
-            typer.echo(line.encode(encoding, "backslashreplace").decode(encoding))
+        _echo_text(*render(report))
     if code:
         raise typer.Exit(code)
 

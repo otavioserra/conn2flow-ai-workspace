@@ -1,7 +1,7 @@
 ---
 id: "FEAT-042"
 title: "Evidências pesadas e dados de projetos privados em completions/"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

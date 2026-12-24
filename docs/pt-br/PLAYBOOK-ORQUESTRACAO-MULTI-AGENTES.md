@@ -20,7 +20,7 @@ O humano define a necessidade. O Arquiteto lê código e memória vigentes, defi
 
 ## Execute com evidências visíveis
 
-O Executor lê CURRENT, requisição, lote e checklist; seleciona procedimentos pertinentes no **catálogo de 48 skills**; mostra Live Todo List; e implementa o menor slice aprovado. Atualize progresso após etapas relevantes, execute verificações apropriadas e registre resultados concretos e limitações.
+O Executor lê CURRENT, requisição, lote e checklist; seleciona procedimentos pertinentes no **catálogo de 50 skills**; mostra Live Todo List; e implementa o menor slice aprovado. Atualize progresso após etapas relevantes, execute verificações apropriadas e registre resultados concretos e limitações.
 
 ```text
 Projeto: <identificador do repositório>
@@ -50,4 +50,4 @@ Separe frentes autorizadas por propriedade explícita de arquivos ou worktrees i
 
 Capte evidências datadas, consulte por índices e preserve originais na compactação autorizada. Respeite janelas de 10 ativos e teto de 50 KB; não pode memória saudável ao fechar sessão. Consulte o [guia de memória](ESPECIFICACAO-FRAMEWORK-MDD.md) e as [responsabilidades da tríade](ARQUITETURA-AGENTE-DUPLO.md).
 
-Registre aprendizados verificados em `memory/learnings/`. O Curador tria propostas compartilhadas por `mdd feedback`, e o Otimizador usa o Skill Budget e `mdd eval` ao revisar o catálogo. Consulte as [personas canônicas](CATALOGO-DE-SKILLS.md#personas-canônicas--5-skills).
+Registre aprendizados verificados em `memory/learnings/`. O Curador tria propostas compartilhadas por `mdd feedback`, e o Otimizador usa o Skill Budget e `mdd eval` ao revisar o catálogo. Consulte as [personas canônicas](CATALOGO-DE-SKILLS.md#personas-canônicas--6-skills).

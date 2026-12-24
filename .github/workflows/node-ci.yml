@@ -18,6 +18,27 @@ on:
       # Examinados pela guarda de arquivos públicos.
       - 'completions/**'
       - 'memory/raw/**'
+      # Instaladores e bibliotecas conferidos por check-installers-memory e check-pre-tool-guard.
+      - 'scripts/install-*'
+      - 'scripts/lib/**'
+      - 'scripts/sync-all-repos.ps1'
+      # Lidos por validate-public-docs: guias, catálogo de skills e destinos de links fora dos caminhos acima.
+      - 'scripts/docs/**'
+      - 'docs/**'
+      - 'README*.md'
+      - '.gemini/skills/**'
+      - 'CHANGELOG.md'
+      - 'LICENSE'
+      - 'scripts/setup-mcp-connectors.ps1'
+      - 'scripts/skills/sync-skills.cjs'
+      - 'memory/00-baseline-architecture.md'
+      - 'memory/01-general-memory.md'
+      - 'memory/02-policy.md'
+      - 'memory/process/01-WORKFLOW.md'
+      - 'memory/backlog/archive/original/ARCH-018-*'
+      - 'memory/implementation/archive/batch-071.md'
+      - 'memory/implementation/coordenacao-mcp/batch-134.md'
+      # Ficam fora CURRENT.md, BACKLOG-INDEX.md e os index.md: mudam em todo fechamento e só quebram um link se saírem do lugar.
       - '.github/workflows/node-ci.yml'
   pull_request:
     paths:
@@ -36,6 +57,27 @@ on:
       # Examinados pela guarda de arquivos públicos.
       - 'completions/**'
       - 'memory/raw/**'
+      # Instaladores e bibliotecas conferidos por check-installers-memory e check-pre-tool-guard.
+      - 'scripts/install-*'
+      - 'scripts/lib/**'
+      - 'scripts/sync-all-repos.ps1'
+      # Lidos por validate-public-docs: guias, catálogo de skills e destinos de links fora dos caminhos acima.
+      - 'scripts/docs/**'
+      - 'docs/**'
+      - 'README*.md'
+      - '.gemini/skills/**'
+      - 'CHANGELOG.md'
+      - 'LICENSE'
+      - 'scripts/setup-mcp-connectors.ps1'
+      - 'scripts/skills/sync-skills.cjs'
+      - 'memory/00-baseline-architecture.md'
+      - 'memory/01-general-memory.md'
+      - 'memory/02-policy.md'
+      - 'memory/process/01-WORKFLOW.md'
+      - 'memory/backlog/archive/original/ARCH-018-*'
+      - 'memory/implementation/archive/batch-071.md'
+      - 'memory/implementation/coordenacao-mcp/batch-134.md'
+      # Ficam fora CURRENT.md, BACKLOG-INDEX.md e os index.md: mudam em todo fechamento e só quebram um link se saírem do lugar.
       - '.github/workflows/node-ci.yml'
   workflow_dispatch:
 
@@ -155,3 +197,27 @@ jobs:
       - if: ${{ !cancelled() }}
         run: npm run check
         working-directory: tools/devtools-catalog
+      # Links, pares PT/EN e contagem de skills dos guias públicos. Não tem dependências.
+      - if: ${{ !cancelled() }}
+        run: node scripts/docs/validate-public-docs.cjs
+
+  # Job próprio: instala os 7 kits de verdade em pastas descartáveis, e no Windows isso é lento.
+  # O Ubuntu cobre os .sh. Os .ps1 são para o Windows PowerShell, por isso o pwsh do Ubuntu não é usado.
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, shell: sh, only: todos }
+          - { os: windows-latest, shell: ps1, only: matriz }
+          - { os: windows-latest, shell: ps1, only: complementares }
+          - { os: windows-latest, shell: sh, only: matriz }
+          - { os: windows-latest, shell: sh, only: complementares }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node scripts/tests/check-installers-memory.cjs --shell ${{ matrix.shell }} --only ${{ matrix.only }} --jobs 4 --work-dir "${{ runner.temp }}/installers"

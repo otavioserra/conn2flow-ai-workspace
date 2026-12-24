@@ -1,7 +1,7 @@
 ---
 id: "FEAT-041"
 title: "Fechar onda somente com CI verde e relatório sem PENDENTE"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

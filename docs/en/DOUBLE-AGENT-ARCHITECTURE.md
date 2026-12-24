@@ -67,4 +67,4 @@ Every handoff names the project, absolute repository root, REQ, BATCH, current s
 
 Commit only named files. Resource pipelines run sequentially through official CLI commands; never copy files into test mirrors. The Reviewer reports severity, concrete impact and reproducible evidence before final consolidation. Keep limitations and unexecuted checks visible in the batch report.
 
-Keep verified lessons in `memory/learnings/`. The Curator triages shared proposals through `mdd feedback`, and the Optimizer uses Skill Budget and `mdd eval` when reviewing the catalog. See the [canonical personas](SKILLS-CATALOG.md#canonical-personas--5-skills).
+Keep verified lessons in `memory/learnings/`. The Curator triages shared proposals through `mdd feedback`, and the Optimizer uses Skill Budget and `mdd eval` when reviewing the catalog. See the [canonical personas](SKILLS-CATALOG.md#canonical-personas--6-skills).

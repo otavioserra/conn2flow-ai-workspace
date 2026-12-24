@@ -83,12 +83,6 @@ Resumo e roteiro manual: [REP-034](../reports/REP-034-onda-4-ci-python-e-avisos-
 
 Este documento concentra os checklists de aceitação e os registros de testes empíricos de validação dos lotes ativos (Regra dos 10: lotes pendentes de homologação permanecem aqui).
 
-## BATCH-110 — REQ-108 (2026-12-13)
-
-- [x] Acionamento assistido do Opus 5.5 pelo Claude Code, sinal nativo confirmado em 23,349 s e recibo success rec_1797163727566_32812c64404a conferido no Hub.
-- [x] Relatório sobre ARCH-020 e parecer favorável no [BATCH-110](../implementation/batch-110.md). Entrega espontânea na extensão não demonstrada.
-- [x] Homologação de Otávio em 13/12/2026.
-
 ## BATCH-109 — REQ-107 (2026-12-13)
 
 - [x] Tarefa única (`task-1797162065632-b4bc889561bc`), início manual pelo terminal, aceite de Otávio em `approve_task`, uma reserva e recibo `rec_1797162627544_83046821cfbf` correlacionado. Nenhum evento espontâneo.
@@ -99,38 +93,6 @@ Este documento concentra os checklists de aceitação e os registros de testes e
 - [x] Rodada 2: `npm run build` ok e `npm test` 99/99 em três rodadas, sem intermitência. Fila real com hashes idênticos; tarefa `completed` e recibo preservados via `query_tasks`.
 - [x] Parecer final do Master em 13/12/2026 — RECOMMEND-APPROVAL. Recibo da rodada 1 reconferido por MCP. Ressalvas operacionais e pedido de notificação fora de escopo registrados no lote.
 - [x] Otávio autorizou avançar em 13/12/2026 após o parecer favorável. O Master registrou “Vamos avançar” como homologação do BATCH-109 e autorização para acionar o Opus no lote seguinte.
-
-## BATCH-108 — REQ-106 (2026-12-13)
-
-- [x] Confirmada fila isolada e chave nova sem tarefa anterior.
-- [x] Despacho único pelo Codex e consulta de controle pelo Claude Code. Fable 5.2 devolveu corretamente o desafio na [sessão CLI isolada](../implementation/batch-108.md).
-- [x] Entrega espontânea à sessão ociosa sem prompt, no terminal com canal de desenvolvimento: evento enviado em 4,0 s e confirmado em 9,6 s (108C-C6). Painel do VS Code não testado.
-- [x] Sessão interativa com Remote Control ativo e ambas as opções de push ligadas. Consulta MCP assistida e solicitação de push após 95 segundos de repouso em 13/12/2026.
-- [x] Otávio confirmou o aviso do BATCH-108 na barra de notificações do Android. O Master viu a entrada `Ok` às 06h51 na sessão do Claude Code ao consultar o terminal.
-- [x] A sessão recebeu `Ok 108` às 06h52min18s e o Claude respondeu `CONFIRMADO 108` às 06h52min19s. Retorno ao Master conferido por consulta ao terminal.
-- [x] Controle local sem interação humana entre a leitura MCP pelo Fable e o início de um processo efêmero do Codex. A resposta confirmou o ID sem conceder autorização.
-- [x] 108B em reprodução controlada. Build e 33 testes passaram. Claude emitiu pelo MCP, receptor detectou em 143 ms e Codex separado confirmou em 4.294 ms. Duplicata recusada e tarefa intacta.
-- [x] Retorno automático a partir de resposta móvel real (108C-C6): `OK <código>` pelo Android, hook, sinal, monitor e turno na conversa de teste do Codex, confirmado em 12,4 s. O aviso móvel dessa rodada foi suprimido por terminal ativo. O pareamento do ChatGPT foi adiado por decisão de Otávio.
-- [x] Revisão do Master em 13/12. TypeScript e 87/87 testes passaram. Sinais confirmados e tarefa preservada. Emissão de task_notice pelo terminal do operacional, sem validação nativa no Codex ou nos painéis do VS Code.
-- [x] 108C: suíte do Hub com 87 aprovações e 0 falhas; integrações reais da ponte e do monitor contra o Codex em fila temporária; tarefa do lote com hash inalterado.
-- [x] Otávio homologou a REQ-106 / BATCH-108 em 13/12/2026 e acompanhará falhas no uso cotidiano. A entrega espontânea foi demonstrada no terminal. A emissão nativa pelo Master e a entrega no painel da extensão continuam sem comprovação.
-
-## BATCH-107 — REQ-105 (2026-12-12)
-
-- [x] Perfis `mdd-*` nos kits Claude e Copilot (pt-br e en), nos instaladores e na sincronização reversa. 28 instalações em pasta descartável (PowerShell 5.1 e Git Bash): 3 perfis, nenhum `sdd-*`, instalação antiga migrada por renomeação com personalização mantida, hash de `memory/` igual antes e depois.
-- [x] Diagnóstico do Hub: versões dos clientes e nove ferramentas registradas, sem segredos. O Codex enxerga o Hub; o Claude Code não carregou o servidor na sessão.
-- [x] Fila isolada por `C2F_HUB_QUEUE_DIR`; fila histórica (`tasks/`, `completions/`, REQ-048 e REQ-051) com hash e `git status` inalterados.
-- [x] Despacho real somente de leitura pelo Codex via Hub; referência devolvida: `memory/SPEC.md`, seção "Base metodológica do Conn2Flow", linhas 9 e 11.
-- [x] Aceite humano explícito no chat e delegação a um único implementador; modelo observado Opus 5.5; esforço `medium` solicitado e não observável.
-- [x] Recibo correlacionado (projeto, REQ, lote, tentativa, tarefa) gravado no Hub e consultável por `query_tasks`. Suíte do Hub 18/18 com concorrência, repetição, falha, retomada, colisão entre projetos e ausência de autorização; teste de mutação derruba 5 testes.
-- [x] Vias distinguidas. Recebimento manual e chamadas de `approve_task`, `claim_task` e `report_completion` pelo terminal. A notificação espontânea permanece sem comprovação e exige teste separado autorizado.
-- [x] Codex consultou a tentativa 1 com logs e conferiu o recibo `rec_1797118714302_d240526fba7c` e a referência em SPEC.md. Parecer parcial do Master registrado no lote. Reexecução dos testes do Hub com 18/18.
-- [x] Em 13/12/2026, o painel MCP do Claude Code mostrou nove ferramentas do Hub e a CLI confirmou `Connected` na matriz.
-- [x] Em 13/12/2026, o Claude Code consultou o mesmo recibo via `query_tasks` nativo em conversa nova com a matriz como raiz. O Master reconferiu os seis identificadores e a SPEC no Codex.
-- [x] Parecer final registrado com ressalva. Opus 5.5 observado e esforço `medium` solicitado. Esforço efetivo não comprovado.
-- [x] Homologado por Otávio em 13/12/2026 com a ressalva documentada.
-
-Evidências e limites: [BATCH-107](../implementation/batch-107.md). Sem commit, push, deploy ou alteração de satélites.
 
 ## BATCH-105 — REQ-103 (2026-12-10)
 
@@ -145,50 +107,6 @@ Evidências e limites: [BATCH-107](../implementation/batch-107.md). Sem commit, 
 - [ ] Revisão do Macro-Arquiteto e homologação humana.
 
 Evidências e limites: [BATCH-105](../implementation/batch-105.md) e [REP-022](../reports/REP-022-batch105-satellite-infra-and-optimizer.md). Sem commit, push, deploy ou worktree criada.
-
-## BATCH-104 — REQ-102 (2026-12-01)
-
-- [x] Transporte da REQ-314 aplicado às skills PT-BR e EN e regras espelhadas. Docker explícito, ativo e opcional. Limites do fallback e da API conferidos no código do Core.
-- [x] Proatividade para REQ e Backlog e Gate Final de caixinha enxuta aplicados ao Arquiteto em PT-BR e EN.
-- [x] Nove pares SHA-256, sync PASS em 19 alvos, zero divergências e drift.
-- [x] Índice PASS, 48 skills, `OVER: 0` e zero mojibake.
-- [x] EVAL-022/023 red-green de 21/23 para 23/23 EVAL-PASS.
-- [x] Pytest 200/200 com 95,60% de cobertura.
-- [x] Docs públicas PASS com 286 links verificados e zero quebrados.
-- [x] Regra dos 10 Ativos, zero links órfãos, 60 índices e `healthy: true`.
-- [x] Rollout seletivo em quatro satélites, 130 cópias verificadas e zero worktrees criadas. Worktree preexistente do Core preservada.
-- [x] BATCH-104, BATCH-INDEX e REP-021 atualizados para revisão supervisionada.
-- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
-
-Lote `HOMOLOGATED` em 2026-12-01. [BATCH-104](../implementation/batch-104.md) · [REP-021](../reports/REP-021-batch104-core-transport-and-architect.md).
-
-## BATCH-103 — REQ-101 (2026-12-01)
-
-- [x] FEAT-015 aplicada às sete skills PT-BR e EN. Receita das cinco tabelas, diretriz 1..N, exceção controlada e quatro armadilhas verificadas.
-- [x] Adendo 1. Três skills canônicas e 21 cópias EN saneadas. Kits PT-BR sincronizados e varredura final com zero ocorrências em templates e docs.
-- [x] Gate de encoding ativo. Falha reproduzida antes da mudança e oito casos automatizados passaram, com registro do caminho, linha e coluna e preservação do índice em caso de erro.
-- [x] Nove pares SHA-256, sync PASS em 19 alvos, catálogo PASS com 48 skills e `OVER: 0`.
-- [x] EVAL-021 red-green. Estado anterior 20/21, estado atual 21/21 EVAL-PASS. Docs públicas sem links quebrados.
-- [x] Suíte Python com 231 PASS e 96,22% de cobertura.
-- [x] Regra dos 10 Ativos, 60 índices regenerados, zero links órfãos e `healthy: true`.
-- [x] Rollout local nos cinco satélites elegíveis, 180 cópias verificadas e zero worktrees adicionais.
-- [x] Revisão do Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
-
-Lote `HOMOLOGATED` em 2026-12-01. [BATCH-103](../implementation/batch-103.md) · [REP-020](../reports/archive/original/REP-020-batch103-resource-system.md).
-
-## BATCH-102 — REQ-100 (2026-12-01)
-
-- [x] FB-009 triado como ACCEPT e índice da inbox atualizado.
-- [x] Configuração MCP 1.14.0 validada por handshake e listagem de 33 ferramentas.
-- [x] Subskill PT-BR/EN, SHA-256, 19 alvos sem divergência, 48 skills e OVER: 0.
-- [x] EVAL-020 e EVAL-PASS 20/20. Documentação pública sem links quebrados.
-- [x] DEC-136, FEAT-015 e probe da tríade conferidos.
-- [x] Rollout local em cinco checkouts elegíveis, com exclusões registradas no lote e zero worktrees temporárias.
-- [x] Pytest 223/223 com 96,22% de cobertura. MCP Hub 8/8 e probe de arquivo 1/1.
-- [x] Arquivamento, 60 índices regenerados, zero links órfãos e `healthy: true`.
-- [x] Revisão pelo Macro-Arquiteto e homologação humana aprovada em 2026-12-01.
-
-Lote `HOMOLOGATED` em 2026-12-01. [BATCH-102](../implementation/batch-102.md) · [REP-019](../reports/archive/REP-019-batch102-chrome-devtools-and-dec136.md).
 
 ## BATCH-081 / REQ-079 — entrega integrada em 2026-11-05
 
@@ -275,6 +193,13 @@ Evidências preservadas em [batch-076.md](../implementation/archive/batch-076.md
 > Nota de 24/12/2026 (REQ-143): `completions/BATCH-076-test-summary.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `b454db986e5b618cbfec00363148b1672b4a3a754efcf1ec27579d5e358a4c32`. O que provava: 125 testes Python e 131 da extensão aprovados, sem falhas, com 97,01% de cobertura; compilação e conteúdo do VSIX 1.1.3 conferidos.
 
 ## Validações Arquivadas
+
+- [validation-110.md](archive/validation-110.md) (BATCH-110, homologado por Otávio em 13/12/2026; arquivado na REQ-150)
+- [validation-108.md](archive/validation-108.md) (BATCH-108, homologado por Otávio em 13/12/2026; arquivado na REQ-150)
+- [validation-107.md](archive/validation-107.md) (BATCH-107, homologado por Otávio em 13/12/2026; arquivado na REQ-150)
+- [validation-104.md](archive/validation-104.md) (BATCH-104, homologação humana aprovada em 2026-12-01; arquivado na REQ-150)
+- [validation-103.md](archive/validation-103.md) (BATCH-103, homologação humana aprovada em 2026-12-01; arquivado na REQ-150)
+- [validation-102.md](archive/validation-102.md) (BATCH-102, homologação humana aprovada em 2026-12-01; arquivado na REQ-150)
 
 - [validation-098.md](archive/validation-098.md) (BATCH-098, arquivado na REQ-101)
 

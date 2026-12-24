@@ -8,17 +8,18 @@ sources:
   - ../../scripts/skills/sync-skills.cjs
 ---
 
-# Catalog of 49 canonical skills
+# Catalog of 50 canonical skills
 
 [Português](../pt-br/CATALOGO-DE-SKILLS.md) · [Documentation index](README.md)
 
 The canonical source is .gemini/skills/. The .claude/, .cursor/, .codex/ and .github/ kits receive mirrors through the official synchronizer. Load only task-relevant skills and read the full SKILL.md before the corresponding operation. MDD is the evolution of SDD: the workflow skills now use mdd-* names, the matrix uses memory/, and the tools keep a technical fallback to sdd/ in legacy projects.
 
-## Canonical personas — 5 skills
+## Canonical personas — 6 skills
 
 | Skill | When to use |
 | --- | --- |
 | [`c2f-persona-architect`](../../.gemini/skills/c2f-persona-architect/SKILL.md) | Approved specifications, decisions, briefs and homologation. |
+| [`c2f-persona-execution-architect`](../../.gemini/skills/c2f-persona-execution-architect/SKILL.md) | Technical coordination of an approved request: planning, distribution to implementers and integration. |
 | [`c2f-persona-executor`](../../.gemini/skills/c2f-persona-executor/SKILL.md) | Approved implementation, Live Todo List, checks and receipts. |
 | [`c2f-persona-reviewer`](../../.gemini/skills/c2f-persona-reviewer/SKILL.md) | Independent findings-first audit and evidence verification. |
 | [`c2f-persona-curator`](../../.gemini/skills/c2f-persona-curator/SKILL.md) | Triage of learnings and skill suggestions: global scope in the matrix, local scope in projects (`memory/learnings/`). |
@@ -100,8 +101,8 @@ node scripts/skills/sync-skills.cjs --apply c2f-ai-features
 
 Run from the matrix root. The first command audits without writing; the second propagates the named skill to configured targets. The script preserves exclusive local skills and declared template translations; --apply --all propagates the full catalog. Use `mdd sync` for the same workflow through the Python Client.
 
-The total was checked against the 48 canonical folders containing SKILL.md. Synchronization counts and targets come from the script rather than historical guide numbers. See the [CLI/MCP guide](QUICKSTART-CLI-AND-MCP.md).
+The total was checked against the 50 canonical folders containing SKILL.md. Synchronization counts and targets come from the script rather than historical guide numbers. See the [CLI/MCP guide](QUICKSTART-CLI-AND-MCP.md).
 
 ## Index, budget and regression checks
 
-The [generated index](../../.gemini/skills/index.md) tracks the 48 entry points, their line counts and detailed topics in `subskills/`. Run `node scripts/skills/generate-skills-index.cjs --budget-report` to list skills near or over their category budget. Run `mdd eval` from the matrix root to check the versioned regression scenarios. Submit evidence-backed suggestions through `mdd feedback submit`. See the [Client guide](MDD-PYTHON-ECOSYSTEM-GUIDE.md).
+The [generated index](../../.gemini/skills/index.md) tracks the 50 entry points, their line counts and detailed topics in `subskills/`. Run `node scripts/skills/generate-skills-index.cjs --budget-report` to list skills near or over their category budget. Run `mdd eval` from the matrix root to check the versioned regression scenarios. Submit evidence-backed suggestions through `mdd feedback submit`. See the [Client guide](MDD-PYTHON-ECOSYSTEM-GUIDE.md).

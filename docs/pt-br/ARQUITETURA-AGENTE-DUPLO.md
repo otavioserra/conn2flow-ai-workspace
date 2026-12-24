@@ -27,7 +27,7 @@ O nome histórico do arquivo foi mantido para preservar links existentes. MDD es
 | Revisor | Inspecionar diffs e fontes vigentes, relatar findings por gravidade com evidências, emitir parecer independente | Não declara PASS em verificações não executadas; revisar não homologa por si só |
 | Humano | Direcionar prioridades, autorizar escopo e revisar consolidação | Mantém o gate de aprovação exigido pelo workflow selecionado |
 
-Os procedimentos dos papéis são [Arquiteto](../../.gemini/skills/c2f-persona-architect/SKILL.md), [Executor](../../.gemini/skills/c2f-persona-executor/SKILL.md) e [Revisor](../../.gemini/skills/c2f-persona-reviewer/SKILL.md). O [catálogo](CATALOGO-DE-SKILLS.md) de 48 skills explica os procedimentos por tarefa.
+Os procedimentos dos papéis são [Arquiteto](../../.gemini/skills/c2f-persona-architect/SKILL.md), [Executor](../../.gemini/skills/c2f-persona-executor/SKILL.md) e [Revisor](../../.gemini/skills/c2f-persona-reviewer/SKILL.md). O [catálogo](CATALOGO-DE-SKILLS.md) de 50 skills explica os procedimentos por tarefa.
 
 ## Memória compartilhada e ciclo de vida
 
@@ -67,4 +67,4 @@ Todo handoff informa projeto, raiz absoluta do repositório, REQ, BATCH, estado 
 
 Commite somente arquivos nomeados. Pipelines de recursos rodam sequencialmente pelos comandos CLI oficiais; nunca copie arquivos para espelhos de teste. O Revisor informa gravidade, impacto concreto e evidência reproduzível antes da consolidação final. Mantenha limitações e verificações não executadas visíveis no relatório do lote.
 
-Registre aprendizados verificados em `memory/learnings/`. O Curador tria propostas compartilhadas por `mdd feedback`, e o Otimizador usa o Skill Budget e `mdd eval` ao revisar o catálogo. Consulte as [personas canônicas](CATALOGO-DE-SKILLS.md#personas-canônicas--5-skills).
+Registre aprendizados verificados em `memory/learnings/`. O Curador tria propostas compartilhadas por `mdd feedback`, e o Otimizador usa o Skill Budget e `mdd eval` ao revisar o catálogo. Consulte as [personas canônicas](CATALOGO-DE-SKILLS.md#personas-canônicas--6-skills).

@@ -1,7 +1,7 @@
 ---
 id: "FEAT-043"
 title: "Enxugar CURRENT.md, índice do backlog e itens concluídos"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

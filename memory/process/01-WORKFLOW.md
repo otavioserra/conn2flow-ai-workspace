@@ -92,4 +92,4 @@ O nome é o da pasta em `Users`, que pode diferir de `USERNAME`; nesse caso, inf
 
 `--allow-absent` fica fora do comando padrão: aceita um nome que não aparece nem nas exceções e só serve depois de conferir que o nome está certo.
 
-A CI não executa essa verificação, porque não conhece o nome procurado. CI verde não comprova ausência de caminhos locais.
+A Node CI executa só a outra parte do verificador, `--archives-and-size-only`: recusa pacotes, binários e arquivos acima de 256 KB versionados em `completions/` e `memory/raw/`. Ela não procura caminhos com nome de usuário, porque não conhece o nome. CI verde não comprova ausência de caminhos locais, e o check local acima continua obrigatório antes do commit.

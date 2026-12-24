@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -416,3 +417,27 @@ def test_r3_r2_only_unambiguous_system_prefixes_leave_the_roots(roots):
     assert found["/home/perfil/"] == "route-unmatched"
     assert found["/users/editar/"] == "route-unmatched"
     assert found["/var/log/x.log"] == "outside-roots"
+
+
+# --- REQ-150: redirected cp1252 output (Windows) ----------------------------------------------
+
+
+@pytest.mark.parametrize(("args", "code"), [
+    (["req-150"], 1), (["req-150", "--json"], 1), (["req-150", "--warn-only"], 0), (["req-\u65e5"], 2),
+    (["req-150", "--root", "\u65e5=nowhere"], 2)])
+def test_redirected_cp1252_output_keeps_the_exit_code(roots, args, code):
+    _, site = roots
+    req(site, "req-150", "# REQ\n\n- `docs/a\u00e7\u00e3o-\u65e5.md`\n- `memory/PENDENCIAS-HUMANAS.md`\n", "conn2flow-site")
+    result = subprocess.run(
+        [sys.executable, "-m", "mdd_client.cli", "req", "preflight", *args, "--path", str(site)],
+        capture_output=True, env=os.environ | {"PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"})
+    output = result.stdout.decode("cp1252")
+    assert (result.returncode, result.stderr) == (code, b"")
+    if code == 2:
+        assert output.startswith("Read failure: ") and r"\u65e5" in output
+    elif "--json" in args:
+        report = json.loads(output)
+        assert report["exit_code"] == code and states(report)["docs/a\u00e7\u00e3o-\u65e5.md"] == "missing"
+    else:
+        # Only what cp1252 lacks is escaped.
+        assert "docs/a\u00e7\u00e3o-" + r"\u65e5.md" in output and "Summary:" in output

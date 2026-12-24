@@ -50,4 +50,4 @@ Separate authorized fronts by explicit file ownership or isolated worktrees. Do 
 
 Capture dated evidence, retrieve through indexes and preserve originals during authorized compaction. Respect the 10-item active windows and 50 KB ceiling; do not prune healthy memory at session end. See the [memory guide](MDD-FRAMEWORK-SPECIFICATION.md) and [triad responsibilities](DOUBLE-AGENT-ARCHITECTURE.md).
 
-Keep verified lessons in `memory/learnings/`. The Curator triages shared proposals through `mdd feedback`, and the Optimizer uses Skill Budget and `mdd eval` when reviewing the catalog. See the [canonical personas](SKILLS-CATALOG.md#canonical-personas--5-skills).
+Keep verified lessons in `memory/learnings/`. The Curator triages shared proposals through `mdd feedback`, and the Optimizer uses Skill Budget and `mdd eval` when reviewing the catalog. See the [canonical personas](SKILLS-CATALOG.md#canonical-personas--6-skills).

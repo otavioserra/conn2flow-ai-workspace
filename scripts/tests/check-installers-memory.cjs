@@ -7,6 +7,7 @@
  * Exercita os 7 kits x 2 shells (bash e powershell.exe) x 2 idiomas x 4 estados (112 combinações)
  * e, separadamente, casos complementares. Só usa destinos descartáveis sob --work-dir (ou os.tmpdir()),
  * sem rede e sem alteração global. Node é exigido apenas por este teste; os instaladores não dependem dele.
+ * Os .ps1 são para o Windows PowerShell. Fora do Windows, sem --shell, só os .sh rodam, e a saída avisa.
  *
  * Uso: node scripts/tests/check-installers-memory.cjs [--kit k] [--shell sh|ps1] [--lang pt-br|en]
  *        [--state nenhuma|so-memory|so-sdd|ambas] [--only matriz|complementares|todos]
@@ -69,6 +70,8 @@ function checkFilter(name, value, allowed) {
 }
 checkFilter('kit', opts.kit, KITS);
 checkFilter('shell', opts.shell, SHELLS);
+const NO_PS1 = !opts.shell && process.platform !== 'win32';
+if (NO_PS1) opts.shell = 'sh';
 checkFilter('lang', opts.lang, LANGS);
 checkFilter('state', opts.state, STATES);
 checkFilter('only', opts.only, ['matriz', 'complementares', 'todos']);
@@ -157,6 +160,8 @@ function runInstaller(kit, shell, target, args, extraEnv) {
       argv = [path.join(ROOT, 'scripts', `install-${kit}.sh`), target, ...args];
     } else {
       cmd = 'powershell.exe';
+      // Aberto pelo pwsh 7 (o padrão do Windows na CI), o PSModulePath herdado traz os módulos dele, e o 5.1 perde Get-FileHash.
+      for (const key of Object.keys(env)) if (key.toLowerCase() === 'psmodulepath') delete env[key];
       const psArgs = [];
       for (let i = 0; i < args.length; i++) {
         const a = args[i];
@@ -206,11 +211,19 @@ function entrypointFiles(root) {
   }
   return [...new Set(out)];
 }
+// Raiz do projeto na sintaxe de cada shell. Outro nome, sem o cifrão ou a sintaxe do outro shell não é a raiz:
+// o caminho segue inteiro para a conferência e reprova.
+const PROJECT_ROOT = {
+  sh: /^\$(?:\{CLAUDE_PROJECT_DIR\}|CLAUDE_PROJECT_DIR)\//,
+  ps1: /^\$(?:\{env:CLAUDE_PROJECT_DIR\}|env:CLAUDE_PROJECT_DIR)\//i,
+};
+/** Shell do trecho antes do caminho, na mesma linha do JSON: após `#>` (fim do comentário que esconde o bash) ou em chave do Windows, é PowerShell. */
+const shellOf = (line) => (/#>|"(?:commandWindows|powershell)"\s*:/.test(line) ? 'ps1' : 'sh');
 /** Hooks instalados: cada caminho de script deve existir; nenhum token sdd/; ao menos um resolve memory. */
 function checkHooks(root) {
   const fails = [];
   const cfgs = [];
-  for (const rel of ['.claude/settings.json', '.gemini/settings.json', '.codex/hooks.json', '.gemini/hooks.json']) if (exists(path.join(root, rel))) cfgs.push(rel);
+  for (const rel of ['.claude/settings.json', '.gemini/settings.json', '.codex/hooks.json', '.gemini/hooks.json', '.agents/hooks.json']) if (exists(path.join(root, rel))) cfgs.push(rel);
   for (const e of walk(path.join(root, '.github', 'hooks'), root)) if (e.kind === 'file' && /\.json$/i.test(e.rel)) cfgs.push(path.relative(root, e.full).split(path.sep).join('/'));
   let scripts = 0, mentionMemory = 0;
   const seen = new Set();
@@ -218,13 +231,12 @@ function checkHooks(root) {
     const txt = fs.readFileSync(path.join(root, rel), 'utf8');
     if (TOKEN.test(txt)) fails.push(`hook ${rel} ainda referencia sdd/`);
     if (/memory\//.test(txt)) mentionMemory++; // P5: comando embutido conta
-    const re = /[\w${}.\\\/-]+\.(?:sh|ps1|py|cjs|mjs|js)\b/g;
+    const re = /(?:\$\{?env:)?[\w${}.\\\/-]+\.(?:sh|ps1|py|cjs|mjs|js)\b/g;
     let m;
     while ((m = re.exec(txt))) {
       let p = m[0].replace(/\\\\/g, '/').replace(/\\/g, '/');
       if (p.startsWith('~') || /^[A-Za-z]:\//.test(p) || p.startsWith('/')) continue;
-      p = p.replace(/^\$\{?[A-Za-z_]+\}?\//, '').replace(/^\.\//, '');
-      if (/^\$/.test(p)) continue;
+      p = p.replace(PROJECT_ROOT[shellOf(txt.slice(txt.lastIndexOf('\n', m.index) + 1, m.index))], '').replace(/^\.\//, '');
       if (seen.has(rel + '|' + p)) continue;
       seen.add(rel + '|' + p);
       const full = path.join(root, p);
@@ -376,6 +388,15 @@ async function matrixCase(kit, shell, lang, state) {
     if (exists(path.join(root, 'sdd'))) fails.push('repetição recriou sdd/');
   }
   return finish(root, logs, fails, { kit, shell, lang, state });
+}
+
+/** Falhas de um caso e o fim do log dele: na CI, a pasta de trabalho some com o job. */
+function sayFailures(say, r) {
+  if (!r.fails.length) return;
+  for (const f of r.fails.slice(0, 8)) say(`    - ${f}`);
+  if (r.fails.length > 8) say(`    - (+${r.fails.length - 8} falhas; ver ${r.log})`);
+  const text = fs.readFileSync(r.log, 'utf8').split('\n== FALHAS ==')[0].trimEnd().split('\n');
+  for (const line of text.slice(-12)) say(`    | ${line.trimEnd()}`);
 }
 
 function finish(root, logs, fails, meta) {
@@ -798,6 +819,7 @@ async function main() {
   say(`raiz=${ROOT}`);
   say(`work-dir=${WORK}`);
   say(`bash=${GIT_BASH}`);
+  if (NO_PS1) say('Instaladores .ps1 NÃO conferidos: exigem o Windows PowerShell. Rode também no Windows.');
   let all = [];
 
   if (opts.only !== 'complementares') {
@@ -814,8 +836,7 @@ async function main() {
     const res = await pool(tasks, opts.jobs, (r) => console.error(`  [${r.status}] ${r.kit} ${r.lang} ${r.shell} ${r.state}`));
     for (const r of res) {
       say(`${r.kit}\t${r.lang}\t${r.shell}\t${r.state}\t${r.status}`);
-      for (const f of r.fails.slice(0, 8)) say(`    - ${f}`);
-      if (r.fails.length > 8) say(`    - (+${r.fails.length - 8} falhas; ver ${r.log})`);
+      sayFailures(say, r);
     }
     all = all.concat(res.map((r) => ({ group: 'matriz', status: r.status })));
   }
@@ -835,8 +856,7 @@ async function main() {
     const res = await pool(tasks, opts.jobs, (r) => console.error(`  [${r.status}] ${r.id} ${r.kit} ${r.shell}`));
     for (const r of res) {
       say(`${r.id}\t${r.kit}\t${r.shell}\t${r.status}${r.reason ? ' (' + r.reason + ')' : ''}\t${r.desc}`);
-      for (const f of r.fails.slice(0, 8)) say(`    - ${f}`);
-      if (r.fails.length > 8) say(`    - (+${r.fails.length - 8} falhas; ver ${r.log})`);
+      sayFailures(say, r);
     }
     all = all.concat(res.map((r) => ({ group: 'complementares', status: r.status })));
   }

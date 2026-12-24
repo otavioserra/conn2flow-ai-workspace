@@ -16,7 +16,7 @@ sources:
 
 ## Delivered foundation
 
-The matrix has memory/, four-layer policy, hierarchical indexes, dual archive nodes and **48 canonical skills**, including c2f-ai-features. The TypeScript MCP Hub implements command execution, task records, receipts and session events. The VS Code panel supports topology/autonomy controls, repository scope, task observation and delivery conflicts.
+The matrix has memory/, four-layer policy, hierarchical indexes, dual archive nodes and **50 canonical skills**, including c2f-ai-features. The TypeScript MCP Hub implements command execution, task records, receipts and session events. The VS Code panel supports topology/autonomy controls, repository scope, task observation and delivery conflicts.
 
 ## Approved workstreams
 
@@ -34,4 +34,4 @@ ARCH-014 proposes broader Client/Developer VS Code modes. ARCH-018 delivered pro
 
 ## Learning path
 
-Start with the [memory specification](MDD-FRAMEWORK-SPECIFICATION.md), learn the [triad](DOUBLE-AGENT-ARCHITECTURE.md) and [48 skills](SKILLS-CATALOG.md), then use the [CLI/MCP guide](QUICKSTART-CLI-AND-MCP.md) and [panel guide](VSCODE-DEV-TOOLS-PANEL-GUIDE.md). The [Python guide](MDD-PYTHON-ECOSYSTEM-GUIDE.md) separates approved interfaces from available tools. Teach specifications, retrieval, evidence and review before unattended automation.
+Start with the [memory specification](MDD-FRAMEWORK-SPECIFICATION.md), learn the [triad](DOUBLE-AGENT-ARCHITECTURE.md) and [50 skills](SKILLS-CATALOG.md), then use the [CLI/MCP guide](QUICKSTART-CLI-AND-MCP.md) and [panel guide](VSCODE-DEV-TOOLS-PANEL-GUIDE.md). The [Python guide](MDD-PYTHON-ECOSYSTEM-GUIDE.md) separates approved interfaces from available tools. Teach specifications, retrieval, evidence and review before unattended automation.

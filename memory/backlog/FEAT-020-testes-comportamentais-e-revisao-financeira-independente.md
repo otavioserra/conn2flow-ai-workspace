@@ -1,7 +1,7 @@
 ---
 id: "FEAT-020"
 title: "Testes comportamentais e revisão financeira independente obrigatória em lotes que tocam dinheiro"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-14"
 author: "architect-execution"
 target_repo: "conn2flow-ai-workspace"

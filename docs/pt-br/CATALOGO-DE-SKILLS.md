@@ -8,17 +8,18 @@ sources:
   - ../../scripts/skills/sync-skills.cjs
 ---
 
-# Catálogo de 49 skills canônicas
+# Catálogo de 50 skills canônicas
 
 [English](../en/SKILLS-CATALOG.md) · [Índice da documentação](README.md)
 
 A fonte canônica é .gemini/skills/. Os kits .claude/, .cursor/, .codex/ e .github/ recebem os espelhos pelo sincronizador oficial. Carregue somente as skills pertinentes à tarefa e leia o SKILL.md completo antes da operação correspondente. O MDD é a evolução do SDD: as skills de workflow agora usam nomes mdd-*, a matriz usa memory/ e as ferramentas mantêm fallback técnico para sdd/ em projetos legados.
 
-## Personas canônicas — 5 skills
+## Personas canônicas — 6 skills
 
 | Skill | Quando usar |
 | --- | --- |
 | [`c2f-persona-architect`](../../.gemini/skills/c2f-persona-architect/SKILL.md) | Especificações aprovadas, decisões, briefings e homologação. |
+| [`c2f-persona-execution-architect`](../../.gemini/skills/c2f-persona-execution-architect/SKILL.md) | Coordenação técnica de uma requisição aprovada: planejamento, distribuição aos implementadores e integração. |
 | [`c2f-persona-executor`](../../.gemini/skills/c2f-persona-executor/SKILL.md) | Implementação aprovada, Live Todo List, verificações e recibos. |
 | [`c2f-persona-reviewer`](../../.gemini/skills/c2f-persona-reviewer/SKILL.md) | Auditoria independente findings-first e conferência de evidências. |
 | [`c2f-persona-curator`](../../.gemini/skills/c2f-persona-curator/SKILL.md) | Triagem de aprendizados e sugestões de skills: escopo global na matriz, escopo local em projetos (`memory/learnings/`). |
@@ -100,8 +101,8 @@ node scripts/skills/sync-skills.cjs --apply c2f-ai-features
 
 Execute na raiz da matriz. O primeiro comando audita sem escrever. O segundo propaga a skill nomeada para os alvos configurados. O script preserva skills locais exclusivas e traduções declaradas de templates. Use `--apply --all` para propagar todo o catálogo ou `mdd sync` para usar o fluxo pelo Client Python.
 
-O total foi conferido nas 48 pastas canônicas com SKILL.md. Contagens e alvos de sincronização vêm do script, não de números históricos nos guias. Consulte o [guia CLI/MCP](GUIA-RAPIDO-CLI-E-MCP.md).
+O total foi conferido nas 50 pastas canônicas com SKILL.md. Contagens e alvos de sincronização vêm do script, não de números históricos nos guias. Consulte o [guia CLI/MCP](GUIA-RAPIDO-CLI-E-MCP.md).
 
 ## Índice, orçamento e regressões
 
-O [índice gerado](../../.gemini/skills/index.md) registra as 48 skills, o número de linhas e os tópicos detalhados em `subskills/`. Rode `node scripts/skills/generate-skills-index.cjs --budget-report` para listar as skills próximas ou acima do orçamento da categoria. Rode `mdd eval` na raiz da matriz para verificar os cenários versionados. Envie sugestões com evidência por `mdd feedback submit`. Consulte o [guia do Client](GUIA-ECOSSISTEMA-PYTHON-MDD.md).
+O [índice gerado](../../.gemini/skills/index.md) registra as 50 skills, o número de linhas e os tópicos detalhados em `subskills/`. Rode `node scripts/skills/generate-skills-index.cjs --budget-report` para listar as skills próximas ou acima do orçamento da categoria. Rode `mdd eval` na raiz da matriz para verificar os cenários versionados. Envie sugestões com evidência por `mdd feedback submit`. Consulte o [guia do Client](GUIA-ECOSSISTEMA-PYTHON-MDD.md).

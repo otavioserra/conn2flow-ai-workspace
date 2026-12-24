@@ -1,7 +1,7 @@
 ---
 id: "FEAT-026"
 title: "Alinhar .claude/rules/01-sdd-governance.md com memory/ e project:deploy"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-14"
 author: "architect-execution"
 target_repo: "conn2flow-ai-workspace"

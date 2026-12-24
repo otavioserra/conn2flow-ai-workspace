@@ -89,10 +89,28 @@ for (const file of files) {
 }
 const canonicalDir = path.join(root, '.gemini/skills');
 const canonical = fs.existsSync(canonicalDir) ? fs.readdirSync(canonicalDir).filter(id => fs.existsSync(path.join(canonicalDir,id,'SKILL.md'))).sort() : [];
-if (canonical.length !== 49) failures.push(`Expected 49 canonical skills; found ${canonical.length}`);
+if (!canonical.length) failures.push('No canonical skills found in .gemini/skills');
 for (const file of ['docs/en/SKILLS-CATALOG.md', 'docs/pt-br/CATALOGO-DE-SKILLS.md']) {
   const ids = [...read(file).matchAll(/^\| \[`([^`]+)`\]/gm)].map(m => m[1]).sort();
   if (JSON.stringify(ids) !== JSON.stringify(canonical)) failures.push(`Catalog differs from canonical set: ${file}`);
+}
+// The total comes from .gemini/skills. A number close to it (80% or more) is taken as the total and must match;
+// a smaller one is a subset, a limit or history. A catalog section ("## ... N skills") declares its own rows.
+const declaredSkills = /(?<![\w.-])(\d+)[`*_]*(?:[ \t]+|[ \t]*\n[ \t]*)[`*_]*(?:canonical\s+(?:skills|folders)|skills|entry\s+points|pastas\s+can\u00f4nicas)\b|\bskills-(\d+)-/gi;
+for (const file of files) {
+  const text = read(file), lines = text.split('\n');
+  lines.forEach((line, index) => {
+    const section = line.match(/^## .* (\d+) skills$/);
+    if (!section) return;
+    const next = lines.findIndex((other, at) => at > index && /^#{1,2} /.test(other));
+    const rows = lines.slice(index, next < 0 ? undefined : next).filter(row => /^\| \[`/.test(row)).length;
+    if (Number(section[1]) !== rows) failures.push(`Section count: ${file}:${index + 1} declares ${section[1]} skills; lists ${rows}`);
+  });
+  for (const match of text.matchAll(declaredSkills)) {
+    const declared = Number(match[1] || match[2]), line = text.slice(0, match.index).split('\n').length;
+    if (/^## .* \d+ skills$/.test(lines[line - 1])) continue;
+    if (declared !== canonical.length && declared >= canonical.length * 0.8) failures.push(`Skill count: ${file}:${line} declares ${declared}; .gemini/skills has ${canonical.length}`);
+  }
 }
 for (const language of ['en','pt-br']) {
   const dir = path.join(root,'docs',language);
