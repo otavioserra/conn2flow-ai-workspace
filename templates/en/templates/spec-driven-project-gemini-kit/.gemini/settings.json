@@ -6,5 +6,20 @@
       "respectGitIgnore": true,
       "respectGeminiIgnore": true
     }
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "name": "governance-guard",
+            "type": "command",
+            "command": "echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1 antigravity; else bash .gemini/hooks/pre-tool-guard.sh antigravity; fi; exit 0 #> > $null; powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1 antigravity; exit 0",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
   }
 }

@@ -61,9 +61,13 @@ O Antigravity permite orquestrar diferentes inteligências para equilibrar veloc
 
 ## 🛑 Fluxo Contínuo & Hook `Stop`
 
-A configuração `.gemini/hooks.json` contém hooks determinísticos de ciclo de vida:
-- **`PreToolUse`**: Intercepta comandos `run_command` via `pre-tool-guard.ps1`, bloqueando `git add -A` e cópias manuais para pastas de teste.
-- **`Stop`**: Intercepta o encerramento da sessão para validar se todos os itens da Live Todo List e do `VALIDATION-CHECKLIST.md` foram satisfeitos antes de encerrar o turno.
+A trava de governança é registrada no arquivo que cada cliente lê: `.agents/hooks.json` no Antigravity (evento `PreToolUse`) e `.gemini/settings.json` no Gemini CLI (evento `BeforeTool`). O `.gemini/hooks.json` fica só por compatibilidade. Confira com `/hooks` no Antigravity CLI ou `/hooks panel` no Gemini CLI.
+
+> [!WARNING]
+> O instalador ainda não copia `.agents/hooks.json`: copie-o do kit para a raiz do projeto, ou a trava não atua no Antigravity. Se o projeto já tinha `.gemini/settings.json`, acrescente a ele o bloco `hooks` do kit.
+
+- **`PreToolUse` / `BeforeTool`**: Intercepta comandos de terminal (`run_command` e `run_shell_command`) via `.gemini/hooks/pre-tool-guard.*`, bloqueando `git add -A`, `git commit -a` e cópias manuais para pastas de teste. É proteção contra descuido: se o hook falhar, ou se o cliente ainda não confiar na pasta, o comando segue.
+- **`Stop`**: Só um lembrete em `.gemini/hooks.json`; não impede o encerramento. Antes de encerrar o turno, o próprio agente confere a Live Todo List e o `VALIDATION-CHECKLIST.md`.
 - **Goal Mode (`/goal`)**: Utilize `/goal` no prompt para execução ininterrupta de fatias no modo Autônomo Monitorado até cumprimento de todos os critérios de aceite.
 - **Boost Mode (`/boost`)**: Utilize `/boost` para tarefas que exigem raciocínio analítico profundo, planejamento multi-etapa, múltiplas perspectivas e validação cruzada rigorosa.
 
@@ -77,7 +81,7 @@ O arquivo `.gemini/config.json` é o ponto canônico de configuração por proje
 - **MCP Servers**: Registrados em `.gemini/mcp_config.json` (migrado de `.agents/mcp_config.json`).
 
 > [!IMPORTANT]
-> O diretório legado `.agents/` foi descontinuado. Todas as configurações de agentes, MCP e discovery vivem exclusivamente em `.gemini/`.
+> As configurações de agentes, MCP e discovery ficam em `.gemini/`. Em `.agents/` fica só o `hooks.json`, que é onde o Antigravity lê os hooks do projeto.
 
 ---
 

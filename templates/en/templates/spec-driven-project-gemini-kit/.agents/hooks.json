@@ -1,0 +1,16 @@
+{
+  "governance-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1 antigravity || bash .gemini/hooks/pre-tool-guard.sh antigravity",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

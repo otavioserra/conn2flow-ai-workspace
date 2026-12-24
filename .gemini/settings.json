@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json",
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "name": "governance-guard",
+            "type": "command",
+            "command": "echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity; else bash .claude/hooks/pre-tool-guard.sh antigravity; fi; exit 0 #> > $null; powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity; exit 0",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}

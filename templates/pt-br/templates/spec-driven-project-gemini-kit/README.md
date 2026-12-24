@@ -20,3 +20,8 @@ Inclui `GEMINI.md`, configuração oficial do Gemini CLI em `.gemini/settings.js
 | 5 | Falha durante a migração: destino restaurado a partir da recuperação |
 
 Recuperação: cada migração grava `.mdd-migration/<AAAAMMDDTHHMMSSZ>/` na raiz do destino, com cópia da pasta `sdd`, `memory-before/`, manifestos TSV com SHA-256 e o arquivo `state`. Se uma execução for interrompida (`state` que não seja `completed` nem `restored`), a próxima restaura o destino a partir dela, marca o carimbo antigo como `restored` e então segue o fluxo normal em um carimbo novo. Repetir a instalação depois do sucesso não altera a memória. Trava órfã: se o instalador sair com 2 citando `.mdd-migration/.lock`, confira que nenhum instalador está rodando, remova `.mdd-migration/.lock` e rode de novo (a trava guarda PID e hora de quem a criou). No Shell, `.mdd-migration/.lock` é uma pasta com o arquivo `owner` dentro, e no PowerShell é um arquivo: remova recursivamente (`rm -r .mdd-migration/.lock` ou `Remove-Item -Recurse .mdd-migration/.lock`). O PID gravado pelo Git Bash é o do MSYS e pode não aparecer no Gerenciador de Tarefas. Mantenha `.mdd-migration/` até conferir o resultado; removê-la é decisão humana. Recomenda-se pôr `.mdd-migration/` no `.gitignore` do projeto.
+
+## Hooks
+
+- Gemini CLI: `.gemini/settings.json`, evento `BeforeTool`. Antigravity: `.agents/hooks.json`, evento `PreToolUse`. Os dois chamam `.gemini/hooks/pre-tool-guard.*`.
+- O instalador ainda não copia `.agents/`: copie `.agents/hooks.json` do kit para a raiz do projeto. Sem `--force`, um `.gemini/settings.json` já existente é mantido, e o bloco `hooks` precisa ser acrescentado à mão.

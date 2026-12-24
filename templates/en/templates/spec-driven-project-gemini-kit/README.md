@@ -20,3 +20,8 @@ Includes `GEMINI.md`, the official Gemini CLI project configuration in `.gemini/
 | 5 | Failure during migration: target restored from the recovery copy |
 
 Recovery: each migration writes `.mdd-migration/<YYYYMMDDTHHMMSSZ>/` at the target root, with a copy of the `sdd` folder, `memory-before/`, TSV manifests with SHA-256, and the `state` file. If a run is interrupted (`state` other than `completed` or `restored`), the next run restores the target from it, marks the old stamp as `restored`, and then continues normally under a new stamp. Re-running the installation after success does not change the memory. Orphan lock: if the installer exits with 2 naming `.mdd-migration/.lock`, check that no installer is running, remove `.mdd-migration/.lock`, and run again (the lock stores the PID and time of its creator). In the Shell installers `.mdd-migration/.lock` is a folder with an `owner` file inside, and in PowerShell it is a file: remove it recursively (`rm -r .mdd-migration/.lock` or `Remove-Item -Recurse .mdd-migration/.lock`). The PID written by Git Bash is the MSYS one and may not show up in Task Manager. Keep `.mdd-migration/` until you have checked the result; removing it is a human decision. Adding `.mdd-migration/` to the project `.gitignore` is recommended.
+
+## Hooks
+
+- Gemini CLI: `.gemini/settings.json`, `BeforeTool` event. Antigravity: `.agents/hooks.json`, `PreToolUse` event. Both call `.gemini/hooks/pre-tool-guard.*`.
+- The installer does not copy `.agents/` yet: copy `.agents/hooks.json` from the kit to the project root. Without `--force`, an existing `.gemini/settings.json` is kept, and the `hooks` block must be added by hand.

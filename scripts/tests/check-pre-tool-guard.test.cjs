@@ -1,5 +1,5 @@
 'use strict';
-// REQ-140 · trava PreToolUse (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
+// REQ-140 e REQ-145 · trava PreToolUse/BeforeTool (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
 // Os comandos proibidos são apenas texto no payload do hook; nenhum é executado.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -305,3 +305,157 @@ test('configurações executadas como cada cliente faz, em caminho com espaço e
     silent(await go(payload.claude('git commit -m "ação: git add -A"')));
   }
 }));
+
+// ---------------------------------------------------------------- REQ-145: Antigravity e Gemini CLI
+// Cada cliente é simulado pelo contrato: escolhe o hook por evento e matcher, executa a linha registrada no
+// shell que ele usa e interpreta a saída. Fontes e datas em batch-147.md.
+const GEMINI_KITS = KITS.filter((k) => k.dir === '.gemini').map((k) => ({ base: k.base, scripts: '.gemini' }));
+const HOMES = [{ base: '', scripts: '.claude' }, ...GEMINI_KITS];
+const REG = {
+  antigravity: {
+    file: '.agents/hooks.json', event: 'PreToolUse', tool: 'run_command', timeout: 15, // segundos
+    groups: (json, event) => Object.values(json).filter((h) => h.enabled !== false).flatMap((h) => h[event] || []),
+    payload: (command, cwd) => ({
+      conversationId: 'c', rootConversationId: 'c', workspacePaths: [cwd], transcriptPath: 't', artifactDirectoryPath: 'a', modelName: 'm',
+      lastUserInput: 'git add -A', hookEventName: 'PreToolUse', cwd, stepIdx: 3,
+      toolCall: { id: 'x', name: 'run_command', args: { CommandLine: command, WaitMsBeforeAsync: 500, toolSummary: 'git add -A' } },
+    }),
+    ways: () => (WIN ? ['cmd'] : ['sh']),
+    exec(way, line, cwd, env, input) {
+      if (way === 'cmd') return run(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], input, { cwd, env, windowsVerbatimArguments: true });
+      return run('sh', ['-c', line], input, { cwd, env });
+    },
+    // Só exit 0 com decision deny bloqueia; qualquer falha libera.
+    decide(res) {
+      if (res.code !== 0) return { failed: true };
+      try { const out = JSON.parse(utf8(res.out)); return { deny: out.decision === 'deny', reason: out.reason }; } catch { return { failed: true }; }
+    },
+  },
+  gemini: {
+    file: '.gemini/settings.json', event: 'BeforeTool', tool: 'run_shell_command', timeout: 15000, // milissegundos
+    groups: (json, event) => json.hooks?.[event] || [],
+    payload: (command, cwd) => ({
+      session_id: 's', transcript_path: 't', cwd, hook_event_name: 'BeforeTool', timestamp: '2026-12-24T00:00:00.000Z',
+      tool_name: 'run_shell_command', tool_input: { command, description: 'git add -A' },
+    }),
+    ways: () => (WIN ? [powershell && 'powershell', hasPwsh && pwsh].filter(Boolean) : ['bash']),
+    exec(way, line, cwd, env, input) {
+      const quoted = way === 'bash' ? `'${cwd.replaceAll("'", "'\\''")}'` : `'${cwd.replaceAll("'", "''")}'`;
+      let cmd = line.replace(/\$(GEMINI_PROJECT_DIR|GEMINI_CWD|CLAUDE_PROJECT_DIR)/g, () => quoted);
+      const opts = { cwd, env: { ...env, GEMINI_PROJECT_DIR: cwd, GEMINI_CWD: cwd, CLAUDE_PROJECT_DIR: cwd } };
+      if (way === 'bash') return run('bash', ['-c', cmd], input, opts);
+      cmd += '; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }';
+      return run(way, ['-NoProfile', '-NonInteractive', '-Command', cmd], input, opts);
+    },
+    // O código do cliente lê o JSON do stdout antes do exit code: JSON sem decision não bloqueia nem com exit 2,
+    // e texto comum com código maior que 1 bloqueia.
+    decide(res) {
+      const text = utf8(res.out).trim() || utf8(res.err).trim();
+      if (!text) return { deny: false };
+      try { const out = JSON.parse(text); return { deny: ['deny', 'block'].includes(out.decision), reason: out.reason }; } catch { return { deny: res.code > 1, reason: text, failed: true }; }
+    },
+  },
+};
+const select = (c, json) => c.groups(json, c.event)
+  .filter((g) => !g.matcher || g.matcher === '*' || new RegExp(g.matcher).test(c.tool)).flatMap((g) => g.hooks);
+function project(home, withGuard = true) {
+  const root = fs.mkdtempSync(path.join(tmp, "projeto d'ação "));
+  fs.mkdirSync(path.join(root, home.scripts, 'hooks'), { recursive: true });
+  if (withGuard) for (const ext of ['ps1', 'sh']) fs.writeFileSync(path.join(root, home.scripts, 'hooks', `pre-tool-guard.${ext}`), lf(path.join(ROOT, home.base, home.scripts, `hooks/pre-tool-guard.${ext}`)));
+  return root;
+}
+const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CLAUDE_|GEMINI_)/i.test(k)));
+// Executa como o cliente e devolve a decisão final. Sem hook aplicável, o comando passa.
+async function ask(c, json, way, root, command, env = cleanEnv()) {
+  const hooks = select(c, json);
+  if (!hooks.length) return { ran: 0, deny: false };
+  assert.equal(hooks.length, 1, 'um só hook aplicável');
+  const res = await c.exec(way, hooks[0].command, root, env, JSON.stringify(c.payload(command, root)));
+  return { ran: 1, deny: false, ...c.decide(res), res };
+}
+
+for (const [client, c] of Object.entries(REG)) {
+  test(`${client}: registro na matriz e nos kits`, () => {
+    const line = (home) => {
+      const rel = path.posix.join(home.base, c.file);
+      const json = read(rel);
+      const groups = c.groups(json, c.event);
+      eq(groups.length, 1, rel); eq(groups[0].matcher, c.tool, `${rel} matcher`); eq(groups[0].hooks.length, 1, rel);
+      const h = groups[0].hooks[0];
+      eq(h.type, 'command', rel); eq(h.timeout, c.timeout, `${rel} timeout`);
+      const refs = [...h.command.matchAll(/[\w.]+\/hooks\/pre-tool-guard\.(?:ps1|sh)/g)].map((m) => m[0]);
+      assert.deepEqual([...new Set(refs)].sort(), ['ps1', 'sh'].map((x) => `${home.scripts}/hooks/pre-tool-guard.${x}`), rel);
+      for (const ref of refs) assert.ok(fs.existsSync(path.join(ROOT, home.base, ref)), `${rel}: ${ref} não existe`);
+      return JSON.stringify(groups).replaceAll(`${home.scripts}/hooks/`, '@/');
+    };
+    const [matrix, ...kits] = HOMES.map(line);
+    for (const kit of kits) eq(kit, matrix, 'paridade do kit');
+  });
+
+  test(`${client}: linha registrada, executada como o cliente faz`, () => pool(HOMES.flatMap((home) => c.ways().map((way) => ({ home, way }))), async ({ home, way }) => {
+    const json = read(path.posix.join(home.base, c.file));
+    const root = project(home);
+    for (const [cmd, kind] of [['git add -A', 'add'], ['git commit -am "ação"', 'commit'], ['cp a dev-environment/data/sites/x', 'copy']]) {
+      const got = await ask(c, json, way, root, cmd);
+      eq(got.deny, true, cmd); eq(got.reason, MSG[kind], 'motivo');
+      eq(got.res.code, 0, 'saída'); assert.deepEqual(JSON.parse(utf8(got.res.out)), { decision: 'deny', reason: MSG[kind] });
+    }
+    for (const cmd of ['git add a.txt', 'git commit -m "ação: git add -A"', 'npm test']) {
+      const got = await ask(c, json, way, root, cmd);
+      eq(got.deny, false, cmd); eq(got.failed, undefined, 'falha do hook');
+      eq(got.res.code, 0, 'saída'); eq(utf8(got.res.out), '{}\n', 'stdout');
+      // Sem powershell (Linux e macOS), o sh do Antigravity avisa no stderr antes de passar ao bash; o cliente lê só o stdout.
+      eq(utf8(got.res.err).replace(/^.*powershell: (?:command )?not found\n/, ''), '', 'stderr');
+    }
+  }));
+
+  test(`${client}: sem o registro certo, o comando proibido passaria (mutações)`, async () => {
+    const good = () => read(c.file);
+    const group = (json) => c.groups(json, c.event)[0];
+    const root = project(HOMES[0]);
+    const way = c.ways()[0];
+    eq((await ask(c, good(), way, root, 'git add -A')).deny, true, 'original');
+    const holder = (json) => (client === 'gemini' ? json.hooks : json['governance-guard']);
+    const mutations = {
+      'registro removido': (j) => { delete holder(j)[c.event]; },
+      'evento trocado': (j) => { const h = holder(j); h[client === 'gemini' ? 'PreToolUse' : 'BeforeTool'] = h[c.event]; delete h[c.event]; },
+      'matcher trocado': (j) => { group(j).matcher = client === 'gemini' ? 'run_command' : 'run_shell_command'; },
+    };
+    // No Antigravity o script reconhece o cliente pelo payload; no Gemini CLI, sem o argumento, o JSON sai sem decision.
+    if (client === 'gemini') mutations['argumento de cliente removido'] = (j) => { const h = group(j).hooks[0]; h.command = h.command.replaceAll(' antigravity', ''); };
+    for (const [name, mutate] of Object.entries(mutations)) {
+      const json = good(); mutate(json);
+      eq((await ask(c, json, way, root, 'git add -A')).deny, false, name);
+    }
+  });
+
+  test(`${client}: falha do hook não bloqueia comando permitido`, () => pool(c.ways(), async (way) => {
+    const got = await ask(c, read(c.file), way, project(HOMES[0], false), 'git status');
+    eq(got.ran, 1, 'hook executado'); eq(got.deny, false, 'guard ausente');
+  }));
+
+  test(`${client}: Windows sem Git Bash no PATH`, { skip: !WIN }, () => pool(c.ways().filter((w) => w !== pwsh), async (way) => {
+    const env = cleanEnv();
+    for (const k of Object.keys(env)) if (/^path$/i.test(k)) delete env[k];
+    const sys = path.join(process.env.SystemRoot, 'System32');
+    env.PATH = [sys, path.join(sys, 'WindowsPowerShell', 'v1.0')].join(path.delimiter);
+    const root = project(HOMES[0]);
+    eq((await ask(c, read(c.file), way, root, 'git add -A', env)).deny, true, 'proibido');
+    const ok = await ask(c, read(c.file), way, root, 'git add a.txt', env);
+    eq(ok.deny, false, 'permitido'); eq(ok.failed, undefined, 'falha do hook');
+  }));
+}
+
+test('kits: .gemini/settings.json preserva o bloco context', () => {
+  for (const { base } of GEMINI_KITS) {
+    const { context } = read(path.posix.join(base, '.gemini/settings.json'));
+    assert.deepEqual(context, { fileName: 'GEMINI.md', fileFiltering: { respectGitIgnore: true, respectGeminiIgnore: true } }, base);
+  }
+});
+
+test('.gemini/hooks.json alinhado ao .agents/hooks.json', () => {
+  for (const { base } of HOMES) {
+    const [old, now] = ['.gemini/hooks.json', '.agents/hooks.json'].map((f) => read(path.posix.join(base, f))['governance-guard'].PreToolUse);
+    assert.deepEqual(old, now, base || 'matriz');
+  }
+});
