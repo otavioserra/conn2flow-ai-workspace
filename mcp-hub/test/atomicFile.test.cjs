@@ -221,12 +221,23 @@ test('trava da fila: dono vivo é esperado além das tentativas, até o limite; 
   assert.deepEqual(order, ['dono', 'concorrente']);
 
   const never = () => assert.fail('a operação não pode rodar sem a trava');
-  for (const [content, limit] of [[`${process.pid} agora`, 300], [`${2 ** 30} antes`, 60000]]) {
+  for (const [content, limit, abandoned] of [[`${process.pid} agora`, 300, false], ['', 300, false], [`${2 ** 30} antes`, 60000, true], ['formato desconhecido', 60000, true]]) {
     fs.writeFileSync(lock, content);
     const started = performance.now();
-    await assert.rejects(withFileLock(lock, 3, limit, 'presa', never), /^Error: presa$/);
+    await assert.rejects(withFileLock(lock, 3, limit, 'presa', never), err => /^Error: presa$/.test(String(err)) && err.abandoned === abandoned);
     assert.ok(performance.now() - started < 20000);
     assert.equal(fs.readFileSync(lock, 'utf8'), content);
+  }
+});
+
+test('trava da fila: dono de outro usuário está vivo, mesmo sem permissão para consultá-lo', async t => {
+  const lock = path.join(tempDir(t), 'x.lock');
+  const kill = process.kill;
+  t.after(() => { process.kill = kill; });
+  fs.writeFileSync(lock, '4321 antes');
+  for (const [code, abandoned] of [['EPERM', false], ['ESRCH', true]]) {
+    process.kill = (pid, signal) => { assert.deepEqual([pid, signal], [4321, 0]); throw refusal(code, 'kill'); };
+    await assert.rejects(withFileLock(lock, 3, 100, 'presa', () => assert.fail('a operação não pode rodar sem a trava')), err => String(err) === 'Error: presa' && err.abandoned === abandoned, code);
   }
 });
 

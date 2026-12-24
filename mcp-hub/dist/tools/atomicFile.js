@@ -33,9 +33,10 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BUSY_LIMIT_MS = void 0;
+exports.LockHeldError = exports.BUSY_LIMIT_MS = void 0;
 exports.withWaitLimit = withWaitLimit;
 exports.isWindowsBusy = isWindowsBusy;
+exports.isWindowsRefusal = isWindowsRefusal;
 exports.retryWindowsBusy = retryWindowsBusy;
 exports.createFile = createFile;
 exports.replaceFile = replaceFile;
@@ -76,6 +77,22 @@ function withWaitLimit(totalMs, fn) {
 function isWindowsBusy(err) {
     return process.platform === 'win32' && !!err && ['EPERM', 'EACCES', 'EBUSY'].includes(err.code);
 }
+/** The same refusal, also when it is the cause of a clearer error. */
+function isWindowsRefusal(err) {
+    return isWindowsBusy(err) || isWindowsBusy(err?.cause);
+}
+/**
+ * The lock file belongs to someone else. `abandoned`: no running process was identified as its owner. It is a
+ * reason to inspect the lock, not a proof: the owner may be in another system that uses the same directory.
+ */
+class LockHeldError extends Error {
+    abandoned;
+    constructor(message, abandoned) {
+        super(message);
+        this.abandoned = abandoned;
+    }
+}
+exports.LockHeldError = LockHeldError;
 /** Synchronous on purpose, to keep the caller's sequence of steps: it blocks the event loop, at most for the limit. */
 function retryWindowsBusy(action) {
     const deadline = Math.min(performance.now() + exports.BUSY_LIMIT_MS, waitDeadline());
@@ -211,7 +228,7 @@ function ownerMayBeAlive(lockFile) {
 }
 /**
  * Runs `fn` alone among calls and processes that use the same lock file. A lock left by a crashed
- * process is reported with `lockedMessage`, never removed. Windows may answer EPERM instead of
+ * process is reported with `lockedMessage` (LockHeldError), never removed. Windows may answer EPERM instead of
  * EEXIST while the previous owner's file is being deleted, so it also waits; if the file was never
  * there, creation is really being refused and the error says so.
  *
@@ -257,6 +274,6 @@ async function withFileLock(lockFile, retries, liveOwnerMs, lockedMessage, fn) {
         return result;
     }
     if (existed || !refusal)
-        throw new Error(lockedMessage);
+        throw new LockHeldError(lockedMessage, existed && !ownerMayBeAlive(lockFile));
     throw new Error(`Cannot create the lock file (${lockFile}): ${refusal.message}`, { cause: refusal });
 }

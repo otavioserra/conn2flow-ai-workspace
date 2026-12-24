@@ -160,9 +160,32 @@ Só o texto `OK <CODIGO>` (sem diferenciar maiúsculas, com um ou mais espaços)
 texto é ignorado sem tocar no disco. Código certo emite o `mobile_reply` (Claude -> Codex, TTL 300 s) com o
 `nonce` do desafio e depois marca `answered`; se o processo cair entre os dois passos, a próxima resposta
 correta conclui sem segundo sinal. Três códigos errados bloqueiam o desafio; prazo vencido marca `expired`.
-O hook sempre sai com código 0, nunca ecoa o prompt e só escreve uma linha de contexto (frase fixa) para
-`answered`, `mismatch`, `locked` ou `expired`. O receptor temporário `dist/signalListener.js` continua
+O hook sempre sai com código 0, nunca ecoa o prompt e escreve no máximo uma linha de contexto (frase fixa): para
+`answered`, `mismatch`, `locked` e `expired`, e quando não conseguiu confirmar a resposta. O receptor temporário `dist/signalListener.js` continua
 aceitando apenas o sentido Claude -> Codex.
+
+##### Limite de espera e resposta não confirmada
+
+O hook espera no máximo 20 s, somando travas, arquivos ocupados e a liberação das travas (`HOOK_WAIT_MS`). O Claude Code
+o encerraria aos 30 s, sem aviso. As esperas param em 15 s; o resto fica para soltar as travas. As outras
+operações do Hub mantêm os próprios prazos.
+
+| Situação | Aviso | O que fazer |
+|---|---|---|
+| As esperas acabaram, em geral por trava de um processo ativo | não foi possível confirmar **a tempo** | envie o mesmo código de novo |
+| Trava sem dono ativo identificado neste sistema (processo morto ou conteúdo desconhecido) | há uma **trava na pasta `locks`** | reenviar não basta: o operador confere a trava, decide removê-la e só então envia o mesmo código |
+| O Windows recusou o acesso a um arquivo (`EPERM`, `EACCES`, `EBUSY`) | **o Windows recusou o acesso** | envie o mesmo código de novo; se repetir, confira permissões e antivírus |
+
+- **Quanto o hook insiste numa recusa do Windows:** 2,5 s para gravar e para soltar a trava; para criar a trava, até
+  500 tentativas na do desafio, o que já levou 11,5 s, e 200 na do sinal; nenhuma repetição na leitura. O teto de 20 s vale para tudo.
+- **O aviso não diz que a resposta se perdeu.** Ela pode já estar gravada, quando só a liberação da trava falhou.
+  Reenviar o código certo não cria um segundo sinal. Se o desafio já terminou, o reenvio não mostra nada.
+  Reenviar um código **errado** pode gastar outra das três tentativas.
+- **A trava nunca é removida pelo hook.** O hook só enxerga os processos do próprio sistema. Um dono ativo em outro que use a
+  mesma fila (WSL, contêiner) parece ausente. Antes de apagar `challenge__queue.lock` ou `signal__*.lock`, confira todos
+  esses sistemas. A decisão é do operador, não do agente que lê o aviso.
+- **Trava vazia, ou com o PID já reutilizado por outro processo,** recebe o primeiro aviso, repetido a cada envio.
+- **Outros erros** (registro corrompido, disco cheio) continuam só no stderr: `challengeHook: internal error; skipped`.
 
 ### Canal do Claude Code (`dist/channel.js`, prévia)
 
@@ -364,6 +387,21 @@ npm install
 npm run build
 npm start
 ```
+
+#### `dist/` versionado
+
+Os clientes executam o `dist/` que está no Git. Ao mudar `src/`, gere-o do zero e versione as alterações, os arquivos
+novos e as exclusões:
+
+```bash
+cd mcp-hub
+npm ci
+rm -rf dist
+npm run build
+```
+
+A Node CI repete esses passos no Windows e no Ubuntu e reprova se o resultado for diferente do `dist/` versionado.
+Um Hub já aberto só usa o código novo depois de reiniciar; o hook o usa já na mensagem seguinte.
 
 ### 2. Docker
 ```bash

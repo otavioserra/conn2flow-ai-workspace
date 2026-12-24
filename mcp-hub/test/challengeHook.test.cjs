@@ -147,7 +147,7 @@ const LOCK = 'challenge__queue.lock';
 /** `steps[name](file)` runs before each fs call: it may move the clock with `clock.move` and throw. */
 function movedClock(t, steps) {
   const now = performance.now;
-  const start = performance.now();
+  const start = Math.ceil(performance.now()); // whole, so that the sums below are exact
   const real = Object.fromEntries(Object.keys(steps).map(name => [name, fs[name]]));
   const clock = { moved: 0, move: ms => { clock.moved += ms; }, stop: () => { performance.now = now; Object.assign(fs, real); } };
   performance.now = () => start + clock.moved;
@@ -156,13 +156,12 @@ function movedClock(t, steps) {
   return clock;
 }
 
-async function pendingChallenge(t) {
+async function pendingChallenge(t, owner = `${process.pid} ${new Date().toISOString()}`) {
   const queueDir = tempQueue(t);
   const task = await queueDispatch(base, queueDir);
   const ch = await openChallenge({ task_id: task.taskId, ttl_seconds: 900 }, queueDir);
   const lock = path.join(queueDir, 'locks', LOCK);
-  const owner = `${process.pid} ${new Date().toISOString()}`;
-  fs.writeFileSync(lock, owner);
+  if (owner !== null) fs.writeFileSync(lock, owner);
   const hook = async () => {
     const started = performance.now();
     const result = await runChallengeHook(hookInput(`OK ${ch.code}`), { env: { [QUEUE_DIR_ENV]: queueDir } });
@@ -261,4 +260,146 @@ test('limite de 20 s: resposta já gravada e trava que não sai: o aviso não ne
   }
   const signals = fs.readdirSync(path.join(c.queueDir, 'signals', c.task.taskKey)).filter(name => name.endsWith('.json'));
   assert.deepEqual(signals, [`${c.ch.nonce}.json`]);
+});
+
+// REQ-148 / BATCH-150: the two other ways to lose the reply. The pauses between tries end at once and, as above,
+// only the steps move the clock.
+const DEAD_OWNER = `${2 ** 30} 2026-01-01T00:00:00.000Z`;
+
+function noPauses(t) {
+  const { setTimeout: real } = globalThis;
+  globalThis.setTimeout = (fn, ms, ...args) => (ms <= 15 ? setImmediate(fn, ...args) : real(fn, ms, ...args));
+  t.after(() => { globalThis.setTimeout = real; });
+}
+
+function onPlatform(t, value) {
+  const real = Object.getOwnPropertyDescriptor(process, 'platform');
+  Object.defineProperty(process, 'platform', { ...real, value });
+  t.after(() => Object.defineProperty(process, 'platform', real));
+}
+
+function assertUnconfirmed(result, code, message, stderr) {
+  assert.equal(result.exitCode, 0);
+  assert.equal(parseContext(result.stdout), message);
+  assert.equal(result.stderr, `challengeHook: ${stderr}; not confirmed\n`);
+  assert.equal(result.stdout.includes(code), false);
+  assert.doesNotMatch(result.stdout, /não foi concluída|nenhum sinal|não foi gravada/, 'não afirma o que não sabe');
+}
+const assertAbandoned = (result, code) => assertUnconfirmed(result, code, HOOK_MESSAGES.abandonedLock(), 'lock without a known running owner');
+const assertRefused = (result, code) => assertUnconfirmed(result, code, HOOK_MESSAGES.refused(), 'file refused by Windows');
+
+test('avisos de resposta não confirmada: o texto que protege a trava e a resposta é fixo', () => {
+  const abandoned = HOOK_MESSAGES.abandonedLock();
+  assert.ok(abandoned.includes('sem dono ativo identificado neste sistema. Só o operador decide removê-la, e só depois de conferir que nenhum processo do Hub a usa, neste sistema ou em outro com a mesma fila (WSL, contêiner).'), abandoned);
+  assert.ok(abandoned.indexOf('depois de conferir') < abandoned.indexOf('envie o mesmo código de novo'), abandoned);
+  for (const text of [abandoned, HOOK_MESSAGES.refused()]) {
+    assert.ok(text.includes('não foi possível confirmar a resposta'), text);
+    assert.ok(text.includes('A resposta pode já estar gravada'), text);
+    assert.ok(text.endsWith('Isto não autoriza nenhuma ação.'), text);
+  }
+});
+
+const signalsOf = c => {
+  const dir = path.join(c.queueDir, 'signals', c.task.taskKey);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter(name => name.endsWith('.json')) : [];
+};
+const statusOf = c => JSON.parse(fs.readFileSync(c.file, 'utf8')).status;
+
+for (const [title, lockOf, content] of [
+  ['do desafio, de processo que não existe', c => c.lock, DEAD_OWNER],
+  ['do desafio, em formato desconhecido', c => c.lock, 'conteúdo estranho'],
+  ['do sinal, de processo que não existe', c => path.join(c.queueDir, 'locks', `signal__${c.task.taskKey}__${c.ch.nonce}.lock`), DEAD_OWNER]
+]) {
+  test(`trava órfã ${title}: avisa em todo envio, não remove nada, e o código vale depois da remoção`, async t => {
+    noPauses(t);
+    const c = await pendingChallenge(t, null);
+    const lock = lockOf(c);
+    fs.writeFileSync(lock, content);
+    const snapshot = sha(c.file);
+    for (let round = 0; round < 2; round += 1) {
+      assertAbandoned(await c.hook(), c.ch.code);
+      assert.equal(fs.readFileSync(lock, 'utf8'), content, 'a trava fica como está');
+      assert.equal(sha(c.file), snapshot);
+      assert.deepEqual(signalsOf(c), []);
+    }
+    fs.unlinkSync(lock);
+    assert.equal(parseContext((await c.hook()).stdout), HOOK_MESSAGES.answered(c.ch.challengeId));
+    assert.deepEqual(signalsOf(c), [`${c.ch.nonce}.json`]);
+  });
+}
+
+test('trava órfã: o aviso é o dela mesmo quando o limite de 20 s acaba antes das tentativas', async t => {
+  noPauses(t);
+  const c = await pendingChallenge(t, DEAD_OWNER);
+  movedClock(t, { openSync: (name, { move }) => { if (name === LOCK) move(500); } });
+  const result = await c.hook();
+  assert.ok(result.waited >= 15000 && result.waited <= MAX_WAIT_MS, String(result.waited));
+  assertAbandoned(result, c.ch.code);
+});
+
+test('trava sem dono conhecido por ser recente, ou solta no fim da espera, não é dada como órfã, mas há aviso', async t => {
+  noPauses(t);
+  const empty = await pendingChallenge(t, '');
+  const clock = movedClock(t, { openSync: (name, { move }) => { if (name === LOCK) move(500); } });
+  assertTimedOut(await empty.hook());
+  assert.equal(fs.readFileSync(empty.lock, 'utf8'), '');
+  clock.stop();
+
+  const released = await pendingChallenge(t, DEAD_OWNER);
+  let reads = 0;
+  movedClock(t, { readFileSync: name => { if (name === LOCK && ++reads > 1) throw Object.assign(new Error('ENOENT: simulado'), { code: 'ENOENT' }); } });
+  assertTimedOut(await released.hook());
+  assert.equal(reads, 2);
+});
+
+/** Each place where Windows may refuse: call, file, time of each try, and what is on disk after the refusal. */
+const REFUSALS = {
+  'ao criar a trava': ['openSync', name => name === LOCK, 5, { status: 'pending', signals: 0 }],
+  'ao gravar o sinal': ['linkSync', () => true, 500, { status: 'pending', signals: 0 }],
+  'ao gravar o desafio': ['renameSync', name => name.startsWith('ch-'), 500, { status: 'pending', signals: 1 }],
+  'ao soltar a trava, com a resposta já gravada': ['unlinkSync', name => name === LOCK, 500, { status: 'answered', signals: 1 }]
+};
+
+for (const [title, [call, matches, step, after]] of Object.entries(REFUSALS)) {
+  for (const code of ['EPERM', 'EBUSY']) {
+    test(`recusa do Windows (${code}) por mais de 2,5 s ${title}: avisa antes do limite de 20 s`, async t => {
+      noPauses(t);
+      onPlatform(t, 'win32');
+      const c = await pendingChallenge(t, null);
+      const clock = movedClock(t, { [call]: (name, { move }) => {
+        if (!matches(name)) return;
+        move(step);
+        throw Object.assign(new Error(`${code}: recusa simulada, ${call}`), { code });
+      } });
+      const result = await c.hook();
+      clock.stop();
+      assert.ok(result.waited >= 2495 && result.waited < 15000, String(result.waited));
+      assertRefused(result, c.ch.code);
+      assert.deepEqual({ status: statusOf(c), signals: signalsOf(c).length }, after);
+
+      if (after.status === 'pending') {
+        assert.deepEqual(locksOf(c.queueDir), []);
+        assert.equal(parseContext((await c.hook()).stdout), HOOK_MESSAGES.answered(c.ch.challengeId));
+      } else {
+        // The hook has ended by the next message, so the lock it could not release has no owner.
+        fs.writeFileSync(c.lock, DEAD_OWNER);
+        assertAbandoned(await c.hook(), c.ch.code);
+        fs.unlinkSync(c.lock);
+        assert.equal((await c.hook()).stdout, '', 'desafio já respondido: nada a fazer');
+      }
+      assert.deepEqual(signalsOf(c), [`${c.ch.nonce}.json`]);
+    });
+  }
+}
+
+test('recusa ao ler o desafio também avisa; fora do Windows, o erro interno continua só no stderr', async t => {
+  const c = await pendingChallenge(t, null);
+  const clock = movedClock(t, { readFileSync: name => { if (name.startsWith('ch-')) throw Object.assign(new Error('EBUSY: simulado'), { code: 'EBUSY' }); } });
+  onPlatform(t, 'win32');
+  assertRefused(await c.hook(), c.ch.code);
+  onPlatform(t, 'linux');
+  const { stdout, stderr, exitCode } = await c.hook();
+  assert.deepEqual({ stdout, stderr, exitCode }, { stdout: '', stderr: 'challengeHook: internal error; skipped\n', exitCode: 0 });
+  clock.stop();
+  assert.equal(statusOf(c), 'pending');
 });

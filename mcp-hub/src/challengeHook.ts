@@ -1,5 +1,5 @@
 import { answerChallenge, isChallengeId, type AnswerChallengeResult, type ChallengeDeps } from './tools/challenges.js';
-import { withWaitLimit } from './tools/atomicFile.js';
+import { isWindowsRefusal, LockHeldError, withWaitLimit } from './tools/atomicFile.js';
 import { QUEUE_DIR_ENV, resolveQueueDir } from './tools/taskQueue.js';
 
 /**
@@ -9,8 +9,8 @@ import { QUEUE_DIR_ENV, resolveQueueDir } from './tools/taskQueue.js';
  *
  * Requires C2F_HUB_QUEUE_DIR. Always exits 0 and never blocks the prompt. Writes
  * at most one sanitized JSON line on stdout, only for answered / mismatch /
- * locked / expired / not confirmed in time, built from a fixed catalogue: the
- * prompt is never echoed.
+ * locked / expired / not confirmed (time, abandoned lock or refusal by Windows),
+ * built from a fixed catalogue: the prompt is never echoed.
  */
 
 /**
@@ -27,7 +27,9 @@ export const HOOK_MESSAGES = Object.freeze({
   mismatch: (id: string, left: number) => `Hub: código incorreto para o desafio ${id}; restam ${left} tentativa(s). ${NOTICE_SUFFIX}`,
   locked: (id: string) => `Hub: desafio ${id} bloqueado após tentativas incorretas; nenhum sinal emitido. ${NOTICE_SUFFIX}`,
   expired: (id: string) => `Hub: desafio ${id} expirado; nenhum sinal emitido. ${NOTICE_SUFFIX}`,
-  timeout: () => `Hub: não foi possível confirmar a tempo a resposta ao desafio; envie o mesmo código de novo. Se o aviso se repetir, confira o desafio e a trava da fila. ${NOTICE_SUFFIX}`
+  timeout: () => `Hub: não foi possível confirmar a tempo a resposta ao desafio; envie o mesmo código de novo. Se o aviso se repetir, confira o desafio e a trava da fila. ${NOTICE_SUFFIX}`,
+  abandonedLock: () => `Hub: não foi possível confirmar a resposta ao desafio: há uma trava na pasta locks da fila sem dono ativo identificado neste sistema. Só o operador decide removê-la, e só depois de conferir que nenhum processo do Hub a usa, neste sistema ou em outro com a mesma fila (WSL, contêiner). Enquanto ela existir, reenviar o código não resolve; depois da remoção, envie o mesmo código de novo. A resposta pode já estar gravada; confira também o desafio. ${NOTICE_SUFFIX}`,
+  refused: () => `Hub: não foi possível confirmar a resposta ao desafio: o Windows recusou o acesso a um arquivo da fila. A resposta pode já estar gravada; envie o mesmo código de novo. Se o aviso se repetir, confira o desafio, a trava e as permissões da fila. ${NOTICE_SUFFIX}`
 });
 
 export interface HookIo {
@@ -87,10 +89,15 @@ export async function runChallengeHook(input: string, options: HookOptions = {})
     let outcome: AnswerChallengeResult;
     try {
       outcome = await answerChallenge({ reply }, dir, options.deps);
-    } catch {
-      // The reply may already be recorded, when only the release of the lock failed: the notice does not say otherwise.
+    } catch (err) {
+      // The reply may already be recorded, when only the release of the lock failed: no notice says otherwise.
       // Sending the code again is safe: a finished challenge ignores it, and an interrupted one is completed by it.
-      if (expired()) return done(notice(HOOK_MESSAGES.timeout()), 'challengeHook: wait limit reached; not confirmed\n');
+      // An abandoned lock comes first: it needs a person, and sending the code again would not be enough.
+      if (err instanceof LockHeldError && err.abandoned) {
+        return done(notice(HOOK_MESSAGES.abandonedLock()), 'challengeHook: lock without a known running owner; not confirmed\n');
+      }
+      if (expired() || err instanceof LockHeldError) return done(notice(HOOK_MESSAGES.timeout()), 'challengeHook: wait limit reached; not confirmed\n');
+      if (isWindowsRefusal(err)) return done(notice(HOOK_MESSAGES.refused()), 'challengeHook: file refused by Windows; not confirmed\n');
       return done('', 'challengeHook: internal error; skipped\n');
     }
     const context = contextFor(outcome);

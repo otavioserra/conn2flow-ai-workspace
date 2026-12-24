@@ -16,6 +16,16 @@ export declare const BUSY_LIMIT_MS = 2500;
  */
 export declare function withWaitLimit<T>(totalMs: number, fn: (expired: () => boolean) => Promise<T>): Promise<T>;
 export declare function isWindowsBusy(err: any): boolean;
+/** The same refusal, also when it is the cause of a clearer error. */
+export declare function isWindowsRefusal(err: any): boolean;
+/**
+ * The lock file belongs to someone else. `abandoned`: no running process was identified as its owner. It is a
+ * reason to inspect the lock, not a proof: the owner may be in another system that uses the same directory.
+ */
+export declare class LockHeldError extends Error {
+    readonly abandoned: boolean;
+    constructor(message: string, abandoned: boolean);
+}
 /** Synchronous on purpose, to keep the caller's sequence of steps: it blocks the event loop, at most for the limit. */
 export declare function retryWindowsBusy<T>(action: () => T): T;
 /**
@@ -34,7 +44,7 @@ export declare function replaceFile(file: string, content: string, stillValid?: 
 export declare function createLockFile(file: string, content: string): boolean;
 /**
  * Runs `fn` alone among calls and processes that use the same lock file. A lock left by a crashed
- * process is reported with `lockedMessage`, never removed. Windows may answer EPERM instead of
+ * process is reported with `lockedMessage` (LockHeldError), never removed. Windows may answer EPERM instead of
  * EEXIST while the previous owner's file is being deleted, so it also waits; if the file was never
  * there, creation is really being refused and the error says so.
  *

@@ -41,6 +41,21 @@ export function isWindowsBusy(err: any): boolean {
   return process.platform === 'win32' && !!err && ['EPERM', 'EACCES', 'EBUSY'].includes(err.code);
 }
 
+/** The same refusal, also when it is the cause of a clearer error. */
+export function isWindowsRefusal(err: any): boolean {
+  return isWindowsBusy(err) || isWindowsBusy(err?.cause);
+}
+
+/**
+ * The lock file belongs to someone else. `abandoned`: no running process was identified as its owner. It is a
+ * reason to inspect the lock, not a proof: the owner may be in another system that uses the same directory.
+ */
+export class LockHeldError extends Error {
+  constructor(message: string, readonly abandoned: boolean) {
+    super(message);
+  }
+}
+
 /** Synchronous on purpose, to keep the caller's sequence of steps: it blocks the event loop, at most for the limit. */
 export function retryWindowsBusy<T>(action: () => T): T {
   const deadline = Math.min(performance.now() + BUSY_LIMIT_MS, waitDeadline());
@@ -164,7 +179,7 @@ function ownerMayBeAlive(lockFile: string): boolean {
 
 /**
  * Runs `fn` alone among calls and processes that use the same lock file. A lock left by a crashed
- * process is reported with `lockedMessage`, never removed. Windows may answer EPERM instead of
+ * process is reported with `lockedMessage` (LockHeldError), never removed. Windows may answer EPERM instead of
  * EEXIST while the previous owner's file is being deleted, so it also waits; if the file was never
  * there, creation is really being refused and the error says so.
  *
@@ -203,6 +218,6 @@ export async function withFileLock<T>(lockFile: string, retries: number, liveOwn
     await removeOwnLock(lockFile);
     return result;
   }
-  if (existed || !refusal) throw new Error(lockedMessage);
+  if (existed || !refusal) throw new LockHeldError(lockedMessage, existed && !ownerMayBeAlive(lockFile));
   throw new Error(`Cannot create the lock file (${lockFile}): ${refusal.message}`, { cause: refusal });
 }

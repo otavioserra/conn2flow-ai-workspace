@@ -138,13 +138,13 @@ async function withChallengeLock(queueDir, fn) {
 }
 /** Loads a stored challenge and rejects any content that diverges from its location or the schema. */
 function readStored(file, taskKey, challengeId) {
-    const divergent = (reason) => new Error(`Challenge ${challengeId} has divergent content (${reason})`);
+    const divergent = (reason, cause) => new Error(`Challenge ${challengeId} has divergent content (${reason})`, { cause });
     let parsed;
     try {
         parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
     }
-    catch {
-        throw divergent('unreadable');
+    catch (err) {
+        throw divergent('unreadable', err);
     }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
         throw divergent('not an object');
