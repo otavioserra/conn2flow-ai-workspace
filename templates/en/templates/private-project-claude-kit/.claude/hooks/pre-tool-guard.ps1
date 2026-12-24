@@ -2,9 +2,10 @@ param([string]$Client = '')
 # Trava PreToolUse: git add/commit indiscriminado e copia manual para o espelho local.
 # Par de pre-tool-guard.sh: toda regra muda nos dois. Manter so ASCII: o PowerShell 5.1 le
 # .ps1 sem BOM como ANSI, por isso os acentos das mensagens usam \u.
-# Saida do bloqueio: Claude Code, Codex e Gemini CLI = exit 2 + stderr + JSON;
-# Antigravity (toolCall ou argumento "antigravity") = exit 0 + {"decision":"deny"}, pois la
-# qualquer codigo diferente de zero e falha de execucao e libera o comando.
+# Saida do bloqueio: Claude Code e Codex = exit 2 + stderr + JSON; Antigravity (toolCall) e
+# Gemini CLI, os dois registrados com o argumento "antigravity" = exit 0 + {"decision":"deny"}.
+# No Antigravity, qualquer codigo diferente de zero e falha de execucao e libera o comando.
+# Sintaxe: PowerShell na ferramenta PowerShell e no run_shell_command (Gemini CLI) do Windows.
 # Erro interno ou payload invalido: exit 0, para nao travar o agente.
 
 $utf8 = New-Object System.Text.UTF8Encoding $false
@@ -30,6 +31,8 @@ $wrap = @{
 $plain = [regex]'\G[A-Za-z0-9_./:=,+%~^!*?-]+'
 # Atalho para sequencias de palavras simples: sem ele, comandos grandes levam segundos.
 $words = [regex]'\G(?:(?:(?<w>[A-Za-z0-9_./:=,+%~^!*?-]+)|"(?<w>[^"$`\\]*)"|''(?<w>[^'']*)'')[ \t]+)+'
+$hereEnd = [regex]'\n''@'
+$hereStop = [regex]'\n"@|\$\(|`'
 $maxLength = 100000
 $ord = [StringComparison]::Ordinal
 $script:R = ''; $script:Open = $false; $script:Level = 0
@@ -94,6 +97,26 @@ function Read-Quoted($f) {
     }
     $script:Open = $true
 }
+# Here-string do PowerShell; P esta na quebra de linha da abertura. @'...'@ e literal; em @"..."@
+# o $(...) executa e a crase escapa. O corpo vira texto da palavra, para bash -c, iex e afins.
+function Read-HereString($f, [string]$quote) {
+    # Trechos copiados de uma vez: linha a linha, um corpo grande passaria do timeout do hook.
+    $f.H = $true; $f.Q = $true; $first = $script:P + 1
+    $stop = if ($quote -ceq '"') { $hereStop } else { $hereEnd }
+    $text = New-Object System.Text.StringBuilder
+    while ($script:P -lt $script:N) {
+        $m = $stop.Match($script:S, $script:P)
+        $e = if ($m.Success) { $m.Index } else { $script:N }
+        $st = [Math]::Max($script:P, $first)
+        if ($e -gt $st) { [void]$text.Append($script:S, $st, $e - $st) }
+        $script:P = $e
+        if (-not $m.Success) { break }
+        if ($m.Length -eq 3) { $script:P += 3; Add-Text $f $text.ToString(); return }
+        if ($m.Length -eq 2) { $inner = New-Frame; Read-Nested $inner '$(' ')'; [void]$text.Append($inner.B) }
+        else { [void]$text.Append((Get-Char ($e + 1))); $script:P += 2 }
+    }
+    $script:Open = $true; Add-Text $f $text.ToString()
+}
 function Complete-Redirect($f) { if ($f.B -cmatch '^[0-9*]$') { $f.B = ''; $f.H = $false } else { Complete-Word $f } }
 function Read-Commands([string]$term) {
     $f = New-Frame
@@ -122,8 +145,7 @@ function Read-Commands([string]$term) {
             else { Add-Text $f $n; $script:P += 2 }
         }
         elseif ($ps -and $c -ceq '@' -and ($h = [regex]::Match($script:S.Substring($i), '^@["''][ \t\r]*\n')).Success) {
-            $f.H = $true; $e = $script:S.IndexOf("`n$n@", $i + $h.Length - 1, $ord)
-            if ($e -ge 0) { $script:P = $e + 3 } else { $script:P = $script:N; $script:Open = $true }
+            $script:P += $h.Length - 1; Read-HereString $f $n
         }
         elseif ($c -ceq "'") {
             $f.H = $true; $f.Q = $true; $e = $script:S.IndexOf("'", $i + 1, $ord)
@@ -279,8 +301,12 @@ if ($command.Length -gt $maxLength) {
     Complete-Allow
 }
 
-# No Windows o run_command do Antigravity usa sintaxe do PowerShell/cmd: \ e literal.
-$mode = if ($payload.tool_name -ceq 'PowerShell' -or ($call -and $env:OS -ceq 'Windows_NT')) { 'ps' } else { 'sh' }
+# No Windows o run_command do Antigravity usa cmd e o run_shell_command do Gemini CLI usa PowerShell:
+# \ e literal. Nos demais sistemas os dois usam sh/bash. A barra do sistema vale mesmo sem $env:OS,
+# que o cliente pode filtrar do ambiente do hook.
+$windows = $env:OS -ceq 'Windows_NT' -or [System.IO.Path]::DirectorySeparatorChar -eq [char]92
+$mode = if ($payload.tool_name -ceq 'PowerShell' -or ($payload.tool_name -ceq 'run_shell_command' -and $windows) -or
+    ($call -and $env:OS -ceq 'Windows_NT')) { 'ps' } else { 'sh' }
 Test-Text $command $mode
 # Aspas abertas em modo sh costumam ser PowerShell ("C:\pasta\"): tenta de novo como ps.
 if (-not $script:R -and $script:Open -and $mode -ceq 'sh') { Test-Text $command 'ps' }

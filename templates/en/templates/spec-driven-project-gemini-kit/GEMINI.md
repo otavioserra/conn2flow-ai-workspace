@@ -62,7 +62,7 @@ O Antigravity permite orquestrar diferentes inteligências para equilibrar veloc
 A trava de governança é registrada no arquivo que cada cliente lê: `.agents/hooks.json` no Antigravity (evento `PreToolUse`) e `.gemini/settings.json` no Gemini CLI (evento `BeforeTool`). O `.gemini/hooks.json` fica só por compatibilidade. Confira com `/hooks` no Antigravity CLI ou `/hooks panel` no Gemini CLI.
 
 > [!WARNING]
-> O instalador ainda não copia `.agents/hooks.json`: copie-o do kit para a raiz do projeto, ou a trava não atua no Antigravity. Se o projeto já tinha `.gemini/settings.json`, acrescente a ele o bloco `hooks` do kit.
+> O instalador entrega `.agents/hooks.json` e o bloco `hooks` de `.gemini/settings.json`. Se um desses arquivos já existir, ele acrescenta só o registro da trava; se não puder editá-lo com segurança (comentários ou JSON inválido), avisa e o mantém como está: acrescente o registro à mão.
 
 - **`PreToolUse` / `BeforeTool`**: Intercepta comandos de terminal (`run_command` e `run_shell_command`) via `.gemini/hooks/pre-tool-guard.*`, bloqueando `git add -A`, `git commit -a` e cópias manuais para pastas de teste. É proteção contra descuido: se o hook falhar, ou se o cliente ainda não confiar na pasta, o comando segue.
 - **`Stop`**: Só um lembrete em `.gemini/hooks.json`; não impede o encerramento. Antes de encerrar o turno, o próprio agente confere a Live Todo List e o `VALIDATION-CHECKLIST.md`.

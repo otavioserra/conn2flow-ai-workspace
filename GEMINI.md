@@ -77,7 +77,7 @@ O arquivo `.gemini/config.json` é o ponto canônico de configuração por proje
 - **MCP Servers**: Registrados em `.gemini/mcp_config.json` (migrado de `.agents/mcp_config.json`).
 
 > [!IMPORTANT]
-> O diretório legado `.agents/` foi descontinuado. Todas as configurações de agentes, MCP e discovery vivem exclusivamente em `.gemini/`.
+> As configurações de agentes, skills, MCP e discovery ficam em `.gemini/`. O `.agents/hooks.json` é o caminho oficial dos hooks do Antigravity: não o remova em faxinas.
 
 ---
 

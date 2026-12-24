@@ -1,5 +1,5 @@
 'use strict';
-// REQ-140 e REQ-145 · trava PreToolUse/BeforeTool (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
+// REQ-140, REQ-145 e REQ-149 · trava PreToolUse/BeforeTool (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
 // Os comandos proibidos são apenas texto no payload do hook; nenhum é executado.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -66,6 +66,36 @@ const ALLOWED = [
   ['git add README.md; git commit -m "it`"s -a"', PS], ["git commit -m @'\ngit add -A\nit's\n'@", PS], ['Copy-Item a.txt C:\\temp\\', PS], ["Write-Output 'git add -A'", PS], ['<# git add -A #> git status', PS],
 ];
 
+// REQ-149 · run_shell_command (Gemini CLI), que é PowerShell no Windows e bash nos demais sistemas.
+const HERE = (body, q = "'") => `@${q}\n${body}\n${q}@`;
+const GEMINI_ESCAPED = [ // os cinco casos do BATCH-147, que passavam no Windows
+  ['cd C:\\x\\; git add -A', 'add'], ['Set-Location C:\\x\\; git add .', 'add'], ['cd C:\\x\\\ngit add -A', 'add'],
+  ['git add C:\\a\\; git commit -am x', 'commit'], ['git add `\n  -A', 'add'],
+];
+const GEMINI_FALSE_POSITIVE = `git commit -m ${HERE("trava: it's o 'texto'\ngit add -A\nd'água")}`; // número par de apóstrofos
+const GEMINI_BLOCKED = [
+  ...GEMINI_ESCAPED,
+  ['cd C:\\x\\\r\ngit add -A\r\n', 'add'], ['git add `\r\n  -A', 'add'], ['git -C C:\\x\\ add .', 'add'], ['git add .\\', 'add'], ['git add (Get-Location)', 'add'],
+  ['if ($?) { git commit -a }', 'commit'], ['Copy-Item a dev-environment\\data\\sites\\x\\; ls', 'copy'],
+  // Depois do fechamento da here-string o comando é real.
+  [`git commit -m ${HERE("it's")}; git add -A`, 'add'], [`$m = ${HERE("a 'b'")}\ngit commit -am $m`, 'commit'], [`git commit -m ${HERE('a "b', '"')}\ngit add .`, 'add'],
+  [`$m = ${HERE("")}\ngit add -A`, 'add'], ["$m = @'\n'@\ngit add -A", 'add'], ["$m = @'\r\nit's\r\n'@\r\ngit add -A", 'add'],
+  // Em @"..."@ o $(...) executa, inclusive com uma linha "@ dentro dele.
+  [`$m = ${HERE('x $(git add -A) y', '"')}`, 'add'], [`$m = ${HERE('$(git commit -am x)', '"')}`, 'commit'], [`$m = ${HERE(`$(echo ${HERE("a", '"')}; git add .)`, '"')}`, 'add'],
+  // O corpo, sem a quebra de linha da abertura, é o próprio argumento.
+  [`git add ${HERE('-A')}`, 'add'], [`git add ${HERE('.', '"')}`, 'add'],
+  // O corpo passado a outro interpretador é comando.
+  [`bash -c ${HERE("cd x\ngit add -A")}`, 'add'], [`iex ${HERE("git add .", '"')}`, 'add'],
+];
+const GEMINI_ALLOWED = [
+  // Linha do corpo que começa com aspa, sem ser o fechamento.
+  `git commit -m ${HERE("a\n'b c\ngit add -A")}`, `git commit -m ${HERE('a\n"b c\ngit add -A', '"')}`,
+  GEMINI_FALSE_POSITIVE, 'git add C:\\x\\a.txt; git commit -m "x"', 'git add C:\\x\\a.txt', 'cd C:\\x\\; git add a.txt', 'cd C:\\x\\\ngit add a.txt\ngit commit -m "x"', 'git add `\n  a.txt `\n  b.txt',
+  `git commit -m ${HERE("ação\ngit add -A\ngit commit -am x")}; git status`, `git commit -m ${HERE('"a"\ngit add -A', '"')}`,
+  `$m = ${HERE("$(git add -A)")}`, `git commit -m ${HERE('`$(git add -A)', '"')}`, `git commit -m ${HERE("a '@ b\n  '@\ngit add .")}`, 'git commit -m "pasta C:\\x\\"; git status', "Write-Output 'git add -A'",
+  'git add a.txt; if ($?) { git commit -m "x" }', 'Copy-Item C:\\a\\b.txt C:\\temp\\', 'Get-ChildItem C:\\x\\ | Select-String "git add -A"', 'git diff HEAD@{1} -- .',
+];
+
 // ---------------------------------------------------------------- motores
 function has(cmd, args = ['--version']) { const r = spawnSync(cmd, args, { timeout: 60000 }); return !r.error && r.status === 0; }
 function findBash() {
@@ -122,6 +152,7 @@ const payload = {
   claude: (command, tool = 'Bash') => ({ session_id: 's', hook_event_name: 'PreToolUse', tool_name: tool, tool_input: { command, description: 'git add -A' }, tool_use_id: 't' }),
   codex: (command) => ({ session_id: 's', turn_id: 't', cwd: '/x', hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_use_id: 'c', tool_input: { command } }),
   commandLine: (command) => ({ hook_event_name: 'PreToolUse', tool_name: 'run_command', tool_input: { CommandLine: command } }),
+  gemini: (command) => ({ session_id: 's', hook_event_name: 'BeforeTool', tool_name: 'run_shell_command', tool_input: { command, description: 'git add -A' } }),
   antigravity: (command) => ({ toolCall: { id: 't', name: 'run_command', args: { CommandLine: command, WaitMsBeforeAsync: 500 } }, stepIdx: 1, hookEventName: 'PreToolUse', cwd: '/x' }),
 };
 const utf8 = (buf) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
@@ -192,6 +223,41 @@ for (const e of ENGINES) {
     const big = await call(payload.claude(`git status ${'a '.repeat(50001)}; git add -A`));
     eq(big.code, 0, 'saída'); eq(utf8(big.out), '', 'stdout'); assert.match(utf8(big.err), /grande demais/);
   });
+}
+
+// O sistema é dado pela variável OS do Windows ou, sem ela, pelo próprio interpretador (barra do sistema, OSTYPE).
+const osEnv = (value) => { const env = { ...process.env }; for (const k of Object.keys(env)) if (/^OS$/i.test(k)) delete env[k]; return value ? { ...env, OS: value } : env; };
+const reply = (res, kind, what) => { eq(res.code, 0, `${what} saída`); assert.deepEqual(JSON.parse(utf8(res.out)), kind ? { decision: 'deny', reason: MSG[kind] } : {}, what); };
+for (const e of ENGINES) {
+  const go = (p, env) => run(e.cmd, [...e.args, 'antigravity'], JSON.stringify(p), { env });
+  test(`${e.name}: Gemini CLI no Windows lê PowerShell`, () => pool([...GEMINI_BLOCKED, ...GEMINI_ALLOWED.map((c) => [c])],
+    async ([c, kind]) => reply(await go(payload.gemini(c), osEnv('Windows_NT')), kind, 'Gemini CLI')));
+
+  test(`${e.name}: Gemini CLI sem a variável OS segue o sistema real`, () => pool([
+    ...GEMINI_ESCAPED.slice(0, 4).map(([c, kind]) => [c, WIN ? kind : undefined]), ['git add -A', 'add'], ['git add a.txt'],
+    ["cat <<'EOF'\ngit add -A\nEOF", WIN ? 'add' : undefined],
+  ], async ([c, kind]) => reply(await go(payload.gemini(c), osEnv()), kind, 'Gemini CLI')));
+
+  // Custo proporcional ao tamanho: comparado com um corpo do mesmo tamanho em uma linha só, para não depender da
+  // máquina. O quadrático levava mais de 15 s, o timeout do hook. No Git Bash o jq dobra as quebras: corpo menor.
+  test(`${e.name}: here-string grande não tem custo quadrático`, { skip: !e.full }, async () => {
+    const size = e.cmd === bash ? 45000 : 90000;
+    const time = async (body, q) => {
+      const start = Date.now();
+      reply(await go(payload.gemini(`$m = ${HERE(body, q)}\ngit add -A`), osEnv('Windows_NT')), 'add', 'corpo grande');
+      return Date.now() - start;
+    };
+    for (const q of ["'", '"']) {
+      const base = await time('x'.repeat(size), q), lines = await time('\n'.repeat(size), q);
+      assert.ok(lines < 5 * base + 3000, `${q}: ${lines} ms em linhas, ${base} ms em uma linha`);
+    }
+  });
+
+  // Claude Code e Codex usam bash na ferramenta Bash, também no Windows: a barra continua sendo escape.
+  test(`${e.name}: ferramenta Bash continua lida como sh no Windows`, () => pool(GEMINI_ESCAPED.slice(0, 4), async ([c]) => {
+    silent(await run(e.cmd, e.args, JSON.stringify(payload.claude(c)), { env: osEnv('Windows_NT') }));
+    denied(await run(e.cmd, e.args, JSON.stringify(payload.claude(c, PS)), { env: osEnv('Windows_NT') }), c.includes('commit') ? 'commit' : 'add');
+  }));
 }
 
 test('checkout em CRLF bloqueia só o que deve', async () => {
@@ -458,4 +524,129 @@ test('.gemini/hooks.json alinhado ao .agents/hooks.json', () => {
     const [old, now] = ['.gemini/hooks.json', '.agents/hooks.json'].map((f) => read(path.posix.join(base, f))['governance-guard'].PreToolUse);
     assert.deepEqual(old, now, base || 'matriz');
   }
+});
+
+// ---------------------------------------------------------------- REQ-149: instaladores do kit Gemini e sync-all-repos
+// Área descartável com os instaladores e um kit reduzido: a cópia das skills não muda o que se testa aqui.
+const INSTALLER = 'scripts/install-spec-driven-gemini-kit';
+let area;
+function workspace() {
+  if (area) return area;
+  area = path.join(tmp, 'área de trabalho', 'ws');
+  const put = (rel, crlf) => {
+    const to = path.join(area, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, crlf ? lf(path.join(ROOT, rel)).replace(/\n/g, '\r\n') : lf(path.join(ROOT, rel)));
+  };
+  for (const rel of [`${INSTALLER}.ps1`, `${INSTALLER}.sh`, 'scripts/lib/mdd-memory.ps1', 'scripts/lib/mdd-memory.sh', 'scripts/sync-all-repos.ps1']) put(rel);
+  for (const lang of ['pt-br', 'en']) {
+    const kit = `templates/${lang}/templates/spec-driven-project-gemini-kit`;
+    // Checkout do Windows pode trazer os JSON em CRLF: o kit EN fica assim, para os dois scripts.
+    for (const rel of ['GEMINI.md', '.geminiignore', '.aiexclude', '.gemini/settings.json', '.gemini/hooks.json', '.gemini/hooks/pre-tool-guard.ps1', '.gemini/hooks/pre-tool-guard.sh', '.agents/hooks.json']) put(`${kit}/${rel}`, lang === 'en' && rel.endsWith('.json'));
+    fs.cpSync(path.join(ROOT, `templates/${lang}/mdd-boilerplate/memory`), path.join(area, `templates/${lang}/mdd-boilerplate/memory`), { recursive: true });
+  }
+  return area;
+}
+const INSTALLERS = [
+  (powershell || hasPwsh) && { name: 'ps1', run: (dir, force, lang) => run(powershell ? 'powershell' : pwsh, [...PS_ARGS, path.join(workspace(), `${INSTALLER}.ps1`), '-TargetRepoPath', dir, '-Language', lang, ...(force ? ['-Force'] : [])], '') },
+  bash && { name: 'sh', run: (dir, force, lang) => run(bash, [path.join(workspace(), `${INSTALLER}.sh`).replaceAll('\\', '/'), dir.replaceAll('\\', '/'), '--language', lang, ...(force ? ['--force'] : [])], '') },
+].filter(Boolean);
+const FILES = { gemini: '.gemini/settings.json', antigravity: '.agents/hooks.json' };
+const kitText = (rel, lang = 'pt-br') => lf(path.join(ROOT, `templates/${lang}/templates/spec-driven-project-gemini-kit`, rel));
+const guards = (client, text) => { const c = REG[client]; return c.groups(JSON.parse(text.replace(/^\uFEFF/, '')), c.event).flatMap((g) => g.hooks).filter((h) => h.command.includes('pre-tool-guard.')); };
+const own = { name: 'meu', type: 'command', command: 'bash meu.sh "ação"' };
+// Cada cenário: conteúdo do usuário e resultado esperado (merge, same = já registrado, warn = preservado com aviso).
+const SCENARIOS = {
+  'sem arquivos': { gemini: [null, 'new'], antigravity: [null, 'new'] },
+  'chaves e hooks do usuário': {
+    gemini: [JSON.stringify({ theme: 'ação', n: 1.50, mcpServers: { a: { args: [] } }, hooks: { BeforeTool: [{ matcher: 'write_file', hooks: [own] }], AfterTool: [{ hooks: [own] }] } }, null, 2) + '\n', 'merge'],
+    antigravity: [JSON.stringify({ meu: { PreToolUse: [{ matcher: 'run_command', hooks: [own] }] } }, null, 4), 'merge'],
+  },
+  'sem hooks, em CRLF, com BOM e barras escapadas': {
+    gemini: ['\uFEFF{\r\n\t"url": "https:\\/\\/x\\u00e7",\r\n\t"big": 12345678901234567890, "date": "2026-01-01T00:00:00Z"\r\n}\r\n', 'merge'],
+    antigravity: ['{\r\n  "governance-guard": { "enabled": true }\r\n}\r\n', 'merge'],
+  },
+  'objetos vazios': { gemini: ['{}', 'merge'], antigravity: ['{"governance-guard":{"PreToolUse":[]}}', 'merge'] },
+  'hooks vazio e guarda citada fora do evento': { gemini: ['{"hooks":{},"nota":{"BeforeTool":{"command":"pre-tool-guard.sh"}}}', 'merge'], antigravity: ['{ }\n', 'merge'] },
+  'guarda já registrada em outro grupo ou com outra linha': {
+    gemini: ['{"hooks":{"BeforeTool":[{"matcher":"run_shell_command|x","hooks":[{"type":"command","command":"bash .gemini\\/hooks\\/pre-tool-guard.sh antigravity || true"}]}]}}', 'differs'],
+    antigravity: [kitText('.agents/hooks.json').replace('governance-guard', 'outro'), 'same'],
+  },
+  'comentários': { gemini: ['{\n  // meu\n  "theme": "x"\n}\n', 'warn'], antigravity: ['{ "a": {} /* x */ }', 'warn'] },
+  'JSON inválido': { gemini: ['{"theme": "x",}', 'warn'], antigravity: ['{"a": {}', 'warn'] },
+  'formato inesperado': { gemini: ['{"hooks":[]}', 'warn'], antigravity: ['{"governance-guard":{"PreToolUse":{}}}', 'warn'] },
+  'chave repetida e arquivo vazio': { gemini: ['{"hooks":{},"hooks":{"BeforeTool":[]}}', 'warn'], antigravity: ['', 'warn'] },
+  'raiz não é objeto e lixo no fim': { gemini: ['[]', 'warn'], antigravity: ['{} {}', 'warn'] },
+};
+const LOG = { new: /Installed: /, merge: /Merged governance hook into: /, same: /Governance hook already registered: /, differs: /command different from the kit\. The file was kept/, warn: /was kept unchanged/ };
+
+test('instaladores Gemini: registram a trava e preservam o que é do usuário', { skip: !INSTALLERS.length }, () => pool(
+  Object.entries(SCENARIOS).flatMap(([name, files], i) => (i < 3 ? [false, true] : [false]).map((force) => ({ name, files, force, lang: (i + force) % 2 ? 'en' : 'pt-br' }))), async ({ name, files, force, lang }) => {
+    const results = [];
+    for (const inst of INSTALLERS) {
+      const dir = fs.mkdtempSync(path.join(tmp, "alvo d'ação "));
+      for (const [client, rel] of Object.entries(FILES)) {
+        fs.mkdirSync(path.join(dir, path.dirname(rel)), { recursive: true });
+        fs.writeFileSync(path.join(dir, path.dirname(rel), 'do-usuario.json'), '{}');
+        if (files[client][0] !== null) fs.writeFileSync(path.join(dir, rel), files[client][0]);
+      }
+      const state = () => Object.values(FILES).map((rel) => fs.readFileSync(path.join(dir, rel), 'utf8'));
+      const first = await inst.run(dir, force, lang);
+      eq(first.code, 0, `${inst.name}: ${utf8(first.err)}`);
+      const after = state();
+      Object.entries(FILES).forEach(([client, rel], i) => {
+        const [before, want] = files[client];
+        const text = after[i];
+        const line = first.out.toString('latin1').split(/\r?\n/).filter((l) => l.replaceAll('\\', '/').includes(rel) && !l.startsWith('Warning: hook in'));
+        eq(line.length, 1, `${inst.name} ${rel}: ${line}`); assert.match(line[0], LOG[want], inst.name);
+        assert.ok(fs.existsSync(path.join(dir, path.dirname(rel), 'do-usuario.json')));
+        if (want === 'new') return eq(text.replace(/\r\n/g, '\n'), kitText(rel, lang), rel);
+        if (want !== 'merge') return eq(text, before, `${inst.name} ${rel}`);
+        const kit = guards(client, kitText(rel, lang));
+        assert.deepEqual(guards(client, text), kit, 'um registro, igual ao do kit');
+        // Retirado o trecho inserido, sobra byte a byte o que era do usuário.
+        let a = 0; while (text[a] === before[a] && a < before.length) a++;
+        let b = 0; while (b < before.length - a && text[text.length - 1 - b] === before[before.length - 1 - b]) b++;
+        eq(a + b, before.length, `${inst.name} ${rel}: conteúdo do usuário mudou`);
+        eq(/(^|[^\r])\n/.test(text.slice(a, text.length - b)), !before.includes('\r\n'), 'fim de linha do trecho');
+      });
+      if (!force) { // a segunda vez é com -Force/--force, que também não pode duplicar nem sobrescrever
+        eq((await inst.run(dir, true, lang)).code, 0, 'segunda execução');
+        assert.deepEqual(state(), after, `${inst.name}: a segunda execução mudou o arquivo`);
+      }
+      results.push(after.map((t, i) => (files[Object.keys(FILES)[i]][1] === 'new' ? t.replace(/\r\n/g, '\n') : t)));
+    }
+    if (results.length > 1) assert.deepEqual(results[0], results[1], 'os dois scripts devem dar o mesmo resultado');
+  }));
+
+test('instaladores Gemini: simulação não grava', { skip: !bash }, async () => {
+  const dir = path.join(tmp, 'só simulação');
+  const res = await run(bash, [path.join(workspace(), `${INSTALLER}.sh`).replaceAll('\\', '/'), dir.replaceAll('\\', '/'), '--dry-run'], '');
+  eq(res.code, 0, 'saída'); eq(fs.existsSync(dir), false, 'pasta criada');
+});
+
+// O script resolve os satélites como pastas irmãs da sua: na área descartável, só existem os repositórios criados aqui.
+for (const withHooks of [true, false]) test(`sync-all-repos.ps1 inclui o registro de .agents/ no commit seletivo${withHooks ? '' : ' só se ele existir'}`, { skip: !powershell }, async () => {
+  // Sem os instaladores na área, o script segue só com o commit, e .agents/hooks.json não é criado.
+  const ws = withHooks ? workspace() : path.join(tmp, 'sem instaladores', 'ws');
+  if (!withHooks) { fs.mkdirSync(path.join(ws, 'scripts'), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'scripts/sync-all-repos.ps1'), path.join(ws, 'scripts/sync-all-repos.ps1')); }
+  const repo = path.join(path.dirname(ws), 'conn2flow-site'), remote = path.join(tmp, `remoto-${withHooks}.git`);
+  const env = { ...cleanEnv(), GIT_CONFIG_GLOBAL: path.join(tmp, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1' };
+  fs.writeFileSync(env.GIT_CONFIG_GLOBAL, '[user]\n\tname = Teste\n\temail = teste@example.com\n[core]\n\tautocrlf = false\n');
+  const git = (...args) => { const r = spawnSync('git', args, { env, encoding: 'utf8' }); eq(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`); return r.stdout; };
+  git('init', '-q', '--bare', remote); git('init', '-q', '-b', 'main', repo); git('-C', repo, 'remote', 'add', 'origin', remote);
+  // Os outros kits não estão na área: os caminhos que o script espera deles são criados aqui.
+  for (const dir of ['.claude', '.cursor', '.github', '.gemini']) {
+    fs.mkdirSync(path.join(repo, dir, 'skills/c2f-tailwind-css-architecture'), { recursive: true });
+    fs.writeFileSync(path.join(repo, dir, 'skills/c2f-tailwind-css-architecture/SKILL.md'), 'x\n');
+  }
+  fs.mkdirSync(path.join(repo, '.codex')); fs.writeFileSync(path.join(repo, '.codex/a.txt'), 'x\n');
+  fs.mkdirSync(path.join(repo, '.agents')); fs.writeFileSync(path.join(repo, '.agents/mcp_config.json'), '{}\n');
+  fs.writeFileSync(path.join(repo, 'alheio.txt'), 'x\n');
+  const res = await run('powershell', [...PS_ARGS, path.join(ws, 'scripts/sync-all-repos.ps1'), '-Force', '-CommitAndPush'], '', { env });
+  eq(res.code, 0, `saída: ${res.err.toString('latin1')}`);
+  const files = git('-C', repo, 'ls-tree', '-r', '--name-only', 'HEAD').split('\n');
+  for (const f of ['.codex/a.txt', ...(withHooks ? ['.agents/hooks.json', '.gemini/settings.json'] : [])]) assert.ok(files.includes(f), `${f} fora do commit`);
+  for (const f of ['alheio.txt', '.agents/mcp_config.json']) assert.ok(!files.includes(f), `${f} entrou no commit`);
+  eq(git('-C', repo, 'rev-parse', 'HEAD'), git('-C', remote, 'rev-parse', 'main'), 'envio ao remoto');
 });

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Trava PreToolUse: git add/commit indiscriminado e cópia manual para o espelho local.
 # Par de pre-tool-guard.ps1: toda regra muda nos dois. Manter em LF e compatível com bash 3.2.
-# Saída do bloqueio: Claude Code, Codex e Gemini CLI = exit 2 + stderr + JSON;
-# Antigravity (toolCall ou argumento "antigravity") = exit 0 + {"decision":"deny"}, pois lá
-# qualquer código diferente de zero é falha de execução e libera o comando.
+# Saída do bloqueio: Claude Code e Codex = exit 2 + stderr + JSON; Antigravity (toolCall) e
+# Gemini CLI, os dois registrados com o argumento "antigravity" = exit 0 + {"decision":"deny"}.
+# No Antigravity, qualquer código diferente de zero é falha de execução e libera o comando.
+# Sintaxe: PowerShell na ferramenta PowerShell e no run_shell_command (Gemini CLI) do Windows.
 # Erro interno, payload inválido ou falta de leitor JSON: exit 0, para não travar o agente.
 # Checkout em CRLF: sem isto o erro de sintaxe do bash sairia com 2 e bloquearia tudo.
 [ -n "${BASH_EXECUTION_STRING:-}" ] || ! grep -q $'\r' "$0" 2>/dev/null || exec bash -c "$(tr -d '\r' < "$0")" "$0" "$@" #
@@ -73,6 +74,10 @@ command -v awk >/dev/null 2>&1 || { echo "pre-tool-guard: sem awk; comando não 
 
 mode="sh"
 [ "$tool" != "PowerShell" ] || mode="ps"
+# O Gemini CLI usa PowerShell no Windows (aqui, Git Bash ou Cygwin) e bash nos demais sistemas.
+if [ "$tool" = "run_shell_command" ]; then
+    case "${OS:-}:${OSTYPE:-}" in Windows_NT:*|*:msys*|*:cygwin*) mode="ps" ;; esac
+fi
 
 # Imprime add, commit, copy ou nada.
 verdict="$(printf '%s' "$command" | LC_ALL=C awk -v mode="$mode" '
@@ -120,6 +125,19 @@ function quoted(d,   st, c, n, stop) {
     }
     UNT = 1
 }
+# Here-string do PowerShell; P esta na quebra de linha da abertura. @\047...\047@ e literal; em @"..."@
+# o $(...) executa e a crase escapa. O corpo vira texto da palavra, para bash -c, iex e afins.
+function herestring(d, quote,   st, c, two) {
+    H[d] = 1; Q[d] = 1; st = P + 1; two = quote "@"
+    while (P <= N) {
+        c = substr(S, P, 1)
+        if (c == "\n" && substr(S, P + 1, 2) == two) { put(d, substr(S, st, P - st)); P += 3; return }
+        if (quote == "\"" && c == "$" && substr(S, P + 1, 1) == "(") { put(d, substr(S, st, P - st)); nested(d, "$(", ")"); st = P }
+        else if (quote == "\"" && c == "`") { put(d, substr(S, st, P - st) substr(S, P + 1, 1)); P += 2; st = P }
+        else P++
+    }
+    put(d, substr(S, st)); UNT = 1
+}
 function redirect(d) { if (B[d] ~ /^[0-9*]$/) { B[d] = ""; H[d] = 0 } else endw(d) }
 function parse(term,   d, c, n, e, st) {
     d = ++D; C[d] = 0; B[d] = ""; H[d] = 0; Q[d] = 0; K[d] = 0
@@ -145,8 +163,7 @@ function parse(term,   d, c, n, e, st) {
             else { put(d, n); P += 2 }
         }
         else if (M == "ps" && c == "@" && match(substr(S, P), /^@["\047][ \t\r]*\n/)) {
-            e = index(substr(S, P + RLENGTH - 1), "\n" n "@"); H[d] = 1
-            if (e) P += RLENGTH + e + 1; else { P = N + 1; UNT = 1 }
+            P += RLENGTH - 1; herestring(d, n)
         }
         else if (c == "\047") {
             e = seek(c, P + 1); Q[d] = 1

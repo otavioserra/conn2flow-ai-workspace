@@ -65,6 +65,9 @@ foreach ($target in $Targets) {
                 if ($repoName -eq "conn2flow") {
                     $syncPaths += "cli/src/Commands/AiSyncCommand.php"
                 }
+                # .agents/: only the hook registration the Gemini kit delivers. Other files there
+                # (mcp_config.json) hold paths of the machine and stay out of the commit.
+                if (Test-Path -LiteralPath ".agents/hooks.json") { $syncPaths += ".agents/hooks.json" }
                 git add -- $syncPaths
                 $tailwindSkillPaths = @(
                     ".claude/skills/c2f-tailwind-css-architecture/SKILL.md",

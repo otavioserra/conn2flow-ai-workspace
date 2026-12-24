@@ -24,4 +24,4 @@ Recovery: each migration writes `.mdd-migration/<YYYYMMDDTHHMMSSZ>/` at the targ
 ## Hooks
 
 - Gemini CLI: `.gemini/settings.json`, `BeforeTool` event. Antigravity: `.agents/hooks.json`, `PreToolUse` event. Both call `.gemini/hooks/pre-tool-guard.*`.
-- The installer does not copy `.agents/` yet: copy `.agents/hooks.json` from the kit to the project root. Without `--force`, an existing `.gemini/settings.json` is kept, and the `hooks` block must be added by hand.
+- The installer delivers both files. If one already exists, it adds only the guard registration, with or without `--force`; if it cannot edit the file safely (comments or invalid JSON), it warns and keeps the file as is: add the registration by hand.
