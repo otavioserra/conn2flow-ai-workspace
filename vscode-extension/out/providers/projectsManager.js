@@ -13,6 +13,8 @@ const workspacePreferencesPolicy_1 = require("../workspacePreferencesPolicy");
 const projectEnvironmentPolicy_1 = require("../projectEnvironmentPolicy");
 const vmDiagnosticsPolicy_1 = require("../vmDiagnosticsPolicy");
 const projectConfigEditorPolicy_1 = require("../projectConfigEditorPolicy");
+/** Vale sem valor. O Core anterior à REQ-437 a ignora onde ainda não a exige. */
+const REMOTE_CONFIRMATION = '--confirmar-remoto';
 /** Comandos que gravam no ambiente de um projeto e só começam após a conferência do destino. */
 const PROJECT_EFFECTS = {
     'project:sync-files': 'projects.syncFilesEffect',
@@ -138,12 +140,6 @@ class ProjectsManager {
         const data = this.getEnvironmentData();
         return (0, projectEnvironmentPolicy_1.isVmProject)(data, this.getTargetProject());
     }
-    static isProjectVmLocal(projectId) {
-        return (0, projectEnvironmentPolicy_1.isLocalVmProject)(this.getEnvironmentData(), projectId);
-    }
-    static remoteConfirmationArgument(projectId) {
-        return this.isProjectVmLocal(projectId) ? ' --confirmar-remoto' : '';
-    }
     /** O arquivo que o Core em `root` vai ler, e não o que o painel leu. */
     static readCoreEnvironment(root) {
         try {
@@ -157,13 +153,47 @@ class ProjectsManager {
     static describeSsh(local) {
         return localizationManager_1.LocalizationManager.t(local ? 'projects.syncFilesLocalServer' : 'projects.syncFilesRemoteServer');
     }
-    static remoteAlert(destination) {
-        return localizationManager_1.LocalizationManager.t('command.remoteAlert', { destination });
+    static remoteAlert(project, destination) {
+        return localizationManager_1.LocalizationManager.t('command.remoteAlert', { project, destination });
+    }
+    /** Endereço do site no `environment.json`, para o operador reconhecer o destino. */
+    static siteField(project) {
+        return typeof project?.url === 'string' && project.url.trim()
+            ? [{ id: 'url', label: localizationManager_1.LocalizationManager.t('projects.siteAddress'), value: project.url }] : [];
+    }
+    /**
+     * O transporte que a conferência considerou. O Core o lê do ambiente, onde ele vale mais que
+     * o `environment.json`: por isso vai fixado na execução, inclusive quando ausente.
+     */
+    static transport() {
+        const transport = process.env.C2F_PROJECT_TRANSPORT ?? '';
+        return { transport, environment: { C2F_PROJECT_TRANSPORT: transport || null } };
+    }
+    /** `PUBLIC_PATH` do `gestor/.env` do Core: é onde os assets saem quando o alvo não é SSH. */
+    static corePublicPath(root) {
+        let text;
+        try {
+            text = fs.readFileSync(path.join(root, 'gestor', '.env'), 'utf8');
+        }
+        catch {
+            return undefined;
+        }
+        const value = /^[ \t]*PUBLIC_PATH[ \t]*=(.*)$/m.exec(text)?.[1].trim().replace(/^"+|"+$/g, '').replace(/^'+|'+$/g, '').trim();
+        return value ? `${value.replace(/\\/g, '/').replace(/\/+$/, '')}/dist` : undefined;
+    }
+    /** Destino da última etapa das atualizações, que não é a mesma pasta dos arquivos. */
+    static assetsPlace(root, ssh, project, installed = false) {
+        const server = ssh ? (0, projectEnvironmentPolicy_1.sshAssets)(project, installed) : undefined;
+        const destination = ssh ? server?.destination : this.corePublicPath(root);
+        if (!destination) {
+            return { value: localizationManager_1.LocalizationManager.t('projects.assetsNone', ssh ? { key: 'ssh_public_path', file: 'environment.json' } : { key: 'PUBLIC_PATH', file: 'gestor/.env' }) };
+        }
+        return { value: server?.optional ? localizationManager_1.LocalizationManager.t('core.updateAssetsIfPublished', { destination }) : destination, destination };
     }
     /** Origem, destino, transporte e efeito reais de um comando que grava no ambiente do projeto. */
     static reviewProjectCommand(command, root, projectId) {
         const data = this.readCoreEnvironment(root);
-        const transport = process.env.C2F_PROJECT_TRANSPORT;
+        const { transport, environment } = this.transport();
         if (command === 'css:rebuild')
             return this.reviewCssRebuild(data, root, projectId);
         const deploy = command === 'project:deploy' ? (0, projectEnvironmentPolicy_1.planDeploy)(data, projectId) : undefined;
@@ -174,7 +204,6 @@ class ProjectsManager {
             return undefined;
         const place = (value) => this.placeInCore(root, value);
         const destinations = [plan.ssh || deploy ? plan.destination : place(plan.destination)];
-        const remote = (plan.ssh || !!deploy) && !plan.local;
         const project = data?.devProjects?.[projectId];
         if (command === 'project:update-all' && !plan.ssh && typeof project?.path_tests === 'string') {
             // Os arquivos vão para `target`; manutenção e CSS usam `path_tests`, que pode ser outra pasta.
@@ -182,6 +211,12 @@ class ProjectsManager {
             if (project.path_tests.trim() && !destinations.includes(tests))
                 destinations.push(tests);
         }
+        const update = command === 'project:update-all';
+        const assets = update ? this.assetsPlace(root, plan.ssh, project) : undefined;
+        // Por SSH, o `.env` de uma pasta local vence o do servidor na etapa de CSS.
+        const cssNote = update && plan.ssh
+            ? ` ${localizationManager_1.LocalizationManager.t('core.cssLocalEnv', { folder: place((0, projectEnvironmentPolicy_1.cssEnvironmentFolder)(project)) })}` : '';
+        const written = [...destinations, ...(assets?.destination ? [assets.destination] : [])];
         const sourceLabel = localizationManager_1.LocalizationManager.t('projects.syncFilesSource');
         const coreSource = path.join(root, 'gestor');
         const sources = {
@@ -195,33 +230,40 @@ class ProjectsManager {
             'project:deploy': [{ id: 'source', label: sourceLabel, value: place(source ?? '') }]
         };
         return {
-            summary: localizationManager_1.LocalizationManager.t(PROJECT_EFFECTS[command]) +
-                // Em pasta local, os assets são publicados mesmo sem a marca; só o CSS é recusado.
-                (command === 'project:update-all' && !(0, projectEnvironmentPolicy_1.coreTreatsAsLocal)(project?.local)
-                    ? ` ${localizationManager_1.LocalizationManager.t(plan.ssh ? 'projects.updateAllRemote' : 'projects.updateAllNoCss')}` : ''),
-            ...(remote ? { alert: this.remoteAlert(plan.destination) } : {}),
+            summary: localizationManager_1.LocalizationManager.t(PROJECT_EFFECTS[command]) + (plan.local ? cssNote : ''),
+            ...(plan.local ? {} : { alert: this.remoteAlert(projectId, written.join(' · ')) + cssNote }),
+            environment,
+            // Em VM local, as etapas de CSS e de assets de `project:update-all` também rodam no servidor.
+            ...(!plan.local || (update && plan.ssh)
+                ? { confirmedArgs: [REMOTE_CONFIRMATION] } : {}),
             fields: [
                 { id: 'destination', label: localizationManager_1.LocalizationManager.t('projects.syncFilesDestination'), value: destinations.join(' · ') },
                 { id: 'destinationKind', label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: plan.ssh ? this.describeSsh(plan.local) : localizationManager_1.LocalizationManager.t(deploy ? 'core.updateApi' : 'projects.syncFilesFolder') },
+                ...(assets ? [{ id: 'assets', label: localizationManager_1.LocalizationManager.t('projects.assets'), value: assets.value }] : []),
+                ...(deploy ? [] : this.siteField(project)),
                 ...sources[command]
             ]
         };
     }
-    /** `css:rebuild` grava no banco do `.env` local, e o Core o recusa em projeto que não é local. */
+    /** `css:rebuild` grava no banco do `.env` local ou, sem ele e com a confirmação, dentro do servidor SSH. */
     static reviewCssRebuild(data, root, projectId) {
-        const plan = (0, projectEnvironmentPolicy_1.planCssRebuild)(data, projectId, process.env.C2F_PROJECT_TRANSPORT);
+        const { transport, environment } = this.transport();
+        const plan = (0, projectEnvironmentPolicy_1.planCssRebuild)(data, projectId, transport);
         if (!plan)
             return undefined;
-        const alerts = [
-            ...(plan.server && !plan.local ? [localizationManager_1.LocalizationManager.t('core.cssRebuildRemote', { destination: plan.server })] : []),
-            ...((0, projectEnvironmentPolicy_1.coreTreatsAsLocal)(data?.devProjects?.[projectId]?.local) ? [] : [localizationManager_1.LocalizationManager.t('core.cssRebuildRefused')])
-        ];
+        const destination = this.placeInCore(root, plan.destination);
+        const say = (key) => localizationManager_1.LocalizationManager.t(key, { project: projectId, destination, server: plan.server ?? '' });
         return {
-            summary: localizationManager_1.LocalizationManager.t(PROJECT_EFFECTS['css:rebuild']),
-            ...(alerts.length ? { alert: alerts.join(' ') } : {}),
+            summary: say(PROJECT_EFFECTS['css:rebuild']) + (plan.server && plan.local ? ` ${say('core.cssRebuildRefused')}` : ''),
+            ...(plan.local ? {} : {
+                alert: say('core.cssRebuildRemote') + (plan.server ? ` ${say('core.cssRebuildRemoteServer')}` : ''),
+                confirmedArgs: [REMOTE_CONFIRMATION]
+            }),
+            environment,
             fields: [
-                { id: 'destination', label: localizationManager_1.LocalizationManager.t('core.cssRebuildFolder'), value: this.placeInCore(root, plan.destination) },
-                ...(plan.server ? [{ id: 'server', label: localizationManager_1.LocalizationManager.t('core.cssRebuildServer'), value: plan.server }] : [])
+                { id: 'destination', label: localizationManager_1.LocalizationManager.t('core.cssRebuildFolder'), value: destination },
+                ...(plan.server ? [{ id: 'server', label: localizationManager_1.LocalizationManager.t('core.cssRebuildServer'), value: plan.server }] : []),
+                ...this.siteField(data?.devProjects?.[projectId])
             ]
         };
     }
@@ -229,22 +271,38 @@ class ProjectsManager {
     static placeInCore(root, value) {
         return /^([A-Za-z]:)?[\\/]/.test(value) ? value : path.join(root, value);
     }
-    /** Destinos possíveis de `manager:update-all`, na ordem em que o Core tenta. */
+    /**
+     * O alvo de `manager:update-all` vai sempre escrito em `--target=`. Sem alvo utilizável,
+     * `--build-only` impede o Core de escolher um por conta própria.
+     */
     static reviewCoreUpdate(root) {
-        const steps = (0, projectEnvironmentPolicy_1.planCoreUpdate)(this.readCoreEnvironment(root), process.env.C2F_PROJECT_TRANSPORT);
+        const data = this.readCoreEnvironment(root);
+        const { transport, environment } = this.transport();
+        const steps = (0, projectEnvironmentPolicy_1.planCoreUpdate)(data, transport);
         if (!steps)
             return undefined;
-        const remote = steps.find(step => step.transport !== 'docker' && !step.local);
+        // CSS e assets são etapas próprias, com destinos próprios. Pela API, quem as faz é o servidor.
+        const [first] = steps;
+        const project = first?.id === '__core__' ? data?.devEnvironment : data?.devProjects?.[first?.id ?? ''];
+        const ssh = first?.transport === 'ssh';
+        const assets = first && first.transport !== 'api' ? this.assetsPlace(root, ssh, project, true) : undefined;
+        const cssNote = ssh ? ` ${localizationManager_1.LocalizationManager.t('core.cssLocalEnv', { folder: this.placeInCore(root, (0, projectEnvironmentPolicy_1.cssEnvironmentFolder)(project)) })}` : '';
+        const remote = steps.filter(step => !step.local);
         const transports = { docker: () => localizationManager_1.LocalizationManager.t('core.updateDocker'), api: () => localizationManager_1.LocalizationManager.t('core.updateApi') };
         return {
-            summary: localizationManager_1.LocalizationManager.t('core.updateEffect'),
-            ...(remote ? { alert: this.remoteAlert(remote.destination) } : {}),
+            summary: localizationManager_1.LocalizationManager.t('core.updateEffect') + (remote.length ? '' : cssNote),
+            ...(remote.length ? {
+                alert: this.remoteAlert(steps[0].id, [...remote.map(step => step.destination), ...(ssh && assets ? [assets.value] : [])].join(' · ')) + cssNote
+            } : {}),
+            environment,
+            confirmedArgs: steps.length ? [`--target=${steps[0].id}`, ...(remote.length ? [REMOTE_CONFIRMATION] : [])] : ['--build-only'],
             fields: [
                 { id: 'source', label: localizationManager_1.LocalizationManager.t('projects.syncFilesSource'), value: path.join(root, 'gestor') },
                 ...(steps.length ? steps.flatMap((step, index) => [
                     { id: `destination${index || ''}`, label: localizationManager_1.LocalizationManager.t(index ? 'core.updateFallback' : 'core.updatePossible'), value: `${step.destination} [${step.id === '__core__' ? 'devEnvironment' : step.id}]` },
                     { id: `destinationKind${index || ''}`, label: localizationManager_1.LocalizationManager.t('projects.syncFilesKind'), value: step.transport === 'ssh' ? this.describeSsh(step.local) : transports[step.transport]() }
-                ]) : [{ id: 'destination', label: localizationManager_1.LocalizationManager.t('core.updatePossible'), value: localizationManager_1.LocalizationManager.t('core.updateBuildOnly') }])
+                ]) : [{ id: 'destination', label: localizationManager_1.LocalizationManager.t('core.updatePossible'), value: localizationManager_1.LocalizationManager.t('core.updateBuildOnly') }]),
+                ...(assets ? [{ id: 'assets', label: localizationManager_1.LocalizationManager.t('projects.assets'), value: assets.value }] : [])
             ]
         };
     }

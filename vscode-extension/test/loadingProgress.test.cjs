@@ -9,7 +9,7 @@ test('CommandRunner mantém progresso nativo até a tarefa terminar', () => {
   assert.match(source, /vscode\.window\.withProgress/);
   assert.match(source, /location:\s*vscode\.ProgressLocation\.Notification/);
   assert.match(source, /cancellable:\s*false/);
-  assert.match(source, /return this\.executeTask\(request\)/);
+  assert.match(source, /return execute\(\)/);
 });
 
 test('pipelines longos de Core e projetos ativam progresso', () => {

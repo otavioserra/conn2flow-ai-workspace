@@ -13,6 +13,7 @@ import { SddScopeManager } from './providers/sddScopeManager';
 import { isScopedMemoryPath } from './memoryScopePolicy';
 import { GardeningManager } from './providers/gardeningManager';
 import { ShellHelper } from './providers/shellHelper';
+import { findExecutable } from './executableLocator';
 import { LocalizationManager } from './providers/localizationManager';
 import { CommandRunner, CommandImpact, CommandRequest } from './providers/commandRunner';
 import { CoreCliCall, coreCliRequest } from './providers/coreCli';
@@ -719,14 +720,12 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('conn2flow.projects.updateAllTarget', () => {
       const target = ProjectsManager.getTargetProject();
       if (!target) return void vscode.window.showWarningMessage(LocalizationManager.t('projects.noTargetWarning'));
-      const remoteConfirmation = ProjectsManager.remoteConfirmationArgument(target);
-      runC2f({ command: 'project:update-all', project: target, flags: remoteConfirmation }, LocalizationManager.t('projects.updateAll', { target }), 'mutating', target, true, false, true);
+      runC2f({ command: 'project:update-all', project: target }, LocalizationManager.t('projects.updateAll', { target }), 'mutating', target, true, false, true);
     }),
     vscode.commands.registerCommand('conn2flow.projects.updateAllWithSelect', async () => {
       const projectId = await selectProjectFromEnvironment('Selecione o projeto para Update All (6 etapas):');
       if (projectId) {
-        const remoteConfirmation = ProjectsManager.remoteConfirmationArgument(projectId);
-        runC2f({ command: 'project:update-all', project: projectId, flags: remoteConfirmation }, LocalizationManager.t('projects.updateAll', { target: projectId }), 'mutating', projectId, true, false, true);
+        runC2f({ command: 'project:update-all', project: projectId }, LocalizationManager.t('projects.updateAll', { target: projectId }), 'mutating', projectId, true, false, true);
       }
     }),
     vscode.commands.registerCommand('conn2flow.projects.addNew', async () => {
@@ -772,9 +771,17 @@ export function activate(context: vscode.ExtensionContext) {
       if (!script || !reviewDistribution(script)) {
         return void vscode.window.showErrorMessage(LocalizationManager.t('diagnostics.syncAllUnavailable'));
       }
-      const cmd = ShellHelper.formatPowerShellScript('scripts/sync-all-repos.ps1', `-Force -Language ${language}`);
+      const powershell = findExecutable('powershell') ?? findExecutable('pwsh');
+      if (!powershell) return void vscode.window.showErrorMessage(LocalizationManager.t('diagnostics.powershellMissing'));
+      const options = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+      const parameters = ['-Force', '-Language', language];
       const matrix = path.resolve(script, '..', '..');
-      startCommand({ command: cmd, cwd: matrix, review: () => reviewDistribution(script) },
+      startCommand({
+        command: ['powershell', ...options, `"${script}"`, ...parameters].join(' '),
+        process: { file: powershell, args: [...options, script, ...parameters] },
+        cwd: matrix,
+        review: () => reviewDistribution(script)
+      },
         LocalizationManager.t('diagnostics.syncAll'), 'mutating', path.dirname(matrix), true);
     }),
     vscode.commands.registerCommand('conn2flow.ai.validateSkills', () => {

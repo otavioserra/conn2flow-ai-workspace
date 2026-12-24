@@ -1,5 +1,18 @@
 # Conn2Flow Tools changelog
 
+## 1.2.6 — 2026-12-24
+
+- Remote targets now work with the Core that requires `--confirmar-remoto`. In deploy, project update, project sync, Core sync and CSS rebuild, every project without `"local": true` (the boolean) shows its identifier, the destination and the warning. The panel adds the flag only after you accept that form, and only to that run. Nothing is remembered: the next run asks again, and cancelling runs nothing.
+- An accepted command runs only once. "Rerun Task", "Rerun Last Task", restarting the terminal or restoring the window no longer repeat it: the terminal answers that the confirmation was already used, and you start again from the panel. This covers deploy, project update, project sync, Core sync, CSS rebuild, Core update, skill distribution and releases. The command still runs in the same terminal, with live output, keyboard input and Ctrl+C.
+- The form shows the exact command that will run, including `--confirmar-remoto`, and the site address of the project. If the destination, the address or the `local` mark changes while the form is open, nothing starts.
+- A project that uses a folder on this computer without `"local": true` is now also treated as remote in the confirmation.
+- The Core update always writes its target (`--target=<id>`) instead of letting the Core choose. The target project is used only with `"local": true`. Otherwise the target is `devEnvironment` (`__core__`). Without the `local` key, it needs the remote confirmation over SSH or the site API; with `local` set to anything other than `true`, it is not used. When the chosen target is not available, the Core stops with an error instead of moving to the next one. With no usable target, the command only builds on this computer (`--build-only`).
+- Updating a project or the Core now also shows where the assets (`dist/`) are published: `ssh_public_path` on the server, or `PUBLIC_PATH` of the Core. Over SSH, the form warns that a `.env` in the local folder decides which database receives the CSS.
+- The transport shown in the form (`C2F_PROJECT_TRANSPORT`) is fixed in the run, even if the terminal settings of VS Code define another value.
+- Skill distribution runs PowerShell directly, without going through the terminal shell.
+- Rebuilding the CSS or updating a project that is not marked as local no longer stops halfway. The confirmation says when the CSS rebuild will run inside the SSH server.
+- Older Core versions keep working: deploy and sync ignore the flag, and the other commands already accepted it.
+
 ## 1.2.5 — 2026-12-23
 
 - `memory/` is now the only MDD folder the extension reads or writes. Projects that only have `sdd/` get migration guidance, and projects with neither folder get initialization guidance. No files are created in either case.

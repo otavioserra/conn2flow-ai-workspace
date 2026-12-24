@@ -26,7 +26,7 @@ test('todo arquivo de teste carrega a trava na primeira linha, e npm test a repe
 });
 
 test('PHP, shells, gh, ssh, Docker e o CLI do Core são recusados por qualquer função', () => {
-  for (const name of ['git', 'hub', 'mdd']) guard.permit(name);
+  for (const name of ['git', 'hub', 'mdd', 'launcher']) guard.permit(name);
   for (const name of ['php.exe', 'bash.exe', 'sh', 'powershell.exe', 'pwsh', 'cmd.exe', 'wsl.exe', 'gh.exe', 'ssh.exe', 'docker.exe', 'c2f', 'release.sh', 'code.cmd', 'taskkill.exe']) {
     const file = missing(name);
     const options = { cwd: os.tmpdir() };
@@ -79,6 +79,35 @@ test('Node, Hub e Python só com os argumentos previstos', () => {
     [path.join(python, 'mdd.exe'), ['bootstrap', '--path', '.']],
     [path.join(python, 'python.exe'), ['script.py']]
   ]) refuses(() => childProcess.spawnSync(file, args, { cwd: os.tmpdir() }), args.join(' '));
+});
+
+test('o lançador de execução única só passa com roteiro temporário e sem código embutido', t => {
+  const launcher = path.resolve(__dirname, '../resources/run-once.php');
+  const php = missing('php.exe');
+  const cwd = os.tmpdir();
+  const folders = [];
+  t.after(() => folders.forEach(folder => fs.rmSync(folder, { recursive: true, force: true })));
+  const ticket = data => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-run-'));
+    folders.push(directory);
+    fs.writeFileSync(path.join(directory, 'ticket.json'), JSON.stringify(data));
+    return path.join(directory, 'ticket.json');
+  };
+  const script = path.join(ticket({}), '..', 'x.php');
+  fs.writeFileSync(script, '');
+  const good = ticket({ file: php, args: [script] });
+  const cases = {
+    'roteiro fora do temporário': [php, [launcher, ticket({ file: php, args: [launcher] }), 'x']],
+    'outro programa no bilhete': [php, [launcher, ticket({ file: missing('bash.exe'), args: [script] }), 'x']],
+    'código embutido': [php, [launcher, ticket({ file: php, args: ['-r', 'x', script] }), 'x']],
+    'sem roteiro': [php, [launcher, ticket({ file: php, args: [] }), 'x']],
+    'bilhete em outra pasta': [php, [launcher, path.join(__dirname, 'ticket.json'), 'x']],
+    'outro lançador': [php, [script, good, 'x']],
+    'lançador com bash': [missing('bash.exe'), [launcher, good, 'x']]
+  };
+  for (const [label, [file, args]] of Object.entries(cases)) refuses(() => childProcess.spawnSync(file, args, { cwd }), label);
+  refuses(() => childProcess.spawnSync(php, [launcher, good, 'x'], { cwd: __dirname }), 'fora do temporário');
+  assert.equal(childProcess.spawnSync(php, [launcher, good, 'x'], { cwd }).error?.code, 'ENOENT', 'o caso permitido chega ao sistema');
 });
 
 test('o ambiente herdado pelos processos permitidos bloqueia PHP e transporte remoto', () => {

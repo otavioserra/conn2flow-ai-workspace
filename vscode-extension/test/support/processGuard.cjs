@@ -3,7 +3,8 @@
  *
  * Todo teste carrega este arquivo na primeira linha, e `npm test` o repete por
  * `--require`. Nenhum processo é iniciado sem uma regra liberada por `permit`, e
- * nenhuma regra aceita PHP, shell, `gh`, `ssh`, Docker ou o CLI do Core. Uma recusa
+ * nenhuma regra aceita shell, `gh`, `ssh`, Docker ou o CLI do Core. PHP e PowerShell só
+ * passam pelo lançador de execução única, com roteiro em pasta temporária. Uma recusa
  * faz o arquivo de teste falhar, mesmo que o código testado engula o erro.
  *
  * Evita acidente; não é sandbox contra código hostil. Um processo permitido (Git,
@@ -39,7 +40,29 @@ function localTransport({ args, env }) {
   );
 }
 
+const LAUNCHERS = { php: 'run-once.php', powershell: 'run-once.ps1' };
+
+/** Roteiro temporário do bilhete; um bilhete que não existe mais só pode ser recusado pelo lançador. */
+function temporaryTicket(program, ticket) {
+  const root = fs.realpathSync.native(os.tmpdir());
+  if (!path.basename(path.dirname(ticket)).startsWith('c2f-run-') || path.basename(ticket) !== 'ticket.json') return false;
+  if (!same(fs.realpathSync.native(path.dirname(path.dirname(ticket))), root)) return false;
+  if (!fs.existsSync(ticket)) return true;
+  const { file, args } = JSON.parse(fs.readFileSync(ticket, 'utf8'));
+  const script = args.find(arg => /\.(php|ps1)$/.test(arg));
+  return same(file, program) && !!script && path.isAbsolute(script) && inside(root, script) && !args.some(arg => /^-(r|c|command|encodedcommand)$/i.test(arg));
+}
+
 const RULES = {
+  /** `resources/run-once.*` da extensão, com PHP ou PowerShell e um roteiro do próprio teste. */
+  launcher: ({ file, args, cwd }) => {
+    const name = LAUNCHERS[path.basename(file).toLowerCase().replace(/\.exe$/, '')];
+    if (!name || !path.isAbsolute(file) || !cwd || !inside(os.tmpdir(), cwd)) return false;
+    const options = name.endsWith('.ps1') ? ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'] : [];
+    const [launcher, ticket, ...rest] = args.slice(options.length);
+    return options.every((option, index) => args[index] === option) && rest.length === 1 &&
+      same(launcher, path.join(MATRIX, 'vscode-extension', 'resources', name)) && temporaryTicket(file, ticket);
+  },
   /** Git em pasta temporária, o Node no papel de Git e o fim dos processos iniciados aqui. */
   git: (call, started) => {
     const { file, args, cwd } = call;

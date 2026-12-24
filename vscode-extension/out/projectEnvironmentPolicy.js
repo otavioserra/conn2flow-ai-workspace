@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isVmProject = isVmProject;
-exports.isLocalVmProject = isLocalVmProject;
-exports.coreTreatsAsLocal = coreTreatsAsLocal;
 exports.planProjectDestination = planProjectDestination;
 exports.planSyncFiles = planSyncFiles;
 exports.planCssRebuild = planCssRebuild;
+exports.cssEnvironmentFolder = cssEnvironmentFolder;
+exports.sshAssets = sshAssets;
 exports.planDeploy = planDeploy;
 exports.planCoreUpdate = planCoreUpdate;
 function isVmProject(data, projectId) {
@@ -14,19 +14,10 @@ function isVmProject(data, projectId) {
     const deployMode = data.devProjects?.[projectId]?.deploy_mode;
     return typeof deployMode === 'string' && deployMode.trim().toLocaleLowerCase('en-US') === 'ssh';
 }
-function isLocalVmProject(data, projectId) {
-    if (!isVmProject(data, projectId) || !projectId)
-        return false;
-    return data?.devProjects?.[projectId]?.local === true;
-}
 /** Texto ou número de uma chave; qualquer outro tipo vale como ausente. */
 function readKey(project, key) {
     const value = project?.[key];
     return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
-}
-/** O Core aceita textos como `"true"` (`FILTER_VALIDATE_BOOLEAN`); o painel, só o booleano. */
-function coreTreatsAsLocal(value) {
-    return ['true', '1', 'on', 'yes'].includes(String(value).trim().toLocaleLowerCase('en-US'));
 }
 function ownProject(data, projectId) {
     const projects = data?.devProjects;
@@ -71,15 +62,41 @@ function planSyncFiles(data, projectId, transport = '') {
     const source = readKey(ownProject(data, projectId), 'path').replace(/\/$/, '');
     return source ? { source, ...plan } : undefined;
 }
-/** Pasta cujo `.env` define o banco de `css:rebuild`, pela ordem do Core, e o servidor do projeto, se houver. */
+/**
+ * Pasta cujo `.env` define o banco de `css:rebuild`, pela ordem do Core, e o servidor do
+ * projeto, se houver. Com `--confirmar-remoto` e sem esse `.env`, o Core roda no servidor.
+ */
 function planCssRebuild(data, projectId, transport = '') {
     const folders = ['path_tests', 'target', 'path'];
     const plan = planProjectDestination(data, projectId, transport, folders);
     if (!plan?.ssh)
         return plan;
-    // Sem `--confirmar-remoto`, que o painel não envia, o Core nunca executa no servidor.
     const local = planProjectDestination(data, projectId, 'docker', folders);
     return local && { ...plan, destination: local.destination, server: plan.destination };
+}
+/**
+ * Pasta deste computador cujo `.env`, se existir, define o banco do CSS em um comando que grava
+ * por SSH. `project` é o projeto ou, para `__core__`, o `devEnvironment`.
+ */
+function cssEnvironmentFolder(project) {
+    const entry = project && typeof project === 'object' ? project : undefined;
+    return ['path_tests', 'target', 'path', 'source'].map(key => readKey(entry, key).trim()).find(Boolean) ?? 'gestor';
+}
+/**
+ * `dist/` do servidor que recebe os assets, ou `undefined` sem `ssh_public_path`.
+ * Com `installed`, como em `manager:update-all`, o Core ainda tenta o `public_html` vizinho
+ * da instalação, mas só se ele já tiver um `dist/` publicado (`optional`).
+ */
+function sshAssets(project, installed = false) {
+    const entry = project && typeof project === 'object' ? project : undefined;
+    const read = (key) => readKey(entry, key).trim();
+    const folder = (value) => value.replace(/\\/g, '/').replace(/\/+$/, '');
+    const declared = folder(read('ssh_public_path'));
+    if (!declared && !installed)
+        return undefined;
+    const target = folder(read('ssh_target_path'));
+    const place = declared || `${target.slice(0, target.lastIndexOf('/'))}/public_html`;
+    return { destination: `${read('ssh_user')}@${read('ssh_host')}:${place}/dist`, optional: !declared };
 }
 /** Pasta enviada e endereço do site que `project:deploy` atualiza por HTTP (`deploy-project-v2.sh`). */
 function planDeploy(data, projectId) {
@@ -88,21 +105,21 @@ function planDeploy(data, projectId) {
     return source && destination ? { source, destination, ssh: false, local: project?.local === true } : undefined;
 }
 /**
- * Destinos que `manager:update-all` pode atingir sem opções, na ordem do Core
- * (`CoreTransportResolver`): primeiro o projeto alvo, depois o `devEnvironment`.
- * SSH e API encerram a busca. O Docker só vale se o contêiner estiver ativo, e o
- * painel não consulta o Docker: os destinos seguintes também são devolvidos.
- * Lista vazia: o Core só compila. `undefined`: há um destino SSH inválido.
+ * Destinos do único alvo que o painel escreve em `manager:update-all --target=`, na ordem
+ * de transporte do Core (`CoreTransportResolver`). O projeto alvo só serve com `local: true`
+ * booleano; sem ele ou sem transporte, o alvo é o `devEnvironment` (`__core__`).
+ * O Docker só vale se o contêiner estiver ativo, e o painel não o consulta: a API do
+ * mesmo alvo também é devolvida.
+ * Lista vazia: não há alvo, e resta só compilar. `undefined`: há um destino SSH inválido.
  *
- * O Core aceita `"true"` como local, e o `devEnvironment` sem a marca também. Eles
- * entram na lista, mas com `local: false`, para serem mostrados como remotos.
+ * O `devEnvironment` só é usado com `local: true` ou sem a chave `local`. Sem ela, é local
+ * em Docker, que é desta máquina, e remoto por SSH ou API.
  */
 function planCoreUpdate(data, transport = '') {
     const CORE = '__core__';
     const asObject = (value) => (value && typeof value === 'object' ? value : undefined);
     const core = asObject(data?.devEnvironment);
     const projects = asObject(data?.devProjects) ?? {};
-    const steps = [];
     for (const id of new Set([readKey(core, 'projectTarget').trim(), core ? CORE : ''])) {
         const project = id === CORE ? core : Object.prototype.hasOwnProperty.call(projects, id) ? asObject(projects[id]) : undefined;
         if (!project)
@@ -114,21 +131,25 @@ function planCoreUpdate(data, transport = '') {
         const complete = ['ssh_host', 'ssh_user', 'ssh_target_path'].every(read);
         if ((transport || mode) === 'ssh' && !complete)
             continue;
-        if (!coreTreatsAsLocal(project.local ?? id === CORE))
-            continue;
         const local = project.local === true;
+        // Sem a chave, o devEnvironment ainda serve; com outro valor, nenhum dos dois.
+        if (!local && (id !== CORE || project.local !== undefined))
+            continue;
+        const steps = [];
         if (mode === 'ssh' || (!mode && complete)) {
             const destination = sshDestination(project);
-            return destination ? [...steps, { id, transport: 'ssh', destination, local }] : undefined;
+            return destination ? [{ id, transport: 'ssh', destination, local }] : undefined;
         }
         if (read('dockerPath') || mode === 'docker') {
-            steps.push({ id, transport: 'docker', destination: `conn2flow-app:${read('dockerPath')}`, local });
+            steps.push({ id, transport: 'docker', destination: `conn2flow-app:${read('dockerPath')}`, local: true });
         }
         const url = readKey(project, 'api_url') || readKey(project, 'url') || (id === CORE ? readKey(project, 'accessURL') : '');
         if (url && (readKey(asObject(project.api), 'access_token') || read('api_token'))) {
-            return [...steps, { id, transport: 'api', destination: url, local }];
+            steps.push({ id, transport: 'api', destination: url, local });
         }
+        if (steps.length)
+            return steps;
     }
-    return steps;
+    return [];
 }
 //# sourceMappingURL=projectEnvironmentPolicy.js.map

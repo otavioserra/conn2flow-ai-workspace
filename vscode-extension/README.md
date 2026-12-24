@@ -26,7 +26,7 @@ Use **Sync Remote Skills (GitHub)** from the Hub or Command Palette to update on
 
 ## Conn2Flow projects
 
-The Conn2Flow domain adds access to Core and project pipelines, resource synchronization, Tailwind CSS rebuilds and audits, Docker diagnostics, and guided releases. The project view shows the target for deployment, and remote deploys require confirmation. The MDD views are available in other domains.
+The Conn2Flow domain adds access to Core and project pipelines, resource synchronization, Tailwind CSS rebuilds and audits, Docker diagnostics, and guided releases. The project view shows the target for deployment, and every command that writes to a project without `"local": true` shows the identifier and the destination and requires confirmation in each run. An accepted command runs only once: rerunning its task in VS Code does not repeat it. The MDD views are available in other domains.
 
 The extension supports English and Brazilian Portuguese. The [VS Code guide](https://github.com/otavioserra/conn2flow-ai-workspace/blob/main/docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) covers the panel and MCP Hub setup. See the [domain catalog](https://github.com/otavioserra/conn2flow-ai-workspace/tree/main/domains) to add a domain or the [CLI and MCP quickstart](https://github.com/otavioserra/conn2flow-ai-workspace/blob/main/docs/en/QUICKSTART-CLI-AND-MCP.md) to work from another client.
 

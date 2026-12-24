@@ -1,10 +1,12 @@
-require('./support/processGuard.cjs');
+const guard = require('./support/processGuard.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const Module = require('node:module');
+const { spawn } = require('node:child_process');
+const { accepted, ticketOf } = require('./support/singleUse.cjs');
 
 /**
  * REQ-123: os comandos do painel que usam o CLI do Core.
@@ -36,23 +38,28 @@ const PROJECTS = {
 const ID = 'site_a.local';
 const PROGRESS = label => `Executando ${label}`;
 
-/** Os 15 pontos. `input`: de onde vem o projeto. `label`: chave do catálogo; ausente = padrão. */
+const REMOTE_FLAG = '--confirmar-remoto';
+
+/**
+ * Os 15 pontos. `input`: de onde vem o projeto. `label`: chave do catálogo; ausente = padrão.
+ * `confirmed`: o que só entra depois do aceite. O projeto ID não tem `local: true`: é remoto.
+ */
 const POINTS = [
   { id: 'sdd.runGardening', argv: ['ai:prune-memories'], impact: 'mutating' },
-  { id: 'manager.updateAll', argv: ['manager:update-all'], label: 'core.updateAll', impact: 'mutating', target: 'Core', exclusive: true, progress: true, review: true },
+  { id: 'manager.updateAll', argv: ['manager:update-all'], confirmed: ['--build-only'], label: 'core.updateAll', impact: 'mutating', target: 'Core', exclusive: true, progress: true, review: true },
   { id: 'manager.syncResources', argv: ['resources:sync'], label: 'core.syncResources', impact: 'mutating', target: 'Core', exclusive: true, progress: true },
-  { id: 'manager.cssRebuild', input: 'target', argv: ['css:rebuild', `--project=${ID}`], label: 'core.cssRebuild', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
+  { id: 'manager.cssRebuild', input: 'target', argv: ['css:rebuild', `--project=${ID}`], confirmed: [REMOTE_FLAG], label: 'core.cssRebuild', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
   { id: 'manager.cssAudit', input: 'target', argv: ['css:audit', `--project=${ID}`], label: 'core.cssAudit', impact: 'read-only', target: ID },
-  { id: 'projects.deployTarget', input: 'target', argv: ['project:deploy', ID], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true },
-  { id: 'projects.syncCoreTarget', input: 'target', argv: ['project:sync-core', ID], label: 'projects.syncCore', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
-  { id: 'projects.syncFilesTarget', input: 'target', argv: ['project:sync-files', ID], label: 'projects.syncFiles', impact: 'mutating', target: ID, exclusive: true, review: true },
-  { id: 'projects.deployWithSelect', input: 'pick', argv: ['project:deploy', ID], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true },
-  { id: 'projects.updateAllTarget', input: 'target', argv: ['project:update-all', ID], label: 'projects.updateAll', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
-  { id: 'projects.updateAllWithSelect', input: 'pick', argv: ['project:update-all', ID], label: 'projects.updateAll', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
+  { id: 'projects.deployTarget', input: 'target', argv: ['project:deploy', ID], confirmed: [REMOTE_FLAG], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true },
+  { id: 'projects.syncCoreTarget', input: 'target', argv: ['project:sync-core', ID], confirmed: [REMOTE_FLAG], label: 'projects.syncCore', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
+  { id: 'projects.syncFilesTarget', input: 'target', argv: ['project:sync-files', ID], confirmed: [REMOTE_FLAG], label: 'projects.syncFiles', impact: 'mutating', target: ID, exclusive: true, review: true },
+  { id: 'projects.deployWithSelect', input: 'pick', argv: ['project:deploy', ID], confirmed: [REMOTE_FLAG], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true },
+  { id: 'projects.updateAllTarget', input: 'target', argv: ['project:update-all', ID], confirmed: [REMOTE_FLAG], label: 'projects.updateAll', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
+  { id: 'projects.updateAllWithSelect', input: 'pick', argv: ['project:update-all', ID], confirmed: [REMOTE_FLAG], label: 'projects.updateAll', impact: 'mutating', target: ID, exclusive: true, progress: true, review: true },
   { id: 'ai.sync', argv: ['ai:sync'], impact: 'mutating' },
   { id: 'ai.syncSkills', argv: ['ai:sync'], impact: 'mutating' },
   { id: 'ai.validateSkills', argv: ['ai:sync'], impact: 'mutating' },
-  { id: 'projects.deployOther', input: 'pick', argv: ['project:deploy', ID], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true }
+  { id: 'projects.deployOther', input: 'pick', argv: ['project:deploy', ID], confirmed: [REMOTE_FLAG], label: 'projects.deploy', impact: 'remote', target: ID, exclusive: true, progress: true }
 ];
 
 function write(file, content = '') {
@@ -61,7 +68,7 @@ function write(file, content = '') {
 }
 
 /** Core falso ao lado de um satélite aberto, com espaços e acento no caminho. */
-function sandbox({ target = ID, projects = PROJECTS, cli = true, php = true, git = true } = {}) {
+function sandbox({ target = ID, projects = PROJECTS, cli = true, php = true, git = true, powershell = true } = {}) {
   const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'painel água ')));
   sandboxes.push(base);
   const core = path.join(base, 'conn2flow');
@@ -71,6 +78,7 @@ function sandbox({ target = ID, projects = PROJECTS, cli = true, php = true, git
   if (cli) write(path.join(core, 'cli', 'c2f.php'));
   const tools = path.join(base, 'Program Files');
   if (php) write(path.join(tools, 'php', `php${EXE}`));
+  if (powershell) write(path.join(tools, 'php', `powershell${EXE}`));
   if (git) for (const file of ['cmd/git', 'bin/bash', 'usr/bin/bash', 'mingw64/bin/git']) write(path.join(tools, 'Git', file + EXE));
   process.env[pathKey] = [path.join(tools, 'php'), path.join(tools, 'Git', 'cmd')].join(path.delimiter);
   return { base, core, satellite, php: path.join(tools, 'php', `php${EXE}`), git: path.join(tools, 'Git') };
@@ -85,7 +93,7 @@ const TERMINALS = {
   'nenhum terminal': {}
 };
 
-function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick = ID, typed, trusted = true, hold = false, language = 'pt-br', noProcessEnd = false, onForm, answer = () => (acknowledged ? { acknowledged: true } : undefined), respond, state = {}, panel, confirm }) {
+function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick = ID, typed, trusted = true, hold = false, language = 'pt-br', noProcessEnd = false, launch, onForm, answer = () => (acknowledged ? { acknowledged: true } : undefined), respond, state = {}, panel, confirm }) {
   const log = { tasks: [], requests: [], results: [], forms: [], warnings: [], errors: [], status: [], progress: [], processes: [], calls: [], terminals: [], picks: [], opened: [] };
   const commands = new Map();
   const disposable = { dispose() {} };
@@ -127,12 +135,13 @@ function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick 
       onDidEndTask: listener => { closed.push(listener); return disposable; },
       onDidStartTask: subscribe, taskExecutions: [],
       executeTask: async task => {
-        log.tasks.push(task);
-        const finish = () => {
-          if (!noProcessEnd) ended.forEach(listener => listener({ execution: { task }, exitCode }));
+        log.tasks.push(accepted(task));
+        const finish = (code = exitCode) => {
+          if (!noProcessEnd) ended.forEach(listener => listener({ execution: { task }, exitCode: code }));
           closed.forEach(listener => listener({ execution: { task } }));
         };
-        if (hold) pending.push(finish); else setImmediate(finish);
+        if (launch) void launch(task.execution).then(({ code }) => finish(code));
+        else if (hold) pending.push(finish); else setImmediate(finish);
       }
     },
     commands: { registerCommand: (id, run) => { commands.set(id, run); return disposable; }, executeCommand: async () => undefined },
@@ -212,7 +221,7 @@ for (const [name, terminal] of Object.entries(TERMINALS)) {
       const { execution, name: taskName, presentationOptions } = log.tasks[0];
       assert.equal(execution.commandLine, undefined, 'comando entregue a um shell');
       assert.equal(execution.file, box.php);
-      assert.deepEqual(execution.args, [path.join(box.core, 'cli', 'c2f.php'), ...point.argv]);
+      assert.deepEqual(execution.args, [path.join(box.core, 'cli', 'c2f.php'), ...point.argv, ...(point.confirmed ?? [])]);
       assert.equal(execution.options.cwd, box.core);
       const label = point.label ? ext.text(point.label, { target: ID }) : 'Conn2Flow';
       assert.equal(taskName, label);
@@ -222,7 +231,10 @@ for (const [name, terminal] of Object.entries(TERMINALS)) {
       assert.deepEqual(log.progress.map(item => item.title), point.progress ? [PROGRESS(label)] : []);
       assert.equal(log.forms.length, point.impact === 'remote' || point.review ? 1 : 0);
       // A saída continua em um painel de terminal próprio, visível e com foco, onde Ctrl+C funciona.
-      assert.deepEqual([presentationOptions.reveal, presentationOptions.panel, presentationOptions.focus, presentationOptions.echo], [1, 2, true, true]);
+      assert.deepEqual([presentationOptions.reveal, presentationOptions.panel, presentationOptions.focus, presentationOptions.echo], [1, 2, true, !point.confirmed]);
+      // Só o que passou por conferência é de uso único, e o bilhete some com o fim da tarefa.
+      assert.equal(!!log.tasks[0].ticket, !!point.confirmed);
+      if (point.confirmed) assert.equal(fs.existsSync(path.dirname(ticketOf(log.tasks[0].launched))), false);
       assert.deepEqual(result, { started: true, exitCode: 0, succeeded: true });
       assert.deepEqual([log.errors, log.warnings, log.processes, log.terminals], [[], [], [], []]);
       assert.equal(log.requests.length, 1);
@@ -275,7 +287,7 @@ test('deploy: a confirmação mostra alvo e comando, e cancelar não inicia nada
     assert.deepEqual(ext.log.progress, []);
     const [form] = ext.log.forms;
     assert.equal(form.id, 'confirm-remote');
-    assert.deepEqual(form.fields.slice(0, 2).map(field => field.value), [ID, `php cli/c2f.php project:deploy ${ID}`]);
+    assert.deepEqual(form.fields.slice(0, 2).map(field => field.value), [ID, `php cli/c2f.php project:deploy ${ID} --confirmar-remoto`]);
   }
 });
 
@@ -309,16 +321,17 @@ test('identificador inválido é recusado antes da confirmação e do processo',
 test('ID digitado com espaço nas pontas chega limpo', async () => {
   const ext = load({ folders: [sandbox().satellite], typed: ` ${ID} ` });
   await ext.run('projects.deployOther');
-  assert.deepEqual(ext.log.tasks[0].execution.args.slice(1), ['project:deploy', ID]);
+  assert.deepEqual(ext.log.tasks[0].execution.args.slice(1), ['project:deploy', ID, REMOTE_FLAG]);
 });
 
-test('--confirmar-remoto só acompanha project:update-all em VM local, como argumento próprio', async () => {
-  for (const [project, extra] of [[LOCAL_VM, ['--confirmar-remoto']], ['vm-remota', []], [ID, []]]) {
+test('--confirmar-remoto acompanha todo destino remoto e, em VM local, só project:update-all', async () => {
+  for (const project of [LOCAL_VM, 'vm-remota', ID]) {
     for (const point of POINTS.filter(item => item.input)) {
       const ext = load({ folders: [sandbox({ target: project }).satellite], pick: project });
       await ext.run(point.id);
       const argv = point.argv.map(value => value.replace(ID, project));
-      const expected = point.argv[0] === 'project:update-all' ? [...argv, ...extra] : argv;
+      const flag = project === LOCAL_VM ? point.argv[0] === 'project:update-all' : !!point.confirmed;
+      const expected = flag ? [...argv, REMOTE_FLAG] : argv;
       assert.deepEqual(ext.log.tasks[0].execution.args.slice(1), expected, `${point.id} ${project}`);
     }
   }
@@ -406,7 +419,7 @@ test('projeto lido do environment.json de outro Core é recusado, em português 
   }
   const same = load({ folders: [b.core, a.satellite], pick: LOCAL_VM });
   await same.run('projects.updateAllTarget');
-  assert.deepEqual(same.log.tasks[0].execution.args.slice(1), ['project:update-all', LOCAL_VM]);
+  assert.deepEqual(same.log.tasks[0].execution.args.slice(1), ['project:update-all', LOCAL_VM, REMOTE_FLAG]);
 });
 
 test('environment.json de um satélite não decide o projeto, e sem nenhum o destino é desconhecido', async () => {
@@ -504,8 +517,8 @@ test('project:sync-files: a confirmação mostra origem, destino e efeito reais,
       assert.equal(ext.log.tasks.length, 1);
       const [form] = ext.log.forms;
       assert.deepEqual(values(form), {
-        target: project, command: `php cli/c2f.php project:sync-files ${project}`,
-        destination, destinationKind: kind, source: source(box.core), acknowledged: undefined
+        target: project, command: `php cli/c2f.php project:sync-files ${project}${project === LOCAL_VM ? '' : ' --confirmar-remoto'}`,
+        destination, destinationKind: kind, url: PROJECTS[project].url, source: source(box.core), acknowledged: undefined
       });
       assert.equal(form.fields.at(-1).required, true);
       for (const part of language === 'en-US' ? [/overwrites/, /Removes/, /gestor-distribuido/] : [/sobrescreve/, /Remove/, /gestor-distribuido/]) assert.match(form.impactSummary, part);
@@ -536,7 +549,7 @@ for (const { id: SYNC } of POINTS.filter(point => point.review)) test(`${SYNC}: 
       const close = () => disposed?.();
       setImmediate(() => {
         if (SYNC !== 'manager.updateAll') assert.match(log.html.html, /C:\/espelhos\/x/, 'o destino aparece na tela');
-        act({ close, send: message => receive(message), submit: extra => ({ type: 'submit', action: 'submit', values: { target: 'x', command: 'x', destination: 'x', destinationKind: 'x', source: 'x', coreSource: 'x', maintenance: 'x', ...extra } }) });
+        act({ close, send: message => receive(message), submit: extra => ({ type: 'submit', action: 'submit', values: { target: 'x', command: 'x', destination: 'x', destinationKind: 'x', source: 'x', coreSource: 'x', maintenance: 'x', assets: 'x', url: 'x', ...extra } }) });
       });
       log.html = { html: '', onDidReceiveMessage: listener => { receive = listener; return { dispose() {} }; }, postMessage: async message => { log.warnings.push(message.type); } };
       return { webview: log.html, onDidDispose: listener => { disposed = listener; }, dispose: close };
@@ -603,35 +616,40 @@ test('project:sync-files: destino alterado ou outro comando iniciado durante a c
 });
 
 const GATED = ['manager.cssRebuild', 'projects.syncFilesTarget', 'projects.syncCoreTarget', 'projects.updateAllTarget', 'projects.updateAllWithSelect'];
-const REMOTE = { 'pt-br': /^ATENÇÃO: ALVO REMOTO\..*não está marcado com "local": true/, 'en-US': /^WARNING: REMOTE TARGET\..*not marked with "local": true/ };
+const REMOTE = {
+  'pt-br': /^ATENÇÃO: ALVO REMOTO\..*não está marcado com "local": true.*envia --confirmar-remoto só nesta execução/,
+  'en-US': /^WARNING: REMOTE TARGET\..*not marked with "local": true.*sends --confirmar-remoto in this run only/
+};
 
 test('project:update-all e project:sync-core: a confirmação mostra origem, destino, transporte e manutenção', async () => {
   for (const [language, words] of [
-    ['pt-br', { kind: 'Local: pasta neste computador', on: 'Ligado no destino até o fim do comando', effect: /^MODO MANUTENÇÃO: .*30 minutos/, core: /apagados.*Não liga o modo manutenção/ }],
-    ['en-US', { kind: 'Local: folder on this computer', on: 'Turned on at the destination until the command ends', effect: /^MAINTENANCE MODE: .*30 minutes/, core: /deleted.*Does not turn on maintenance mode/ }]
+    ['pt-br', { kind: 'Local: pasta neste computador', on: 'Ligado no destino até o fim do comando', assets: 'Nenhuma: PUBLIC_PATH não está definido em gestor/.env, e a etapa é pulada', effect: /^MODO MANUTENÇÃO: .*30 minutos/, core: /apagados.*Não liga o modo manutenção/ }],
+    ['en-US', { kind: 'Local: folder on this computer', on: 'Turned on at the destination until the command ends', assets: 'None: PUBLIC_PATH is not set in gestor/.env, so this step is skipped', effect: /^MAINTENANCE MODE: .*30 minutes/, core: /deleted.*Does not turn on maintenance mode/ }]
   ]) {
     for (const id of ['projects.updateAllTarget', 'projects.updateAllWithSelect', 'projects.syncCoreTarget']) {
       const box = sandbox();
       const ext = load({ folders: [box.satellite], language });
       await ext.run(id);
       const [form] = ext.log.forms;
-      const common = { target: ID, destination: 'C:/espelhos/x', destinationKind: words.kind, acknowledged: undefined };
+      const common = { target: ID, destination: 'C:/espelhos/x', destinationKind: words.kind, url: 'https://site.invalid/', acknowledged: undefined };
       const core = path.join(box.core, 'gestor');
       assert.deepEqual(values(form), id === 'projects.syncCoreTarget'
-        ? { ...common, command: `php cli/c2f.php project:sync-core ${ID}`, source: core }
-        : { ...common, command: `php cli/c2f.php project:update-all ${ID}`, source: 'C:/projetos/x/gestor', coreSource: core, maintenance: words.on }, id);
+        ? { ...common, command: `php cli/c2f.php project:sync-core ${ID} --confirmar-remoto`, source: core }
+        : { ...common, command: `php cli/c2f.php project:update-all ${ID} --confirmar-remoto`, source: 'C:/projetos/x/gestor', coreSource: core, maintenance: words.on, assets: words.assets }, id);
       assert.match(form.impactSummary, id === 'projects.syncCoreTarget' ? words.core : words.effect);
-      assert.equal(form.alert, undefined);
+      assert.match(form.alert, REMOTE[language]);
+      for (const part of [`"${ID}"`, 'C:/espelhos/x']) assert.ok(form.alert.includes(part), part);
       assert.deepEqual([form.fields.at(-1).type, form.fields.at(-1).required, form.fields.at(-1).value], ['checkbox', true, undefined]);
     }
   }
 });
 
-test('alvo remoto é SSH sem `local: true` booleano, e o aviso aparece em texto antes do formulário', async () => {
+test('alvo remoto é todo projeto sem `local: true` booleano, e o aviso aparece em texto antes do formulário', async () => {
   const server = { path: 'x', ...SERVER };
   const cases = [
     [{ ...server, local: true }, false], [{ ...server, local: false }, true], [server, true], [{ ...server, local: 'true' }, true],
-    [{ ...server, local: 1 }, true], [{ ...server, local: null }, true], [{ path: 'x', path_tests: 'y', local: false }, false]
+    [{ ...server, local: 1 }, true], [{ ...server, local: null }, true], [{ path: 'x', path_tests: 'y', local: false }, true],
+    [{ path: 'x', path_tests: 'y' }, true], [{ path: 'x', path_tests: 'y', local: true }, false]
   ];
   for (const [project, remote] of cases) {
     for (const id of GATED) {
@@ -642,18 +660,17 @@ test('alvo remoto é SSH sem `local: true` booleano, e o aviso aparece em texto 
         const label = `${id} ${JSON.stringify(project.local)}`;
         if (remote) {
           assert.match(form.alert, REMOTE[language], label);
-          assert.ok(form.alert.includes('admin@servidor.invalid:/home/x/gestor (SSH 22)'), label);
-          if (id !== 'manager.cssRebuild') assert.match(values(form).destinationKind, /^(SSH REMOTO|REMOTE SSH): /, label);
-          // O texto "true" e o número 1 valem como local para o Core, que então não recusa as etapas.
-          assert.equal(/(recusa as etapas de CSS e de assets|refuses the CSS and asset stages)/.test(form.impactSummary), id.includes('updateAll') && !['true', 1].includes(project.local), label);
+          assert.ok(form.alert.includes(`"${ID}"`), label);
+          if (project.ssh_host) assert.ok(form.alert.includes('admin@servidor.invalid:/home/x/gestor (SSH 22)'), label);
+          if (project.ssh_host && id !== 'manager.cssRebuild') assert.match(values(form).destinationKind, /^(SSH REMOTO|REMOTE SSH): /, label);
         } else {
-          assert.doesNotMatch(form.alert ?? '', /REMOTO/, label);
-          assert.equal(!!form.alert, id === 'manager.cssRebuild' && project.local !== true, label);
+          assert.equal(form.alert, undefined, label);
           assert.doesNotMatch(values(form).destinationKind ?? '', /REMOTO/, label);
-          assert.equal(/recusa a etapa de CSS/.test(form.impactSummary), id.includes('updateAll') && project.local !== true, label);
         }
-        // Sem a marca exata, o painel também não autoriza as etapas remotas do Core.
-        assert.equal(ext.log.tasks[0].execution.args.includes('--confirmar-remoto'), id.includes('updateAll') && project.local === true, label);
+        const { args } = ext.log.tasks[0].execution;
+        const flag = remote || (id.includes('updateAll') && !!project.ssh_host);
+        assert.deepEqual(args.filter(arg => arg.includes('confirmar')), flag ? [REMOTE_FLAG] : [], label);
+        assert.equal(values(form).command, `php cli/c2f.php ${args.slice(1).join(' ')}`, 'o comando mostrado é o executado');
       }
     }
   }
@@ -739,6 +756,11 @@ test('nenhum ponto consegue dispensar ou trocar a conferência dos comandos que 
     assert.ok(coreCliRequest({ command, project: ID }).review(), command);
     assert.equal(coreCliRequest({ command }).review(), undefined, `${command} sem projeto é recusado`);
   }
+  // Antes do aceite, o pedido não tem a flag nem o alvo do Core.
+  for (const command of ['project:deploy', 'project:update-all', 'manager:update-all']) {
+    const request = coreCliRequest({ command, project: ID });
+    assert.doesNotMatch(JSON.stringify([request.command, request.process.args]), /--/, command);
+  }
   assert.ok(coreCliRequest({ command: 'manager:update-all' }).review());
   for (const command of ['resources:sync', 'css:audit', 'ai:sync', 'constructor']) assert.equal(coreCliRequest({ command }).review, undefined, command);
 });
@@ -752,14 +774,24 @@ test('manager:update-all: os destinos seguem a ordem do Core, sem consultar o Do
   const where = 'admin@servidor.invalid:/home/x/gestor (SSH 22)';
   assert.deepEqual(plan('p', ssh, { dockerPath: 'a' }), [['p', 'ssh', where, true]]);
   assert.deepEqual(plan('p', inferred), [['p', 'ssh', where, true]]);
-  assert.deepEqual(plan('p', { ...ssh, local: 'true' }), [['p', 'ssh', where, false]], 'o Core aceita o texto; o painel mostra como remoto');
-  for (const local of [false, undefined, 'false', 0]) assert.deepEqual(plan('p', { ...ssh, local }), [], 'o Core ignora o alvo não local');
+  for (const local of ['true', 1, false, undefined, 'false', 0]) {
+    assert.deepEqual(plan('p', { ...ssh, local }), [], 'projeto padrão que não é local nunca é usado');
+    assert.deepEqual(plan('p', { ...ssh, local }, { dockerPath: 'c' }), [['__core__', 'docker', 'conn2flow-app:c', true]]);
+  }
   const api = { url: 'https://site.invalid/', api: { access_token: 'segredo' } };
   assert.deepEqual(plan('p', { path: 'x', local: true, dockerPath: 'd', ...api }), [['p', 'docker', 'conn2flow-app:d', true], ['p', 'api', 'https://site.invalid/', true]]);
-  assert.deepEqual(plan('p', { path: 'x', local: true, dockerPath: 'd' }, SERVER), [['p', 'docker', 'conn2flow-app:d', true], ['__core__', 'ssh', where, false]]);
+  assert.deepEqual(plan('p', { path: 'x', local: true, dockerPath: 'd' }, SERVER), [['p', 'docker', 'conn2flow-app:d', true]], 'um alvo só, sem passar ao seguinte');
+  assert.deepEqual(plan('p', {}, SERVER), [['__core__', 'ssh', where, false]]);
+  for (const local of [false, 'true', 'false', 1, 0, null]) {
+    for (const core of [SERVER, { dockerPath: 'c' }, api, { dockerPath: 'c', ...api }]) {
+      assert.deepEqual(plan('p', {}, { ...core, local }), [], `devEnvironment com local ${JSON.stringify(local)} não é usado`);
+    }
+  }
+  assert.deepEqual(plan('p', {}, { ...SERVER, local: true }), [['__core__', 'ssh', where, true]]);
+  assert.deepEqual(plan('p', {}, { dockerPath: 'c', ...api }), [['__core__', 'docker', 'conn2flow-app:c', true], ['__core__', 'api', 'https://site.invalid/', false]]);
   assert.deepEqual(plan('p', { local: true, dockerPath: 'd' }), [], 'sem pasta o Core não resolve o projeto');
   assert.deepEqual(plan('constructor', ssh), []);
-  assert.deepEqual(plan('p', { ...ssh, ssh_host: '' }, { dockerPath: 'c' }), [['__core__', 'docker', 'conn2flow-app:c', false]]);
+  assert.deepEqual(plan('p', { ...ssh, ssh_host: '' }, { dockerPath: 'c' }), [['__core__', 'docker', 'conn2flow-app:c', true]]);
   assert.equal(plan('p', { ...ssh, ssh_target_path: '/' }), undefined, 'destino SSH inválido é recusado');
   assert.deepEqual(plan('p', { path: 'x', local: true, dockerPath: 'd' }, {}, 'ssh'), []);
   assert.deepEqual(planCoreUpdate(undefined), []);
@@ -767,22 +799,27 @@ test('manager:update-all: os destinos seguem a ordem do Core, sem consultar o Do
 
 test('manager:update-all: a confirmação mostra origem, destinos e alvo remoto, sem expor o token', async () => {
   const api = { url: 'https://site.invalid/', api: { access_token: 'segredo' } };
-  for (const [project, expected, remote] of [
-    [{ path: 'x', ...SERVER, local: true }, { destination: `admin@servidor.invalid:/home/x/gestor (SSH 22) [${ID}]`, destinationKind: 'SSH: servidor marcado como local no environment.json' }, false],
-    [{ path: 'x', ...SERVER, local: 'true' }, { destination: `admin@servidor.invalid:/home/x/gestor (SSH 22) [${ID}]`, destinationKind: 'SSH REMOTO: servidor NÃO marcado como local' }, true],
+  for (const [project, expected, args, devEnvironment = {}] of [
+    [{ path: 'x', ...SERVER, local: true }, { destination: `admin@servidor.invalid:/home/x/gestor (SSH 22) [${ID}]`, destinationKind: 'SSH: servidor marcado como local no environment.json' }, [`--target=${ID}`]],
+    [PROJECTS['vm-remota'], { destination: 'admin@servidor.invalid:/home/x/gestor (SSH 22) [devEnvironment]', destinationKind: 'SSH REMOTO: servidor NÃO marcado como local' }, ['--target=__core__', REMOTE_FLAG], SERVER],
     [{ path: 'x', dockerPath: 'd', local: true, ...api }, {
       destination: `conn2flow-app:d [${ID}]`, destinationKind: 'Docker, só se o contêiner estiver ativo',
       destination1: `https://site.invalid/ [${ID}]`, destinationKind1: 'API do site (HTTP)'
-    }, false],
-    [{ path: 'x', ...SERVER, local: false }, { destination: 'Nenhum ambiente utilizável no environment.json: o Core deve só compilar neste computador' }, false]
+    }, [`--target=${ID}`]],
+    [{ path: 'x', ...SERVER, local: false }, { destination: 'Nenhum ambiente utilizável no environment.json: o comando só compila neste computador (--build-only). Ambiente com "local" diferente de true não é usado' }, ['--build-only'], { ...SERVER, local: false }]
   ]) {
     const box = sandbox({ projects: { [ID]: project } });
+    write(path.join(box.core, 'dev-environment', 'data', 'environment.json'), JSON.stringify({ devEnvironment: { projectTarget: ID, ...devEnvironment }, devProjects: { [ID]: project } }));
     const ext = load({ folders: [box.satellite] });
     await ext.run('manager.updateAll');
     const [form] = ext.log.forms;
-    assert.deepEqual(values(form), { target: 'Core', command: 'php cli/c2f.php manager:update-all', source: path.join(box.core, 'gestor'), ...expected, acknowledged: undefined });
-    if (remote) assert.match(form.alert, REMOTE['pt-br']); else assert.equal(form.alert, undefined);
-    assert.match(form.impactSummary, /Quem escolhe o destino é o Core.*não sabe qual será usado.*modo manutenção/);
+    const { assets, ...shown } = values(form);
+    assert.deepEqual(shown, { target: 'Core', command: `php cli/c2f.php manager:update-all ${args.join(' ')}`, source: path.join(box.core, 'gestor'), ...expected, acknowledged: undefined });
+    assert.equal(assets, expected.destination.includes('SSH') ? 'admin@servidor.invalid:/home/x/public_html/dist, só se já houver um dist/ publicado lá'
+      : expected.destination.startsWith('conn2flow-app') ? 'Nenhuma: PUBLIC_PATH não está definido em gestor/.env, e a etapa é pulada' : undefined);
+    assert.deepEqual(ext.log.tasks[0].execution.args.slice(1), ['manager:update-all', ...args]);
+    if (args.includes(REMOTE_FLAG)) { assert.match(form.alert, REMOTE['pt-br']); assert.ok(form.alert.includes('"__core__"')); } else assert.equal(form.alert, undefined);
+    assert.match(form.impactSummary, /alvo vai escrito no comando, e o Core não troca por outro.*modo manutenção/);
     assert.doesNotMatch(JSON.stringify(form), /segredo/);
   }
 });
@@ -805,7 +842,9 @@ test('distribuir skills: lista os repositórios do script real e só inicia com 
   assert.match(command, /sync-all-repos\.ps1" -Force -Language pt-br$/);
   assert.match(form.impactSummary, /Mudanças locais nesses arquivos se perdem/);
   assert.equal(ext.log.tasks.length, 1);
-  assert.equal(ext.log.tasks[0].execution.commandLine, command);
+  // PowerShell direto, sem shell, e de uso único.
+  assert.deepEqual(ext.log.tasks[0].execution.args, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(box.matrix, 'scripts', 'sync-all-repos.ps1'), '-Force', '-Language', 'pt-br']);
+  assert.equal(ext.log.tasks[0].ticket.command, command);
   const busy = load({ folders: [box.satellite], hold: true });
   await busy.start('manager.syncResources');
   await busy.start('ai.syncAllRepos');
@@ -924,7 +963,8 @@ test('HTML no destino aparece escapado em todos os formulários', async () => {
   const evil = '"><img src=x onerror=alert(1)>';
   const project = { path: `C:/${evil}`, url: `https://site.invalid/${evil}`, ...SERVER, ssh_target_path: `/srv/${evil}` };
   for (const local of [true, 'true']) {
-    for (const id of CONFIRMED) {
+    // Sem `local: true`, a atualização do Core não usa o projeto padrão, e o endereço dele nem aparece.
+    for (const id of CONFIRMED.filter(item => local === true || item !== 'manager.updateAll')) {
       let html;
       const ext = load({ folders: [sandbox({ projects: { [ID]: { ...project, local } } }).satellite], panel: realPanel(form => { html = form.html; form.close(); }) });
       await ext.run(id);
@@ -944,24 +984,24 @@ test('css:rebuild e deploy: a confirmação mostra o destino que o Core usa, e o
     return ext.log;
   };
   const css = await run('manager.cssRebuild', project);
-  assert.deepEqual(values(css.forms[0]), { target: ID, command: `php cli/c2f.php css:rebuild --project=${ID}`, destination: 'C:/c', acknowledged: undefined });
-  // Só o Core sem `local` recusa; em SSH, o banco é o do `.env` local e o servidor não é gravado.
-  const refused = /O CORE VAI RECUSAR este comando/;
-  for (const [local, ssh, remote, refuses] of [[undefined, {}, false, true], [false, {}, false, true], ['true', {}, false, false], [true, {}, false, false],
-    [undefined, SERVER, true, true], [false, SERVER, true, true], ['true', SERVER, true, false], [true, SERVER, false, false]]) {
-    const { forms: [form] } = await run('manager.cssRebuild', { ...project, ...ssh, local });
+  assert.deepEqual(values(css.forms[0]), { target: ID, command: `php cli/c2f.php css:rebuild --project=${ID} --confirmar-remoto`, destination: 'C:/c', url: 'https://site.invalid/', acknowledged: undefined });
+  // Remoto por SSH: sem o `.env` local, o comando aceito roda no servidor. Em VM local, o Core recusa.
+  const refused = /Se esse \.env não existir, o Core recusa o comando/;
+  for (const [local, ssh] of [undefined, false, 'true', 1, true].flatMap(value => [[value, {}], [value, SERVER]])) {
+    const { forms: [form], tasks: [task] } = await run('manager.cssRebuild', { ...project, ...ssh, local });
     const label = JSON.stringify([local, ssh]);
     assert.equal(values(form).destination, 'C:/c', label);
     assert.equal(values(form).server, ssh === SERVER ? 'admin@servidor.invalid:/home/x/gestor (SSH 22)' : undefined, label);
-    assert.equal(REMOTE['pt-br'].test(form.alert ?? ''), remote, label);
-    assert.equal(refused.test(form.alert ?? ''), refuses, label);
-    assert.doesNotMatch(form.alert ?? '', /grava em/, label);
+    assert.equal(/ALVO REMOTO\..*"site_a\.local".*só nesta execução.*\.env de C:\/c, mesmo que esse banco fique em outro servidor/.test(form.alert ?? ''), local !== true, label);
+    assert.equal(/roda dentro do servidor admin@servidor\.invalid:\/home\/x\/gestor \(SSH 22\)/.test(form.alert ?? ''), local !== true && ssh === SERVER, label);
+    assert.equal(refused.test(form.impactSummary), local === true && ssh === SERVER, label);
+    assert.equal(task.execution.args.includes(REMOTE_FLAG), local !== true, label);
     assert.match(form.impactSummary, /banco definido pelo \.env da pasta abaixo/);
   }
   assertNothingStarted(await run('manager.cssRebuild', SERVER));
   for (const id of ['projects.deployTarget', 'projects.deployWithSelect', 'projects.deployOther']) {
     const deploy = await run(id, project);
-    assert.deepEqual(values(deploy.forms[0]), { target: ID, command: `php cli/c2f.php project:deploy ${ID}`, destination: 'https://site.invalid/', destinationKind: 'API do site (HTTP)', source: 'C:/a/', acknowledged: undefined });
+    assert.deepEqual(values(deploy.forms[0]), { target: ID, command: `php cli/c2f.php project:deploy ${ID} --confirmar-remoto`, destination: 'https://site.invalid/', destinationKind: 'API do site (HTTP)', source: 'C:/a/', acknowledged: undefined });
     assert.match(deploy.forms[0].alert, REMOTE['pt-br']);
     assert.equal((await run(id, { ...project, local: true })).forms[0].alert, undefined);
     for (const broken of [{ ...project, url: undefined }, { ...project, path: '' }]) {
@@ -1133,4 +1173,435 @@ test('o rótulo de validação não promete quantidade, e o ID continua ligado a
   const ext = load({ folders: [sandbox().satellite] });
   await ext.run('ai.validateSkills');
   assert.deepEqual(ext.log.tasks[0].execution.args.slice(1), ['ai:sync']);
+});
+
+/**
+ * Core falso da REQ-147, sem processo nem rede. Reproduz a leitura de argumentos e as
+ * recusas de destino do CLI real, antes (`legacy`) e depois da REQ-437, conferidas contra
+ * o PHP dos dois Cores. Devolve o código de saída e o alvo em que o comando gravaria.
+ */
+function fakeCore(legacy, [command, ...tokens], { devEnvironment = {}, devProjects = {} }) {
+  const options = {};
+  const names = [];
+  for (const token of tokens) {
+    if (token.startsWith('--')) { const [key, ...rest] = token.slice(2).split('='); options[key] = rest.length ? rest.join('=') : true; } else names.push(token);
+  }
+  const refuse = { exit: 1, target: undefined };
+  const confirmed = legacy ? 'confirmar-remoto' in options : options['confirmar-remoto'] === true;
+  const isLocal = value => (legacy ? ['true', '1'].includes(String(value)) : value === true);
+  if (command === 'manager:update-all') {
+    if (options['build-only']) return { exit: 0, target: undefined };
+    if (options.target) {
+      const entry = options.target === '__core__' ? { local: legacy || !devEnvironment.ssh_host || undefined, ...devEnvironment } : devProjects[options.target];
+      return entry && (isLocal(entry.local) || confirmed) ? { exit: 0, target: options.target } : refuse;
+    }
+    if (!legacy && confirmed) return refuse;
+    const byDefault = devProjects[devEnvironment.projectTarget];
+    return byDefault && (isLocal(byDefault.local) || confirmed) ? { exit: 0, target: devEnvironment.projectTarget } : { exit: 0, target: '__core__' };
+  }
+  const written = options.project ?? names[0];
+  const id = written ?? devEnvironment.projectTarget;
+  const entry = devProjects[id];
+  if (!entry) return refuse;
+  const ssh = entry.deploy_mode === 'ssh';
+  const local = isLocal(entry.local);
+  if (command === 'css:rebuild') return (local || confirmed) && (!ssh || confirmed) ? { exit: 0, target: id } : refuse;
+  if (command === 'project:deploy') {
+    if (legacy) return { exit: 0, target: id };
+    if (Object.keys(options).some(key => !['project', 'contents', 'confirmar-remoto'].includes(key))) return refuse;
+    return local || (confirmed && written) ? { exit: 0, target: id } : refuse;
+  }
+  if (!legacy && ssh && !local && !confirmed) return refuse;
+  return { exit: 0, target: id, ...(command === 'project:update-all' ? { complete: local || confirmed } : {}) };
+}
+
+const REMOTE_POINTS = POINTS.filter(point => point.confirmed?.includes(REMOTE_FLAG));
+const executed = ext => ext.log.tasks.map(task => task.execution.args.slice(1));
+
+test('Core falso, antes e depois da REQ-437: o aceite remoto executa no projeto escrito, e só nele', async () => {
+  // O projeto padrão é outro servidor remoto: um ID perdido no caminho gravaria nele.
+  const remotes = {
+    ssh: { ...PROJECTS['vm-remota'] }, texto: { ...PROJECTS['vm-remota'], local: 'true' }, 'sem-chave': { ...PROJECTS['vm-remota'], local: undefined },
+    pasta: { path: 'x', path_tests: 'y', url: 'https://pasta.invalid/' }
+  };
+  const devProjects = { padrao: { ...PROJECTS['vm-remota'], ssh_host: 'padrao.invalid' }, ...remotes };
+  for (const id of Object.keys(remotes)) {
+    for (const point of REMOTE_POINTS) {
+      const target = point.input === 'pick' ? 'padrao' : id;
+      const ext = load({ folders: [sandbox({ target, projects: devProjects }).satellite], pick: id });
+      await ext.run(point.id);
+      const [argv] = executed(ext);
+      const environment = { devEnvironment: { projectTarget: 'padrao' }, devProjects };
+      const label = `${point.id} ${id}`;
+      assert.equal(argv.at(-1), REMOTE_FLAG, label);
+      for (const legacy of [true, false]) {
+        const result = fakeCore(legacy, argv, environment);
+        assert.deepEqual([result.exit, result.target, result.complete ?? true], [0, id, true], `${label} legacy=${legacy}`);
+      }
+      // Controles do Core falso: sem a flag ou com valor, o Core novo recusa o destino remoto.
+      if (id !== 'pasta' || ['project:deploy', 'css:rebuild'].includes(argv[0])) {
+        assert.equal(fakeCore(false, argv.slice(0, -1), environment).exit, 1, label);
+        assert.equal(fakeCore(false, [...argv.slice(0, -1), `${REMOTE_FLAG}=sim`], environment).exit, 1, label);
+      }
+      // No Core antigo, deploy e sincronizações fazem o mesmo com e sem a flag.
+      if (/deploy|sync/.test(argv[0])) assert.deepEqual(fakeCore(true, argv, environment), fakeCore(true, argv.slice(0, -1), environment), label);
+    }
+  }
+});
+
+test('Core falso: a atualização do Core escreve o alvo e nunca usa o projeto padrão remoto', async () => {
+  for (const local of [false, undefined, 'true', 1]) {
+    for (const core of [SERVER, { ...SERVER, local: true }, { dockerPath: 'c' }, {}, { ...SERVER, local: false }, { dockerPath: 'c', local: 'true' }]) {
+      const environment = { devEnvironment: { projectTarget: ID, ...core }, devProjects: { [ID]: { ...PROJECTS['vm-remota'], local } } };
+      const box = sandbox();
+      write(path.join(box.core, 'dev-environment', 'data', 'environment.json'), JSON.stringify(environment));
+      const ext = load({ folders: [box.satellite] });
+      await ext.run('manager.updateAll');
+      const [argv] = executed(ext);
+      const label = JSON.stringify([local, core]);
+      const expected = !Object.keys(core).length || ![undefined, true].includes(core.local) ? ['--build-only'] : ['--target=__core__', ...(core === SERVER ? [REMOTE_FLAG] : [])];
+      assert.deepEqual(argv, ['manager:update-all', ...expected], label);
+      for (const legacy of [true, false]) {
+        assert.deepEqual(fakeCore(legacy, argv, environment), { exit: 0, target: expected[0] === '--build-only' ? undefined : '__core__' }, `${label} legacy=${legacy}`);
+      }
+    }
+  }
+});
+
+test('o aceite não é lembrado: cada execução remota abre a conferência, e recusar a seguinte não executa', async () => {
+  for (const point of REMOTE_POINTS) {
+    const replies = [{ acknowledged: true }, undefined, { acknowledged: true }];
+    const ext = load({ folders: [sandbox().satellite], answer: () => replies.shift() });
+    for (const tasks of [1, 1, 2]) {
+      await ext.run(point.id);
+      assert.equal(ext.log.tasks.length, tasks, point.id);
+    }
+    assert.equal(ext.log.forms.length, 3, point.id);
+    for (const argv of executed(ext)) assert.deepEqual(argv.filter(arg => arg === REMOTE_FLAG), [REMOTE_FLAG], point.id);
+    // Antes do aceite o pedido não leva a flag; ela só existe no comando já aceito.
+    for (const request of ext.log.requests) assert.ok(!request.process.args.includes(REMOTE_FLAG), point.id);
+  }
+});
+
+test('trocar o projeto alvo ou o endereço do site com a aba aberta não desvia o comando aceito', async () => {
+  for (const point of REMOTE_POINTS) {
+    const box = sandbox({ target: 'vm-remota' });
+    const file = path.join(box.core, 'dev-environment', 'data', 'environment.json');
+    const save = (projectTarget, url) => write(file, JSON.stringify({ devEnvironment: { projectTarget }, devProjects: { ...PROJECTS, 'vm-remota': { ...PROJECTS['vm-remota'], url } } }));
+    const moved = load({ folders: [box.satellite], pick: 'vm-remota', onForm: () => save(ID, PROJECTS['vm-remota'].url) });
+    await moved.run(point.id);
+    assert.deepEqual(executed(moved), [[...point.argv.map(value => value.replace(ID, 'vm-remota')), REMOTE_FLAG]], point.id);
+    save('vm-remota', PROJECTS['vm-remota'].url);
+    const readdressed = load({ folders: [box.satellite], pick: 'vm-remota', onForm: () => save('vm-remota', 'https://outra.invalid/') });
+    await readdressed.run(point.id);
+    assertNothingStarted(readdressed.log, point.id);
+    assert.match(readdressed.log.errors[0], /mudaram enquanto a confirmação estava aberta/);
+  }
+});
+
+const updateData = (project, devEnvironment = {}) => JSON.stringify({ devEnvironment: { projectTarget: ID, ...devEnvironment }, devProjects: { [ID]: project } });
+const environmentFile = box => path.join(box.core, 'dev-environment', 'data', 'environment.json');
+const UPDATES = ['projects.updateAllTarget', 'projects.updateAllWithSelect'];
+
+test('atualização por SSH: o dist/ do servidor aparece, entra no aviso e na releitura', async () => {
+  const project = { path: 'x', url: 'https://site.invalid/', ...SERVER, ssh_public_path: '/home/x/www/' };
+  const dist = 'admin@servidor.invalid:/home/x/www/dist';
+  for (const id of UPDATES) {
+    for (const local of [undefined, true]) {
+      const ext = load({ folders: [sandbox({ projects: { [ID]: { ...project, local } } }).satellite] });
+      await ext.run(id);
+      const [form] = ext.log.forms;
+      assert.equal(values(form).assets, dist);
+      assert.equal(form.alert?.includes(`admin@servidor.invalid:/home/x/gestor (SSH 22) · ${dist}`), local ? undefined : true);
+      assert.deepEqual(ext.log.tasks[0].execution.args.at(-1), REMOTE_FLAG, 'a etapa de assets exige a flag também em VM local');
+    }
+    const none = load({ folders: [sandbox({ projects: { [ID]: { ...project, ssh_public_path: '' } } }).satellite], language: 'en-US' });
+    await none.run(id);
+    assert.equal(values(none.log.forms[0]).assets, 'None: ssh_public_path is not set in environment.json, so this step is skipped');
+
+    const box = sandbox({ projects: { [ID]: project } });
+    const changed = load({ folders: [box.satellite], onForm: () => write(environmentFile(box), updateData({ ...project, ssh_public_path: '/home/y/www' })) });
+    await changed.run(id);
+    assertNothingStarted(changed.log, id);
+    assert.deepEqual(changed.log.errors, [changed.text('command.reviewChanged', { target: ID })]);
+  }
+
+  // `manager:update-all` publica no mesmo lugar ou, sem ele, no public_html vizinho que já usa dist/.
+  for (const [ssh_public_path, place] of [['/home/x/www', dist], [undefined, 'admin@servidor.invalid:/home/x/public_html/dist, só se já houver um dist/ publicado lá']]) {
+    const box = sandbox();
+    write(environmentFile(box), updateData({}, { ...SERVER, ssh_public_path }));
+    const ext = load({ folders: [box.satellite] });
+    await ext.run('manager.updateAll');
+    assert.equal(values(ext.log.forms[0]).assets, place);
+    assert.ok(ext.log.forms[0].alert.includes(place));
+  }
+});
+
+test('atualização em pasta ou Docker: o dist/ vem do PUBLIC_PATH do Core e entra na releitura', async () => {
+  for (const [id, project] of [...UPDATES.map(item => [item, PROJECTS[ID]]), ['manager.updateAll', { path: 'x', local: true, dockerPath: 'd' }]]) {
+    const box = sandbox({ projects: { [ID]: project } });
+    const env = path.join(box.core, 'gestor', '.env');
+    write(env, '# PUBLIC_PATH=/errado\r\nDB_PASSWORD=segredo\r\nPUBLIC_PATH="C:\\\\www\\\\site/"\r\n'.replaceAll('\\\\', '\\'));
+    const ext = load({ folders: [box.satellite] });
+    await ext.run(id);
+    assert.equal(values(ext.log.forms[0]).assets, 'C:/www/site/dist', id);
+    if (id !== 'manager.updateAll') assert.ok(ext.log.forms[0].alert.includes('C:/espelhos/x · C:/www/site/dist'));
+    assert.doesNotMatch(JSON.stringify(ext.log.forms), /segredo/);
+    const changed = load({ folders: [box.satellite], onForm: () => write(env, 'PUBLIC_PATH=/srv/outro\n') });
+    await changed.run(id);
+    assertNothingStarted(changed.log, id);
+  }
+});
+
+test('atualização por SSH: a tela avisa que o .env da pasta local decide o banco do CSS', async () => {
+  const project = { path: 'C:/a', target: 'C:/b', path_tests: 'C:/c', url: 'https://site.invalid/', ...SERVER };
+  for (const [language, note] of [['pt-br', /CSS: se a pasta C:\/c, neste computador, tiver um \.env, .*não no do servidor/], ['en-US', /CSS: if the folder C:\/c on this computer has a \.env, .*not in the server's/]]) {
+    for (const id of [...UPDATES, 'manager.updateAll']) {
+      for (const local of id === 'manager.updateAll' ? [true] : [undefined, true]) {
+        const ext = load({ folders: [sandbox({ projects: { [ID]: { ...project, local } } }).satellite], language });
+        await ext.run(id);
+        const [form] = ext.log.forms;
+        assert.match(local ? form.impactSummary : form.alert, note, `${id} ${local}`);
+      }
+    }
+    const box = sandbox();
+    write(environmentFile(box), updateData({}, { ...SERVER, path_tests: 'C:/c' }));
+    const core = load({ folders: [box.satellite], language });
+    await core.run('manager.updateAll');
+    assert.match(core.log.forms[0].alert, note);
+  }
+  const folder = load({ folders: [sandbox().satellite] });
+  await folder.run('projects.updateAllTarget');
+  assert.doesNotMatch(folder.log.forms[0].alert + folder.log.forms[0].impactSummary, /CSS: se a pasta/);
+});
+
+test('alvo remoto com dois destinos: o aviso traz os dois', async () => {
+  const project = { path: 'C:/a', target: 'C:/b/', path_tests: 'C:/c/', url: 'https://site.invalid/' };
+  for (const id of UPDATES) {
+    const ext = load({ folders: [sandbox({ projects: { [ID]: project } }).satellite] });
+    await ext.run(id);
+    assert.ok(ext.log.forms[0].alert.includes('em C:/b · C:/c, que não'), ext.log.forms[0].alert);
+  }
+  // No Core, o Docker é desta máquina: só a API do devEnvironment é remota, e é ela que o aviso traz.
+  const box = sandbox();
+  write(environmentFile(box), updateData({}, { dockerPath: 'c', url: 'https://core.invalid/', api: { access_token: 'x' } }));
+  const core = load({ folders: [box.satellite] });
+  await core.run('manager.updateAll');
+  assert.ok(core.log.forms[0].alert.includes('em https://core.invalid/, que não'));
+  assert.equal(values(core.log.forms[0]).destination1, 'https://core.invalid/ [devEnvironment]');
+});
+
+test('C2F_PROJECT_TRANSPORT: decide o destino mostrado em projeto, CSS e Core, e segue fixado na execução', async t => {
+  const previous = process.env.C2F_PROJECT_TRANSPORT;
+  t.after(() => { if (previous === undefined) delete process.env.C2F_PROJECT_TRANSPORT; else process.env.C2F_PROJECT_TRANSPORT = previous; });
+  const server = 'admin@servidor.invalid:/home/x/gestor (SSH 22)';
+  const both = { ...SERVER, path: 'C:/a', path_tests: 'C:/c', url: 'https://site.invalid/' };
+  const run = async (id, project, core) => {
+    const box = sandbox();
+    write(environmentFile(box), updateData(project, core));
+    const ext = load({ folders: [box.satellite] });
+    await ext.run(id);
+    return { shown: ext.log.forms[0] && values(ext.log.forms[0]), alert: ext.log.forms[0]?.alert, task: ext.log.tasks[0] };
+  };
+  for (const [value, pinned] of [[undefined, null], ['', null], ['docker', 'docker'], ['ssh', 'ssh']]) {
+    if (value === undefined) delete process.env.C2F_PROJECT_TRANSPORT; else process.env.C2F_PROJECT_TRANSPORT = value;
+    for (const mode of ['ssh', 'local']) {
+      const ssh = (value || mode) === 'ssh';
+      const project = { ...both, deploy_mode: mode };
+      for (const id of [...UPDATES, 'projects.syncCoreTarget', 'projects.syncFilesTarget']) {
+        const { shown, alert, task } = await run(id, project);
+        assert.equal(shown.destination, ssh ? server : 'C:/c', `${id} ${value} ${mode}`);
+        assert.ok(alert.includes(shown.destination));
+        assert.deepEqual(task.ticket.env, { C2F_PROJECT_TRANSPORT: pinned }, id);
+      }
+      const css = await run('manager.cssRebuild', project);
+      assert.equal(css.shown.server, ssh ? server : undefined, `css ${value} ${mode}`);
+      assert.deepEqual(css.task.ticket.env, { C2F_PROJECT_TRANSPORT: pinned });
+    }
+    // Sem os dados de SSH, `ssh` na variável descarta o projeto alvo: resta o devEnvironment.
+    const core = await run('manager.updateAll', { path: 'x', local: true, dockerPath: 'd' }, SERVER);
+    assert.equal(core.shown.command.includes('--target=__core__'), value === 'ssh', `core ${value}`);
+    assert.deepEqual(core.task.ticket.env, { C2F_PROJECT_TRANSPORT: pinned });
+  }
+});
+
+/** O PHP do operador, fora do PATH falso. Só entra pelo lançador, com um CLI de mentira em pasta temporária. */
+const PHP = (originalPath || '').split(path.delimiter).filter(entry => path.isAbsolute(entry)).map(entry => path.join(entry, `php${EXE}`)).find(file => fs.existsSync(file));
+const POWERSHELL = WINDOWS && path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+const RECORD = `<?php
+file_put_contents(__DIR__ . '/runs.txt', json_encode([array_slice($argv, 1), getenv('C2F_PROJECT_TRANSPORT'), trim((string)fgets(STDIN))]) . "\n", FILE_APPEND);
+echo "saída ação ✓\n";
+exit(7);
+`;
+
+/** Faz o que o VS Code faz com uma tarefa: inicia o mesmo programa, com os mesmos argumentos, quantas vezes pedirem. */
+function start({ file, args, options }) {
+  return new Promise((resolve, reject) => {
+    // `terminal.integrated.env.*` do operador pode trocar a variável.
+    const child = spawn(file, args, { cwd: options.cwd, env: { ...process.env, ...options.env, C2F_PROJECT_TRANSPORT: 'do-terminal' } });
+    let text = '';
+    for (const stream of [child.stdout, child.stderr]) stream.setEncoding('utf8').on('data', chunk => { text += chunk; });
+    child.stdin.on('error', () => {});
+    child.stdin.end('resposta do operador\n');
+    child.on('error', reject).on('close', code => resolve({ code, text }));
+  });
+}
+
+/** Core de mentira executado pelo PHP real. `runs` devolve o que ele recebeu a cada execução. */
+function realCore() {
+  const box = sandbox({ php: false });
+  write(path.join(box.core, 'cli', 'c2f.php'), RECORD);
+  process.env[pathKey] = [path.dirname(PHP), process.env[pathKey]].join(path.delimiter);
+  const file = path.join(box.core, 'cli', 'runs.txt');
+  return { ...box, runs: () => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').map(line => JSON.parse(line)) : []) };
+}
+
+const REFUSED = /Comando não executado\. O aceite vale para uma única execução/;
+
+test('execução única: repetir a tarefa aceita não executa o comando de novo', { skip: !PHP && 'PHP ausente' }, async () => {
+  guard.permit('launcher');
+  for (const id of CONFIRMED) {
+    const box = realCore();
+    const outputs = [];
+    const ext = load({ folders: [box.satellite], launch: async execution => { const result = await start(execution); outputs.push(result.text); return result; } });
+    const [result] = await ext.run(id);
+    const [task] = ext.log.tasks;
+    // Primeira vez: argumentos, variável fixada, entrada, saída em UTF-8 e código de saída.
+    assert.deepEqual(result, { started: true, exitCode: 7, succeeded: false }, id);
+    assert.deepEqual(box.runs(), [[task.execution.args.slice(1), false, 'resposta do operador']], id);
+    assert.ok(outputs[0].includes('saída ação ✓'), outputs[0]);
+    assert.ok(outputs[0].includes(`> ${ext.log.forms[0].fields[1].value}`), 'o terminal mostra o comando aceito');
+    // "Rerun Task", reinício do terminal e sessão restaurada iniciam o mesmo processo.
+    for (let turn = 0; turn < 2; turn++) {
+      const again = await start(task.launched);
+      assert.equal(again.code, 1, id);
+      assert.match(again.text, REFUSED);
+    }
+    assert.equal(box.runs().length, 1, id);
+    assert.doesNotMatch(JSON.stringify(task.launched), /confirmar|project:|manager:|--target/);
+  }
+});
+
+test('execução única: disparo simultâneo, cancelamento e prazo vencido', { skip: !PHP && 'PHP ausente' }, async () => {
+  guard.permit('launcher');
+  const held = async change => {
+    const box = realCore();
+    const ext = load({ folders: [box.satellite], hold: true });
+    await ext.start('projects.updateAllTarget');
+    const [task] = ext.log.tasks;
+    change?.(ticketOf(task.launched), ext);
+    return { box, ext, task };
+  };
+  const twice = await held();
+  const codes = (await Promise.all([start(twice.task.launched), start(twice.task.launched), start(twice.task.launched)])).map(result => result.code);
+  assert.deepEqual(codes.sort(), [1, 1, 7]);
+  assert.equal(twice.box.runs().length, 1);
+
+  const cases = {
+    'cancelada antes de começar': (_ticket, ext) => ext.pending.shift()(),
+    'prazo vencido': ticket => fs.writeFileSync(ticket, JSON.stringify({ ...JSON.parse(fs.readFileSync(ticket, 'utf8')), expires: 1 })),
+  };
+  for (const [label, change] of Object.entries(cases)) {
+    const { box, task } = await held(change);
+    for (let turn = 0; turn < 2; turn++) {
+      const { code, text } = await start(task.launched);
+      assert.equal(code, 1, label);
+      assert.match(text, REFUSED, label);
+    }
+    assert.deepEqual(box.runs(), [], label);
+  }
+});
+
+test('execução única em inglês e no PowerShell da distribuição de skills', { skip: !WINDOWS && 'só no Windows' }, async () => {
+  guard.permit('launcher');
+  const box = sandbox({ powershell: false });
+  const matrix = path.join(box.base, 'conn2flow-ai-workspace');
+  const real = fs.readFileSync(path.resolve(__dirname, '../../scripts/sync-all-repos.ps1'), 'utf8');
+  const targets = /\$Targets\s*=\s*@\([\s\S]*?^\s*\)/m.exec(real)[0];
+  const record = path.join(box.base, 'runs.txt');
+  write(path.join(matrix, 'scripts', 'sync-all-repos.ps1'), `param([switch]$Force, [string]$Language)\r\n$RepositoriesRoot = 'x'\r\n${targets}\r\nAdd-Content -LiteralPath (Join-Path $PSScriptRoot '..\\..\\runs.txt') "$Force $Language"\r\nexit 5\r\n`);
+  process.env[pathKey] = [path.dirname(POWERSHELL), process.env[pathKey]].join(path.delimiter);
+  const ext = load({ folders: [box.satellite], language: 'en-US', launch: start });
+  assert.deepEqual((await ext.run('ai.syncAllRepos'))[0], { started: true, exitCode: 5, succeeded: false });
+  const again = await start(ext.log.tasks[0].launched);
+  assert.equal(again.code, 1);
+  assert.match(again.text, /Command not executed\. The confirmation is valid for a single run/);
+  assert.deepEqual(fs.readFileSync(record, 'utf8').trim().split(/\r?\n/), ['True en']);
+
+  // Com a tarefa ainda aberta, quem impede a repetição é o próprio lançador.
+  const held = load({ folders: [box.satellite], hold: true });
+  await held.start('ai.syncAllRepos');
+  const codes = [];
+  for (let turn = 0; turn < 2; turn++) codes.push((await start(held.log.tasks[0].launched)).code);
+  assert.deepEqual(codes, [5, 1]);
+  assert.equal(fs.readFileSync(record, 'utf8').trim().split(/\r?\n/).length, 2);
+
+  const late = load({ folders: [box.satellite], language: 'en-US', hold: true });
+  await late.start('ai.syncAllRepos');
+  const ticket = ticketOf(late.log.tasks[0].launched);
+  fs.writeFileSync(ticket, JSON.stringify({ ...JSON.parse(fs.readFileSync(ticket, 'utf8')), expires: 1 }));
+  const expired = await start(late.log.tasks[0].launched);
+  assert.equal(expired.code, 1);
+  assert.match(expired.text, /Command not executed/);
+  assert.equal(fs.readFileSync(record, 'utf8').trim().split(/\r?\n/).length, 2, 'prazo vencido não executa');
+});
+
+test('execução única: sem conseguir criar o bilhete, o comando é recusado e nunca vai direto', async t => {
+  for (const id of CONFIRMED) {
+    for (const name of ['mkdtempSync', 'writeFileSync']) {
+      const ext = load({ folders: [sandbox().satellite] });
+      const failure = t.mock.method(fs, name, file => {
+        if (name === 'writeFileSync') fs.rmdirSync(path.dirname(file));
+        throw new Error('disco cheio');
+      });
+      const [result] = await ext.run(id);
+      assert.ok(failure.mock.callCount() > 0, `${id} ${name}`);
+      failure.mock.restore();
+      assert.deepEqual(result, { started: false, succeeded: false }, `${id} ${name}`);
+      assertNothingStarted(ext.log, `${id} ${name}`);
+      assert.deepEqual(ext.log.errors, ['Error: disco cheio']);
+      // A trava de exclusividade é solta: o comando seguinte funciona.
+      await ext.run(id);
+      assert.equal(ext.log.tasks.length, 1, id);
+    }
+  }
+});
+
+test('execução única: o bilhete vale 60 segundos', async () => {
+  const now = () => Math.floor(Date.now() / 1000);
+  const ext = load({ folders: [sandbox().satellite] });
+  const before = now();
+  await ext.run('projects.deployTarget');
+  const { expires } = ext.log.tasks[0].ticket;
+  assert.ok(expires >= before + 60 && expires <= now() + 60, String(expires - before));
+});
+
+test('execução única: só o dono lê o bilhete', { skip: WINDOWS && 'só em POSIX' }, async t => {
+  const umask = process.umask(0);
+  t.after(() => process.umask(umask));
+  const ext = load({ folders: [sandbox().satellite], hold: true });
+  await ext.start('projects.deployTarget');
+  const ticket = ticketOf(ext.log.tasks[0].launched);
+  assert.equal(fs.statSync(ticket).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(path.dirname(ticket)).mode & 0o777, 0o700);
+  ext.pending.shift()();
+  await Promise.all(ext.log.results);
+});
+
+test('distribuir skills: sem PowerShell no PATH nada começa', async () => {
+  const box = sandbox({ powershell: false });
+  write(path.join(box.base, 'conn2flow-ai-workspace', 'scripts', 'sync-all-repos.ps1'), fs.readFileSync(path.resolve(__dirname, '../../scripts/sync-all-repos.ps1'), 'utf8'));
+  const ext = load({ folders: [box.satellite] });
+  await ext.run('ai.syncAllRepos');
+  assertNothingStarted(ext.log);
+  assert.deepEqual(ext.log.errors, [ext.text('diagnostics.powershellMissing')]);
+});
+
+test('release: a tarefa também é de uso único e não carrega os argumentos', async () => {
+  const box = sandbox();
+  releaseFiles(box.core);
+  const ext = load({ folders: [box.core], respond: answers, state: drafts(box.core), confirm: (_message, items) => items.at(-1) });
+  await ext.run('release.executeManager');
+  assert.equal(ext.log.tasks.length, 1);
+  assert.ok(ext.log.tasks[0].ticket);
 });

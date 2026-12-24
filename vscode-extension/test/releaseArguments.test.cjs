@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const Module = require('node:module');
+const { accepted } = require('./support/singleUse.cjs');
 
 /**
  * REQ-120: o texto do release chega ao CLI exatamente como foi digitado.
@@ -101,7 +102,7 @@ async function execute(root, shellName, tagMessage, commitMessage, product = 'ma
     tasks: {
       onDidEndTaskProcess: listener => { listeners.push(listener); return disposable; },
       onDidEndTask: () => disposable,
-      executeTask: async task => { log.tasks.push(task); setImmediate(() => listeners.forEach(listener => listener({ execution: { task }, exitCode: 0 }))); }
+      executeTask: async task => { log.tasks.push(accepted(task)); setImmediate(() => listeners.forEach(listener => listener({ execution: { task }, exitCode: 0 }))); }
     }
   };
   Module._load = function (request, parent, isMain) {

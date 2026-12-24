@@ -87,7 +87,7 @@ test('árvore expõe busca técnica e logs remotos, e update-all confirma soment
   assert.match(tree, /'diagnostics\.vmPhpLogs',\s*'conn2flow\.vm\.logsPhp'/);
   assert.match(tree, /'diagnostics\.vmNginxLogs',\s*'conn2flow\.vm\.logsNginx'/);
   assert.match(extension, /conn2flow[\\/]ai-workspace[\\/]pt-br[\\/]docs/);
-  assert.match(extension, /remoteConfirmationArgument\(target\)/);
-  assert.match(extension, /remoteConfirmationArgument\(projectId\)/);
-  assert.match(projects, /isProjectVmLocal\(projectId\) \? ' --confirmar-remoto' : ''/);
+  // REQ-147: a confirmação remota nasce só na conferência, nunca no botão.
+  assert.doesNotMatch(extension, /confirmar-remoto/);
+  assert.match(projects, /confirmedArgs: \[REMOTE_CONFIRMATION\]/);
 });

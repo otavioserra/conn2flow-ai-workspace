@@ -15,14 +15,11 @@ export interface CoreCliCall {
   project?: string;
   /** Texto fixo antes do identificador, para comandos que o recebem como opção. */
   projectPrefix?: string;
-  /** Opções fixas da extensão, separadas por espaço. */
-  flags?: string;
 }
 
 /**
- * O alvo e a marca de VM local vêm do `environment.json` que o painel leu. Se ele
- * for de outro Core, o mesmo identificador pode apontar para outro destino.
- * Sem arquivo lido não há marca local nem opção a enviar, e o CLI decide pelo dele.
+ * O alvo vem do `environment.json` que o painel leu. Se ele for de outro Core,
+ * o mesmo identificador pode apontar para outro destino.
  */
 function foreignEnvironment(root: string): string | undefined {
   const used = ProjectsManager.getEnvironmentFilePath();
@@ -50,7 +47,8 @@ export function selectCore(usesProject: boolean): { root: string } | { refusal: 
 
 /**
  * A conferência que o comando exige antes de começar. Fica aqui, e não em cada
- * botão, para que nenhum ponto de entrada do painel consiga dispensá-la.
+ * botão, para que nenhum ponto de entrada do painel consiga dispensá-la. É ela que
+ * acrescenta `--target=` e `--confirmar-remoto`, e só depois do aceite.
  */
 function reviewFor(command: string, root: string, project: string | undefined): CommandRequest['review'] {
   if (command === 'manager:update-all') return () => ProjectsManager.reviewCoreUpdate(root);
@@ -80,7 +78,6 @@ export function coreCliRequest(call: CoreCliCall): Pick<CommandRequest, 'command
     args.push((call.projectPrefix ?? '') + project);
     projectId = project;
   }
-  args.push(...(call.flags ?? '').split(' ').filter(Boolean));
 
   const core = selectCore(call.project !== undefined);
   if ('refusal' in core) return refuse(core.refusal);

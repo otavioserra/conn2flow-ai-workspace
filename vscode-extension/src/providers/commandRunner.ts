@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { LocalizationManager } from './localizationManager';
 import { ActionFormPanel } from './actionFormPanel';
+import { prepareSingleUse } from './singleUse';
 
 export type CommandImpact = 'read-only' | 'local' | 'mutating' | 'remote' | 'destructive';
 
@@ -9,6 +10,16 @@ export interface CommandReview {
   summary: string;
   /** Aviso em destaque, como o de alvo remoto. */
   alert?: string;
+  /**
+   * Argumentos que dependem do destino conferido, como `--target=` e `--confirmar-remoto`.
+   * Aparecem no comando do formulário e só entram na execução depois do aceite dela.
+   */
+  confirmedArgs?: readonly string[];
+  /**
+   * Variáveis de ambiente que decidiram o destino mostrado. A execução recebe estes valores
+   * (`null`: ausente), mesmo que a configuração do terminal diga outra coisa.
+   */
+  environment?: Readonly<Record<string, string | null>>;
   fields: ReadonlyArray<{ id: string; label: string; value: string }>;
 }
 
@@ -43,6 +54,8 @@ export interface CommandResult {
 
 type Confirmable = Pick<CommandRequest, 'command' | 'cwd' | 'label' | 'impact' | 'target' | 'review'>;
 
+const commandText = (command: string, review?: CommandReview) => [command, ...(review?.confirmedArgs ?? [])].join(' ');
+
 /** Só devolve `true` com a caixa marcada. Cancelar e fechar a aba valem como recusa. */
 async function acknowledge(request: Confirmable, review?: CommandReview): Promise<boolean> {
   const values = await ActionFormPanel.show({
@@ -56,7 +69,7 @@ async function acknowledge(request: Confirmable, review?: CommandReview): Promis
     language: LocalizationManager.currentLocale,
     fields: [
       { id: 'target', label: LocalizationManager.t('command.target'), type: 'readonly', value: request.target || request.cwd },
-      { id: 'command', label: LocalizationManager.t('command.command'), type: 'readonly', value: request.command },
+      { id: 'command', label: LocalizationManager.t('command.command'), type: 'readonly', value: commandText(request.command, review) },
       ...(review?.fields ?? []).map(field => ({ ...field, type: 'readonly' as const })),
       { id: 'acknowledged', label: LocalizationManager.t('command.acknowledge'), type: 'checkbox', required: true }
     ]
@@ -65,24 +78,24 @@ async function acknowledge(request: Confirmable, review?: CommandReview): Promis
 }
 
 /**
- * Mostra os dados de `request.review` e só devolve `true` com a confirmação
- * explícita e com os mesmos dados na releitura. Também serve a ações que não são
- * tarefas do VS Code.
+ * Mostra os dados de `request.review` e só os devolve com a confirmação
+ * explícita e com os mesmos dados na releitura. O aceite
+ * vale para uma execução. Também serve a ações que não são tarefas do VS Code.
  */
-export async function confirmReview(request: Confirmable & Required<Pick<CommandRequest, 'review'>>): Promise<boolean> {
+export async function confirmReview(request: Confirmable & Required<Pick<CommandRequest, 'review'>>): Promise<CommandReview | undefined> {
   const target = request.target || request.cwd;
   const review = request.review();
   if (!review) {
     vscode.window.showErrorMessage(LocalizationManager.t('command.reviewUnavailable', { target }));
-    return false;
+    return undefined;
   }
-  if (!await acknowledge(request, review)) return false;
+  if (!await acknowledge(request, review)) return undefined;
   // Enquanto o operador decide, a configuração pode mudar.
   if (JSON.stringify(request.review()) !== JSON.stringify(review)) {
     vscode.window.showErrorMessage(LocalizationManager.t('command.reviewChanged', { target }));
-    return false;
+    return undefined;
   }
-  return true;
+  return review;
 }
 
 export class CommandRunner {
@@ -100,9 +113,17 @@ export class CommandRunner {
     }
 
     const formRequired = request.impact === 'remote' || request.impact === 'destructive';
+    let environment: CommandReview['environment'];
     if (request.review || ((request.confirm || formRequired) && !request.confirmationSatisfied)) {
       if (request.review) {
-        if (!await confirmReview({ ...request, review: request.review })) return { started: false, succeeded: false };
+        const accepted = await confirmReview({ ...request, review: request.review });
+        if (!accepted) return { started: false, succeeded: false };
+        environment = accepted.environment;
+        request = {
+          ...request,
+          command: commandText(request.command, accepted),
+          process: request.process && { ...request.process, args: [...request.process.args, ...(accepted.confirmedArgs ?? [])] }
+        };
       } else if (formRequired) {
         if (!await acknowledge(request)) return { started: false, succeeded: false };
       } else {
@@ -125,6 +146,8 @@ export class CommandRunner {
       this.exclusiveActive = true;
     }
 
+    // O que passou por conferência vale para uma execução: repetir a tarefa no VS Code não a refaz.
+    const execute = () => this.executeTask(request, !!request.review || formRequired, environment);
     try {
       if (request.progressTitle) {
         return await vscode.window.withProgress(
@@ -137,11 +160,11 @@ export class CommandRunner {
             progress.report({
               message: LocalizationManager.t('command.progressRunning', { label: request.label })
             });
-            return this.executeTask(request);
+            return execute();
           }
         );
       }
-      return await this.executeTask(request);
+      return await execute();
     } finally {
       if (request.exclusive) {
         this.exclusiveActive = false;
@@ -149,13 +172,21 @@ export class CommandRunner {
     }
   }
 
-  private async executeTask(request: CommandRequest): Promise<CommandResult> {
+  private async executeTask(request: CommandRequest, singleUse: boolean, environment: CommandReview['environment']): Promise<CommandResult> {
+    let once: ReturnType<typeof prepareSingleUse> | undefined;
+    try {
+      once = singleUse && request.process ? prepareSingleUse({ ...request.process, command: request.command, environment, refusal: LocalizationManager.t('command.alreadyUsed') }) : undefined;
+    } catch (error) {
+      vscode.window.showErrorMessage(String(error));
+      return { started: false, succeeded: false };
+    }
+    const direct = once ?? request.process;
     const definition: vscode.TaskDefinition = {
       type: 'conn2flow',
       impact: request.impact
     };
-    const execution = request.process
-      ? new vscode.ProcessExecution(request.process.file, [...request.process.args], { cwd: request.cwd, env: request.process.env })
+    const execution = direct
+      ? new vscode.ProcessExecution(direct.file, [...direct.args], { cwd: request.cwd, env: request.process?.env })
       : new vscode.ShellExecution(request.command, { cwd: request.cwd });
     const task = new vscode.Task(
       definition,
@@ -168,7 +199,8 @@ export class CommandRunner {
       reveal: vscode.TaskRevealKind.Always,
       panel: vscode.TaskPanelKind.Dedicated,
       focus: true,
-      echo: true,
+      // Na execução única, quem mostra o comando aceito é o próprio lançador.
+      echo: !once,
       clear: false,
       showReuseMessage: true
     };
@@ -180,6 +212,7 @@ export class CommandRunner {
       const finish = (exitCode?: number) => {
         if (completed) return;
         completed = true;
+        once?.discard();
         processDisposable?.dispose();
         taskDisposable?.dispose();
         const succeeded = exitCode === 0;
