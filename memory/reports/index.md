@@ -30,6 +30,7 @@
 | REP-038 | Inventário de completions/ e memory/raw/ para decisão de Otávio | 805 arquivos inventariados em blocos para confirmação nominal: recomenda-se retirar 384 do índice e manter 421. Nada foi removido. | [source](<REP-038-inventario-completions-e-memory-raw.md>) | ready-for-review |
 | REP-039 | Onda 8 · Hub estável no Windows, trava de Git que bloqueia, inventário público e catálogo 1.2.5 | Hub no Windows, trava de Git, inventário público e catálogo 1.2.5. Faltam as decisões e a homologação de Otávio. | [source](<REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md>) | ready-for-review |
 | REP-040 | Onda 9 · Higiene pública, Hub em dia, trava no Antigravity e no Gemini CLI, e memória enxuta | 384 arquivos fora do repositório público, Hub em dia, trava registrada em mais dois clientes e memória enxuta. Falta a homologação de Otávio. | [source](<REP-040-onda-9-higiene-publica-hub-hooks-memoria.md>) | ready-for-review |
+| REP-041 | Onda 10 · Painel 1.2.6, segurança do Hub, trava no Windows e verificadores na CI | Painel 1.2.6 com aceite de uso único, Hub sem vulnerabilidades conhecidas, trava correta no Windows e dois verificadores na CI. | [source](<REP-041-onda-10-painel-hub-hooks-windows-ci.md>) | ready-for-review |
 
 ## Directories
 

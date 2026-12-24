@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Painel envia --confirmar-remoto só após o aceite, e o comando aceito é de uso único; VSIX 1.2.6 gerado. Revisão independente favorável com ressalvas na rodada 2. Faltam CI e homologação."
+summary_short: "Painel envia --confirmar-remoto só após o aceite, e o comando aceito é de uso único; VSIX 1.2.6 gerado. Revisão favorável com ressalvas e CIs verdes; faltam instalação e homologação."
 request: "REQ-147"
 ---
 
@@ -20,10 +20,11 @@ request: "REQ-147"
 - [x] Garantir compatibilidade com Core pré-REQ-437 e atualizar `core.cssRebuildRefused` (PT-BR e EN).
 - [x] Cobrir todos os cenários com testes automatizados usando Core falso (sem deploy real).
 - [x] Atualizar versão para `1.2.6`, atualizar `vscode-extension/CHANGELOG.md` e empacotar `conn2flow-tools-1.2.6.vsix`.
-- [ ] Revisão independente favorável e Node CI verde.
+- [x] Revisão independente favorável, com ressalvas, na rodada 2.
+- [x] Commit `38fc3f3`, com CIs verdes: [Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777) e [MDD Python 51682295884](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295884).
 - [ ] Homologação humana (Otávio).
 
-## Execução · Executor A · 24/12/2026 (base `cbe64a6`, sem commit)
+## Execução · Executor A · 24/12/2026 (base `cbe64a6`; publicado em `38fc3f3`)
 
 ### Decisões
 
@@ -118,3 +119,7 @@ Só testes e este lote mudaram depois da rodada 2. Código, `resources/`, `out/`
 - O pacote não foi instalado nem aberto numa janela real, e nenhum deploy real foi feito.
 - `project:update-all` e `manager:update-all` não rodaram de ponta a ponta. Core sem `--target` (anterior à REQ-314 do Core) não foi testado.
 - Entre a releitura e a leitura do `environment.json` pelo Core resta um intervalo curto que o painel não controla.
+
+## CI publicada · 24/12/2026
+
+[Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777) (6 de 6 jobs) e [MDD Python 51682295884](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295884) (4 de 4 jobs) verdes em `38fc3f3`. Extensão com 429 / 0 / 4 no Windows e 427 / 0 / 6 no Ubuntu; catálogo com 29 / 0 / 1 nos dois. Os testes acrescentados depois da rodada 2 foram conferidos só pela coordenação. Retorno: [REP-041](../../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).

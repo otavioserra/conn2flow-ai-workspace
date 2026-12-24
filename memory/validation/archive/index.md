@@ -18,6 +18,12 @@
 | VAL-098 | Validação arquivada do BATCH-098 | Validação técnica do BATCH-098 preservada após o arquivamento do lote homologado. | [source](<validation-098.md>) | archived |
 | VALIDATION-099 | Validation Checklist — BATCH-099 | Seção homologada arquivada no BATCH-100 (poda da REQ-098), movida sem alterações de conteúdo. | [source](<validation-099.md>) | archived |
 | VAL-100 | Validação arquivada do BATCH-100 | Preserva a seção homologada do BATCH-100 na Regra dos 10 Ativos. | [source](<validation-100.md>) | archived |
+| VAL-102 | Validação arquivada do BATCH-102 | Preserva a seção homologada do BATCH-102, arquivada na REQ-150. | [source](<validation-102.md>) | archived |
+| VAL-103 | Validação arquivada do BATCH-103 | Preserva a seção homologada do BATCH-103, arquivada na REQ-150. | [source](<validation-103.md>) | archived |
+| VAL-104 | Validação arquivada do BATCH-104 | Preserva a seção homologada do BATCH-104, arquivada na REQ-150. | [source](<validation-104.md>) | archived |
+| VAL-107 | Validação arquivada do BATCH-107 | Preserva a seção homologada do BATCH-107, arquivada na REQ-150. | [source](<validation-107.md>) | archived |
+| VAL-108 | Validação arquivada do BATCH-108 | Preserva a seção homologada do BATCH-108, arquivada na REQ-150. | [source](<validation-108.md>) | archived |
+| VAL-110 | Validação arquivada do BATCH-110 | Preserva a seção homologada do BATCH-110, arquivada na REQ-150. | [source](<validation-110.md>) | archived |
 
 ## Directories
 

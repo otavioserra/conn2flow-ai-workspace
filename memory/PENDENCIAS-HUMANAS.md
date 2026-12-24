@@ -14,14 +14,17 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 ## Decisões
 
-- [ ] Instalar a extensão 1.2.5, que pede confirmação antes de gravar em um ambiente ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md), seção 5).
+- [ ] Instalar a extensão 1.2.6 e recarregar as janelas do VS Code. O pacote existe só no computador de Otávio ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 1). Substitui o pedido de instalar a 1.2.5 ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md)).
+- [ ] Testar "Rerun Task" em uma janela real, com o Core falso ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 2).
 - [ ] Decidir se o histórico do Git será reescrito para eliminar o que já foi retirado: o arquivo do [FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md) e as 384 evidências da REQ-143. A [DEC-008](decisions/DECISION-LOG.md) não autorizou a reescrita. Recomendação no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2.
 - [ ] Aprovar de novo o hook da trava de Git no Codex, em `/hooks` ([REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md), seção 2).
-- [ ] Conferir a classificação das ações do catálogo para a 1.2.5 ([BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md)).
+- [ ] Conferir a classificação das ações do catálogo para a 1.2.6 ([BATCH-149](implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md)). Substitui a conferência da 1.2.5 ([BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md)).
 - [ ] Guardar uma cópia das 384 evidências fora do repositório. **Fazer primeiro:** um comando comum do Git pode apagar as cópias locais ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 5, passo 1).
-- [ ] Testar a trava de Git em uma sessão real do Antigravity e, se instalado, do Gemini CLI ([BATCH-147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md), "Roteiro para sessão real").
-- [ ] Reiniciar o Hub, fechando e abrindo os clientes, para ele usar a versão nova ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 5, passo 3).
-- [ ] Liberar espaço no disco C: e apagar os temporários dos testes ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2).
+- [ ] Testar a trava de Git em uma sessão real do Antigravity e, se instalado, do Gemini CLI ([BATCH-147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md), "Roteiro para sessão real", mais o comando do [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 5).
+- [ ] Reiniciar o Hub, fechando e abrindo os clientes, para ele usar a versão das Ondas 9 e 10 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 3).
+- [ ] Apagar os temporários dos testes da Onda 9 ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2) e da Onda 10 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 2), exceto `~/onda7-b`. Ver também o espaço no disco C:, que tinha 62 GB livres na noite de 24/12/2026.
+- [ ] Decidir se três JSON grandes de `memory/raw/`, já fora do Git, podem ser retirados desta máquina, depois da cópia das 384 evidências ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 2).
+- [ ] Dizer se os lotes 105, 109 e 132 a 134 foram homologados: os registros se contradizem ([BATCH-152](implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md), "Checklist").
 - [ ] Criar um remoto para o `conn2flow-mkt`, que só tem commits locais ([BATCH-119](implementation/infra-agentes/batch-119.md)).
 
 ### Já decididas
@@ -29,9 +32,16 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
 - [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
 
-## Homologações: 42 lotes em 24/12/2026, após a Onda 9
+## Homologações: 46 lotes em 24/12/2026, após a Onda 10
 
-A lista vem do `status` de cada lote. São os 37 anteriores, os 4 da Onda 9 e o BATCH-076, que ainda não tinha linha aqui. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+A lista vem do `status` de cada lote. São os 42 anteriores e os 4 da Onda 10. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 10
+
+- [ ] [BATCH-149](implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) / REQ-147 · Painel 1.2.6 com confirmação remota após o aceite e execução de uso único · roteiro no [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)
+- [ ] [BATCH-150](implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) / REQ-148 · Hub sem vulnerabilidades conhecidas e com aviso de resposta não confirmada · roteiro no [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)
+- [ ] [BATCH-151](implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) / REQ-149 · Trava de Git lê PowerShell no Gemini CLI, e os instaladores entregam `.agents/hooks.json` · roteiro no [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)
+- [ ] [BATCH-152](implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) / REQ-150 · Verificadores na CI, checklist enxuto e `mdd req preflight` sem erro de símbolo · roteiro no [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)
 
 ### Onda 9
 

@@ -26,3 +26,7 @@ Decisão do Engenheiro Chefe em 24/12/2026: a extensão pede confirmação expl�
 - [ ] Core anterior à REQ-437 continua funcionando: detectar o suporte à flag ou provar que ela é ignorada sem efeito.
 - [ ] Rever o texto `core.cssRebuildRefused`, que diz que o painel não envia a flag.
 - [ ] Testes com Core falso, sem deploy real.
+
+## Situação após a Onda 10 (24/12/2026)
+
+Critérios atendidos no pacote 1.2.6 (`REQ-147` / `BATCH-149`, commit `38fc3f3`). O aceite vale para uma única execução, inclusive contra o "Rerun Task" do VS Code. Aguarda instalação e homologação de Otávio ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)). As ações por shell que ainda podem ser repetidas estão no [FEAT-048](FEAT-048-uso-unico-nas-acoes-por-shell-do-painel.md).

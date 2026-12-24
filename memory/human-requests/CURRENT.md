@@ -1,24 +1,21 @@
 # Requisição Atual
 
-## Onda 10 · Painel `1.2.6` (`FEAT-046`), Segurança do Hub, Trava Windows/Instaladores e CI
+## Onda 10 · encerrada tecnicamente em 24/12/2026
 
-* **Status**: aprovada via [DEC-009](../decisions/DECISION-LOG.md) em 24/12/2026, pronta para acionamento do Arquiteto de Execução (base `215c279`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B. Regras no [guia da Onda 10](onda-10-painel-hub-hooks-windows-ci/README.md).
+Painel `1.2.6` (`FEAT-046`), segurança do Hub, trava no Windows e verificadores na CI. Aprovada na [DEC-009](../decisions/DECISION-LOG.md). Resultado, CIs, decisões e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Aguarda homologação de Otávio.
 
 | Requisição | Lote | Frente |
 | --- | --- | --- |
-| [REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) | [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) | Painel VS Code `v1.2.6` (`--confirmar-remoto` / `FEAT-046`) |
-| [REQ-148](onda-10-painel-hub-hooks-windows-ci/req-148.md) | [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) | Segurança (`npm audit`), aviso de `OK CÓDIGO`, `dist/` e README do `mcp-hub` |
-| [REQ-149](onda-10-painel-hub-hooks-windows-ci/req-149.md) | [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) | Trava PowerShell no Gemini CLI, `.agents/` nos instaladores e textos |
-| [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) | [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) | Verificadores na Node CI, higiene de backlog/checklist e `mdd req preflight` |
+| [REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) | [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) | Painel VS Code `v1.2.6` |
+| [REQ-148](onda-10-painel-hub-hooks-windows-ci/req-148.md) | [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) | Segurança e avisos do `mcp-hub` |
+| [REQ-149](onda-10-painel-hub-hooks-windows-ci/req-149.md) | [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) | Trava em PowerShell e `.agents/` nos instaladores |
+| [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) | [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) | Verificadores na CI e higiene de memória |
 
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 10 (Fase 0 + 4 frentes + revisão independente + CIs verdes + `REP-041`).
+**Próxima ação (Master):** responder às decisões do REP-041, seção 2, e definir a Onda 11, já prevista na DEC-009 para os satélites, `FEAT-044`, `FEAT-038` e `FEAT-045`. Nenhuma requisição está aberta para execução.
 
 ## Onda 9 · encerrada tecnicamente em 24/12/2026
 
-[REQ-143](onda-9-higiene-publica-hub-hooks-memoria/req-143.md) a [REQ-146](onda-9-higiene-publica-hub-hooks-memoria/req-146.md) / `BATCH-145` a `BATCH-148` publicadas em `215c279`, com CIs verdes e [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Aguarda homologação de Otávio.
+[REQ-143](onda-9-higiene-publica-hub-hooks-memoria/req-143.md) a [REQ-146](onda-9-higiene-publica-hub-hooks-memoria/req-146.md), com [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Aguarda homologação de Otávio.
 
 ## Depende de Otávio
 

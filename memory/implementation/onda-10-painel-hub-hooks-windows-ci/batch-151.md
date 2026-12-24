@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-149 implementada e testada em Windows e Ubuntu, sem commit. Faltam revisão independente, CI e homologação."
+summary_short: "Trava lê PowerShell no Gemini CLI e instaladores entregam .agents/hooks.json. Revisão favorável e CI verde; faltam sessão real e homologação."
 request: "REQ-149"
 ---
 
@@ -20,12 +20,13 @@ request: "REQ-149"
 - [x] Corrigir os textos sobre `.agents/` em `GEMINI.md`, `AGENTS.md` e `AGENTS.md` dos kits Codex PT-BR/EN.
 - [x] Atualizar `scripts/install-spec-driven-gemini-kit.{ps1,sh}` e `scripts/sync-all-repos.ps1` para incluir `.agents/`.
 - [x] Ampliar `scripts/tests/check-pre-tool-guard.test.cjs` e validar `check-agent-rules.cjs`.
-- [ ] Revisão independente favorável e Node CI verde em Windows e Ubuntu.
+- [x] Revisão independente favorável na rodada 2. A rodada 3, só de teste, foi conferida pela coordenação.
+- [x] Commits `b3d3a1a` e `bda1fc3`. Suíte da trava verde em Windows e Ubuntu desde `bda1fc3`; Node CI inteira verde em `38fc3f3`: [Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777).
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 · Executor C (24/12/2026)
 
-Base `cbe64a6`. Sem commit, stage ou deploy.
+Base `cbe64a6`. Publicado depois, em `b3d3a1a`. Sem deploy.
 
 ### Decisões
 
@@ -126,3 +127,7 @@ Publicado em `b3d3a1a`. A [Node CI 51678497323](https://github.com/otavioserra/c
 | Windows, Node 24.21.0, iniciada de um pwsh 7.7.1 | 54 / 0 / 2 |
 | Ubuntu (WSL), Node 22.24.0, sem pwsh | 30 / 0 / 4 |
 | Ubuntu (WSL), Node 22.24.0, com pwsh | 40 / 0 / 5 |
+
+## CI publicada · 24/12/2026
+
+[Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777) verde em `38fc3f3`, que contém `b3d3a1a` e `bda1fc3`: 6 de 6 jobs. Suíte da trava com 54 / 0 / 2 no Windows e 40 / 0 / 5 no Ubuntu. Em `bda1fc3`, a trava já passava, mas a [execução 51679984956](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51679984956) ficou vermelha por um teste do Hub, tratado no [lote 150](batch-150.md). Retorno: [REP-041](../../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).

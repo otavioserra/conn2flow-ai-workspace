@@ -1,5 +1,14 @@
 # Validation Checklist
 
+## Onda 10 · 24/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) · Rodada 1 desfavorável, rodada 2 favorável com ressalvas. [Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777) verde em `38fc3f3`: extensão 429/0/4 no Windows e 427/0/6 no Ubuntu. Sem janela real. Instalação da 1.2.6, conferência do catálogo e homologação de Otávio pendentes.
+- [x] [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) · Favorável na rodada 2. `npm audit` com 0 vulnerabilidades. [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405) verde em `b90cb76`, 11 de 11 jobs: Hub 284/0/0 no Windows e 282/0/2 no Ubuntu. Uma [execução anterior](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51679984956) reprovou por um teste do Hub; causa provável corrigida. Homologação de Otávio pendente.
+- [x] [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) · Favorável na rodada 2. A [primeira execução](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51678497323) reprovou por defeito do teste, corrigido em `bda1fc3`. Trava 54/0/2 no Windows e 40/0/5 no Ubuntu, na Node CI 51682295777. Sem sessão real de Gemini CLI e Antigravity. Homologação de Otávio pendente.
+- [x] [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) · Rodada 1 desfavorável, rodada 2 favorável com ressalvas. [Node CI 51682787461](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787461), 11 de 11 jobs, e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419), 4 de 4, verdes em `7f59e8a`. Instaladores 56/0/0 e 94/0/0 por rodada. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).
+
 ## Onda 9 · 24/12/2026 · encerrada tecnicamente
 
 - [x] BATCH-145 a BATCH-148 · Pareceres favoráveis, com ressalvas nos lotes 145 e 147 e na parte 2 do 148. [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615), [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629), [Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957), [Node CI 51644125464](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125464) e [MDD Python 51644125475](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125475) verdes. Roteiro manual: [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Homologação de Otávio pendente.

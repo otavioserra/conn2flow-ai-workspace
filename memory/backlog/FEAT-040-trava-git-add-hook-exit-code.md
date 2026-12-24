@@ -37,3 +37,7 @@ Itens 1 e 2 feitos na matriz e nos kits PT/EN (`REQ-140` / `BATCH-142`, commit `
 ## Situação após a Onda 9 (24/12/2026)
 
 Trava registrada em `.agents/hooks.json` e `.gemini/settings.json`, na matriz e nos kits Gemini (`REQ-145` / `BATCH-147`, commit `f70c369`). Aguarda sessão real e homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)). Continuam abertos os 8 satélites (Onda 10) e a lacuna do Gemini CLI no Windows, à espera de decisão do Master.
+
+## Situação após a Onda 10 (24/12/2026)
+
+Lacuna do Gemini CLI no Windows corrigida na matriz e nos kits, e `.agents/hooks.json` entregue pelos instaladores Gemini (`REQ-149` / `BATCH-151`, commits `b3d3a1a` e `bda1fc3`). Aguarda sessão real e homologação de Otávio ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)). Continuam abertos os satélites, previstos para a Onda 11, e as fugas restantes em PowerShell listadas no [lote 151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md).

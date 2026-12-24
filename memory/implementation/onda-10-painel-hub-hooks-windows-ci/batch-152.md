@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Itens da REQ-150 executados, com os guias públicos corrigidos para 50 skills. Faltam a revisão, a CI e a homologação."
+summary_short: "Itens da REQ-150 executados, com os guias públicos corrigidos para 50 skills. Revisão favorável com ressalvas e CIs verdes; falta a homologação."
 request: "REQ-150"
 ---
 
@@ -22,7 +22,8 @@ request: "REQ-150"
 - [x] Alinhar o frontmatter YAML (`status: "APPROVED"`) dos 8 arquivos `FEAT-*` no backlog.
 - [x] Arquivar em `memory/validation/archive/` apenas itens já homologados de `memory/validation/VALIDATION-CHECKLIST.md`.
 - [x] Blindar `mdd req preflight` contra símbolos incomuns no Windows com teste unitário em `tools/mdd-client/tests/`.
-- [ ] Revisão independente favorável e Node CI + MDD Python CI verdes.
+- [x] Revisão independente favorável, com ressalvas, na rodada 2.
+- [x] Commit `7f59e8a`, com CIs verdes: [Node CI 51682787461](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787461) e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419).
 - [ ] Homologação humana (Otávio).
 
 ## Execução, 24/12/2026
@@ -72,11 +73,10 @@ As durações no Windows são de uma máquina com o processador em 100%, usada t
 
 ### Limites
 
-- O workflow novo ainda não rodou no GitHub; a duração nos runners é desconhecida.
-- Python 3.11 não foi testado.
+- O workflow novo e o Python 3.11 só foram provados na CI publicada (fim do lote).
 - O verificador de instaladores confere se o arquivo do hook existe, não executa o hook. Isso é de `check-pre-tool-guard.test.cjs`.
 - Os links dos lotes 102 a 104 para o checklist abrem o arquivo, mas a âncora da seção não existe mais.
-- `memory/validation/archive/index.md` e `memory/backlog/index.md` dependem do `mdd index` do fechamento.
+- `memory/validation/archive/index.md` e `memory/backlog/index.md` foram regenerados pelo `mdd index` no fechamento.
 
 ## Revisão independente, rodada 1, 24/12/2026
 
@@ -104,9 +104,22 @@ Números em aprovados/falhas/pulados; a matriz cobre os 7 kits.
 
 ### Pendência para o backlog
 
-O instalador `.ps1` continua frágil fora do verificador: aberto a partir do `pwsh` 7, o `powershell.exe` 5.1 pode não achar `Get-FileHash` (`scripts/lib/mdd-memory.ps1`) e sair com 2. Correção em lote próprio.
+O instalador `.ps1` continua frágil fora do verificador: aberto a partir do `pwsh` 7, o `powershell.exe` 5.1 pode não achar `Get-FileHash` (`scripts/lib/mdd-memory.ps1`) e sair com 2. Registrado no [FEAT-047](../../backlog/FEAT-047-instaladores-ps1-pelo-pwsh7-e-presenca-da-trava.md).
 
 ### Limites da rodada 2
 
 - Um total desatualizado abaixo de 80% do real passa despercebido, e um subconjunto legítimo acima disso é reprovado.
 - A distinção entre bash e PowerShell usa a marca `#>` do comando registrado e as chaves do Windows (`commandWindows`, `powershell`). Outro formato é lido como bash.
+
+### Parecer da rodada 2
+
+Favorável com ressalvas, informado pela coordenação.
+
+## CI publicada · 24/12/2026
+
+[Node CI 51682787461](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787461) (11 de 11 jobs) e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419) (4 de 4 jobs) verdes em `7f59e8a`.
+
+- **Instaladores:** matriz 56 / 0 / 0 e complementares 94 / 0 / 0 em cada rodada. Duração de 107 s no Ubuntu; no Windows, 152 e 161 s em `ps1` e 579 e 581 s em `sh`, para um limite de 20 minutos.
+- **Python (aprovados/pulados, 0 falhas):** Ubuntu 3.11, 1.222/4; Ubuntu 3.12, 1.223/3; Windows 3.11, 1.225/1; Windows 3.12, 1.226/0. Cobertura de 96,47% no Ubuntu e 96,61% no Windows.
+
+Retorno: [REP-041](../../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).

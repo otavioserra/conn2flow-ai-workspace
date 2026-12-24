@@ -254,7 +254,17 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **A CI confere pacotes e tamanho em `completions/` e `memory/raw/`, mas não o nome de usuário:** `check-public-paths.cjs --user $env:USERNAME` segue obrigatório antes do commit. Isto corrige a nota da REQ-135.
 - **Mudar arquivo rastreado em `memory/raw/`, inclusive `index.md`, dispara a Node CI.** Deixar fora do commit de fechamento ou esperar o run.
 - **Ao mudar `mcp-hub/src/`, recompilar e versionar `mcp-hub/dist/`:** a CI apaga, recompila e reprova diferença. O hook usa o código novo na hora; o Hub, só depois de reiniciar.
-- **Gemini CLI no Windows:** o cliente usa PowerShell e a trava lê o comando como `sh`; `cd C:\x\; git add -A` passa. Casos no [lote 147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md).
-- **`.agents/` está em uso** (`.agents/hooks.json`), embora `GEMINI.md` e `AGENTS.md` ainda digam que foi descontinuado. Não apagar.
+- **Gemini CLI no Windows usa PowerShell.** A trava o lia como `sh` até a REQ-149, que corrigiu.
+- **`.agents/` está em uso** (`.agents/hooks.json`). Não apagar.
 - **Fechamento de onda:** rodar `mdd req report-gate <REP> --path .` com o relatório já em `ready-for-review`; em `draft`, ele sai com 0 mesmo havendo marcadores. A CI verde exigida é a do último commit que a dispara, porque o commit só de `memory/` não dispara nenhuma.
 - **Saída de CLI Python no Windows:** símbolo fora de cp1252 derruba o comando. Escapar o texto e testar com essa codificação.
+
+## 24/12/2026 · REQ-147 a REQ-150 · Arquiteto de Execução
+
+- Painel 1.2.6 (`38fc3f3`), Hub sem vulnerabilidades conhecidas (`54f4055`), trava em PowerShell (`b3d3a1a` e `bda1fc3`) e verificadores na CI (`7f59e8a`); homologação pendente. Retorno em [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).
+- **Testar com a versão de Node da CI (22), não só com a local (24):** no Node 22 do Windows, `fs.cpSync` grava um destino com acento em outra pasta, sem erro. Em teste, copiar arquivo a arquivo.
+- **`run:` no Windows da CI usa o `pwsh` 7:** o `powershell.exe` 5.1 aberto dele herda o `PSModulePath` e pode perder `Get-FileHash`. Retirar a variável do ambiente e testar também a partir do `pwsh`.
+- **Tarefa do VS Code é repetível:** "Rerun Task" repete programa e argumentos sem passar pela extensão. Comando com aceite vai pelo lançador de uso único (`singleUse.ts`), nunca com a confirmação nos argumentos da tarefa.
+- **Mudou `src/`, `package.json`, README ou CHANGELOG da extensão:** gerar o VSIX de novo e rever `tools/devtools-catalog`.
+- **Skill nova ou retirada:** a Node CI reprova guia público com outro total. Atualizar `docs/` no mesmo commit.
+- **Não encerrar processo de teste pelo PID depois que ele terminou:** o Windows reaproveita o número, e a limpeza pode derrubar outro teste. Usar o objeto do processo (`b90cb76`; causa provável de uma falha na CI, não reproduzida).

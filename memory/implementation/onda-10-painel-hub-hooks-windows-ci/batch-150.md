@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "npm audit do Hub de 10 para 0, avisos nos 2 casos restantes de perda de OK CÓDIGO, dist/ e README em dia. Faltam revisão, CI e homologação."
+summary_short: "npm audit do Hub de 10 para 0, avisos nos 2 casos restantes de perda de OK CÓDIGO, dist/ e README em dia. Revisão favorável e CIs verdes; falta a homologação."
 request: "REQ-148"
 ---
 
@@ -21,10 +21,11 @@ request: "REQ-148"
 - [x] Recompilar `mcp-hub/dist/` em paridade exata com `mcp-hub/src/`.
 - [x] Versionar `mcp-hub/dist/`: `54f4055`.
 - [x] Atualizar `mcp-hub/README.md` com o teto de 20 s e os avisos novos.
-- [ ] Revisão independente favorável e Node CI verde em Windows e Ubuntu.
+- [x] Revisão independente favorável na rodada 2 e na correção de testes.
+- [x] Commits `54f4055` e `b90cb76`, com Node CI verde em Windows e Ubuntu: [Node CI 51673903459](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51673903459) e [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405).
 - [ ] Homologação humana (Otávio).
 
-Executado em 24/12/2026 pelo Executor B, a partir de `cbe64a6`, sem commit.
+Executado em 24/12/2026 pelo Executor B, a partir de `cbe64a6`. Publicado em `54f4055`, com correção de testes em `b90cb76`.
 
 ## Dependências
 
@@ -138,3 +139,7 @@ Um interceptador só registrou os encerramentos, para não derrubar processos do
 Suíte com a correção: 284 / 0 / 0 no Windows (Node 22.24.0) e 282 / 0 / 2 no Ubuntu.
 
 Revisão independente desta correção: favorável, 284 / 0 / 0 no Windows e 282 / 0 / 2 no Ubuntu; a falha completa não foi reproduzida.
+
+## CI publicada · 24/12/2026
+
+[Node CI 51673903459](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51673903459) verde em `54f4055` (6 de 6 jobs) e [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405) verde em `b90cb76` (11 de 11). Hub com 284 / 0 / 0 no Windows e 282 / 0 / 2 no Ubuntu na última. A MDD Python não dispara para estes arquivos. Retorno: [REP-041](../../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).
