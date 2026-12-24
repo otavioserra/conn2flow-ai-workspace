@@ -1,4 +1,0 @@
-$ node /tmp/c2f-req125-KwaySW/antes/scripts/tests/check-agent-rules.cjs /tmp/c2f-req125-KwaySW/antes/.cursorrules
-ERRO alvo C:/Users/otavi/AppData/Local/Temp/c2f-req125-KwaySW/antes/.cursorrules: arquivo não suportado (use .md ou .mdc)
-RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 1 erro(s) de entrada/leitura → saída 2
-exit=2

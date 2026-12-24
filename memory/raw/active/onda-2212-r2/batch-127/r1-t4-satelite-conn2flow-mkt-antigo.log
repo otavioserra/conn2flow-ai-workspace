@@ -1,7 +1,0 @@
-$ antigo conn2flow-mkt
-PASS alvo ../../../../../OneDrive/Documentos/GIT/conn2flow-mkt/AGENTS.md
-AUSENTE alvo ../conn2flow-mkt: arquivo esperado ausente: CLAUDE.md (kit Claude detectado por .claude/skills)
-AUSENTE alvo ../conn2flow-mkt: arquivo esperado ausente: .github/copilot-instructions.md (kit Copilot detectado por .github/skills)
-TOTAL alvo ../conn2flow-mkt [raiz de projeto]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 2 esperado(s) ausente(s) · fontes: AGENTS.md=1
-RESULTADO: 1 alvo(s), 0 arquivo(s) divergente(s), 2 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-exit=1

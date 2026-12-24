@@ -23,6 +23,11 @@ autonomy: "supervisionado"
 - [x] Registrar resultados, parecer independente e revalidação.
 - [x] Consolidar limitações e testes manuais para o fim.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/onda-2212-r3/coordenacao/preflight-req-126-r1-t1.log`, SHA-256 `d31e24d51a65578e27202ecbf98f269429013235af89604da5ec7763b5d0c20d`. O que provava: preflight da REQ-126 com código 0, sem erros nem avisos.
+> - `memory/raw/active/onda-2212-r3/coordenacao/manifest-sha256.txt`, SHA-256 `9c0f3e3f0ebf55e6ed53fed5e0a07a6cf07702cb4dabb57b4f836c9cd636b458`. O que provava: fotografia inicial da árvore, com o SHA-256 de 3.845 arquivos.
+
 ## Rodada 1 · A · 22/12/2026
 
 Implementado, aguardando revisão de D. Logs e roteiros em [batch-128](../../raw/active/onda-2212-r3/batch-128/).

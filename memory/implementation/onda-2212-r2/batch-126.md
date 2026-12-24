@@ -25,6 +25,11 @@ autonomy: "supervisionado"
 - [x] Revisar o diff, preservar logs de falhas e repetir verificações após ajustes.
 - [x] Registrar parecer, limitações e roteiro manual para o fim da sequência.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/onda-2212-r2/coordenacao/preflight-req-124-r1-t1.log`, SHA-256 `8d817fbe9d43090ecb3c9648bd46b0074587a6219937b3ed3cc86ee48f055398`. O que provava: preflight da REQ-124 com código 0, sem erros nem avisos.
+> - `memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt`, SHA-256 `7da5ce020e3eda7ac92e488553e492aeed5f6d8ecf8cbcb53affc77bf9b270f4`. O que provava: fotografia inicial da árvore, com o SHA-256 de 3.530 arquivos.
+
 ## Rodada 1 · B · 22/12/2026
 
 Devolvida por D com correções; ver rodada 2 e parecer final.
@@ -70,9 +75,13 @@ O conteúdo dos JSON não é aberto. A trava `memory/.mdd.lock` e a recusa de li
 
 Logs: [pasta do lote](../../raw/active/onda-2212-r2/batch-126/).
 
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/onda-2212-r2/batch-126/`, 26 de 60 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
+
 ### Execução do CLI real do Core: nenhuma
 
 `tests/test_indexer.py` chama `php ../conn2flow/cli/c2f.php` quando o Core está ao lado. Todas as execuções deste lote usaram `MDD_TEST_NO_PHP=1`, então nenhum comando do CLI rodou e nada foi gravado por ele ([prova](../../raw/active/onda-2212-r2/batch-126/r1-t1-prova-sem-php.log)). As demais travas: `GIT_ALLOW_PROTOCOL=file`, sem prompts e proxy HTTP apontado para porta morta. `mdd eval` usa provedor determinístico, sem rede.
+
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/onda-2212-r2/batch-126/r1-t1-prova-sem-php.log` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `9ffc559e7936497d54d40b4361680c056790fd09be3d3a0d045bce83dc0f5d15`. O que provava: as execuções tinham `MDD_TEST_NO_PHP=1`, a variável que impede a suíte de chamar o CLI em PHP.
 
 ### Paridade com o Core, por leitura
 
@@ -177,3 +186,5 @@ Dois pontos para D conferir:
 - Confirmado que o caso restante do meu fuzz era do oráculo.
 
 Logs: `r2-*-r124-*` na [pasta da revisão](../../raw/active/onda-2212-r2/revisao/).
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/onda-2212-r2/revisao/`, 41 de 81 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.

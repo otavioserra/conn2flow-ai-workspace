@@ -25,9 +25,16 @@ autonomy: "supervisionado"
 - [x] Revisar o diff, preservar logs de falhas e repetir verificações após ajustes.
 - [x] Registrar parecer, limitações e roteiro manual para o fim da sequência.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/onda-2212-r2/coordenacao/preflight-req-123-r1-t1.log`, SHA-256 `77874001130d3777fea49a69fd1c87aadfed78114cc549e44b8e19914f750c1c`. O que provava: preflight da REQ-123 com código 0, sem erros nem avisos.
+> - `memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt`, SHA-256 `7da5ce020e3eda7ac92e488553e492aeed5f6d8ecf8cbcb53affc77bf9b270f4`. O que provava: fotografia inicial da árvore, com o SHA-256 de 3.530 arquivos.
+
 ## Rodada 1 · A · 22/12/2026
 
 Implementado, aguardando revisão de D. Logs em [batch-125](../../raw/active/onda-2212-r2/batch-125/).
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/onda-2212-r2/batch-125/`, 26 de 35 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 ### Entrega
 
@@ -172,6 +179,8 @@ Fazer tudo na janela que esse comando abrir. A versão continua 1.2.4, então el
 ## Parecer final de D · 22/12/2026
 
 Transcrito por A a partir do repasse do coordenador, com os números conferidos nos logs `r2-t1-r123-*` da [revisão](../../raw/active/onda-2212-r2/revisao/).
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/onda-2212-r2/revisao/`, 41 de 81 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 **Favorável na rodada 2, sem achados novos.** Na rodada 1, foi favorável com ressalvas (123-1 a 123-4), todas corrigidas.
 

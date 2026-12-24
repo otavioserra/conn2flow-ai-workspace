@@ -18,3 +18,5 @@ summary_medium: "Sete satélites publicados e duas ausências de origin confirma
 5. **Melhorias propostas.** Na governança de worktrees, registrar no inventário os casos sem remoto antes da criação e consultar `git check-ignore --no-index` para caminhos de skill explicitamente aprovados. Na governança multilíngue, registrar uma verificação dos hashes exatos contra o blob staged e o efeito de CRLF no reconhecimento em checkouts novos.
 
 Evidências no [BATCH-085](../../../implementation/archive/batch-085.md) e no [recibo de execução](../../../../completions/BATCH-085-executor-receipt.json).
+
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-085-executor-receipt.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `1e54a7b1c2c0511b403aea88782b9024334486987f6019e41084095d85a4ede8`. O que provava: recibo da publicação em 7 de 9 repositórios (2 bloqueados), com 112 cópias conferidas, 7 worktrees criadas e removidas e 119 testes aprovados.

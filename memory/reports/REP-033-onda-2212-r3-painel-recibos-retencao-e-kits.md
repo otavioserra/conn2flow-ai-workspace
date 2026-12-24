@@ -249,6 +249,8 @@ As cópias criadas nos passos 2, 3 e 5 ficam na pasta temporária (`%TEMP%`, nom
 
 **Estado inicial:** main em `b33b93d2edf2c16366c0f880afcc45d2bed1dbc4`, stage e stash vazios, 1425 entradas em `git status -uall`, 15 exclusões pendentes, 3845 arquivos na [fotografia](../raw/active/onda-2212-r3/coordenacao/manifest-sha256.txt). Depois dos commits citados, o HEAD é `8d02ee2`.
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/onda-2212-r3/coordenacao/manifest-sha256.txt` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `9c0f3e3f0ebf55e6ed53fed5e0a07a6cf07702cb4dabb57b4f836c9cd636b458`. O que provava: fotografia inicial da árvore, com o SHA-256 de 3.845 arquivos.
+
 **Conferência final**, em 22/12/2026 às 18:20 ([roteiro](../raw/active/onda-2212-r3/coordenacao/conferencia-final.py), [log](../raw/active/onda-2212-r3/coordenacao/conferencia-final-r1-t1.log), [repetição](../raw/active/onda-2212-r3/coordenacao/conferencia-final-r2-t1.log)):
 
 | Item | Resultado |

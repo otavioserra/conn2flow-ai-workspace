@@ -41,6 +41,8 @@ Seções movidas de `../VALIDATION-CHECKLIST.md` em 2026-11-24 pela poda autoriz
 
 Evidências no [BATCH-085](../../implementation/archive/batch-085.md), no [REP-006](../../reports/archive/original/REP-006-batch085-worktrees-and-php.md) e no [recibo](../../../completions/BATCH-085-executor-receipt.json).
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-085-executor-receipt.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `1e54a7b1c2c0511b403aea88782b9024334486987f6019e41084095d85a4ede8`. O que provava: recibo da publicação em 7 de 9 repositórios (2 bloqueados), com 112 cópias conferidas, 7 worktrees criadas e removidas e 119 testes aprovados.
+
 ## BATCH-084 — REQ-082 (2026-11-21)
 
 - [x] As duas skills homologadas na REQ-081 foram verificadas em 34 kits de nove satélites, preservando skills locais, regras e trabalho em andamento.

@@ -70,6 +70,10 @@ Somente caminhos específicos foram adicionados. Sem merge: as cinco branches co
 | transformamp | main | 489c5f7 | confirmado |
 | conn2flow-home | main | ef71824 | local; repositório sem remote |
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-077-git-summary.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `3315f4c73fcedf189f03f90f82af4e1f84dcec6911d29076991df235418f74db`. O que provava: commits do lote em 6 repositórios, com 5 pushes confirmados e um repositório sem remoto.
+
 Três skills alheias e suas cópias (c2f-ai-features, c2f-modelo-templates, c2f-module-visual-assets), além de alterações anteriores de outros repositórios, ficaram fora dos commits. A auditoria certifica paridade da working tree propagada; essas alterações anteriores continuam locais, sem serem publicadas por este lote. [Plano explícito de stage](../../completions/BATCH-077-stage-plan.json) registra os caminhos selecionados e preservados.
+
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-077-stage-plan.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `58d4034b1a5dd0b480c33cd7e224cb6045971389a8db2c22569ada5c343a1b6b`. O que provava: caminhos escolhidos para o stage e alterações alheias preservadas em cada um dos 6 repositórios.
 
 Homologação visual permanece pendente em [03-memory-engineering-chief.md](../03-memory-engineering-chief.md), com instalação do VSIX 1.1.4, conferência de escopo, choques, skills e proporcionalidade. Fichas REV-076 e REV-077 mantêm assinaturas vazias. Não houve instalação da extensão na janela humana, deploy, banco, limpeza do Lab ou publicação no Marketplace.

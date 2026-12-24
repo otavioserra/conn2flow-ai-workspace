@@ -20,6 +20,8 @@ Depois: [verificador-kits-depois.txt](verificador-kits-depois.txt) com 4 PASS e 
 
 **Fixtures:** `scripts/tests/fixtures/agent-rules/private-kits/` (7 cenários, README com o esperado). Saída do verificador atual em [verificador-fixtures.txt](verificador-fixtures.txt).
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-115/b/verificador-fixtures.txt` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `d8f4d7a9d4f2f4b0aff4dca756f238eac6c829265db62f1cb95937f2e26fbc3f`. O que provava: saída do verificador para as fixtures `private-kits`, caso a caso.
+
 ## B2 · Instalação isolada
 
 Os alvos ficam em diretórios descartáveis no scratchpad da sessão. Todos os instaladores rodaram de verdade, e nenhum foi simulado. A leitura prévia de `install-*.sh` e `install-*.ps1` não achou rede, `git`, `npm`, `node`, PATH, registro nem escrita fora do alvo. Os templates são lidos da árvore de trabalho da matriz, com os diffs locais de outros lotes. Cenários por instalador × shell (sh via Git Bash; ps1 via `powershell.exe -NoProfile -ExecutionPolicy Bypass`):

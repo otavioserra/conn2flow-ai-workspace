@@ -67,6 +67,8 @@ Saída padrão (stdout), salvo indicação:
 
 Roteiros em [scripts/](scripts/): `checkpoint1.sh <workspace> <scratch> [kit] [idioma]` e `amostra-kits.sh <workspace> <scratch> [kits...]`.
 
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/a/scripts/`, 1 de 2 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
+
 ### Checkpoint 1 (privado Claude, pt-br) — [checkpoint1-private-claude-pt-br.txt](checkpoint1-private-claude-pt-br.txt)
 
 `bash memory/raw/active/batch-116/a/scripts/checkpoint1.sh <ws> <scratch>` → **73 PASS, 0 FAIL, exit 0** (≈4 min). Cobre os quatro estados; dry-run sem mutação (hash da árvore inteira antes/depois, inclusive com alvo inexistente); recusa sem `--migrate-sdd` sem mutação (também com `--force`); migração autorizada com manifesto (cabeçalho, sem CR, ordenado); conflitos de conteúdo, CURRENT, caixa, id e id com frontmatter CRLF, todos exit 4 sem escrita, também em dry-run; falha induzida em `planned`, `backed-up`, `merged`, `verified`, `retired` seguida de restauração (árvore igual à anterior) e retomada concluída; repetição idempotente; `sdd/` ausente após sucesso; junção, arquivo no lugar de `memory/` e `.mdd-migration` como arquivo (exit 2); argumento desconhecido (exit 1, nada criado). Arquivos ocultos, binário, nome com espaço e acento, pasta vazia e CRLF chegam idênticos a `memory/`.
@@ -92,6 +94,11 @@ Rodadas anteriores (o mesmo roteiro, preservadas como prova de que as checagens 
 Falsificação da checagem de hooks: aplicada ao `.codex/hooks.json` da versão HEAD (antes deste lote), sai 1 com `Warning: hook in .codex/hooks.json points to a missing file: .claude/hooks/pre-tool-guard.ps1 …`. Com o arquivo novo mais `.codex/hooks/pre-tool-guard.ps1`, sai 0.
 
 ### Harness de C, só Shell — [harness-c-sh-rodada1.txt](harness-c-sh-rodada1.txt), [harness-c-sh-private-copilot-rodada2.txt](harness-c-sh-private-copilot-rodada2.txt)
+
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-116/a/harness-c-sh-rodada1.txt`, SHA-256 `0f38a5391df7bb80b9d180fd38f6e5216243fe8c471c5b3fa4b287bcdb84d4fd`. O que provava: rodada 1 do harness em Shell: reprovada, com 31 falhas.
+> - `memory/raw/active/batch-116/a/harness-c-sh-private-copilot-rodada2.txt`, SHA-256 `95df10a7eaeb8f7d6bb562fe5c0a28fcf97d410a91cb06e0e11d8eba7f2c9630`. O que provava: rodada 2 do kit privado Copilot: matriz 8 de 8.
 
 `node scripts/tests/check-installers-memory.cjs --shell sh --jobs 2 --work-dir <scratch>/harness-c` → exit 1, 31 falhas. Todas se explicam por dois critérios em aberto:
 
@@ -134,6 +141,11 @@ As decisões 3, 9 e 10 acima foram substituídas por esta seção. Mudanças em 
 | `amostra-kits.sh … spec-driven-codex-kit spec-driven-gemini-kit`, P5 em todos os `hooks.json` | **48 PASS, 0 FAIL** | [amostra-codex-gemini-rodada2b.tsv](amostra-codex-gemini-rodada2b.tsv) |
 | Harness de C `--shell sh --kit spec-driven-codex-kit` | **APROVADO**: matriz 8/8, complementares 21/21 | [harness-c-sh-spec-driven-codex-kit-rodada2.txt](harness-c-sh-spec-driven-codex-kit-rodada2.txt) |
 | Harness de C `--shell sh --kit spec-driven-gemini-kit` | **APROVADO**: matriz 8/8, complementares 21/21 | [harness-c-sh-spec-driven-gemini-kit-rodada2.txt](harness-c-sh-spec-driven-gemini-kit-rodada2.txt) |
+
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-116/a/harness-c-sh-spec-driven-codex-kit-rodada2.txt`, SHA-256 `af367d610f9730ada1a6c536ca8c0d22cacf8d6fd1fa6ae068827a450207eddb`. O que provava: kit Codex na rodada 2: matriz 8 de 8 e complementares 21 de 21.
+> - `memory/raw/active/batch-116/a/harness-c-sh-spec-driven-gemini-kit-rodada2.txt`, SHA-256 `318aaccf95f8ed76e1387a3b7e53a28173ce1535529e26bdfdd2ef175acf1835`. O que provava: kit Gemini na rodada 2: matriz 8 de 8 e complementares 21 de 21.
 
 A amostra completa rodou enquanto os `hooks.json` de Codex e Gemini eram alterados (o Codex já tinha passado). Por isso Codex e Gemini foram repetidos em seguida com a P5 ampliada. A matriz completa não foi rodada por A; ela é de C.
 

@@ -1,3 +1,0 @@
-$ node scripts/tests/check-engineering-memory.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
-PASS: missing memory, legacy fallback, canonical precedence, migrated memory, critical threshold, missing scope
-exit=0

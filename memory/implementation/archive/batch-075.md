@@ -90,3 +90,8 @@ Entrega técnica completa, integrada e publicada em `main` na matriz e no Core. 
 - [Resumo de testes](../../../completions/BATCH-075-test-summary.json), [JUnit](../../../completions/BATCH-075-pytest.xml), [log da extensão](../../../completions/BATCH-075-extension.log).
 - [Auditoria de artefatos](../../../completions/BATCH-075-artifact-audit.json), [auditoria de worktrees](../../../completions/BATCH-075-worktree-audit.json), [limpeza e dependências](../../../completions/BATCH-075-worktree-cleanup.json).
 - [Recibo persistente](../../../completions/BATCH-075-receipt.json), [parecer independente](../../human-reviews/rev-075.md).
+
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `completions/BATCH-075-worktree-audit.json`, SHA-256 `9f380ebe0c7a5176ebcb2b938b7adf203503c2da37392a981558e864874dd92d`. O que provava: estado das 9 worktrees temporárias antes da limpeza: todas sem alterações locais.
+> - `completions/BATCH-075-worktree-cleanup.json`, SHA-256 `bb0e33adef61be9e0cf3936605f65ea99e004ce827814f60630b3c5954e9aeb5`. O que provava: remoção das 9 worktrees temporárias sem força, com branches preservadas e 6 pastas de dependências conferidas antes e depois.

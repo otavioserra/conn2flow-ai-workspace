@@ -43,6 +43,11 @@ Foi apresentada pergunta ao humano: preservar árvores com trabalho único e rem
 
 Evidências: [inventário completo](../../completions/BATCH-079-worktree-audit.json), [resumo de limpeza](../../completions/BATCH-079-cleanup-summary.json).
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `completions/BATCH-079-worktree-audit.json`, SHA-256 `43568e06ed606ac82c93006db46e33502e7e90b6d78350b64f61a1b572019284`. O que provava: estado completo das 17 pastas auditadas (16 worktrees registradas e 1 órfã): alterações, diferença para a `main`, commits não integrados, ignorados e junctions; nenhuma foi classificada como segura para remoção automática.
+> - `completions/BATCH-079-cleanup-summary.json`, SHA-256 `dbbc01463c73ee348f4a0f13033008fc647a205dc51bc1dbb95a0afc573f8b61`. O que provava: resumo da auditoria das 17 pastas, com alterações, junctions e motivo da preservação de cada uma; nenhuma tinha sido removida até ali.
+
 ## Rodada 3 — decisão humana e descarte seguro
 
 O humano determinou: “Preservar as pastas com trabalho único e remover apenas as comprovadamente seguras.” A limpeza atende esse escopo ajustado; não se declara expurgo integral das 17.

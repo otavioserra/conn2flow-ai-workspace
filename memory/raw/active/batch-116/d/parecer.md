@@ -1,6 +1,6 @@
 # BATCH-116 · D · Parecer do revisor independente
 
-Revisor D (Opus 5.5), 15/12/2026, `main`, categoria B, supervisionado. Somente leitura no repositório; este arquivo é a única escrita. Testes pontuais e destrutivos só em `C:/Users/otavi/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/`. A matriz completa não foi rodada (é de C). A correção de B no vínculo `agent:` do `install-private-project-copilot-kit.ps1` estava em andamento e não foi revisada.
+Revisor D (Opus 5.5), 15/12/2026, `main`, categoria B, supervisionado. Somente leitura no repositório; este arquivo é a única escrita. Testes pontuais e destrutivos só em `%USERPROFILE%/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/`. A matriz completa não foi rodada (é de C). A correção de B no vínculo `agent:` do `install-private-project-copilot-kit.ps1` estava em andamento e não foi revisada.
 
 Base: [contrato-comum.md](../contrato-comum.md) (seções 1 a 8), [CR-002](../../../../change-requests/CR-002-memoria-unica-instaladores.md), [REQ-114](../../../../human-requests/infra-agentes/req-114.md), READMEs de [A](../a/README.md), [B](../b/README.md) e [C](../c/README.md).
 

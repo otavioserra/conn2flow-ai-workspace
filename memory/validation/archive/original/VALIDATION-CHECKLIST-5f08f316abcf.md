@@ -26,6 +26,8 @@ Evidências: [lote](../../../implementation/batch-077.md), [JUnit](../../../../c
 
 Evidências preservadas em [batch-076.md](../../../implementation/archive/batch-076.md), [REV-076](../../../human-reviews/rev-076.md), [resumo](../../../../completions/BATCH-076-test-summary.json). VSIX1.1.3 permanece como evidência histórica; avaliação consolidada pode usar o1.1.4 da REQ-075.
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-076-test-summary.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `b454db986e5b618cbfec00363148b1672b4a3a754efcf1ec27579d5e358a4c32`. O que provava: 125 testes Python e 131 da extensão aprovados, sem falhas, com 97,01% de cobertura; compilação e conteúdo do VSIX 1.1.3 conferidos.
+
 Este documento concentra os checklists de aceitaÃ§Ã£o e os registros de testes empÃ­ricos de validaÃ§Ã£o para os lotes funcionais ativos.
 
 ## ValidaÃ§Ãµes Arquivadas

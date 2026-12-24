@@ -69,6 +69,8 @@
 
 Evidências no [BATCH-085](../../../implementation/archive/batch-085.md), no [REP-006](../../../reports/archive/original/REP-006-batch085-worktrees-and-php.md) e no [recibo](../../../../completions/BATCH-085-executor-receipt.json).
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-085-executor-receipt.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `1e54a7b1c2c0511b403aea88782b9024334486987f6019e41084095d85a4ede8`. O que provava: recibo da publicação em 7 de 9 repositórios (2 bloqueados), com 112 cópias conferidas, 7 worktrees criadas e removidas e 119 testes aprovados.
+
 ## BATCH-084 — REQ-082 (2026-11-21)
 
 - [x] As duas skills homologadas na REQ-081 foram verificadas em 34 kits de nove satélites, preservando skills locais, regras e trabalho em andamento.
@@ -153,6 +155,8 @@ Evidências e limites: [BATCH-080](../../../implementation/batch-080.md), [JUnit
 
 Evidências, comandos, métricas e exceções: [BATCH-078](../../../implementation/batch-078.md), [validação](../../../../completions/BATCH-078-validation.json), [JUnit](../../../../completions/BATCH-078-pytest.xml), [skills](../../../../completions/BATCH-078-skills-audit.json).
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-078-validation.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `b6ad709a1dd0afe259d21d582f73d3c9c75b0918fcadb703532fd9a2fd814991`. O que provava: contagens finais de três repositórios, 36 originais arquivados conferidos por SHA-256 e zero links novos quebrados.
+
 ## BATCH-077 — REQ-075 (2026-10-14)
 
 - [x] Quatro skills MDD renomeadas, com caminhos/gatilhos/referências atualizados; catálogo canônico mantém 45.
@@ -178,6 +182,8 @@ Evidências: [lote](../../../implementation/batch-077.md), [JUnit](../../../../c
 - [ ] Homologação visual de Otávio Serra, adiada explicitamente para o fim.
 
 Evidências preservadas em [batch-076.md](../../../implementation/archive/batch-076.md), [REV-076](../../../human-reviews/rev-076.md), [resumo](../../../../completions/BATCH-076-test-summary.json). VSIX1.1.3 permanece como evidência histórica; avaliação consolidada pode usar o1.1.4 da REQ-075.
+
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-076-test-summary.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `b454db986e5b618cbfec00363148b1672b4a3a754efcf1ec27579d5e358a4c32`. O que provava: 125 testes Python e 131 da extensão aprovados, sem falhas, com 97,01% de cobertura; compilação e conteúdo do VSIX 1.1.3 conferidos.
 
 Este documento concentra os checklists de aceitaÃ§Ã£o e os registros de testes empÃ­ricos de validaÃ§Ã£o para os lotes funcionais ativos.
 

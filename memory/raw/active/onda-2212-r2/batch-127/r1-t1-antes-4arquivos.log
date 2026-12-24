@@ -1,7 +1,0 @@
-$ node /tmp/c2f-req125-KwaySW/antes/scripts/tests/check-agent-rules.cjs /tmp/c2f-req125-KwaySW/antes/CLAUDE.md /tmp/c2f-req125-KwaySW/antes/.gemini/rules/01-sdd-governance.md
-PASS alvo CLAUDE.md
-TOTAL alvo C:/Users/otavi/AppData/Local/Temp/c2f-req125-KwaySW/antes/CLAUDE.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
-PASS alvo .gemini/rules/01-sdd-governance.md
-TOTAL alvo C:/Users/otavi/AppData/Local/Temp/c2f-req125-KwaySW/antes/.gemini/rules/01-sdd-governance.md [arquivo]: 1 examinado(s), 0 divergente(s), 0 achado(s), 0 ilegível(is), 0 vazio(s), 0 ignorado(s), 0 esperado(s) ausente(s)
-RESULTADO: 2 alvo(s), 0 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 0
-exit=0

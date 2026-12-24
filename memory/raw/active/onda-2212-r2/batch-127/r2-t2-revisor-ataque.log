@@ -1,9 +1,0 @@
-$ node C:/Users/otavi/AppData/Local/Temp/onda2212r2-revisor-D/roteiros/r125.cjs scripts/tests/check-agent-rules.cjs C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
-INFO raiz sem .cursorrules: saída 0
-INFO raiz sem .gemini/rules/01-sdd-governance.md: saída 0
-INFO raiz sem .claude/settings.json: saída 0
-INFO raiz sem CLAUDE.md: saída 0
-FALHA padrão · matriz corrigida → 0 · saída 1 FAIL kit-en templates/en/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md,FAIL kit-pt-br templates/pt-br/templates/spec-driven-project-gemini-kit/.gemini/rules/01-sdd-governance.md,FAIL kit-en templates/en/templates/spec-driven-project-cursor-kit/.cursor/rules/sdd.
-por grupo [passou, falhou] {"ruim":[64,0],"legítima":[44,0],"json":[13,0],"arquivo direto":[2,0],"ilegível":[2,0],"CRLF":[1,0],"padrão":[9,1]}
-TOTAL 136 · passou 135 · falhou 1
-exit=1

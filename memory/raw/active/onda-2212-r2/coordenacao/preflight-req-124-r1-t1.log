@@ -1,9 +1,0 @@
-$ mdd req preflight memory/human-requests/onda-2212-r2/req-124.md --path C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
-Preflight REQ-124 (memory/human-requests/onda-2212-r2/req-124.md) target=conn2flow-ai-workspace roots=conn2flow-ai-workspace
-  L19   found            link  README.md [conn2flow-ai-workspace] -> memory/human-requests/onda-2212-r2/README.md
-  L19   found            link  ../CURRENT.md [conn2flow-ai-workspace] -> memory/human-requests/CURRENT.md
-  L19   found            link  ../../implementation/onda-2212-r2/batch-126.md [conn2flow-ai-workspace] -> memory/implementation/onda-2212-r2/batch-126.md
-  L19   found            link  ../../reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md [conn2flow-ai-workspace] -> memory/reports/REP-031-onda-2212-clonagem-hub-docker-e-skills.md
-  L23   found            path  tools/mdd-client/src/mdd_client/core/indexer.py [conn2flow-ai-workspace]
-Summary: found: 5; errors: 0; warnings: 0; read errors: 0; 22.4 ms
-exit=0

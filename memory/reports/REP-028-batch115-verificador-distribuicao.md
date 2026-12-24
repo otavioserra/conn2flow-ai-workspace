@@ -13,6 +13,8 @@ summary_medium: "Retorno único do Arquiteto de Execução ao Master. Revisão i
 
 [REQ-113](../human-requests/infra-agentes/req-113.md) · [BATCH-115](../implementation/infra-agentes/batch-115.md) · evidências em [raw/active/batch-115](../raw/active/batch-115/).
 
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-115/`, 28 de 61 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
+
 Matriz conn2flow-ai-workspace, `main`, topologia dupla, autonomia supervisionada, categoria B. Aprovação expressa de Otávio em 14/12/2026, registrada por `mdd meta set`. Core e Site foram usados só para leitura. Não houve commit, push, deploy, worktree nem distribuição.
 
 ## Resultado
@@ -84,9 +86,13 @@ Depois de cada distribuição:
 
 Detalhes em [inventario-distribuicao.md](../raw/active/batch-115/c/inventario-distribuicao.md). O `rollout-satellites.cjs` não foi usado, porque cria worktree e faz `git add`.
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-115/c/inventario-distribuicao.md` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `90e9441c578a7a67e8fef036a6a2644183d89d991074b51900345f3ab0687098`. O que provava: comparação, só leitura, das skills da matriz com as cópias nos satélites: diferenças, conflitos com edição local e limitações, sem nenhuma escrita.
+
 ## Triagem dos feedbacks (status não alterado)
 
 [triagem-feedbacks.md](../raw/active/batch-115/c/triagem-feedbacks.md).
+
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-115/c/triagem-feedbacks.md` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `4d1adc29ac631a77180b09a335bea17e135e3cee758dae6a73f2373f37cc9b86`. O que provava: triagem dos feedbacks FB-010, FB-012, FB-015, FB-016, FB-018, FB-019 e FB-020 pelos quatro filtros, com proposta de lote de evolução.
 
 | Feedback | Recomendação |
 | --- | --- |

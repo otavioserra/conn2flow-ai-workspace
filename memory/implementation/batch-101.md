@@ -51,6 +51,11 @@ O lote de Categoria B documenta a validação E2E para futuras ativações. A re
 
 A [simulação](../../completions/rollout-req099-dryrun.json) e a [aplicação](../../completions/rollout-req099.json) usaram as mesmas bases remotas e os mesmos caminhos aprovados. Cada worktree temporária partiu de `origin/main`, isolada das alterações e dos commits locais, inclusive nos checkouts do Core e do Lumix.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `completions/rollout-req099-dryrun.json`, SHA-256 `6a4aca2f417fd434fcdce6920cdae2df4dce6acb42e6f108d34187740bbba2ee`. O que provava: simulação da distribuição de 3 skills a 9 repositórios, com bases e caminhos previstos.
+> - `completions/rollout-req099.json`, SHA-256 `e5c66233776378ca4262a416362f85d083cef927da8672fbf635022470c6eb91`. O que provava: aplicação da distribuição de 3 skills, com as mesmas bases e os mesmos caminhos da simulação.
+
 | Satélite | Estado | SHA confirmado em `origin/main` | Arquivos |
 | --- | --- | --- | ---: |
 | conn2flow | PUBLISHED | `fff97fbf4b1aa19ff76c298d812165ecbbd1093a` | 14 |

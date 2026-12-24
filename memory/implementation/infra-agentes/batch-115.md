@@ -60,6 +60,8 @@ Limitações: `GEMINI.md` e `.claude/CLAUDE.md` não são verificados; `CLAUDE.m
 
 Evidência em [coordenador/](../../raw/active/batch-115/coordenador/).
 
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-115/coordenador/`, 8 de 16 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
+
 | Verificação | Resultado |
 | --- | --- |
 | `check-agent-rules.cjs` padrão | exit 0 |
@@ -129,6 +131,11 @@ Pendências fora do escopo: os kits privados PT não têm 5 skills que o EN tem 
 
 Relatórios: [inventario-distribuicao.md](../../raw/active/batch-115/c/inventario-distribuicao.md) e [triagem-feedbacks.md](../../raw/active/batch-115/c/triagem-feedbacks.md), mais 6 `sync-audit-*.json` gerados por `sync-skills.cjs` sem `--apply`. O coordenador conferiu que nenhum satélite mudou: as contagens de entradas sujas são iguais às do início.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-115/c/inventario-distribuicao.md`, SHA-256 `90e9441c578a7a67e8fef036a6a2644183d89d991074b51900345f3ab0687098`. O que provava: comparação, só leitura, das skills da matriz com as cópias nos satélites: diferenças, conflitos com edição local e limitações, sem nenhuma escrita.
+> - `memory/raw/active/batch-115/c/triagem-feedbacks.md`, SHA-256 `4d1adc29ac631a77180b09a335bea17e135e3cee758dae6a73f2373f37cc9b86`. O que provava: triagem dos feedbacks FB-010, FB-012, FB-015, FB-016, FB-018, FB-019 e FB-020 pelos quatro filtros, com proposta de lote de evolução.
+
 - Origem: 7 skills e `.gemini/rules/01`. Nenhum destino está modificado no working tree, logo não há conflito estrito. 53 das 57 células divergentes batem com versões históricas da matriz. As outras 4 são customização real da regra 01 (Core, Site, Lumix e Transformamp) e exigem decisão humana. A execution-architect está ausente em todos os satélites. Agentes `mdd-*` e gabaritos ausentes em todos, e `sdd-*` ainda presentes (DEC-136 impede apagar).
 - Bloqueios do sync: coexistência de nome legado e novo no Lumix e no Nexus (a auditoria aborta), Home com nomes legados, Site fora de `main`.
 - No Core, `.claude/skills` é ignorado pelo git (`.gitignore:25`, exceto architect e executor), assim como `.claude/rules` e `.claude/agents`.
@@ -151,6 +158,8 @@ Reconferência final, com evidência em [coordenador/final/](../../raw/active/ba
 | `mdd eval` | EVAL-PASS |
 | Índice de skills | PASS, 50 skills |
 | Preflight | exit 0 |
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-115/coordenador/final/`, 3 de 6 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 Escopo, em relação ao retrato inicial: entraram só os 8 arquivos de B nos kits privados e a `memory/backlog/FEAT-029-…`, que é de outro agente e fica fora deste lote. O `CLAUDE.md` do spec-claude já tinha diff antes do lote. Os md5 de instaladores, `translated.json`, `skills-audit.json` e `batch-114.md` estão iguais aos do retrato, e só o verificador mudou. Os 8 satélites seguem com as mesmas contagens de entradas sujas.
 

@@ -72,6 +72,8 @@ O relatório também está registrado em [REP-005](../../reports/archive/REP-005
 
 Ao concluir as Fases 1 e 2, o Executor entregou o lote ao Macro-Arquiteto e ao operador humano para aprovar a segunda propagação. Evidências na [auditoria da matriz](../../../completions/skills-audit.json), no [checklist](../../validation/VALIDATION-CHECKLIST.md) e no [recibo local](../../../completions/BATCH-084-executor-receipt.json). O MCP Hub não estava disponível entre as ferramentas desta sessão.
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-084-executor-receipt.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `88d78728568625f5f62da7bffbf1e6777cfeb4638e872b6fafb52017d66380f1`. O que provava: recibo da distribuição de skills a 9 repositórios, com os caminhos por repositório, auditoria sem divergências e 119 testes aprovados.
+
 ```text
 Ative c2f-architect-master em conn2flow-ai-workspace, raiz
 %USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace.
@@ -118,6 +120,8 @@ Cinco cópias da .claude estão sob regras de ignore preexistentes: duas no Core
 ### Handoff para homologação e integração
 
 O lote está `ready-for-review`. Os caminhos das skills por repositório e o manifesto do Core estão no [recibo local](../../../completions/BATCH-084-executor-receipt.json).
+
+> Nota de 24/12/2026 (REQ-143): o link acima não abre no GitHub: `completions/BATCH-084-executor-receipt.json` (ver a nota anterior neste documento).
 
 ```text
 Ative c2f-architect-master em conn2flow-ai-workspace, raiz

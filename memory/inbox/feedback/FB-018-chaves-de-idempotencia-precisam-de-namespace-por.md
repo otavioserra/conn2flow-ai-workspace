@@ -15,7 +15,7 @@ kind: "gap"
 severity: "high"
 scope: "global"
 recurrence: "1"
-evidence: "conn2flow-site memory/implementation/BATCH-199.md Rodada 3: fixtures iguais no Central/Distribuido receberam o mesmo pi_3UlacM; teste real apos correcao e tests/Unit/PHP/SubscriptionsIdempotencyReq212Test.php comprovam isolamento"
+evidence: "conn2flow-site memory/implementation/BATCH-199.md Rodada 3: fixtures iguais no Central/Distribuido receberam o mesmo `<payment-id-prefix>`; teste real apos correcao e tests/Unit/PHP/SubscriptionsIdempotencyReq212Test.php comprovam isolamento"
 summary_short: "Chaves de idempotencia precisam de namespace por instalacao quando tenants compartilham conta do gateway"
 github_issue: ""
 ---
@@ -27,7 +27,7 @@ github_issue: ""
 
 ## Evidence
 
-conn2flow-site memory/implementation/BATCH-199.md Rodada 3: fixtures iguais no Central/Distribuido receberam o mesmo pi_3UlacM; teste real apos correcao e tests/Unit/PHP/SubscriptionsIdempotencyReq212Test.php comprovam isolamento
+conn2flow-site memory/implementation/BATCH-199.md Rodada 3: fixtures iguais no Central/Distribuido receberam o mesmo `<payment-id-prefix>`; teste real apos correcao e tests/Unit/PHP/SubscriptionsIdempotencyReq212Test.php comprovam isolamento
 
 ## Proposal
 

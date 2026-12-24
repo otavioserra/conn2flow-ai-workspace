@@ -1,6 +1,0 @@
-$ mdd req preflight memory/change-requests/CR-003-retencao-segura.md --path C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace
-Preflight CR-003 (memory/change-requests/CR-003-retencao-segura.md) target=conn2flow-ai-workspace roots=conn2flow-ai-workspace
-  L15   found            link  ../human-requests/onda-2212-r3/req-128.md [conn2flow-ai-workspace] -> memory/human-requests/onda-2212-r3/req-128.md
-  L15   found            link  ../raw/active/onda-2212-r2/batch-126/diagnostico-janela.md [conn2flow-ai-workspace] -> memory/raw/active/onda-2212-r2/batch-126/diagnostico-janela.md
-Summary: found: 2; errors: 0; warnings: 0; read errors: 0; 9.1 ms
-exit 0

@@ -25,9 +25,16 @@ autonomy: "supervisionado"
 - [x] Revisar o diff, preservar logs de falhas e repetir verificações após ajustes.
 - [x] Registrar parecer, limitações e roteiro manual para o fim da sequência. Parecer de D registrado abaixo; a homologação humana segue pendente.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/onda-2212-r2/coordenacao/preflight-req-125-r1-t1.log`, SHA-256 `a7e952ad92fdc9a16cea5d2f25ceac06e40fd7677facc837b36368c5457cefef`. O que provava: preflight da REQ-125 com código 0, sem erros nem avisos.
+> - `memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt`, SHA-256 `7da5ce020e3eda7ac92e488553e492aeed5f6d8ecf8cbcb53affc77bf9b270f4`. O que provava: fotografia inicial da árvore, com o SHA-256 de 3.530 arquivos.
+
 ## Rodada 1 · implementação · 22/12/2026
 
 Executor C (Sonnet 5.6, esforço médio solicitado), sem delegação. Aguarda revisão independente de D. Sem homologação. Logs em [batch-127](../../raw/active/onda-2212-r2/batch-127/).
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/onda-2212-r2/batch-127/`, 59 de 96 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 ### Textos corrigidos
 
@@ -78,6 +85,8 @@ Revalidação final, após corrigir a mensagem de erro de leitura (o modo padrã
 ### Verificador novo contra os repositórios (somente leitura, nada corrigido)
 
 Tabela da rodada 3: recontada com o verificador final ([log](../../raw/active/onda-2212-r2/batch-127/r3-fechamento-satelites.log)). A coluna "antes" é a do verificador antigo, medida na rodada 1; a coluna "depois" repetiu os totais daquela rodada.
+
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/onda-2212-r2/batch-127/r3-fechamento-satelites.log` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `9a4f2cd7c51bacc3648a99159ccbe05391beac755ff47f7eddc12c540fdc612b`. O que provava: saída do verificador de regras em cada satélite, origem dos totais da tabela da rodada 3.
 
 | Repositório | Divergentes antes → depois | Esperados ausentes |
 | --- | --- | --- |

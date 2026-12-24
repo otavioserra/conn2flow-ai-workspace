@@ -1,6 +1,6 @@
 # BATCH-116 · D · Parecer da rodada 3 (conferência pontual)
 
-Revisor D (Opus 5.5), 15/12/2026, somente leitura no repositório; este arquivo é a única escrita. Os casos foram reproduzidos contra o código congelado em `C:/Users/otavi/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/r3/`. A matriz não foi rodada; ela está com C. A base é o [parecer da rodada 2](parecer-rodada2.md) e a seção 10 do [contrato](../contrato-comum.md).
+Revisor D (Opus 5.5), 15/12/2026, somente leitura no repositório; este arquivo é a única escrita. Os casos foram reproduzidos contra o código congelado em `%USERPROFILE%/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/r3/`. A matriz não foi rodada; ela está com C. A base é o [parecer da rodada 2](parecer-rodada2.md) e a seção 10 do [contrato](../contrato-comum.md).
 
 **Veredito final: RECOMMEND-APPROVAL.** Os três itens médios da rodada 2 estão resolvidos, e M-R4 foi para o inventário residual por decisão do coordenador. Não encontrei regressão. Sobram só os nits abaixo, que não pedem nova rodada. A aprovação vale com a ressalva de que a matriz final de C termine aprovada.
 

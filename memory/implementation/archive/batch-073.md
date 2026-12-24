@@ -87,4 +87,6 @@ Cada staging listou caminhos de arquivos explicitamente; nenhuma operação `git
 - [Prova das divergências anteriores](../../../completions/BATCH-073-skills-baseline-proof.json)
 - [Recibo do Executor](../../../completions/BATCH-073-executor-receipt.json)
 
+> Nota de 24/12/2026 (REQ-143): `completions/BATCH-073-executor-receipt.json` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `9c083ca6cf987780409d51d8be9236c79eef2ae044ad32bdb2a1b0596e2ad7a0`. O que provava: recibo da REQ-071: 124 testes da extensão e 32 do cliente aprovados, distribuição a 7 repositórios, 6 com push conferido e 1 sem remoto, 19 memórias preservadas e nenhuma skill local alterada.
+
 Mantidos sem revalidar: contratos e lições históricos dos documentos 03/04; seu conteúdo foi preservado, não reinterpretado como garantia técnica atual. Não foi exercitada a interface gráfica da extensão; compilação, suíte e descoberta da memória foram verificadas por execução local. A CLI de compactação não foi executada sobre históricos reais neste lote.

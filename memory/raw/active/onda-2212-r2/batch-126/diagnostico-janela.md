@@ -4,6 +4,11 @@ Somente leitura na matriz. Nenhum documento foi movido, arquivado ou teve o stat
 
 Fontes: [mdd status](r1-t1-mdd-status.json) · [simulação](r1-t1-simulacao-compact.log) · [complemento](r1-t1-diagnostico-complementar.log).
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/onda-2212-r2/batch-126/r1-t1-mdd-status.json`, SHA-256 `6f4efdee9c150df10633cd1b36f000a9dae82957352e1b21ef0b43c5b2f43cbd`. O que provava: saída do `mdd status`: 330 arquivos ativos, 15 requisições, 15 lotes e 19 relatórios nas pastas, 3 arquivos acima do limite.
+> - `memory/raw/active/onda-2212-r2/batch-126/r1-t1-simulacao-compact.log`, SHA-256 `e111eed8f3863c01bf10f609de257f95e0c27ddd0d2ab53f44e363d7e0d9fda4`. O que provava: simulação da compactação, sem gravação: documentos que sairiam e links que passariam a quebrar.
+
 ## Resultado do `mdd status`
 
 `healthy: false`, código 1. O comando só lê (`memory.status`, sem lock e sem escrita).

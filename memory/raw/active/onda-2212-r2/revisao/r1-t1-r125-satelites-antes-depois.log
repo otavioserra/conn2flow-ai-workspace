@@ -1,8 +1,0 @@
-conn2flow base: RESULTADO: 1 alvo(s), 5 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-conn2flow entrega-C-r1: RESULTADO: 1 alvo(s), 11 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-conn2flow-site base: RESULTADO: 1 alvo(s), 3 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-conn2flow-site entrega-C-r1: RESULTADO: 1 alvo(s), 9 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-lumix base: RESULTADO: 1 alvo(s), 5 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-lumix entrega-C-r1: RESULTADO: 1 alvo(s), 10 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-transformamp base: RESULTADO: 1 alvo(s), 3 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1
-transformamp entrega-C-r1: RESULTADO: 1 alvo(s), 9 arquivo(s) divergente(s), 0 esperado(s) ausente(s), 0 erro(s) de entrada/leitura → saída 1

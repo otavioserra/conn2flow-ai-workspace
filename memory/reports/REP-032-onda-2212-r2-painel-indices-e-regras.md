@@ -200,6 +200,8 @@ Nada foi commitado. A [conferência final](../raw/active/onda-2212-r2/revisao/fi
 - Há 54 arquivos modificados e 301 novos, todos em caminhos dos responsáveis. A atribuição é pelo caminho. A maior parte dos novos são logs.
 - A inbox não mudou desde a fotografia. No Core não há indício de escrita da onda. Os outros satélites não foram conferidos por git.
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/onda-2212-r2/revisao/final-integridade.log` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `86a7a32a06f6e9f96cf09b3b4471200484bea437ddaf7ebb6aeb50ec1e9c542f`. O que provava: comparação com a fotografia inicial: HEAD, branch, stage e stash iguais, 15 exclusões mantidas e nenhum dos 3.530 arquivos ausente.
+
 **Arquivos novos de código e de teste, 15:**
 
 - `vscode-extension/src/providers/coreCli.ts`, `vscode-extension/out/providers/coreCli.js` e `coreCli.js.map`, `vscode-extension/test/coreCli.test.cjs`;

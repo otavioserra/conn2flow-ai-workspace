@@ -1,6 +1,6 @@
 # BATCH-116 · D · Parecer da rodada 2
 
-Revisor D (Opus 5.5), 15/12/2026, somente leitura no repositório; este arquivo é a única escrita. Os casos foram reproduzidos de novo em `C:/Users/otavi/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/r2/` contra o código atual. A matriz completa não foi rodada; ela está com C. A base é o [parecer da rodada 1](parecer.md) e a seção 9 do [contrato](../contrato-comum.md).
+Revisor D (Opus 5.5), 15/12/2026, somente leitura no repositório; este arquivo é a única escrita. Os casos foram reproduzidos de novo em `%USERPROFILE%/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-d/r2/` contra o código atual. A matriz completa não foi rodada; ela está com C. A base é o [parecer da rodada 1](parecer.md) e a seção 9 do [contrato](../contrato-comum.md).
 
 **Veredito: REQUEST-CHANGES, de escopo pequeno.** Os quatro achados importantes estão resolvidos no código, e I1, I2 e I3 foram reproduzidos de novo nos dois shells. Sobram três itens médios:
 - uma regressão trazida pela correção do I3, que bloqueia instalações legítimas;

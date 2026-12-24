@@ -28,6 +28,11 @@ Topologia: **dupla**. Autonomia: **autonomo_monitorado**.
 
 [Relatório completo](../implementation/batch-078.md), [recibo](../../completions/BATCH-078-receipt.json), [validação](../../completions/BATCH-078-validation.json), [integridade de pendências](../../completions/BATCH-078-pending-integrity.json).
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `completions/BATCH-078-receipt.json`, SHA-256 `544395996483d6d0df59beea7a973dc7f4a65ba4751742c315eac86396cea5c8`. O que provava: recibo do lote: 1 worktree removida, 16 preservadas, 91 branches removidas, 306 CSS restaurados, testes aprovados e homologação pendente.
+> - `completions/BATCH-078-validation.json`, SHA-256 `b6ad709a1dd0afe259d21d582f73d3c9c75b0918fcadb703532fd9a2fd814991`. O que provava: contagens finais de três repositórios, 36 originais arquivados conferidos por SHA-256 e zero links novos quebrados.
+
 Revisão independente concluída em [REV-078](../human-reviews/rev-078.md): **RECOMMEND-APPROVAL**, sem finding bloqueante. Homologação humana permanece em branco.
 
 ## Pendências e limites

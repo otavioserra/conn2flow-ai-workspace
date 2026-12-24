@@ -15,6 +15,8 @@ batch: "BATCH-116"
 
 [CR-002 R2](../change-requests/CR-002-memoria-unica-instaladores.md) · [REQ-114 R2](../human-requests/infra-agentes/req-114.md) · [BATCH-116](../implementation/infra-agentes/batch-116.md) · evidências em [raw/active/batch-116](../raw/active/batch-116/).
 
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/`, 157 de 264 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
+
 Repositório conn2flow-ai-workspace, `main`, topologia dupla, autonomia supervisionada, categoria B. Otávio aprovou expressamente a CR-002 R2 e a REQ-114 R2 em 15/12/2026; as duas aprovações foram registradas por `mdd meta set` antes do despacho. Migração e retirada de `sdd/` aconteceram só em destinos descartáveis do scratchpad. Não houve commit, push, deploy, worktree, distribuição nem escrita em satélites ou projetos reais. A homologação é exclusiva de Otávio.
 
 ## Resultado

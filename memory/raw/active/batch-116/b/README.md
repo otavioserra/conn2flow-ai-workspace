@@ -1,6 +1,6 @@
 # BATCH-116 · Frente B · PowerShell (memória única nos sete instaladores)
 
-Implementador B (Opus 5.5), 15/12/2026, `main`, categoria B, supervisionado. Sem commit, push, deploy, worktree ou git add. Contrato: [contrato-comum.md](../contrato-comum.md), seções 1 a 8, inclusive as decisões P1 a P5 da seção 8. Testes só em destinos descartáveis sob `C:/Users/otavi/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-b/`, com caminhos com espaços (`cp1 com espacos/`, `equiv com espacos/`). Nenhum projeto real foi tocado. Só Windows PowerShell 5.1 (5.1.26100): `pwsh` não está instalado nesta máquina e não foi exercitado.
+Implementador B (Opus 5.5), 15/12/2026, `main`, categoria B, supervisionado. Sem commit, push, deploy, worktree ou git add. Contrato: [contrato-comum.md](../contrato-comum.md), seções 1 a 8, inclusive as decisões P1 a P5 da seção 8. Testes só em destinos descartáveis sob `%USERPROFILE%/AppData/Local/Temp/claude/s/135199836280/scratchpad/batch-116-b/`, com caminhos com espaços (`cp1 com espacos/`, `equiv com espacos/`). Nenhum projeto real foi tocado. Só Windows PowerShell 5.1 (5.1.26100): `pwsh` não está instalado nesta máquina e não foi exercitado.
 
 ## Arquivos tocados
 
@@ -32,6 +32,13 @@ Codificação preservada: os sete `.ps1` continuam ASCII sem BOM; os dois privad
 
 `powershell.exe -File scripts/checkpoint1.ps1` (via `install-spec-driven-codex-kit.ps1`, pt-br) → **52 PASS, 0 FAIL**. Cobre os 4 estados, dry-run sem criar o alvo, dry-run e recusa sem mutação (hash da árvore inteira antes e depois, também com `-Force`), migração `sdd` e `both`, P2/P4 (`CODEX.md`: `=sdd/` e `./sdd/` reescritos, `project/sdd/` mantido; `.cursorrules` e `.codex/hooks.json` reescritos; skill local intacta com aviso), repetição idempotente, 4 conflitos com e sem dry-run (exit 4, sem mudança), 3 inseguros (exit 2, sem mudança), falha induzida nos 6 estados com retomada, restauração sem `-MigrateSdd` devolvendo a árvore original (exit 3), link já quebrado (exit 0 com aviso), link através de `sdd/` (exit 5 com restauração automática) e uso inválido (exit 1). Manifestos e `entrypoints.tsv` do caso `both`: [manifest-before.tsv](checkpoint1/manifest-before.tsv), [manifest-after.tsv](checkpoint1/manifest-after.tsv), [entrypoints.tsv](checkpoint1/entrypoints.tsv). Logs em [checkpoint1/logs/](checkpoint1/logs/). **Os arquivos `fail-*-remigrate.log` e `fail-*-resume-norun.log` são da rodada 1 e foram superados: não valem como evidência.** Por decisão do coordenador, ficam preservados e não são apagados.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-116/b/checkpoint1/manifest-before.tsv`, SHA-256 `1bb10d9dc1ab6702d363528af8b13c6758f7b75dabe3207b1bee53cb0d39d771`. O que provava: SHA-256 e origem dos 8 arquivos da fixture antes da migração.
+> - `memory/raw/active/batch-116/b/checkpoint1/manifest-after.tsv`, SHA-256 `b3607989a9c1574f88c557dbbc3a0a7813847d4a5b3a89492cd3eafe57b4e6e5`. O que provava: SHA-256 e destino dos mesmos 8 arquivos depois da migração.
+>
+> A pasta `memory/raw/active/batch-116/b/checkpoint1/logs/` não abre no GitHub: os 60 arquivos dela saíram do versionamento público pelo mesmo motivo.
+
 Defeitos achados e corrigidos antes da entrega:
 
 - Rodada 1: `@()` em volta de uma função que devolve a lista com `return ,` gerou um array de um elemento, e os pontos de entrada viraram uma string só. A migração falhou, restaurou corretamente e saiu 5. Corrigido.
@@ -49,9 +56,13 @@ Os mesmos fixtures foram gerados duas vezes (gêmeos) e rodaram pelo `.sh` (Git 
 
 ## Harness de C, só ps1 — [harness-c-ps1.txt](harness-c-ps1.txt)
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-116/b/harness-c-ps1.txt` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `ec2330afbc739d07958f45ac59dac303a1ecb6e439091d1351f0b1831ebbe565`. O que provava: harness em PowerShell: aprovado, complementares 21 de 21.
+
 `node scripts/tests/check-installers-memory.cjs --shell ps1 --jobs 2` → **matriz 56/56 APROVADO, complementares 21/21 APROVADO, RESULTADO: APROVADO** (exit 0). Na rodada 1, antes de P1, P3 e P5 e dos templates de hooks de A, o resultado tinha sido 42 e depois 31 falhas, de três causas: avulsos em "só memory/" (meu, corrigido), `restored` não aceito (harness, P1) e scripts de hook sem `memory/` (templates, P5).
 
 ## Rodada 3 · vínculo `agent:` do Copilot privado (autorizado pelo coordenador) — [rodada3/](rodada3/)
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/b/rodada3/`, 2 de 4 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 - A correção autorizada foi aplicada em `install-private-project-copilot-kit.ps1`: `-replace '(?m)^agent:[ \t]*agent(?=\r?$)'`. O arquivo continua ASCII, LF e sem BOM.
 - Ao passar a gravar, ela expôs um segundo defeito anterior ao lote, no mesmo bloco. O `Get-Content -Raw` sem `-Encoding` lia o UTF-8 sem BOM como ANSI no 5.1 (mojibake: `mudanÃ§a`), e o `Set-Content -Encoding utf8` acrescentava BOM e um CRLF final. Com só a linha autorizada, o `.ps1` corromperia os acentos dos 3 prompts. Por isso, a leitura e a escrita do mesmo bloco passaram a `[System.IO.File]::ReadAllText` e `WriteAllText` em UTF-8 sem BOM, como já faz o `install-spec-driven-copilot-kit.ps1`. São 2 linhas além da autorizada, informadas ao coordenador.
@@ -59,7 +70,14 @@ Os mesmos fixtures foram gerados duas vezes (gêmeos) e rodaram pelo `.sh` (Git 
 - Harness de C, `--shell ps1 --kit private-project-copilot-kit`: **matriz 8/8 e complementares 21/21, APROVADO** ([harness-c-ps1-private-copilot.txt](rodada3/harness-c-ps1-private-copilot.txt)).
 - Uma primeira execução com um work-dir mais longo falhou em `caminho-com-espacos`. O caminho `...\.mdd-migration\<stamp>\entrypoints-before\.github\copilot-instructions.md` tinha exatamente 260 caracteres, o limite MAX_PATH do .NET Framework no `powershell.exe` 5.1. A falha foi segura: exit 5 e destino restaurado ([log](rodada3/maxpath-260-caminho-com-espacos-ps1.log)). Com o work-dir curto, o caso passou.
 
+> Nota de 24/12/2026 (REQ-143): 2 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-116/b/rodada3/harness-c-ps1-private-copilot.txt`, SHA-256 `1fca1d1e24eec103c7a9f3acb80e7268a968566c6ae972b343a13b6c4a51e37a`. O que provava: kit privado Copilot em PowerShell: matriz 8 de 8 e complementares 21 de 21.
+> - `memory/raw/active/batch-116/b/rodada3/maxpath-260-caminho-com-espacos-ps1.log`, SHA-256 `a14241a5f7249bf03e0817fca50a51b3bafbc72f4d3397459fcdfbe666492a66`. O que provava: falha segura no limite de 260 caracteres: saída 5 e destino restaurado.
+
 ## Rodada 4 · parecer D (seção 9) e limite de caminho — [rodada4/](rodada4/)
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/b/rodada4/`, 54 de 92 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 Mensagens espelhadas de `a/README.md` ("Rodada 4 · mensagens"). Mudanças em `scripts/lib/mdd-memory.ps1` e nos 7 `.ps1` (ASCII, sem BOM; LF nos 2 privados e CRLF nos 5 spec, preservados):
 
@@ -74,6 +92,10 @@ Mensagens espelhadas de `a/README.md` ("Rodada 4 · mensagens"). Mudanças em `s
 - **Achado do harness de C nesta rodada.** `sdd/decisions/archive/` e `memory/decisions/Archive/` são a mesma pasta no NTFS, e a migração saía com exit 5 (restaurada). Na primeira correção, o arquivo era procurado também no sistema de arquivos (`Test-MddHasFile`), e a migração concluía. Com a decisão do coordenador sobre pastas, esse caso passou a ser conflito de caixa (exit 4), e o `Test-MddHasFile` foi retirado. União e prova voltaram ao dicionário ordinal.
 
 Provas: [provas.ps1](rodada4/provas.ps1) roda cada caso na versão anterior (cópia de antes da rodada 4) e na atual; resultados em [provas.tsv](rodada4/provas.tsv), logs em [rodada4/logs/](rodada4/logs/).
+
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-116/b/rodada4/provas.ps1` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `9b76a171cde0d8db04022e24554c1ef84013706730eea8a5949dc82f27b45f23`. O que provava: roteiro que roda cada caso na versão anterior e na atual.
+>
+> Na pasta `memory/raw/active/batch-116/b/rodada4/logs/`, 50 de 55 arquivos saíram do versionamento público pelo mesmo motivo; os demais continuam no GitHub.
 
 | Caso | Antes | Depois |
 | --- | --- | --- |
@@ -116,7 +138,17 @@ Reexecuções com o código final:
 - Equivalência rápida refeita depois da regra de pastas, 7 kits x 2 idiomas ([rodada4/equivalencia-pastas/](rodada4/equivalencia-pastas/)): códigos e manifestos iguais em todos; árvores idênticas em 5 kits. No Cursor e no Gemini, as diferenças continuam só de CR/BOM, conferidas com listas de arquivos e conteúdo normalizado iguais.
 - Com um work-dir mais longo, `caminho-com-espacos` saía com 1 (cópia do kit) ou 2 (limite) ([harness-c-ps1-workdir-longo.txt](rodada4/harness-c-ps1-workdir-longo.txt)). Depois da verificação de limite para o kit, esse destino sai com 2 e não escreve nada.
 
+> Nota de 24/12/2026 (REQ-143): 3 arquivos citados acima saíram do versionamento público por confirmação de Otávio (DEC-008). Os links não abrem no GitHub: os arquivos permanecem só na cópia local. Abaixo, o SHA-256 do conteúdo guardado no Git (fim de linha LF) e o que cada um provava.
+>
+> - `memory/raw/active/batch-116/b/rodada4/pasta-caixa.sh`, SHA-256 `5ddda5f33d71ebdd7ea96ea37d937c7dace76ed1055f237c18927899c7d70db1`. O que provava: roteiro dos casos de pastas que só diferem na caixa.
+> - `memory/raw/active/batch-116/b/rodada4/harness-c-ps1.txt`, SHA-256 `269b1e929bcb9c6ab370edacac08e337bac86c9e67549974a029e3c486da06ce`. O que provava: rodada 4 em PowerShell: complementares 83 de 87, com 4 falhas.
+> - `memory/raw/active/batch-116/b/rodada4/harness-c-ps1-workdir-longo.txt`, SHA-256 `b35819b37e69771425961fe698cd3d34ffe068d49e28c7db2c5cbb5a5804d8ef`. O que provava: a mesma rodada em pasta de trabalho longa: complementares 80 de 87, com 7 falhas.
+>
+> Na pasta `memory/raw/active/batch-116/b/rodada4/logs/pasta-caixa/`, 4 de 8 arquivos saíram do versionamento público pelo mesmo motivo; os demais continuam no GitHub.
+
 ## Rodada 5 · segunda revisão do D (d/parecer-rodada2.md) — [rodada5/](rodada5/)
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/b/rodada5/`, 15 de 36 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 Textos espelhados de `a/README.md`, seção "Rodada 5 · mensagens". Só `scripts/lib/mdd-memory.ps1` mudou; os 7 instaladores ficaram iguais.
 
@@ -136,7 +168,11 @@ Provas antes/depois. O "antes" é o código da rodada 4, obtido invertendo só a
 | R3c · trava depois de migração normal (regressão) | não sobra | não sobra |
 | L260e · só a cópia em `entrypoints-before` passa de 259 (raiz de 140) | exit 5 (restaurado) | exit 2, nada escrito |
 
+> Nota de 24/12/2026 (REQ-143): `memory/raw/active/batch-116/b/rodada5/provas5.ps1` saiu do versionamento público por confirmação de Otávio (DEC-008). O link acima não abre no GitHub: o arquivo permanece só na cópia local. SHA-256 do conteúdo guardado no Git (fim de linha LF): `20eadd4e9c8b7992c1859a0e944ee3c9909a1fef0051d1d7e1df29da952e8c3a`. O que provava: roteiro das provas da rodada 5, antes e depois.
+
 Cruzamento com o `.sh` de A (16:52), junção real conferida pelo atributo ([rodada5/cruzamento/](rodada5/cruzamento/)): R1a dá 0 no dry-run e 0 na instalação real nos dois shells, com o arquivo externo intacto. R3a dá 2 nos dois, com a mesma mensagem (`pid=1, time=2026-01-01T00:00:00Z`) e a trava mantida.
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/b/rodada5/cruzamento/`, 2 de 6 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.
 
 Reexecuções com o código final:
 
@@ -162,3 +198,5 @@ Reexecuções com o código final:
 4. MAX_PATH no 5.1: tratado na rodada 4 com exit 2 antes de qualquer escrita.
 
 Roteiros de reprodução em [scripts/](scripts/): `checkpoint1.ps1`, `make-fixture.ps1`, `treehash.ps1`, `equiv.sh <kit> <idioma>` (`QUICK=1` para o subconjunto), `run-all.sh`, e os patchers aplicados (`patch_installers.py`, `patch_lib_r2.py`).
+
+> Nota de 24/12/2026 (REQ-143): na pasta `memory/raw/active/batch-116/b/scripts/`, 6 de 7 arquivos saíram do versionamento público por confirmação de Otávio (DEC-008); os demais continuam no GitHub.

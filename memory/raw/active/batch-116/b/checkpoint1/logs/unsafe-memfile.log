@@ -1,9 +1,0 @@
-powershell.exe : Unsafe destination: memory exists and is not a directory: 
-C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\cp1 com espacos\inseguro memfile\memory
-No C:\Users\otavi\AppData\Local\Temp\claude\s\135199836280\scratchpad\batch-116-b\checkpoint1.ps1:31 caractere:5
-+     & powershell.exe @argList *> $log
-+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Unsafe destinat... memfile\memory:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-Nothing was written.
