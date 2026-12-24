@@ -52,6 +52,7 @@
 | FEAT-042 | Evidências pesadas e dados de projetos privados em completions/ | Inventariar completions/ e definir o que pode ser público (prioridade alta). | [source](<FEAT-042-evidencias-pesadas-completions-repo-publico.md>) | ICEBOX |
 | FEAT-043 | Enxugar CURRENT.md, índice do backlog e itens concluídos | Reduzir o contexto inicial sem esconder pendências. | [source](<FEAT-043-enxugar-current-backlog-e-arquivamento.md>) | ICEBOX |
 | FEAT-044 | Fonte única para kits, satélites, contagens e versões | Gerar o que hoje é mantido à mão e verificar na CI. | [source](<FEAT-044-fonte-unica-kits-satelites-e-documentacao.md>) | ICEBOX |
+| FEAT-046 | Painel do VS Code envia --confirmar-remoto após o aceite da pessoa | O Core da REQ-437 recusa deploy remoto sem a flag; o painel já pede confirmação e precisa passar a enviá-la. | [source](<FEAT-046-painel-vscode-envia-confirmacao-remota.md>) | BACKLOG |
 | FEAT-045 | Blindagem contra leitura truncada (pela metade) do índice da inbox | Evitar perda silenciosa de notas caso outro escritor grave o índice da inbox em partes sem passar por arquivo vazio. | [source](<FEAT-045-protecao-indice-inbox-truncado-pela-metade.md>) | ICEBOX |
 
 ## Directories

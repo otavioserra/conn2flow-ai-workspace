@@ -32,3 +32,4 @@
 - [onda-6-sanitizacao](<onda-6-sanitizacao/index.md>)
 - [onda-7-blindagem-ci-vsix](<onda-7-blindagem-ci-vsix/index.md>)
 - [onda-8-estabilidade-hooks-higiene-catalogo](<onda-8-estabilidade-hooks-higiene-catalogo/index.md>)
+- [onda-9-higiene-publica-hub-hooks-memoria](<onda-9-higiene-publica-hub-hooks-memoria/index.md>)

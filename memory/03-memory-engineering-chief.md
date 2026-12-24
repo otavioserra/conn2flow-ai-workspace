@@ -2,28 +2,29 @@
 
 > **Propósito**: Este diário de bordo é reservado ao **Engenheiro Chefe Humano**. Registre aqui suas preferências de design, convenções de código, restrições técnicas e regras de negócio que devem ser respeitadas em todas as sessões de trabalho.
 >
-> **Permissão**: Somente leitura para agentes executores IA. Apenas o Engenheiro Chefe Humano pode criar, editar ou remover anotações neste arquivo.
+> **Permissão**: Somente leitura para agentes executores IA. Apenas o Engenheiro Chefe Humano pode criar, editar ou remover anotações neste arquivo (ou autorizar expressamente o Arquiteto Master no chat).
 
 ---
 
 ## 🏛️ Diretrizes Fundamentais de Arquitetura e Governança
 
 1. **O Arquiteto como Guardião da Documentação Viva (Mandatório)**:
-   - O Arquiteto assume a responsabilidade de manter a documentação de alto nível (`README.md`, `README-PT-BR.md` e a pasta `docs/`) sempre atualizada ao encerrar cada lote de implementação.
-   - **Inspeção de Diff em Alto Nível**: Ao auditar o trabalho do Executor, o Arquiteto realiza uma checagem em nível executivo (resumo de arquivos alterados, novos componentes, migrações e evidências de teste), sem se afogar em detalhes de linhas de código individuais, preservando seu foco estratégico e agilidade.
+   - O Arquiteto Master assume a responsabilidade de manter a documentação de alto nível (`README.md`, `README-PT-BR.md`, `CHANGELOG.md` e a pasta `docs/`) sempre sincronizada ao encerrar cada onda ou preparar releases.
+   - **Inspeção de Diff em Alto Nível**: Ao auditar o trabalho do Executor, o Arquiteto realiza checagem executiva (resumo de arquivos alterados, novos componentes, migrações e evidências de teste), preservando foco estratégico e agilidade.
 
-2. **Modelo de Agente Duplo (SDD)**:
-   - **Arquiteto (Antigravity / Gemini 3.7 Flash)**: Focado no macro, especificações (`sdd/SPEC.md`), decisões (`DECISION-LOG.md`) e requisições atômicas (`req-XXX.md`). Nunca edita código diretamente.
-   - **Executores (Claude Code / Cursor / Copilot)**: Motores táticos focados no micro, execução de código, testes e evidências.
+2. **Modelo Multi-Agente MDD e Ondas Curtas (`DEC-005`)**:
+   - **Arquiteto Master (`c2f-persona-architect`)**: Focado no macro, especificações (`memory/SPEC.md`), decisões (`memory/decisions/DECISION-LOG.md`), backlog (`memory/backlog/BACKLOG-INDEX.md`) e requisições atômicas (`memory/human-requests/`). Nunca edita código-fonte diretamente sem autorização nominal.
+   - **Arquiteto de Execução (`c2f-persona-execution-architect`)**: Uma conversa nova por onda (3 a 6 REQs coesas), coordenando até 4 subagentes diretos simultâneos sem redelegação — `Opus 5.6 Medium` (padrão para coordenação, execução e revisão independente) e `Sonnet 5.6 Medium` (tarefas operacionais simples e Git).
+   - **Memória Única (`CR-002`)**: `memory/` é a única memória operacional vigente; `sdd/` permanece apenas como legado histórico/migração controlada.
 
 3. **Padrão Canônico de Módulos CRUD**:
    - Todo novo módulo deve seguir a arquitetura viva e consolidada de `gestor/modulos/modulos-grupos/` (via skill `c2f-module-crud-scaffolding`), com separação clara entre controller (`.php`), schema (`.json`), frontend (`.js`) e recursos (`resources/<lang>/pages|variables/`).
 
-4. **Monitoramento Proativo de SDD Archiving & Memory Gardening (Mandatório)**:
-   - Ao formular ou revisar qualquer requisição (`req-XXX.md`), o Arquiteto DEVE auditar proativamente o tamanho dos arquivos em todas as subpastas do `sdd/` do repositório alvo.
-   - **Teto Ativo de 10 Itens**: `DECISION-LOG.md`, `BATCH-INDEX.md` e `VALIDATION-CHECKLIST.md` mantêm apenas os **10 itens ativos mais recentes**. Itens antigos devem ser movidos para suas respectivas subpastas `/archive/` (ex: `sdd/decisions/archive/`, `sdd/validation/archive/`).
+4. **Monitoramento Proativo de Memory Gardening & Retenção Segura (`CR-003` / `DEC-136`)**:
+   - **Teto Ativo de 10 Itens**: `DECISION-LOG.md`, `BATCH-INDEX.md`, `VALIDATION-CHECKLIST.md`, `memory/human-requests/`, `memory/implementation/` e `memory/reports/` mantêm janela enxuta de 10 ativos; excedentes **somente homologados** vão para `archive/original/` e `archive/compacted/` com reparo determinístico de links (`ai:archive-memory` / `mdd compact`).
+   - **Preservação (`DEC-136`)**: Nenhum arquivo rastreado ou item pendente é removido/arquivado sem confirmação explícita do Engenheiro Chefe Humano.
+   - **Higiene de Repo Público (`DEC-005`)**: Nunca publicar `memory/raw/` bruto, arquivos pesados/privados ou caminhos com nome de usuário da máquina (`check-public-paths.cjs` obrigatório antes de todo commit).
    - **Teto de Memória de Execução**: `04-memory-engineering-execution.md` permanece intacta abaixo de 50 KB / 200 linhas, entra em alerta preventivo nesse patamar e só exige poda ao atingir 75 KB / 300 linhas; o alvo pós-poda é ~25 KB, preservando 20 a 25 tarefas e aprendizados recentes.
-   - Se qualquer arquivo exceder os limites, o Arquiteto inclui automaticamente a tarefa de arquivamento/poda na requisição do executor.
 
 5. **Proibição de Código Solto e Strings Hardcoded**:
    - **HTML/CSS/MD**: Obrigatório o uso do Sistema de Recursos (`resources/`) compilado em `*Data.json`. Proibido HTML solto em controllers.
@@ -50,25 +51,15 @@
 
 ## 🔒 Restrições Técnicas
 
-* Paridade estrita de 45 skills canônicas em todos os kits (`.claude/skills/`, `.cursor/skills/`, `.github/skills/`, `.gemini/skills/`, `.codex/skills/`).
-* Não criar pastas soltas fora do padrão estabelecido.
+* Paridade estrita das **50 skills canônicas** (6 personas `c2f-persona-*`, 34 de core/infra e 10 de governança MDD) em todos os kits (`.claude/skills/`, `.cursor/skills/`, `.github/skills/`, `.gemini/skills/`, `.codex/skills/`) com pareamento SHA-256 PT-BR/EN.
+* Não criar pastas soltas fora do padrão estabelecido; pastas temáticas sob `memory/` são permitidas com `README.md`/`index.md` e registro no catálogo de `memory/index.md`.
 
 ---
 
 ## 📌 Fila de Pendências Ativas do Engenheiro Chefe (Humano-no-Loop)
 
-- [ ] **Homologação Visual do BATCH-076 (REQ-074)**:
-  - **Objeto**: Extensão VS Code atualizada ([`conn2flow-tools-1.1.3.vsix`](../vscode-extension/conn2flow-tools-1.1.3.vsix)).
-  - **Validação**: Instalação local forçada via `code --install-extension vscode-extension\conn2flow-tools-1.1.3.vsix --force`.
-  - **Itens a Inspecionar**:
-    1. Painel lateral renomeado para **MDD Explorer** (em vez de SDD).
-    2. Prioridade de descoberta da pasta `memory/`.
-    3. Nova seção/ação visual de **"Choques de Skills MDD"** com opção de **"Marcar como Customização Intencional"**.
-  - **Ação Final**: Assinatura formal na ficha [`memory/human-reviews/rev-076.md`](human-reviews/rev-076.md) para fechamento definitivo do lote.
+Atualizado em 2026-12-23 com autorização expressa de Otávio:
 
-- [ ] **Avaliação visual consolidada ao fim — instrução humana de 2026-10-14**:
-  - Na raiz `%USERPROFILE%/OneDrive/Documentos/GIT/conn2flow-ai-workspace`, instalar o pacote com `code.cmd --install-extension vscode-extension\conn2flow-tools-1.1.4.vsix --force`; recarregar a janela e conferir MDD Explorer, menus/rótulos e descoberta prioritária de `memory/`, mantendo fallback legado. O 1.1.4 é a versão consolidada para esta avaliação; a evidência histórica REV-076 permanece referente ao 1.1.3.
-  - Em projeto de teste, abrir **Choques de Skills MDD**, conferir motivo e hashes da matriz/local, cancelar sem alterar arquivos e depois reconhecer uma customização intencional. Rodar nova auditoria e confirmar que alteração local ou da semente reabre o choque.
-  - Conferir descoberta das quatro skills novas (`start-mdd-slice`, `continue-mdd-batch`, `mdd-workflow`, `mdd-memory-gardening`) no cliente de IA, sem entradas duplicadas dos nomes antigos.
-  - Conferir o prompt do Executor em `memory/process/STARTER-PROMPTS.md`: backend usa `--skip-css`, documentação/testes/memória não fazem deploy e alterações de HTML/CSS usam a esteira completa.
-  - Revisar os relatórios BATCH-076 e BATCH-077 e os pareceres REV-076/REV-077 quando disponíveis. Registrar observações e assinar cada ficha somente após a avaliação; nenhuma pendência acima está homologada pelo Executor.
+- **Fila unificada de homologações e decisões (janeiro/2027)**: mantida em [PENDENCIAS-HUMANAS.md](PENDENCIAS-HUMANAS.md) — **não bloqueia o avanço das ondas técnicas**.
+- **Extensão VS Code vigente**: pacote `vscode-extension/conn2flow-tools-1.2.5.vsix` (substitui as avaliações históricas da `1.1.3`/`1.1.4`, consolidando memória única `memory/`, execução direta de PHP sem shell, clonagem real e confirmações obrigatórias para alvos remotos SSH). Roteiro de instalação e validação rápida em [REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md) §5.
+- **Homologação exclusiva**: parecer técnico favorável libera consolidação e avanço entre ondas, mas somente o Engenheiro Chefe Humano assina homologação final.
