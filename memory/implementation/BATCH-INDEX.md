@@ -1,5 +1,12 @@
 # Batch Index
 
+## Onda 10 · Painel VS Code `1.2.6` (`FEAT-046`), Segurança do Hub, Trava Windows/Instaladores e Verificadores na CI (aprovada via `DEC-009`, pronta para execução) · [Guia](../human-requests/onda-10-painel-hub-hooks-windows-ci/README.md)
+
+- [BATCH-149](onda-10-painel-hub-hooks-windows-ci/batch-149.md) · [REQ-147](../human-requests/onda-10-painel-hub-hooks-windows-ci/req-147.md) · Painel VS Code `v1.2.6` (`--confirmar-remoto` + ID explícito, `FEAT-046`). `planned`.
+- [BATCH-150](onda-10-painel-hub-hooks-windows-ci/batch-150.md) · [REQ-148](../human-requests/onda-10-painel-hub-hooks-windows-ci/req-148.md) · Segurança (`npm audit`), aviso de perda de `OK CÓDIGO`, `dist/` e README do `mcp-hub`. `planned`.
+- [BATCH-151](onda-10-painel-hub-hooks-windows-ci/batch-151.md) · [REQ-149](../human-requests/onda-10-painel-hub-hooks-windows-ci/req-149.md) · Trava PowerShell no Gemini CLI, `.agents/` nos instaladores e textos contraditórios. `planned`.
+- [BATCH-152](onda-10-painel-hub-hooks-windows-ci/batch-152.md) · [REQ-150](../human-requests/onda-10-painel-hub-hooks-windows-ci/req-150.md) · Verificadores na Node CI, higiene de backlog/checklist e `mdd req preflight`. `planned`.
+
 ## Onda 9 · Higiene Pública (`DEC-008`), `mcp-hub/dist/`, Hooks Antigravity/Gemini e Memória Enxuta (encerrada tecnicamente) · [Guia](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md)
 
 **Fechamento técnico · 24/12.** Aprovada na [DEC-008](../decisions/DECISION-LOG.md). [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629) verdes em `0747f97`; [Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957) verde em `f70c369`. CIs finais, decisões e roteiro manual: [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Homologação de Otávio pendente.

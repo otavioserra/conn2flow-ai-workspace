@@ -1,22 +1,24 @@
 # Requisição Atual
 
-## Onda 9 · Higiene pública, Hub, hooks e memória enxuta
+## Onda 10 · Painel `1.2.6` (`FEAT-046`), Segurança do Hub, Trava Windows/Instaladores e CI
 
-* **Status**: encerrada tecnicamente em 24/12/2026, aguardando homologação de Otávio. Resultado no [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
-* **Topologia de Agentes**: `dupla`
-* **Nível de Autonomia**: `supervisionado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B. Aprovada na [DEC-008](../decisions/DECISION-LOG.md). Regras no [guia da onda](onda-9-higiene-publica-hub-hooks-memoria/README.md).
+* **Status**: aprovada via [DEC-009](../decisions/DECISION-LOG.md) em 24/12/2026, pronta para acionamento do Arquiteto de Execução (base `215c279`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B. Regras no [guia da Onda 10](onda-10-painel-hub-hooks-windows-ci/README.md).
 
 | Requisição | Lote | Frente |
 | --- | --- | --- |
-| [REQ-143](onda-9-higiene-publica-hub-hooks-memoria/req-143.md) | [BATCH-145](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-145.md) | Higiene pública (REP-038) |
-| [REQ-144](onda-9-higiene-publica-hub-hooks-memoria/req-144.md) | [BATCH-146](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-146.md) | `mcp-hub/dist/`, catálogo e CIs |
-| [REQ-145](onda-9-higiene-publica-hub-hooks-memoria/req-145.md) | [BATCH-147](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md) | Hooks do Antigravity e do Gemini CLI |
-| [REQ-146](onda-9-higiene-publica-hub-hooks-memoria/req-146.md) | [BATCH-148](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-148.md) | Memória enxuta e gate de fechamento |
+| [REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) | [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) | Painel VS Code `v1.2.6` (`--confirmar-remoto` / `FEAT-046`) |
+| [REQ-148](onda-10-painel-hub-hooks-windows-ci/req-148.md) | [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) | Segurança (`npm audit`), aviso de `OK CÓDIGO`, `dist/` e README do `mcp-hub` |
+| [REQ-149](onda-10-painel-hub-hooks-windows-ci/req-149.md) | [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) | Trava PowerShell no Gemini CLI, `.agents/` nos instaladores e textos |
+| [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) | [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) | Verificadores na Node CI, higiene de backlog/checklist e `mdd req preflight` |
 
-A autonomia voltou ao padrão da [política](../02-policy.md). A Onda 9 rodou em `autonomo_monitorado`; a próxima onda define a sua.
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 10 (Fase 0 + 4 frentes + revisão independente + CIs verdes + `REP-041`).
 
-**Próxima ação:** o Arquiteto Master define a próxima onda. As decisões pedidas a ele estão no [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2.
+## Onda 9 · encerrada tecnicamente em 24/12/2026
+
+[REQ-143](onda-9-higiene-publica-hub-hooks-memoria/req-143.md) a [REQ-146](onda-9-higiene-publica-hub-hooks-memoria/req-146.md) / `BATCH-145` a `BATCH-148` publicadas em `215c279`, com CIs verdes e [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Aguarda homologação de Otávio.
 
 ## Depende de Otávio
 

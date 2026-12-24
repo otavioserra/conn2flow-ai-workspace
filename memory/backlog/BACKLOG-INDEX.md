@@ -11,8 +11,8 @@ FEAT-039 a FEAT-043 foram entregues na [Onda 9](../human-requests/onda-9-higiene
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [FEAT-046](FEAT-046-painel-vscode-envia-confirmacao-remota.md) | Feature | `BACKLOG` | Painel do VS Code envia `--confirmar-remoto` após o aceite da pessoa | Promover antes de usar o Core da REQ-437 em deploy remoto pelo painel | 2026-12-24 |
-| [FEAT-044](FEAT-044-fonte-unica-kits-satelites-e-documentacao.md) | Governança / Skills / Documentação | `ICEBOX` | Fonte única para kits, satélites, contagens e versões | README e CHANGELOG corrigidos na Onda 8 (`REQ-142` / `BATCH-144`); gerador, `docs/`, kits e satélites na Onda 10 | 2026-12-23 |
+| [FEAT-046](FEAT-046-painel-vscode-envia-confirmacao-remota.md) | Feature | `APPROVED` | Painel do VS Code envia `--confirmar-remoto` após o aceite da pessoa | Promovida na Onda 10 (`REQ-147` / `BATCH-149`, com VSIX `v1.2.6`) | 2026-12-24 |
+| [FEAT-044](FEAT-044-fonte-unica-kits-satelites-e-documentacao.md) | Governança / Skills / Documentação | `ICEBOX` | Fonte única para kits, satélites, contagens e versões | README e CHANGELOG corrigidos na Onda 8 (`REQ-142` / `BATCH-144`); gerador, `docs/`, kits e satélites na Onda 11 | 2026-12-24 |
 | [FEAT-045](FEAT-045-protecao-indice-inbox-truncado-pela-metade.md) | Ferramental / Concorrência | `ICEBOX` | Blindagem contra leitura truncada (pela metade) do índice da inbox | Tratar escrita atômica/validação estrutural na próxima onda junto com paridade do Core ([REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md) §2.3) | 2026-12-23 |
 | [FEAT-038](FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md) | Feature | `ICEBOX` | Sanitização de caminhos em skills, templates, `mcp-hub`, scripts e `mdd doctor` | Tratar em lote próprio de skills/templates após alinhar divergências dos satélites | 2026-12-23 |
 | [FEAT-035](FEAT-035-retencao-avisos-git-notice-mcp-hub.md) | Feature | `ICEBOX` | Retenção de avisos encerrados no canal `git_notice` do `mcp-hub` | Desenhar retenção segura antes do uso contínuo do canal | 2026-12-23 |

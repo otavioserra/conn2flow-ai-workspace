@@ -1,7 +1,7 @@
 ---
 id: "FEAT-046"
 title: "Painel do VS Code envia --confirmar-remoto após o aceite da pessoa"
-status: "BACKLOG"
+status: "APPROVED"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
