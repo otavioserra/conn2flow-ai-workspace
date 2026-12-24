@@ -6,7 +6,7 @@
       "id": "conn2flow.release.manager",
       "label": "Preparar Gestor",
       "area": "release",
-      "effect": "local",
+      "effect": "remote",
       "editorRequired": true,
       "confirmation": true,
       "available": false

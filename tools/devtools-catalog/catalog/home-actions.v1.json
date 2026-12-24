@@ -14,9 +14,9 @@
   "notice": "Disponibilidade indica reuso seguro fora do VS Code; nunca concede autorização.",
   "summary": {
     "byEffect": {
-      "local": 47,
+      "local": 45,
       "read": 41,
-      "remote": 5,
+      "remote": 7,
       "unknown": 8
     },
     "byArea": {
@@ -3006,7 +3006,7 @@
       "id": "conn2flow.release.manager",
       "label": "Prepare Gestor Release",
       "area": "release",
-      "effect": "local",
+      "effect": "remote",
       "editorRequired": true,
       "confirmation": true,
       "available": false,
@@ -3022,7 +3022,7 @@
       "destructive": false,
       "unavailableBecause": [
         "uncertain",
-        "effect-local",
+        "effect-remote",
         "editor-required",
         "needs-adapter"
       ],
@@ -3037,13 +3037,13 @@
         ]
       },
       "evidence": "Prepara rascunho de release do Gestor (releasePolicy). O rascunho é salvo no estado do workspace antes de o formulário abrir.",
-      "notes": "Contrato mínimo REQ-111. O formulário não tem caixa de confirmação; o consumidor deve confirmar. O formulário de preparação oferece salvar e executar: nesse caso segue o mesmo gate e o mesmo modal final de release.executeManager, que publica."
+      "notes": "Efeito remoto desde a REQ-144, que muda o contrato mínimo da REQ-111. O formulário não tem caixa de confirmação; o consumidor deve confirmar. O formulário de preparação oferece salvar e executar: nesse caso segue o mesmo gate e o mesmo modal final de release.executeManager, que publica."
     },
     {
       "id": "conn2flow.release.installer",
       "label": "Prepare Gestor Installer Release",
       "area": "release",
-      "effect": "local",
+      "effect": "remote",
       "editorRequired": true,
       "confirmation": true,
       "available": false,
@@ -3059,7 +3059,7 @@
       "destructive": false,
       "unavailableBecause": [
         "uncertain",
-        "effect-local",
+        "effect-remote",
         "editor-required",
         "needs-adapter"
       ],

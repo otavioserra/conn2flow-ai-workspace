@@ -1,0 +1,2 @@
+# Script com CRLF não roda no Linux nem no WSL; vale também com core.autocrlf=true.
+*.sh text eol=lf

@@ -11,7 +11,13 @@ on:
       - '.claude/hooks/**'
       - '.claude/settings.json'
       - '.gemini/hooks.json'
+      - '.gemini/settings.json'
+      - '.agents/hooks.json'
       - '.codex/hooks.json'
+      - '.gitattributes'
+      # Examinados pela guarda de arquivos públicos.
+      - 'completions/**'
+      - 'memory/raw/**'
       - '.github/workflows/node-ci.yml'
   pull_request:
     paths:
@@ -23,7 +29,13 @@ on:
       - '.claude/hooks/**'
       - '.claude/settings.json'
       - '.gemini/hooks.json'
+      - '.gemini/settings.json'
+      - '.agents/hooks.json'
       - '.codex/hooks.json'
+      - '.gitattributes'
+      # Examinados pela guarda de arquivos públicos.
+      - 'completions/**'
+      - 'memory/raw/**'
       - '.github/workflows/node-ci.yml'
   workflow_dispatch:
 
@@ -56,7 +68,26 @@ jobs:
       - run: python -m pip --python .venv-mdd install -e tools/mdd-client
         working-directory: .
       - run: npm ci
+      # O build não apaga nada: sem esvaziar dist/, a sobra de uma fonte retirada passaria pela conferência.
+      - run: rm -rf dist
+        shell: bash
       - run: npm run build
+      # O Hub roda pelo dist/ versionado. O `git diff` ignora a diferença entre LF e CRLF do checkout do Windows.
+      - name: Conferir se o dist/ versionado está em dia com src/
+        shell: bash
+        run: |
+          falhou=0
+          git diff --exit-code -- dist || falhou=1
+          novos=$(git ls-files --others -- dist)
+          if [ -n "$novos" ]; then
+            echo "Arquivos gerados pelo build que não estão no Git:"
+            echo "$novos"
+            falhou=1
+          fi
+          if [ "$falhou" -ne 0 ]; then
+            echo "::error::mcp-hub/dist/ está diferente do que src/ gera. Rode 'npm ci' e 'npm run build' em mcp-hub e versione dist/, com os arquivos novos e as exclusões."
+            exit 1
+          fi
       # O padrão vai entre aspas para o Node expandi-lo. No `npm test`, o sh do Linux trata `**`
       # como `*` e, se existir um teste em subpasta, roda só ele.
       # Um arquivo de teste preso é encerrado em 4 minutos e aparece pelo nome; sem o limite, o job fica mudo
@@ -111,6 +142,9 @@ jobs:
       # Os passos seguintes rodam mesmo se um anterior falhar.
       - if: ${{ !cancelled() }}
         run: node scripts/tests/check-agent-rules.cjs
+      # Pacotes e tamanho dos arquivos versionados. A busca por dado pessoal depende do usuário e fica no comando local, antes do commit.
+      - if: ${{ !cancelled() }}
+        run: node scripts/tests/check-public-paths.cjs --archives-and-size-only
       - if: ${{ !cancelled() }}
         run: node --test --test-timeout=480000 scripts/tests/check-pre-tool-guard.test.cjs
       # O catálogo não tem dependências: dispensa npm ci. Se `check` falhar porque a extensão mudou,

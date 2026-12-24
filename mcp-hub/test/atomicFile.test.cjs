@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
-const { BUSY_LIMIT_MS, createFile, createLockFile, replaceFile, withFileLock } = require('../dist/tools/atomicFile.js');
+const { BUSY_LIMIT_MS, createFile, createLockFile, replaceFile, withFileLock, withWaitLimit } = require('../dist/tools/atomicFile.js');
 const { approveTask, queueDispatch, queryTasks } = require('../dist/tools/taskQueue.js');
 const { ackSignal, emitSignal, readSignal } = require('../dist/tools/signals.js');
 const { answerChallenge, openChallenge } = require('../dist/tools/challenges.js');
@@ -228,6 +228,34 @@ test('trava da fila: dono vivo é esperado além das tentativas, até o limite; 
     assert.ok(performance.now() - started < 20000);
     assert.equal(fs.readFileSync(lock, 'utf8'), content);
   }
+});
+
+test('limite de espera esgotado: cada passo, inclusive a trava, ainda é tentado uma vez, e só uma', async t => {
+  const dir = tempDir(t);
+  const [lock, file] = [path.join(dir, 'x.lock'), path.join(dir, 'registro.json')];
+  platform(t, 'win32');
+  await withWaitLimit(0, async expired => {
+    assert.equal(expired(), true);
+    assert.equal(await withFileLock(lock, 50, 60000, 'presa', () => replaceFile(file, 'gravado')), true, 'trava livre ainda é obtida');
+    assert.equal(fs.readFileSync(file, 'utf8'), 'gravado');
+    assert.deepEqual(fs.readdirSync(dir), ['registro.json']);
+
+    const renaming = refuse(t, 'renameSync', () => true, ['EPERM'], { forever: true });
+    assert.throws(() => replaceFile(file, 'outro'), { code: 'EPERM' });
+    assert.equal(renaming.refused, 1);
+    renaming.stop();
+
+    fs.writeFileSync(lock, `${process.pid} agora`);
+    const open = fs.openSync;
+    let tries = 0;
+    fs.openSync = (...args) => { if (args[0] === lock) tries += 1; return open(...args); };
+    try {
+      await assert.rejects(withFileLock(lock, 50, 60000, 'presa', () => assert.fail('a operação não pode rodar sem a trava')), /^Error: presa$/);
+    } finally {
+      fs.openSync = open;
+    }
+    assert.equal(tries, 1);
+  });
 });
 
 test('fila, sinais e desafios esperam o dono vivo que o Windows atrasou', async t => {

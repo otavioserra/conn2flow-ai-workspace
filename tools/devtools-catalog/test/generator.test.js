@@ -67,6 +67,16 @@ test('contrato mínimo da REQ-111 para conn2flow.release.manager', { skip: !hasR
   for (const field of ['id', 'area', 'effect', 'editorRequired', 'confirmation', 'available']) assert.equal(action[field], minimal[field], field);
 });
 
+test('preparo de release: efeito remoto, com confirmação do consumidor e sem execução automática', { skip: !hasRealExtension }, () => {
+  // O formulário de preparo oferece salvar e executar, que publica.
+  const { catalog } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
+  for (const id of [RELEASE, 'conn2flow.release.installer']) {
+    const a = catalog.actions.find(action => action.id === id);
+    assert.deepEqual([a.effect, a.confirmation, a.available, a.reuseBasis], ['remote', true, false, 'future-adapter'], id);
+    assert.ok(a.unavailableBecause.includes('effect-remote'), id);
+  }
+});
+
 test('política conservadora de disponibilidade e confirmação', { skip: !hasRealExtension }, () => {
   const { catalog } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
   for (const a of catalog.actions) {
@@ -319,7 +329,7 @@ test('rodada 2: leitura de dados, interface do VS Code e adaptação futura', { 
   ]);
   assert.equal(catalog.summary.available, 15);
   assert.deepEqual(catalog.summary.byReuseBasis, { 'data-read': 19, 'editor-ui': 16, 'future-adapter': 66 });
-  assert.deepEqual(catalog.summary.byEffect, { local: 47, read: 41, remote: 5, unknown: 8 });
+  assert.deepEqual(catalog.summary.byEffect, { local: 45, read: 41, remote: 7, unknown: 8 });
   assert.equal(catalog.source.rulesVersion, '1.2.0');
 });
 

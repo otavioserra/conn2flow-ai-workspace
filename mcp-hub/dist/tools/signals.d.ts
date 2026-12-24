@@ -55,11 +55,6 @@ export interface EmitSignalArgs extends SignalRefArgs {
 export interface AckSignalArgs extends SignalRefArgs {
     receiver: SignalParty;
 }
-/**
- * Lock contention codes. On Windows a lock file that another process is
- * deleting can briefly answer EPERM/EACCES instead of EEXIST; both mean "busy".
- */
-export declare function isLockBusy(err: any): boolean;
 /** Read-only lookup of the task; the record is never written here. */
 export declare function loadTask(queueDir: string, taskId: string): Promise<QueueTaskRecord>;
 /**

@@ -1,4 +1,5 @@
 import { answerChallenge, isChallengeId, type AnswerChallengeResult, type ChallengeDeps } from './tools/challenges.js';
+import { withWaitLimit } from './tools/atomicFile.js';
 import { QUEUE_DIR_ENV, resolveQueueDir } from './tools/taskQueue.js';
 
 /**
@@ -8,8 +9,15 @@ import { QUEUE_DIR_ENV, resolveQueueDir } from './tools/taskQueue.js';
  *
  * Requires C2F_HUB_QUEUE_DIR. Always exits 0 and never blocks the prompt. Writes
  * at most one sanitized JSON line on stdout, only for answered / mismatch /
- * locked / expired, built from a fixed catalogue: the prompt is never echoed.
+ * locked / expired / not confirmed in time, built from a fixed catalogue: the
+ * prompt is never echoed.
  */
+
+/**
+ * Longest total wait of the hook (REQ-144). Claude Code kills a UserPromptSubmit hook at 30 s, which would lose
+ * the reply in silence and could leave a lock behind. Only this hook has the limit; the other operations keep theirs.
+ */
+export const HOOK_WAIT_MS = 20000;
 
 const NOTICE_SUFFIX = 'Isto não autoriza nenhuma ação.';
 
@@ -18,7 +26,8 @@ export const HOOK_MESSAGES = Object.freeze({
   answered: (id: string) => `Hub: resposta móvel correlacionada ao desafio ${id}; sinal emitido. ${NOTICE_SUFFIX}`,
   mismatch: (id: string, left: number) => `Hub: código incorreto para o desafio ${id}; restam ${left} tentativa(s). ${NOTICE_SUFFIX}`,
   locked: (id: string) => `Hub: desafio ${id} bloqueado após tentativas incorretas; nenhum sinal emitido. ${NOTICE_SUFFIX}`,
-  expired: (id: string) => `Hub: desafio ${id} expirado; nenhum sinal emitido. ${NOTICE_SUFFIX}`
+  expired: (id: string) => `Hub: desafio ${id} expirado; nenhum sinal emitido. ${NOTICE_SUFFIX}`,
+  timeout: () => `Hub: não foi possível confirmar a tempo a resposta ao desafio; envie o mesmo código de novo. Se o aviso se repetir, confira o desafio e a trava da fila. ${NOTICE_SUFFIX}`
 });
 
 export interface HookIo {
@@ -30,6 +39,8 @@ export interface HookIo {
 export interface HookOptions {
   env?: NodeJS.ProcessEnv;
   deps?: ChallengeDeps;
+  /** Replaces HOOK_WAIT_MS in tests. */
+  waitMs?: number;
 }
 
 function contextFor(outcome: AnswerChallengeResult): string | null {
@@ -69,16 +80,22 @@ export async function runChallengeHook(input: string, options: HookOptions = {})
     return done('', 'challengeHook: invalid hook input; skipped\n');
   }
   if (typeof prompt !== 'string') return done('', 'challengeHook: hook input without prompt; skipped\n');
-  let outcome: AnswerChallengeResult;
-  try {
-    outcome = await answerChallenge({ reply: prompt }, queueDir, options.deps);
-  } catch {
-    return done('', 'challengeHook: internal error; skipped\n');
-  }
-  const context = contextFor(outcome);
-  if (context === null) return done();
-  const line = JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } });
-  return done(`${line}\n`);
+  const reply = prompt;
+  const dir = queueDir;
+  const notice = (context: string) => `${JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } })}\n`;
+  return withWaitLimit(options.waitMs ?? HOOK_WAIT_MS, async expired => {
+    let outcome: AnswerChallengeResult;
+    try {
+      outcome = await answerChallenge({ reply }, dir, options.deps);
+    } catch {
+      // The reply may already be recorded, when only the release of the lock failed: the notice does not say otherwise.
+      // Sending the code again is safe: a finished challenge ignores it, and an interrupted one is completed by it.
+      if (expired()) return done(notice(HOOK_MESSAGES.timeout()), 'challengeHook: wait limit reached; not confirmed\n');
+      return done('', 'challengeHook: internal error; skipped\n');
+    }
+    const context = contextFor(outcome);
+    return context === null ? done() : done(notice(context));
+  });
 }
 
 function readStdin(): Promise<string> {

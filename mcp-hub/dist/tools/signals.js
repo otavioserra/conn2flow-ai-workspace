@@ -34,15 +34,14 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SIGNAL_CODE_BY_TARGET = exports.SIGNAL_SCHEMA = void 0;
-exports.isLockBusy = isLockBusy;
 exports.loadTask = loadTask;
 exports.emitSignal = emitSignal;
 exports.ackSignal = ackSignal;
 exports.listSignals = listSignals;
 exports.readSignal = readSignal;
-const crypto = __importStar(require("node:crypto"));
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
+const atomicFile_js_1 = require("./atomicFile.js");
 const taskQueue_js_1 = require("./taskQueue.js");
 const challengeNonces_js_1 = require("./challengeNonces.js");
 /**
@@ -77,16 +76,9 @@ const PARTIES = ['codex', 'claude'];
 const MIN_TTL = 1;
 const MAX_TTL = 300;
 const LOCK_RETRIES = 200;
-const LOCK_WAIT_MS = 10;
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+/** Longest section under this lock when Windows refuses every step: one record and the release of two locks, 10 s. */
+const LIVE_OWNER_MS = 15000;
 const opposite = (party) => (party === 'codex' ? 'claude' : 'codex');
-/**
- * Lock contention codes. On Windows a lock file that another process is
- * deleting can briefly answer EPERM/EACCES instead of EEXIST; both mean "busy".
- */
-function isLockBusy(err) {
-    return !!err && (err.code === 'EEXIST' || (process.platform === 'win32' && (err.code === 'EPERM' || err.code === 'EACCES')));
-}
 /** Accepts exactly the listed fields (plus the optional ones): missing or extra fields are rejected. */
 function strictArgs(args, fields, optional = []) {
     if (args === null || typeof args !== 'object' || Array.isArray(args)) {
@@ -149,58 +141,16 @@ function signalPaths(queueDir, task, nonce) {
         lockFile: assertInside(locksDir, path.join(locksDir, `signal__${task.taskKey}__${nonce}.lock`))
     };
 }
-function tempName(file) {
-    return `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-}
 /** Creates the file atomically; false when it already exists (never overwrites). */
 function createExclusive(file, signal) {
-    const temp = tempName(file);
-    fs.writeFileSync(temp, JSON.stringify(signal, null, 2), { encoding: 'utf-8', flag: 'wx' });
-    try {
-        fs.linkSync(temp, file);
-        return true;
-    }
-    catch (err) {
-        if (err && err.code === 'EEXIST')
-            return false;
-        throw err;
-    }
-    finally {
-        fs.unlinkSync(temp);
-    }
+    return (0, atomicFile_js_1.createFile)(file, JSON.stringify(signal, null, 2));
 }
 function replaceSignal(file, signal) {
-    const temp = tempName(file);
-    fs.writeFileSync(temp, JSON.stringify(signal, null, 2), { encoding: 'utf-8', flag: 'wx' });
-    fs.renameSync(temp, file);
+    (0, atomicFile_js_1.replaceFile)(file, JSON.stringify(signal, null, 2));
 }
 /** Serializes mutations of one signal across calls and processes; stale locks are reported, never removed. */
-async function withSignalLock(lockFile, fn) {
-    for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
-        let handle = null;
-        try {
-            handle = fs.openSync(lockFile, 'wx');
-        }
-        catch (err) {
-            if (isLockBusy(err)) {
-                await sleep(LOCK_WAIT_MS);
-                continue;
-            }
-            throw err;
-        }
-        try {
-            fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
-            fs.closeSync(handle);
-            handle = null;
-            return await fn();
-        }
-        finally {
-            if (handle !== null)
-                fs.closeSync(handle);
-            fs.unlinkSync(lockFile);
-        }
-    }
-    throw new Error(`Signal is locked by another operation (${lockFile}); inspect it before removing.`);
+function withSignalLock(lockFile, fn) {
+    return (0, atomicFile_js_1.withFileLock)(lockFile, LOCK_RETRIES, LIVE_OWNER_MS, `Signal is locked by another operation (${lockFile}); inspect it before removing.`, fn);
 }
 /** Takes several signal locks in a fixed (sorted) order so two emitters never wait on each other crosswise. */
 async function withSignalLocks(lockFiles, fn) {

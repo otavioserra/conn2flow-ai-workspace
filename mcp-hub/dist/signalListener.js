@@ -46,6 +46,7 @@ const node_child_process_1 = require("node:child_process");
 const crypto = __importStar(require("node:crypto"));
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
+const atomicFile_js_1 = require("./tools/atomicFile.js");
 const signals_js_1 = require("./tools/signals.js");
 const taskQueue_js_1 = require("./tools/taskQueue.js");
 /**
@@ -190,7 +191,7 @@ function evaluateCodexOutput(stdout, expected) {
         return { ok: false, reason: 'unexpected_message' };
     return { ok: true };
 }
-function runCodex(codex, prompt, expected, timeoutMs) {
+function runCodex(codex, prompt, expected, deadline) {
     return new Promise(resolve => {
         const env = { ...process.env };
         delete env[taskQueue_js_1.QUEUE_DIR_ENV];
@@ -210,10 +211,11 @@ function runCodex(codex, prompt, expected, timeoutMs) {
             clearTimeout(timer);
             resolve(value);
         };
+        // Counted from here: starting the process is synchronous and may have used part of the time.
         const timer = setTimeout(() => {
             failure = 'timeout';
             child.kill();
-        }, Math.max(1, timeoutMs));
+        }, Math.max(1, deadline - Date.now()));
         child.on('error', () => finish({ ok: false, reason: 'spawn_error' }));
         child.stdout.setEncoding('utf-8');
         child.stdout.on('data', (chunk) => {
@@ -240,20 +242,14 @@ function acquireLock(queueDir, taskId, nonce) {
     fs.mkdirSync(dir, { recursive: true });
     const file = path.join(dir, `listener__${taskId}__${nonce}.lock`);
     const token = crypto.randomBytes(16).toString('hex');
-    try {
-        fs.writeFileSync(file, `${process.pid} ${token}\n`, { encoding: 'utf-8', flag: 'wx' });
-    }
-    catch (err) {
-        if (err && err.code === 'EEXIST')
-            return null;
-        throw err;
-    }
-    return { file, token };
+    return (0, atomicFile_js_1.createLockFile)(file, `${process.pid} ${token}\n`) ? { file, token } : null;
 }
 function releaseLock(lock) {
     try {
-        if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token))
-            fs.unlinkSync(lock.file);
+        (0, atomicFile_js_1.retryWindowsBusy)(() => {
+            if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token))
+                fs.unlinkSync(lock.file);
+        });
     }
     catch {
         // Lock already gone or replaced: leave whatever is there untouched.
@@ -322,11 +318,10 @@ async function runListener(options) {
             return done(again.kind === 'absent' ? 'invalid_signal' : outcomeOf(again.kind));
         const signal = again.signal;
         const deliveryMs = detectedAt - Date.parse(signal.createdAt);
-        const remaining = deadline - Date.now();
-        if (remaining <= 0)
-            return done('timeout', { batchId: signal.batchId, deliveryMs });
+        if (Date.now() >= deadline)
+            return done('timeout', { batchId: signal.batchId, deliveryMs, reason: 'timeout' });
         const codexStart = Date.now();
-        const run = await runCodex(codex, buildPrompt(signal.batchId, signal.taskId), expectedAck(signal.batchId, signal.taskId), remaining);
+        const run = await runCodex(codex, buildPrompt(signal.batchId, signal.taskId), expectedAck(signal.batchId, signal.taskId), deadline);
         const codexMs = Date.now() - codexStart;
         const base = { batchId: signal.batchId, deliveryMs, codexMs };
         if (!run.ok)

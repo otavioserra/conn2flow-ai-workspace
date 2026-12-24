@@ -45,6 +45,7 @@ exports.requireQueueDir = requireQueueDir;
 const crypto = __importStar(require("node:crypto"));
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
+const atomicFile_js_1 = require("./atomicFile.js");
 /**
  * Isolated, correlated task queue (REQ-105 / BATCH-107 E3).
  *
@@ -71,7 +72,8 @@ const TASK_ID_PATTERN = /^task-\d+-[a-z0-9]+$/;
 const ACTOR_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 ._@:-]{0,79}$/;
 const MAX_ATTEMPT = 99;
 const LOCK_RETRIES = 200;
-const LOCK_WAIT_MS = 10;
+/** Longest section under this lock when Windows refuses every step: a receipt, the record and the release, 12.5 s. */
+const LIVE_OWNER_MS = 15000;
 /** Absolute queue directory from the environment, or null for the historical mode. */
 function resolveQueueDir(env = process.env) {
     const value = env[exports.QUEUE_DIR_ENV];
@@ -116,29 +118,9 @@ function ensureQueue(queueDir) {
 function randomSuffix(bytes = 6) {
     return crypto.randomBytes(bytes).toString('hex');
 }
-/** Writes a new file atomically and fails if it already exists (no overwrite). */
-function createExclusive(file, content) {
-    const temp = `${file}.${process.pid}.${randomSuffix()}.tmp`;
-    fs.writeFileSync(temp, content, { encoding: 'utf-8', flag: 'wx' });
-    try {
-        fs.linkSync(temp, file);
-        return true;
-    }
-    catch (err) {
-        if (err && err.code === 'EEXIST') {
-            return false;
-        }
-        throw err;
-    }
-    finally {
-        fs.unlinkSync(temp);
-    }
-}
 /** Replaces an existing record atomically (temp file + rename). */
 function replaceRecord(file, record) {
-    const temp = `${file}.${process.pid}.${randomSuffix()}.tmp`;
-    fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-    fs.renameSync(temp, file);
+    (0, atomicFile_js_1.replaceFile)(file, JSON.stringify(record, null, 2));
 }
 function readRecord(file) {
     const parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
@@ -147,38 +129,13 @@ function readRecord(file) {
     }
     return parsed;
 }
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 /**
  * Serializes mutations of one task across calls and processes. A lock left by a
  * crashed process is reported, never removed automatically.
  */
-async function withTaskLock(queueDir, taskKey, fn) {
+function withTaskLock(queueDir, taskKey, fn) {
     const lockFile = path.join(queuePaths(queueDir).locks, `${taskKey}.lock`);
-    for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
-        let handle = null;
-        try {
-            handle = fs.openSync(lockFile, 'wx');
-        }
-        catch (err) {
-            if (err && err.code === 'EEXIST') {
-                await sleep(LOCK_WAIT_MS);
-                continue;
-            }
-            throw err;
-        }
-        try {
-            fs.writeSync(handle, `${process.pid} ${new Date().toISOString()}`);
-            fs.closeSync(handle);
-            handle = null;
-            return fn();
-        }
-        finally {
-            if (handle !== null)
-                fs.closeSync(handle);
-            fs.unlinkSync(lockFile);
-        }
-    }
-    throw new Error(`Task ${taskKey} is locked by another operation (${lockFile}); inspect it before removing.`);
+    return (0, atomicFile_js_1.withFileLock)(lockFile, LOCK_RETRIES, LIVE_OWNER_MS, `Task ${taskKey} is locked by another operation (${lockFile}); inspect it before removing.`, fn);
 }
 function taskFileFor(queueDir, taskKey) {
     return path.join(queuePaths(queueDir).tasks, `${taskKey}.json`);
@@ -262,7 +219,7 @@ async function queueDispatch(args, queueDir) {
         receiptIds: [],
         history: [{ at: now, event: 'dispatched', by: null }]
     };
-    if (createExclusive(taskFile, JSON.stringify(record, null, 2))) {
+    if ((0, atomicFile_js_1.createFile)(taskFile, JSON.stringify(record, null, 2))) {
         return { ...record, idempotent: false };
     }
     const existing = readRecord(taskFile);
@@ -372,7 +329,7 @@ async function queueReportCompletion(args, queueDir) {
         };
         const receiptDir = path.join(queuePaths(queueDir).receipts, record.taskKey);
         fs.mkdirSync(receiptDir, { recursive: true });
-        if (!createExclusive(path.join(receiptDir, `${receiptId}.json`), JSON.stringify(receipt, null, 2))) {
+        if (!(0, atomicFile_js_1.createFile)(path.join(receiptDir, `${receiptId}.json`), JSON.stringify(receipt, null, 2))) {
             throw new Error(`Receipt ${receiptId} already exists`);
         }
         record.receiptIds.push(receiptId);

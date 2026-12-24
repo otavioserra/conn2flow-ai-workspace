@@ -48,6 +48,7 @@ const crypto = __importStar(require("node:crypto"));
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
 const signalListener_js_1 = require("./signalListener.js");
+const atomicFile_js_1 = require("./tools/atomicFile.js");
 const signals_js_1 = require("./tools/signals.js");
 const taskQueue_js_1 = require("./tools/taskQueue.js");
 /**
@@ -96,6 +97,8 @@ const TURN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const MAX_LINE_BYTES = 1024 * 1024;
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 const INTERRUPT_GRACE_MS = 1000;
+/** A write slower than this waited for Windows; also the time given to read what arrived meanwhile. */
+const SLOW_WRITE_MS = 50;
 const EXIT_GRACE_MS = 200;
 const KILL_WAIT_MS = 1000;
 const MAX_HISTORY = 20;
@@ -168,31 +171,13 @@ function turnRecordPath(queueDir, taskKey, nonce) {
     const dir = assertInside(turnsDir, path.join(turnsDir, taskKey));
     return assertInside(dir, path.join(dir, `${nonce}.json`));
 }
-function tempName(file) {
-    return `${file}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-}
 /** Atomic exclusive creation (temp + hard link); false when the record already exists. Never overwrites. */
 function createTurnRecordExclusive(file, record) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    const temp = tempName(file);
-    fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-    try {
-        fs.linkSync(temp, file);
-        return true;
-    }
-    catch (err) {
-        if (err && err.code === 'EEXIST')
-            return false;
-        throw err;
-    }
-    finally {
-        fs.unlinkSync(temp);
-    }
+    return (0, atomicFile_js_1.createFile)(file, JSON.stringify(record, null, 2));
 }
 function replaceTurnRecord(file, record) {
-    const temp = tempName(file);
-    fs.writeFileSync(temp, JSON.stringify(record, null, 2), { encoding: 'utf-8', flag: 'wx' });
-    fs.renameSync(temp, file);
+    (0, atomicFile_js_1.replaceFile)(file, JSON.stringify(record, null, 2));
 }
 /** null = absent; 'unreadable' = exists but cannot be trusted. */
 function readTurnRecord(file, taskId, taskKey) {
@@ -246,20 +231,14 @@ function acquireLock(queueDir, taskId, nonce) {
     fs.mkdirSync(dir, { recursive: true });
     const file = path.join(dir, `bridge__${taskId}__${nonce}.lock`);
     const token = crypto.randomBytes(16).toString('hex');
-    try {
-        fs.writeFileSync(file, `${process.pid} ${token}\n`, { encoding: 'utf-8', flag: 'wx' });
-    }
-    catch (err) {
-        if ((0, signals_js_1.isLockBusy)(err))
-            return null;
-        throw err;
-    }
-    return { file, token };
+    return (0, atomicFile_js_1.createLockFile)(file, `${process.pid} ${token}\n`) ? { file, token } : null;
 }
 function releaseLock(lock) {
     try {
-        if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token))
-            fs.unlinkSync(lock.file);
+        (0, atomicFile_js_1.retryWindowsBusy)(() => {
+            if (fs.readFileSync(lock.file, 'utf-8').includes(lock.token))
+                fs.unlinkSync(lock.file);
+        });
     }
     catch {
         // Lock already gone or replaced: leave whatever is there untouched.
@@ -553,7 +532,18 @@ async function deliver(codex, threadId, prompt, expected, deadline, beforeTurnSt
         // Synchronous from here to the write: re-check idle, persist "sent", then send exactly one turn/start.
         if (status !== 'idle' || blocked())
             return fail('busy_timeout');
+        const persisting = performance.now();
         beforeTurnStart();
+        if (performance.now() - persisting > SLOW_WRITE_MS) {
+            // Windows held the record: read what arrived meanwhile and decide again before sending.
+            await client.waitFor(blocked, Date.now() + SLOW_WRITE_MS);
+            if (client.serverRequests > 0)
+                return fail('server_request');
+            if (status !== 'idle' || blocked())
+                return fail('busy_timeout');
+            if (Date.now() >= deadline)
+                return fail('timeout');
+        }
         sent = true;
         turnStartedAt = Date.now();
         const turnStart = await client.request('turn/start', {

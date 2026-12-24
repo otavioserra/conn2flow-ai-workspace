@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 
@@ -18,13 +19,31 @@ const LOCK_WAIT_MS = 10;
 const pause = new Int32Array(new SharedArrayBuffer(4));
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
+/** Release of a challenge lock and of the signal lock inside it: each may need the whole BUSY_LIMIT_MS. */
+const RELEASE_RESERVE_MS = 2 * BUSY_LIMIT_MS;
+const waitLimit = new AsyncLocalStorage<number>();
+
+/** When the waits of the current caller have to end; Infinity outside withWaitLimit. */
+const waitDeadline = () => waitLimit.getStore() ?? Infinity;
+
+/**
+ * Runs `fn` with `totalMs` for all its waits together: lock files, refused steps and nested locks (REQ-144).
+ * The waits stop early enough to leave time to release up to two nested locks, which is the only step that may
+ * still wait after that, so giving up does not leave a lock behind. Past the limit, each step is tried once.
+ * Other callers in the same process are not affected. `expired` tells whether the waits have run out.
+ */
+export function withWaitLimit<T>(totalMs: number, fn: (expired: () => boolean) => Promise<T>): Promise<T> {
+  const deadline = performance.now() + totalMs - RELEASE_RESERVE_MS;
+  return waitLimit.run(deadline, () => fn(() => performance.now() >= deadline));
+}
+
 export function isWindowsBusy(err: any): boolean {
   return process.platform === 'win32' && !!err && ['EPERM', 'EACCES', 'EBUSY'].includes(err.code);
 }
 
 /** Synchronous on purpose, to keep the caller's sequence of steps: it blocks the event loop, at most for the limit. */
 export function retryWindowsBusy<T>(action: () => T): T {
-  const deadline = performance.now() + BUSY_LIMIT_MS;
+  const deadline = Math.min(performance.now() + BUSY_LIMIT_MS, waitDeadline());
   for (;;) {
     try {
       return action();
@@ -110,6 +129,7 @@ export function createLockFile(file: string, content: string): boolean {
   return true;
 }
 
+/** Not bound by withWaitLimit, which reserves the time for it. */
 async function removeOwnLock(lockFile: string): Promise<void> {
   const deadline = performance.now() + BUSY_LIMIT_MS;
   for (;;) {
@@ -150,12 +170,14 @@ function ownerMayBeAlive(lockFile: string): boolean {
  *
  * After `retries`, it goes on waiting only for an owner that may be alive, up to `liveOwnerMs` in all: that
  * owner may be waiting for Windows too, so the limit has to exceed the longest section it protects.
+ * Inside withWaitLimit, it gives up at that limit in any case.
  */
 export async function withFileLock<T>(lockFile: string, retries: number, liveOwnerMs: number, lockedMessage: string, fn: () => T | Promise<T>): Promise<T> {
   let refusal: any = null;
   let existed = false;
   const deadline = performance.now() + liveOwnerMs;
-  for (let attempt = 0; attempt < retries || (existed && performance.now() < deadline && ownerMayBeAlive(lockFile)); attempt += 1) {
+  const mayWait = () => performance.now() < waitDeadline();
+  for (let attempt = 0; attempt === 0 || (mayWait() && (attempt < retries || (existed && performance.now() < deadline && ownerMayBeAlive(lockFile)))); attempt += 1) {
     let handle: number;
     try {
       handle = fs.openSync(lockFile, 'wx');
