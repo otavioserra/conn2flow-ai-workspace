@@ -32,3 +32,7 @@ A Onda 7 constava como encerrada tecnicamente com a Node CI vermelha na `main` (
 ## Situação após a Onda 8 (23/12/2026)
 
 Regra cumprida à mão no fechamento: CIs verdes com link e relatório sem marcador pendente ([REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md)). Falta a recusa automática no `mdd` ou no preflight e a regra nas skills (Onda 9).
+
+## Situação após a Onda 9 (24/12/2026)
+
+Itens 1 e 2 feitos: o `mdd req report-gate` recusa relatório fechado com marcador de pendência, e as skills exigem CI verde com link (`REQ-146` / `BATCH-148`, commit `6a6e5d9`). O comando não roda sozinho nem consulta as CIs. Aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)).

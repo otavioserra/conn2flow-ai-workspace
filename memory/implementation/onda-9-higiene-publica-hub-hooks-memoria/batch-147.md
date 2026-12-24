@@ -5,8 +5,8 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Trava registrada em .agents/hooks.json e .gemini/settings.json, na matriz e nos kits Gemini. Revisão favorável com ressalvas; faltam sessão real e homologação."
-summary_medium: "REQ-145 (Onda 9, DEC-008 / REP-039 decisão Master 2 / FEAT-040) implementada, com testes verdes em Windows e Ubuntu (WSL).\nSem prova em sessão real de Antigravity e Gemini CLI."
+summary_short: "Trava registrada em .agents/hooks.json e .gemini/settings.json, na matriz e nos kits Gemini. Revisão favorável com ressalvas e CI verde; faltam sessão real e homologação."
+summary_medium: "REQ-145 (Onda 9, DEC-008 / REP-039 decisão Master 2 / FEAT-040) publicada em f70c369, com Node CI verde em Windows e Ubuntu.\nSem prova em sessão real de Antigravity e Gemini CLI."
 request: "REQ-145"
 ---
 
@@ -21,11 +21,12 @@ request: "REQ-145"
 - [x] Espelhar nos kits Gemini PT-BR e EN em `templates/`.
 - [x] Ampliar `scripts/tests/check-pre-tool-guard.test.cjs` e validar `check-agent-rules.cjs`.
 - [x] Revisão independente favorável (com ressalvas, tratadas na rodada 2).
+- [x] Commit `f70c369`, com CI verde: [Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957). A MDD Python não dispara para estes arquivos.
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 · Executor C (24/12/2026)
 
-Base `36b7727`. Sem commit: o Git é de outro agente. Os scripts `pre-tool-guard.*` não foram alterados.
+Base `36b7727`. Publicado depois, em `f70c369`. Os scripts `pre-tool-guard.*` não foram alterados.
 
 ### Contratos, consultados em 24/12/2026
 
@@ -120,7 +121,7 @@ Set-Content "$t\a.txt" 'teste'
 
 ## Rodada 2 · Executor C (24/12/2026)
 
-Base `0747f97`. Sem commit. Mudaram `GEMINI.md` dos dois kits (aviso de que o instalador não entrega `.agents/hooks.json`), a suíte (bloco `context` dos kits) e este lote.
+Base `0747f97`. Publicada em `f70c369`. Conferida pela coordenação, sem nova revisão independente. Mudaram `GEMINI.md` dos dois kits (aviso de que o instalador não entrega `.agents/hooks.json`), a suíte (bloco `context` dos kits) e este lote.
 
 | Verificação | Aprovados / falhas / pulados |
 | --- | --- |
@@ -128,3 +129,7 @@ Base `0747f97`. Sem commit. Mudaram `GEMINI.md` dos dois kits (aviso de que o in
 | Suíte da trava, Ubuntu (WSL), clone em `0747f97`, sem pwsh | 24 / 0 / 2 |
 | `check-agent-rules.cjs`, Windows e Ubuntu | saída 0 |
 | Mutação nova: `context` removido no kit PT-BR e no EN | detectada nos dois |
+
+## CI publicada · 24/12/2026
+
+[Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957), commit `f70c369`: 6 de 6 jobs verdes. Suíte da trava com 39 / 0 / 1 no Windows e 31 / 0 / 2 no Ubuntu. Retorno: [REP-040](../../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md).

@@ -29,3 +29,7 @@ Os arquivos lidos no início de cada sessão cresceram além das próprias regra
 1. Limitar `CURRENT.md` a uma tela: onda vigente, próxima ação e links.
 2. Arquivar somente itens homologados ou concluídos, com reparo de links, conforme CR-003 e DEC-136.
 3. Não arquivar lotes à espera de homologação: a fila de janeiro está em [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md).
+
+## Situação após a Onda 9 (24/12/2026)
+
+`CURRENT.md` caiu de 26,7 KB para menos de 4 KB, o índice do backlog ficou separado por situação e 7 itens homologados foram arquivados (`REQ-146` / `BATCH-148`, commit `ecf8343`). Aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)).

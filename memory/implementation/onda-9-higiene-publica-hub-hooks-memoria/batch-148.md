@@ -1,12 +1,12 @@
 ---
 id: "BATCH-148"
 title: "Memória enxuta (CURRENT.md e BACKLOG-INDEX.md, FEAT-043) e gate anti-PENDENTE com CI verde (FEAT-041)"
-status: "in-progress"
+status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Lote reservado para a REQ-146: gate FEAT-041 no mdd-client e skills PT/EN + enxugamento de CURRENT.md e BACKLOG-INDEX.md (FEAT-043)."
-summary_medium: "Lote reservado para a REQ-146 (Onda 9, DEC-008 / FEAT-041 / FEAT-043).\nArquiva somente os 7 itens COMPLETED homologados; preserva todos os pendentes."
+summary_short: "Relatório fechado com marcador pendente é recusado; CURRENT.md e backlog enxutos. Revisão favorável e CIs verdes; falta a homologação."
+summary_medium: "REQ-146 (Onda 9, FEAT-041 e FEAT-043) publicada em ecf8343 e 6a6e5d9.\nGate no mdd-client e nas skills PT/EN; só os 7 itens COMPLETED homologados foram arquivados.\nParecer favorável nas duas partes, com ressalvas na parte 2; CIs finais verdes; falta a homologação."
 request: "REQ-146"
 ---
 
@@ -20,7 +20,9 @@ request: "REQ-146"
 - [x] Implementar verificação anti-`[[PENDENTE` em relatórios fechados no `tools/mdd-client/` com testes (`pytest` >= 95%, `ruff` 0).
 - [x] Atualizar skills `c2f-persona-execution-architect` e `c2f-persona-reviewer` PT-BR/EN (`OVER: 0`, `sync-skills.cjs` matriz, `mdd eval` PASS).
 - [x] Enxugar `memory/human-requests/CURRENT.md` (`<= 4 KB`) e sanear `memory/backlog/BACKLOG-INDEX.md` arquivando apenas os 7 itens `COMPLETED` homologados com reparo de links.
-- [ ] Revisão independente favorável e CIs verdes.
+- [x] Revisão independente favorável: parte 1 em 2 rodadas; parte 2 em 1 rodada, com ressalvas.
+- [x] Commits `ecf8343` (parte 2) e `6a6e5d9` (parte 1).
+- [x] CIs verdes em `6a6e5d9`: [Node CI 51644125464](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125464), 6 de 6 jobs, e [MDD Python 51644125475](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125475), 4 de 4.
 - [ ] Homologação humana (Otávio).
 
 ## Parte 1 (itens 1 e 2 da REQ-146), 24/12/2026
@@ -61,9 +63,9 @@ O WSL rodou num clone temporário de `36b7727` só com os arquivos deste lote. A
 - O gate não roda sozinho na CI nem em hook: quem fecha a onda precisa executá-lo.
 - O executor não testou o Python 3.11; o Revisor testou no Linux.
 
-### Revisão independente da parte 1, 24/12/2026
+### Revisão independente da parte 1, rodada 1, 24/12/2026
 
-Parecer favorável com ressalvas. O Revisor aplicou 65 mutações, das quais os testes detectaram 41, e testou o Python 3.11 no Linux. A revisão geral do lote continua aberta.
+Parecer favorável com ressalvas. O Revisor aplicou 65 mutações, das quais os testes detectaram 41, e testou o Python 3.11 no Linux.
 
 ### Rodada 2 da parte 1
 
@@ -86,6 +88,10 @@ Parecer favorável com ressalvas. O Revisor aplicou 65 mutações, das quais os 
 | Skills dos 8 satélites | SHA-256 iguais antes e depois |
 
 Uma primeira rodada no WSL teve 1 falha, em `test_external_paths_are_not_read`: o teste depende de temporários sob `/tmp` e o executor os havia posto em `/dev/shm`. Com `/tmp`, a suíte inteira passou.
+
+### Revisão independente da parte 1, rodada 2, 24/12/2026
+
+Parecer favorável. Ficaram duas notas de prioridade baixa para o Master: o `req preflight` pode ter a mesma falha de cp1252, o que não foi testado, e o `report-gate` fica lento com uma linha artificial de 1.000 marcadores sem fechamento.
 
 ## Parte 2 (item 3 da REQ-146), 24/12/2026
 
@@ -114,6 +120,10 @@ O `mdd compact` recusa `memory/backlog/`. O `ai:archive-memory` do Core, em simu
 
 ### Limites
 
-- Falta rodar `mdd index` no fechamento para corrigir `memory/backlog/index.md`.
-- `check-public-paths.cjs` só lê arquivos rastreados; os 8 novos serão conferidos no stage.
+- O `mdd index` já foi rodado e corrigiu `memory/backlog/index.md`.
+- `check-public-paths.cjs` só lê arquivos rastreados; os 8 novos dependiam da conferência no stage, antes do commit.
 - `validate-public-docs.cjs` já falhava antes do lote e a saída não mudou.
+
+### Revisão independente da parte 2, 24/12/2026
+
+Parecer favorável com ressalvas, em 1 rodada. A homologação continua pendente. Retorno: [REP-040](../../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md).

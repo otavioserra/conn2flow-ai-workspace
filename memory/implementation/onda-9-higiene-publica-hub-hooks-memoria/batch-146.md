@@ -5,8 +5,8 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "challengeHook limitado a 20 s, dist/ do Hub em dia e conferido na CI, *.sh em LF e catálogo remote. Faltam revisão, CI e homologação."
-summary_medium: "REQ-144 (Onda 9) implementada e provada em clones no Windows e no Linux.\nSuíte do Hub sem falhas nos dois sistemas; a conferência do dist/ reprovou os cinco defeitos simulados.\nFaltam a revisão independente, a CI publicada e a homologação."
+summary_short: "challengeHook limitado a 20 s, dist/ do Hub em dia e conferido na CI, *.sh em LF e catálogo remote. Revisão favorável e CIs verdes; falta a homologação."
+summary_medium: "REQ-144 (Onda 9) implementada e provada em clones no Windows e no Linux.\nSuíte do Hub sem falhas nos dois sistemas; a conferência do dist/ reprovou os cinco defeitos simulados.\nParecer favorável na rodada 2 e CIs verdes em 0747f97; falta a homologação."
 request: "REQ-144"
 ---
 
@@ -14,7 +14,7 @@ request: "REQ-144"
 
 [REQ-144](../../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-144.md) · [Guia da Onda 9](../../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md).
 
-Executado em 24/12/2026 pelo Executor B, a partir de `36b7727`. Sem commit: o commit é de outro agente.
+Executado em 24/12/2026 pelo Executor B, a partir de `36b7727`. Publicado em `0747f97`.
 
 ## Live Todo List
 
@@ -24,9 +24,9 @@ Executado em 24/12/2026 pelo Executor B, a partir de `36b7727`. Sem commit: o co
 - [x] Classificar `release.manager` e `release.installer` como `remote` e validar `npm test` + `npm run check`.
 - [x] Atualizar `node-ci.yml` (conferência de `mcp-hub/dist/` e guarda pública da `REQ-143`) e `mdd-python.yml` (actions).
 - [x] Corrigir as ressalvas da rodada 1 da revisão independente.
-- [ ] Versionar `mcp-hub/dist/`, com os 2 arquivos novos (commit da onda).
+- [x] Versionar `mcp-hub/dist/`, com os 2 arquivos novos: `0747f97`.
 - [x] Revisão independente favorável.
-- [ ] CIs verdes.
+- [x] CIs verdes em `0747f97`: [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629).
 - [ ] Homologação humana (Otávio).
 
 ## Limite do `challengeHook`
@@ -81,7 +81,7 @@ Clones em `D:` e no WSL. Node 24.21.0 no Windows e 22.24.0 no Linux.
 
 ## Limites
 
-- A CI publicada não rodou. O Executor B não tinha o `actionlint`; o revisor o executou na rodada 1 (ver a revisão independente).
+- O Executor B não tinha o `actionlint`; o revisor o executou na rodada 1 (ver a revisão independente).
 - O limite cobre as esperas do hook. Disco travado ou a inicialização do Node não contam; para isso sobra a folga de 10 s até o corte do Claude Code.
 - Se o Windows recusar soltar a trava por mais de 2,5 s, ela fica no disco, como antes.
 - Passado o limite, um `.tmp` ainda ocupado pode ficar na fila. Ele é ignorado nas leituras.
@@ -92,9 +92,9 @@ Clones em `D:` e no WSL. Node 24.21.0 no Windows e 22.24.0 no Linux.
 - **Trava deixada por um processo morto.** O hook desiste em cerca de 8 s no Windows e 5 s no Linux (medição do revisor). Todo reenvio falha até alguém remover a trava.
 - **Recusa do Windows por mais de 2,5 s, antes dos 15 s.** O hook termina como erro interno, só no stderr.
 
-## Dependência de publicação
+## Dependência de publicação (atendida)
 
-O job `scripts-tests` só passa se este lote for no **mesmo push** da [REQ-143](../../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-143.md). Ele precisa do `check-public-paths.cjs` com o modo novo e dos `git rm --cached` daquela requisição.
+Os dois lotes foram no mesmo push. O job `scripts-tests` só passaria se este lote fosse no **mesmo push** da [REQ-143](../../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-143.md). Ele precisava do `check-public-paths.cjs` com o modo novo e dos `git rm --cached` daquela requisição.
 
 ## Pendências
 
@@ -127,4 +127,8 @@ O job `scripts-tests` só passa se este lote for no **mesmo push** da [REQ-143](
 
 ## Revisão independente · rodada 2 · 24/12/2026
 
-**Parecer: favorável.** As 6 mutações foram detectadas (6 de 6). O `dist/` recompilado saiu com diferença zero no Windows e no WSL. Na rodada 1, o `actionlint` 1.7.12 saiu com 0 nos dois workflows. As CIs publicadas e a homologação continuam pendentes.
+**Parecer: favorável.** As 6 mutações foram detectadas (6 de 6). O `dist/` recompilado saiu com diferença zero no Windows e no WSL. Na rodada 1, o `actionlint` 1.7.12 saiu com 0 nos dois workflows. A homologação continua pendente.
+
+## CI publicada · 24/12/2026
+
+[Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) (6 de 6 jobs) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629) (4 de 4 jobs) verdes em `0747f97`. Hub com 264 / 0 / 0 no Windows e 262 / 0 / 2 no Ubuntu; catálogo com 29 / 0 / 1 nos dois. Retorno: [REP-040](../../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md).

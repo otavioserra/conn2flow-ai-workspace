@@ -7,18 +7,13 @@ Cada item aparece em uma única seção. Concluídos e homologados ficam no [arq
 
 ## (a) Fila tática ativa da matriz (até 10 itens)
 
-FEAT-039 a FEAT-043 estão em entrega na [Onda 9](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md) e não foram homologados.
+FEAT-039 a FEAT-043 foram entregues na [Onda 9](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md) e passaram para a seção (b). Há cinco vagas nesta fila; o Master escolhe os próximos.
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [FEAT-039](FEAT-039-limpeza-desrastreamento-memory-raw-git.md) | Feature | `APPROVED` | Auditoria e desrastreamento seletivo de `memory/raw/` já versionado no Git | Retirada confirmada em `DEC-008`, em entrega na Onda 9 (`REQ-143` / `BATCH-145`), ainda sem fechamento | 2026-12-24 |
-| [FEAT-040](FEAT-040-trava-git-add-hook-exit-code.md) | Governança / Hooks | `APPROVED` | Trava de git add -A dos agentes não bloqueia de fato | Base entregue na Onda 8 (`REQ-140`). Antigravity e Gemini CLI em entrega na Onda 9 (`REQ-145` / `BATCH-147`), ainda sem fechamento. Satélites na Onda 10 | 2026-12-24 |
-| [FEAT-041](FEAT-041-fechamento-de-onda-com-ci-verde.md) | Governança / CI | `APPROVED` | Fechar onda somente com CI verde e relatório sem PENDENTE | Gate no `mdd-client` e nas skills PT/EN em entrega na Onda 9 (`REQ-146` / `BATCH-148`), ainda sem fechamento | 2026-12-24 |
-| [FEAT-042](FEAT-042-evidencias-pesadas-completions-repo-publico.md) | Governança / Git | `APPROVED` | Evidências pesadas e dados de projetos privados em completions/ | Retirada confirmada em `DEC-008`, em entrega na Onda 9 (`REQ-143` / `BATCH-145`), ainda sem fechamento. Sem reescrita de histórico | 2026-12-24 |
-| [FEAT-043](FEAT-043-enxugar-current-backlog-e-arquivamento.md) | Governança / Memória | `APPROVED` | Enxugar CURRENT.md, índice do backlog e itens concluídos | `CURRENT.md`, este índice e sete arquivamentos em entrega na Onda 9 (`REQ-146` / `BATCH-148`), ainda sem fechamento | 2026-12-24 |
 | [FEAT-046](FEAT-046-painel-vscode-envia-confirmacao-remota.md) | Feature | `BACKLOG` | Painel do VS Code envia `--confirmar-remoto` após o aceite da pessoa | Promover antes de usar o Core da REQ-437 em deploy remoto pelo painel | 2026-12-24 |
 | [FEAT-044](FEAT-044-fonte-unica-kits-satelites-e-documentacao.md) | Governança / Skills / Documentação | `ICEBOX` | Fonte única para kits, satélites, contagens e versões | README e CHANGELOG corrigidos na Onda 8 (`REQ-142` / `BATCH-144`); gerador, `docs/`, kits e satélites na Onda 10 | 2026-12-23 |
-| [FEAT-045](FEAT-045-protecao-indice-inbox-truncado-pela-metade.md) | Ferramental / Concorrência | `ICEBOX` | Blindagem contra leitura truncada (pela metade) do índice da inbox | Tratar escrita atômica/validação estrutural na Onda 9 junto com paridade do Core ([REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md) §2.3) | 2026-12-23 |
+| [FEAT-045](FEAT-045-protecao-indice-inbox-truncado-pela-metade.md) | Ferramental / Concorrência | `ICEBOX` | Blindagem contra leitura truncada (pela metade) do índice da inbox | Tratar escrita atômica/validação estrutural na próxima onda junto com paridade do Core ([REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md) §2.3) | 2026-12-23 |
 | [FEAT-038](FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md) | Feature | `ICEBOX` | Sanitização de caminhos em skills, templates, `mcp-hub`, scripts e `mdd doctor` | Tratar em lote próprio de skills/templates após alinhar divergências dos satélites | 2026-12-23 |
 | [FEAT-035](FEAT-035-retencao-avisos-git-notice-mcp-hub.md) | Feature | `ICEBOX` | Retenção de avisos encerrados no canal `git_notice` do `mcp-hub` | Desenhar retenção segura antes do uso contínuo do canal | 2026-12-23 |
 
@@ -28,6 +23,11 @@ A homologação é de Otávio, na fila [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUM
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [FEAT-039](FEAT-039-limpeza-desrastreamento-memory-raw-git.md) | Feature | `APPROVED` | Auditoria e desrastreamento seletivo de `memory/raw/` já versionado no Git | Retirada feita na Onda 9 (`REQ-143` / [BATCH-145](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-145.md)); aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)) | 2026-12-24 |
+| [FEAT-040](FEAT-040-trava-git-add-hook-exit-code.md) | Governança / Hooks | `APPROVED` | Trava de git add -A dos agentes não bloqueia de fato | Matriz e kits prontos nas Ondas 8 e 9 (`REQ-140`; `REQ-145` / [BATCH-147](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md)); aguarda homologação de Otávio, com prova em sessão real ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)). **Parte aberta:** satélites na Onda 10 e lacuna do Gemini CLI no Windows | 2026-12-24 |
+| [FEAT-041](FEAT-041-fechamento-de-onda-com-ci-verde.md) | Governança / CI | `APPROVED` | Fechar onda somente com CI verde e relatório sem PENDENTE | Implementada na Onda 9 (`REQ-146` / [BATCH-148](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-148.md)); aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)) | 2026-12-24 |
+| [FEAT-042](FEAT-042-evidencias-pesadas-completions-repo-publico.md) | Governança / Git | `APPROVED` | Evidências pesadas e dados de projetos privados em completions/ | Retirada e guarda na CI feitas na Onda 9 (`REQ-143` / [BATCH-145](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-145.md); `REQ-144` / [BATCH-146](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-146.md)); aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)). **Parte aberta:** decidir se o histórico do Git será reescrito | 2026-12-24 |
+| [FEAT-043](FEAT-043-enxugar-current-backlog-e-arquivamento.md) | Governança / Memória | `APPROVED` | Enxugar CURRENT.md, índice do backlog e itens concluídos | Implementada na Onda 9 (`REQ-146` / [BATCH-148](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-148.md)); aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)) | 2026-12-24 |
 | [FEAT-032](FEAT-032-confirmacao-operacoes-remotas-painel-vscode.md) | Feature | `APPROVED` | Confirmação obrigatória para operações remotas no painel VS Code | Implementada na Onda 5 (`REQ-133` / `BATCH-135`); aguarda homologação de Otávio ([REP-035](../reports/REP-035-onda-5-melhorias-p0.md)) | 2026-12-23 |
 | [FEAT-033](FEAT-033-concorrencia-inbox-mdd-client-e-gitignore-travas.md) | Feature | `APPROVED` | Concorrência na inbox do `mdd-client` e `.gitignore` de travas e estado local | Implementada na Onda 5 (`REQ-134` / `BATCH-136`); aguarda homologação de Otávio ([REP-035](../reports/REP-035-onda-5-melhorias-p0.md)) | 2026-12-23 |
 | [FEAT-034](FEAT-034-junctions-residuais-mdd-client-feedback-db.md) | Feature | `APPROVED` | Defeitos residuais de junction no `mdd-client` (`feedback.py` e `db.py`) | Implementada na Onda 7 (`REQ-136` / `BATCH-138`); aguarda homologação de Otávio ([REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md)) | 2026-12-23 |
@@ -37,7 +37,7 @@ A homologação é de Otávio, na fila [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUM
 | [FEAT-022](FEAT-022-preflight-automatico-de-req-caminhos-e-rotas.md) | Ferramental / CLI | `APPROVED` | Preflight automático de REQ: validar caminhos e rotas citados | Implementada (`mdd req preflight`) na `REQ-112` / `BATCH-114`; aguarda homologação de Otávio | 2026-12-23 |
 | [FEAT-026](FEAT-026-alinhar-regras-claude-rules-com-memory-e-project-deploy.md) | Governança / Regras | `APPROVED` | Alinhar .claude/rules com memory/ e project:deploy | Implementada na matriz (`REQ-112`/`REQ-113`/`REQ-125`); rollout aos satélites na Onda 10 | 2026-12-23 |
 | [FEAT-028](FEAT-028-tamanho-dos-blocos-da-esteira-do-arquiteto-master.md) | Governança / Processo | `APPROVED` | Blocos de 6 a 8 itens por repositório na esteira | Implementada na `REQ-112` / `BATCH-114`; aguarda homologação de Otávio | 2026-12-23 |
-| [ARCH-014](ARCH-014-vscode-extension-mdd-client-hub-integration.md) | Extensão VS Code | `PROMOTED` | Integração da Extensão VS Code com MDD Client e Hub + Servidor MCP no Daemon Python | Entregue na `REQ-074` / `BATCH-076`; aguarda homologação visual de Otávio, ainda sem linha em `PENDENCIAS-HUMANAS.md` | 2026-10-09 |
+| [ARCH-014](ARCH-014-vscode-extension-mdd-client-hub-integration.md) | Extensão VS Code | `PROMOTED` | Integração da Extensão VS Code com MDD Client e Hub + Servidor MCP no Daemon Python | Entregue na `REQ-074` / `BATCH-076`; aguarda homologação visual de Otávio | 2026-10-09 |
 | [ARCH-017](ARCH-017-mdd-database-engine-sqlite-fts5-and-sql-driver.md) | Arquitetura / DB | `PROMOTED` | Motor de Banco de Dados Relacional e Full-Text Search (SQLite3 + FTS5 Local e Multi-Driver SQL) para o MDD | Implementado na `REQ-079` / `BATCH-081`; aguarda homologação de Otávio | 2026-11-05 |
 | [ARCH-020](ARCH-020-mdd-visual-kanban-crm-memory-board-and-batch-dispatch.md) | Arquitetura / MDD / Kanban / MCP | `PROMOTED` | CRM Visual das Memórias MDD: Contrato de Estados Kanban, Metadados e Despacho Interativo de Lotes via Painel Conn2Flow | Consulta entregue na [REQ-109](../human-requests/kanban/req-109.md) / `BATCH-111` e no Hub MCP na `REQ-110` / `BATCH-112`; aguardam homologação de Otávio | 2026-12-13 |
 
@@ -83,9 +83,9 @@ Nenhum item neste índice; o Home tem backlog próprio. ARCH-011 e ARCH-023, na 
 | [ARCH-023](ARCH-023-home-vscode-ponte.md) | Arquitetura | `ICEBOX` | Home e extensão VS Code com serviços e telas compartilháveis | Comparar ponte e componentes compartilhados em leitura | 2026-12-14 |
 | [ARCH-024](ARCH-024-rede-mcp.md) | Arquitetura | `ICEBOX` | Identidade e autorização na rede MCP | Após a prova local, desenhar o piloto privado entre dois servidores | 2026-12-22 |
 
-### Itens da matriz sem vaga na fila (a)
+### Itens da matriz fora da fila (a)
 
-Não são arquitetura. Voltam à fila (a) quando houver vaga.
+Não são arquitetura. Voltam à fila (a) por escolha do Master.
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |

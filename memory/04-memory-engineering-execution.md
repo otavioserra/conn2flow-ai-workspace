@@ -246,3 +246,15 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Windows sem Git Bash:** o Claude Code roda o hook no PowerShell, e uma linha só de `sh` bloquearia todos os comandos. Testar a linha do `settings.json` nos dois shells.
 - **Teste que refaz a rodada:** conferir também a rodada descartada; senão ele esconde o defeito que deveria acusar.
 - **`mcp-hub/dist/` é versionado e a CI o recompila:** ela fica verde mesmo com o `dist/` do Git desatualizado.
+
+## 24/12/2026 · REQ-143 a REQ-146 · Arquiteto de Execução
+
+- 384 evidências fora do Git (`db99ac0`), `dist/` do Hub conferido na CI (`0747f97`), trava registrada para Antigravity e Gemini CLI (`f70c369`), `CURRENT.md` e backlog enxutos (`ecf8343`) e recusa de relatório inacabado (`6a6e5d9`); homologação pendente. Retorno em [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md).
+- **Depois de `git rm --cached`, a cópia local corre risco:** ir a um commit anterior e voltar à `main` a apaga; em outro clone, o `git pull` a apaga. Guardar cópia fora do repositório antes. No commit, usar o índice preparado: `git commit -- <pasta>` recoloca os arquivos.
+- **A CI confere pacotes e tamanho em `completions/` e `memory/raw/`, mas não o nome de usuário:** `check-public-paths.cjs --user $env:USERNAME` segue obrigatório antes do commit. Isto corrige a nota da REQ-135.
+- **Mudar arquivo rastreado em `memory/raw/`, inclusive `index.md`, dispara a Node CI.** Deixar fora do commit de fechamento ou esperar o run.
+- **Ao mudar `mcp-hub/src/`, recompilar e versionar `mcp-hub/dist/`:** a CI apaga, recompila e reprova diferença. O hook usa o código novo na hora; o Hub, só depois de reiniciar.
+- **Gemini CLI no Windows:** o cliente usa PowerShell e a trava lê o comando como `sh`; `cd C:\x\; git add -A` passa. Casos no [lote 147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md).
+- **`.agents/` está em uso** (`.agents/hooks.json`), embora `GEMINI.md` e `AGENTS.md` ainda digam que foi descontinuado. Não apagar.
+- **Fechamento de onda:** rodar `mdd req report-gate <REP> --path .` com o relatório já em `ready-for-review`; em `draft`, ele sai com 0 mesmo havendo marcadores. A CI verde exigida é a do último commit que a dispara, porque o commit só de `memory/` não dispara nenhuma.
+- **Saída de CLI Python no Windows:** símbolo fora de cp1252 derruba o comando. Escapar o texto e testar com essa codificação.

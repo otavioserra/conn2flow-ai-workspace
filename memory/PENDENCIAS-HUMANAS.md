@@ -2,7 +2,7 @@
 id: "PENDENCIAS-HUMANAS"
 title: "Pendências humanas do conn2flow-ai-workspace"
 status: "waiting-human-check"
-date: "2026-12-23"
+date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Fila única do que depende de Otávio: homologações e decisões, para conferir em janeiro de 2027."
@@ -15,15 +15,30 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 ## Decisões
 
 - [ ] Instalar a extensão 1.2.5, que pede confirmação antes de gravar em um ambiente ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md), seção 5).
-- [ ] Autorizar a atualização da [memória do Chefe](03-memory-engineering-chief.md), que ainda cita `sdd/`, 45 skills e a extensão 1.1.3.
-- [ ] Decidir quais blocos de `completions/` e `memory/raw/` saem do Git. O inventário e as respostas prontas estão no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md), seção 1. Responde o [FEAT-039](backlog/FEAT-039-limpeza-desrastreamento-memory-raw-git.md) e a parte de inventário do [FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md).
-- [ ] Decidir se o histórico do Git será reescrito para eliminar o arquivo já retirado ([FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md)). A decisão do REP-038 não inclui isso: o que for retirado também continua no histórico.
+- [ ] Decidir se o histórico do Git será reescrito para eliminar o que já foi retirado: o arquivo do [FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md) e as 384 evidências da REQ-143. A [DEC-008](decisions/DECISION-LOG.md) não autorizou a reescrita. Recomendação no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2.
 - [ ] Aprovar de novo o hook da trava de Git no Codex, em `/hooks` ([REP-039](reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md), seção 2).
 - [ ] Conferir a classificação das ações do catálogo para a 1.2.5 ([BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md)).
+- [ ] Guardar uma cópia das 384 evidências fora do repositório. **Fazer primeiro:** um comando comum do Git pode apagar as cópias locais ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 5, passo 1).
+- [ ] Testar a trava de Git em uma sessão real do Antigravity e, se instalado, do Gemini CLI ([BATCH-147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md), "Roteiro para sessão real").
+- [ ] Reiniciar o Hub, fechando e abrindo os clientes, para ele usar a versão nova ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 5, passo 3).
+- [ ] Liberar espaço no disco C: e apagar os temporários dos testes ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2).
+- [ ] Criar um remoto para o `conn2flow-mkt`, que só tem commits locais ([BATCH-119](implementation/infra-agentes/batch-119.md)).
 
-## Homologações: 37 lotes em 23/12/2026, após a Onda 8
+### Já decididas
 
-A lista vem do `status` de cada lote. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+- [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
+- [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
+
+## Homologações: 42 lotes em 24/12/2026, após a Onda 9
+
+A lista vem do `status` de cada lote. São os 37 anteriores, os 4 da Onda 9 e o BATCH-076, que ainda não tinha linha aqui. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 9
+
+- [ ] [BATCH-145](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-145.md) / REQ-143 · Retirada das 384 evidências, notas com SHA-256 e verificador na CI · roteiro no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
+- [ ] [BATCH-146](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-146.md) / REQ-144 · Hub em dia e conferido na CI, limite de 20 s no hook dos desafios e catálogo · roteiro no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
+- [ ] [BATCH-147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md) / REQ-145 · Trava de Git registrada para Antigravity e Gemini CLI · roteiro no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
+- [ ] [BATCH-148](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-148.md) / REQ-146 · Recusa de relatório inacabado, `CURRENT.md` e backlog enxutos · roteiro no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
 
 ### Onda 8
 
@@ -46,6 +61,7 @@ A lista vem do `status` de cada lote. A [DEC-006](decisions/DECISION-LOG.md) reg
 
 ### Anteriores
 
+- [ ] [BATCH-076](implementation/archive/batch-076.md) / REQ-074 · Servidor MCP, interface MDD e migração do `conn2flow-home` · homologação visual; parecer na [REV-076](human-reviews/rev-076.md)
 - [ ] [BATCH-077](implementation/batch-077.md) · Skills MDD e proporcionalidade de build
 - [ ] [BATCH-078](implementation/batch-078.md) · Limpeza segura do ecossistema
 - [ ] [BATCH-079](implementation/batch-079.md) · Pipeline project:deploy, restrição de worktrees e lições REP-002

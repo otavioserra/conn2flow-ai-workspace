@@ -2,10 +2,10 @@
 
 ## Onda 9 · Higiene pública, Hub, hooks e memória enxuta
 
-* **Status**: em execução desde 24/12/2026 ([DEC-008](../decisions/DECISION-LOG.md))
+* **Status**: encerrada tecnicamente em 24/12/2026, aguardando homologação de Otávio. Resultado no [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)
 * **Topologia de Agentes**: `dupla`
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B, com Revisor Independente. Regras no [guia da onda](onda-9-higiene-publica-hub-hooks-memoria/README.md).
+* **Nível de Autonomia**: `supervisionado`
+* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B. Aprovada na [DEC-008](../decisions/DECISION-LOG.md). Regras no [guia da onda](onda-9-higiene-publica-hub-hooks-memoria/README.md).
 
 | Requisição | Lote | Frente |
 | --- | --- | --- |
@@ -14,14 +14,13 @@
 | [REQ-145](onda-9-higiene-publica-hub-hooks-memoria/req-145.md) | [BATCH-147](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md) | Hooks do Antigravity e do Gemini CLI |
 | [REQ-146](onda-9-higiene-publica-hub-hooks-memoria/req-146.md) | [BATCH-148](../implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-148.md) | Memória enxuta e gate de fechamento |
 
-**Próxima ação:** concluir revisões e commits, conferir as CIs verdes, publicar o REP-040 e incluir os quatro lotes na fila humana.
+A autonomia voltou ao padrão da [política](../02-policy.md). A Onda 9 rodou em `autonomo_monitorado`; a próxima onda define a sua.
+
+**Próxima ação:** o Arquiteto Master define a próxima onda. As decisões pedidas a ele estão no [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2.
 
 ## Depende de Otávio
 
-Fila única: [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md). Ela não bloqueia novas ondas. Ainda sem linha nela:
-
-- [BATCH-076](../implementation/archive/batch-076.md) / REQ-074: homologação visual pendente ([REV-076](../human-reviews/rev-076.md)).
-- `conn2flow-mkt`: criar um remoto, pois só há commits locais ([BATCH-119](../implementation/infra-agentes/batch-119.md)).
+Fila única: [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md). Ela não bloqueia novas ondas. O primeiro item a fazer é guardar uma cópia das 384 evidências retiradas do Git.
 
 ## Outros repositórios
 
@@ -30,7 +29,7 @@ Fila única: [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md). Ela não bloquei
 
 ## Histórico
 
-Ondas de 21/12 a 23/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
+Ondas de 21/12 a 24/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
 
 - [CURRENT.md integral até 24/12/2026](archive/original/CURRENT-f9a7e1505689.md)
 - [Requisições](index.md) e [arquivo](archive/index.md)

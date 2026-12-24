@@ -1,5 +1,9 @@
 # Validation Checklist
 
+## Onda 9 · 24/12/2026 · encerrada tecnicamente
+
+- [x] BATCH-145 a BATCH-148 · Pareceres favoráveis, com ressalvas nos lotes 145 e 147 e na parte 2 do 148. [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615), [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629), [Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957), [Node CI 51644125464](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125464) e [MDD Python 51644125475](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51644125475) verdes. Roteiro manual: [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Homologação de Otávio pendente.
+
 ## Onda 8 · 23/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-141](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · Favorável na rodada 2. Cinco rodadas completas seguidas em cada sistema: 260/0/0 no Windows e 258/0/2 no Linux. [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963) verde, 6 de 6 jobs. Homologação de Otávio pendente.

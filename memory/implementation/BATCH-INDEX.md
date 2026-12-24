@@ -1,13 +1,13 @@
 # Batch Index
 
-## Onda 9 · Higiene Pública (`DEC-008`), `mcp-hub/dist/`, Hooks Antigravity/Gemini e Memória Enxuta (aprovada) · [Guia](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md)
+## Onda 9 · Higiene Pública (`DEC-008`), `mcp-hub/dist/`, Hooks Antigravity/Gemini e Memória Enxuta (encerrada tecnicamente) · [Guia](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/README.md)
 
-**Aprovada em 24/12/2026 ([DEC-008](../decisions/DECISION-LOG.md), base `53803be`).** Escopos 100% disjuntos.
+**Fechamento técnico · 24/12.** Aprovada na [DEC-008](../decisions/DECISION-LOG.md). [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629) verdes em `0747f97`; [Node CI 51641024957](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51641024957) verde em `f70c369`. CIs finais, decisões e roteiro manual: [REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md). Homologação de Otávio pendente.
 
-- [BATCH-145](onda-9-higiene-publica-hub-hooks-memoria/batch-145.md) · [REQ-143](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-143.md) · Desrastreamento autorizado (`REP-038` / `DEC-008`), `B2b`/`batch-114`/`FB-018` e modo CI do verificador.
-- [BATCH-146](onda-9-higiene-publica-hub-hooks-memoria/batch-146.md) · [REQ-144](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-144.md) · `mcp-hub/dist/` sincronizado, `challengeHook` 20 s, `.gitattributes` LF, catálogo `remote` e CIs.
-- [BATCH-147](onda-9-higiene-publica-hub-hooks-memoria/batch-147.md) · [REQ-145](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-145.md) · Registro real da trava `PreToolUse` para Antigravity e Gemini CLI.
-- [BATCH-148](onda-9-higiene-publica-hub-hooks-memoria/batch-148.md) · [REQ-146](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-146.md) · Memória enxuta (`FEAT-043`) e gate anti-`[[PENDENTE` (`FEAT-041`).
+- [BATCH-145](onda-9-higiene-publica-hub-hooks-memoria/batch-145.md) · [REQ-143](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-143.md) · Desrastreamento autorizado (`REP-038` / `DEC-008`), `B2b`/`batch-114`/`FB-018` e modo CI do verificador. Favorável com ressalvas em 1 rodada. Commit `db99ac0`.
+- [BATCH-146](onda-9-higiene-publica-hub-hooks-memoria/batch-146.md) · [REQ-144](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-144.md) · `mcp-hub/dist/` sincronizado, `challengeHook` 20 s, `.gitattributes` LF, catálogo `remote` e CIs. Favorável na rodada 2. Commit `0747f97`.
+- [BATCH-147](onda-9-higiene-publica-hub-hooks-memoria/batch-147.md) · [REQ-145](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-145.md) · Registro real da trava `PreToolUse` para Antigravity e Gemini CLI. Favorável com ressalvas; falta a prova em sessão real. Commit `f70c369`.
+- [BATCH-148](onda-9-higiene-publica-hub-hooks-memoria/batch-148.md) · [REQ-146](../human-requests/onda-9-higiene-publica-hub-hooks-memoria/req-146.md) · Memória enxuta (`FEAT-043`, commit `ecf8343`) e gate anti-`[[PENDENTE` (`FEAT-041`). Gate favorável na rodada 2, commit `6a6e5d9`; memória favorável com ressalvas.
 
 ## Onda 8 · Estabilidade Windows do `mcp-hub`, Hooks `PreToolUse`, Higiene Pública e Catálogo/Docs `v1.2.5` (encerrada tecnicamente) · [Guia](../human-requests/onda-8-estabilidade-hooks-higiene-catalogo/README.md)
 

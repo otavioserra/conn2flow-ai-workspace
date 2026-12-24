@@ -5,8 +5,8 @@ status: "ready-for-review"
 date: "2026-12-24"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "384 arquivos do REP-038 fora do índice, com cópias locais intactas, notas nos links e modo CI no verificador. Falta revisão e homologação."
-summary_medium: "REQ-143 implementada: 384 remoções preparadas no índice, .gitignore exato, notas com SHA-256, seis documentos sanitizados e modo CI.\nCópias locais conferidas por SHA-256; histórico do Git não foi reescrito.\nFaltam a revisão independente, o commit e a homologação."
+summary_short: "384 arquivos do REP-038 fora do índice, com cópias locais intactas, notas nos links e modo CI no verificador. Revisão favorável e CIs verdes; falta a homologação."
+summary_medium: "REQ-143 publicada em db99ac0: 384 arquivos fora do Git, .gitignore exato, notas com SHA-256, seis documentos sanitizados e modo CI.\nCópias locais conferidas por SHA-256; histórico do Git não foi reescrito.\nParecer favorável com ressalvas e CIs verdes em 0747f97; falta a homologação."
 request: "REQ-143"
 ---
 
@@ -20,12 +20,13 @@ request: "REQ-143"
 - [x] Executar `git rm --cached` nos 384 arquivos dos blocos `A1, A2, A3, A4a, B1, B2a, B3a, B3c` do `REP-038`, atualizar `.gitignore` e registrar notas com SHA-256 nos links afetados.
 - [x] Sanitizar os 4 documentos do `B2b` (`%USERPROFILE%`) e neutralizar o prefixo parcial em `batch-114.md` e `FB-018`.
 - [x] Remover exceções legadas resolvidas e expor modo CI em `scripts/tests/check-public-paths.cjs` + testes em `scripts/tests/check-public-paths.test.cjs`.
-- [x] Revisão independente favorável.
+- [x] Revisão independente favorável, com ressalvas.
+- [x] Commit `db99ac0`, com CIs verdes em `0747f97`: [Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629).
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 (Executor A, 24/12/2026)
 
-Base `36b7727`. As 384 remoções estão no índice; os demais arquivos estão modificados, sem stage. Sem commit, push ou deploy.
+Base `36b7727`. A rodada terminou sem commit; o lote foi publicado depois, em `db99ac0`. Sem deploy.
 
 ### O que mudou
 
@@ -71,8 +72,7 @@ O teste pulado no Windows é o do link simbólico, por falta de privilégio.
 
 ### Limites
 
-- **O check com `--user` só sai 0 depois do `git add` dos 4 documentos do B2b.** Até lá o índice tem a versão antiga e o resultado é 1.
-- **Commit só pelo índice preparado, sem caminhos.** `git commit -- <caminhos>` com alguma das pastas recoloca no Git os arquivos que estão no disco, mesmo ignorados. Comprovado em repositório de teste.
+- **O commit foi feito pelo índice preparado, sem caminhos.** `git commit -- <caminhos>` com alguma das pastas recoloca no Git os arquivos que estão no disco, mesmo ignorados. Comprovado em repositório de teste.
 - **Voltar a um commit anterior e retornar à `main` apaga as cópias locais**, porque o Git volta a rastreá-las e depois as retira. Também comprovado em teste. Em outro clone, o próximo `git pull` as apaga.
 - **O conteúdo continua público no histórico do Git.**
 - `scripts/docs/validate-public-docs.cjs` sai com 1 por contagem de skills (espera 49, há 50). O resultado é igual na base.
@@ -83,3 +83,7 @@ O teste pulado no Windows é o do link simbólico, por falta de privilégio.
 Em 24/12/2026: parecer favorável com ressalvas, em 1 rodada. A ressalva da síntese do `batch-073` foi corrigida. Os 135 pares de caminho e SHA-256 foram recalculados sem erro e 20 mutações foram detectadas.
 
 Notas para o backlog: o modo da CI não recusa a própria pasta `completions/` virar submódulo ou link simbólico, e extensões fora da lista (`.tar.xz`, `.sqlite3`, `.exe`, `.jar`) passam até 256 KB. A homologação continua pendente.
+
+## CI publicada · 24/12/2026
+
+[Node CI 51639025615](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025615) (6 de 6 jobs) e [MDD Python 51639025629](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51639025629) (4 de 4 jobs) verdes em `0747f97`, que contém `db99ac0`. Testes do verificador com 37 / 0 / 0 no Windows e no Ubuntu. Retorno: [REP-040](../../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md).

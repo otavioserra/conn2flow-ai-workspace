@@ -31,3 +31,7 @@ Em 23/12/2026, Otávio confirmou a retirada de `BATCH-078-site-css-preimage.zip`
 ## Situação após a Onda 8 (23/12/2026)
 
 Itens 1 e 2 feitos (`REQ-141` / `BATCH-143`): inventário no [REP-038](../reports/REP-038-inventario-completions-e-memory-raw.md) e recusa de pacotes e arquivos novos acima de 256 KB em `completions/` e `memory/raw/`. A guarda roda só no comando local, não na CI. Faltam a decisão de Otávio, a retirada (Onda 9) e a decisão sobre o histórico do Git.
+
+## Situação após a Onda 9 (24/12/2026)
+
+Retirada feita: 384 arquivos, 33 deles de `completions/` (`REQ-143` / `BATCH-145`, commit `db99ac0`). A CI passou a recusar pacotes e arquivos acima de 256 KB (`REQ-144` / `BATCH-146`, commit `0747f97`). Aguarda homologação de Otávio ([REP-040](../reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md)). **Parte aberta:** a decisão sobre reescrever o histórico do Git.
