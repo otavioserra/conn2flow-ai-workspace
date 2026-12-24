@@ -58,6 +58,7 @@ Apresente a auditoria técnica rigorosamente na seguinte ordem:
 - [ ] **Integridade Git**: Nenhum arquivo acidental ou fora do escopo foi commitado.
 - [ ] **Relatório Formal**: Registro das evidências e findings em `memory/validation/review-YYY.md` e atualização do checklist.
 - [ ] **Revisão Financeira (FEAT-020)**: em lote que toca pagamento, cupom, assinatura ou webhook, aplique a seção financeira de `review-current-batch` antes de qualquer commit.
+- [ ] **Fechamento de onda (FEAT-041)**: abra o link e confira o SHA e o run verde de cada CI no último commit da onda que a dispara. Commit posterior que só mexe em `memory/` e não dispara CI não exige novo run, mas o relatório declara isso. Rode `mdd req report-gate <REP> --path <raiz>` com o relatório já em status de fechamento (ex.: `ready-for-review`): `[[PENDENTE` ou equivalente é proibido em relatório final. O gate ignora marcador em código; confirme que é só citação. Sem os dois itens, o parecer é `RECOMMEND-REVISION`.
 
 ## 💰 Revisão financeira independente (FEAT-020)
 

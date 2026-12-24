@@ -146,8 +146,8 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-reviewer": {
-      "source_sha256": "4d938803c68956f52d8c90d63a305970e773e72941c451e47a998278a597e472",
-      "translated_at": "2026-12-14",
+      "source_sha256": "737622328bdd70410ce6778acb92f7381614516c05a1e6006a71fb2902bafec5",
+      "translated_at": "2026-12-24",
       "translator": "mdd-agent"
     },
     "c2f-plugin-architecture": {
@@ -246,8 +246,8 @@
       "translator": "executor-req103"
     },
     "c2f-persona-execution-architect": {
-      "source_sha256": "e9503297a7fae17de806d90542cde62d1adb56a37029bd6201f39c3da86df501",
-      "translated_at": "2026-12-17",
+      "source_sha256": "1948990f962936bebe14860d5f6ea539420a7b502d28a1a5c383dc894dc8a4ce",
+      "translated_at": "2026-12-24",
       "translator": "mdd-agent"
     }
   }

@@ -58,6 +58,7 @@ Present the technical audit strictly in the following order:
 - [ ] **Git Integrity**: No accidental or out of scope files have been committed.
 - [ ] **Formal Report**: Record the evidence and findings in `memory/validation/review-YYY.md` and update the checklist.
 - [ ] **Financial Review (FEAT-020)**: in a batch that touches payment, coupon, subscription or webhook, apply the financial section of `review-current-batch` before any commit.
+- [ ] **Wave closing (FEAT-041)**: open the link and check the SHA and the green run of every CI on the last commit of the wave that triggers it. A later commit that only touches `memory/` and triggers no CI needs no new run, but the report states so. Run `mdd req report-gate <REP> --path <root>` with the report already in a closing status (e.g. `ready-for-review`): `[[PENDENTE` or an equivalent marker is forbidden in a final report. The gate ignores markers in code; confirm that they are only quotations. Without both items, the opinion is `RECOMMEND-REVISION`.
 
 ## 💰 Independent financial review (FEAT-020)
 

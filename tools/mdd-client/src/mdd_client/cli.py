@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import sys
 from functools import wraps
 from pathlib import Path
 
@@ -213,7 +214,7 @@ def meta_set(target: str, field: str, value: str, path: Path = typer.Option(Path
     typer.echo(str(indexer.set_metadata(path, target, {field: value})))
 
 
-req_app = typer.Typer(no_args_is_help=True, help="Read-only checks of human requests (REQ).")
+req_app = typer.Typer(no_args_is_help=True, help="Read-only checks of human requests (REQ) and their closing reports.")
 app.add_typer(req_app, name="req")
 
 
@@ -255,6 +256,45 @@ def req_preflight(
         for line in render(report):
             typer.echo(line)
     code = exit_code(report, warn_only)
+    if code:
+        raise typer.Exit(code)
+
+
+@req_app.command("report-gate")
+def req_report_gate(
+    targets: list[str] = typer.Argument(None, help="Reports (path under memory/ or unique ID) or folders. "
+                                                   "Default: every REP-*.md under memory/reports, archives included."),
+    path: Path = typer.Option(Path("."), "--path", help="Project root that holds memory/."),
+    as_json: bool = typer.Option(False, "--json", help="Emit the mdd-report-gate/v1 report as JSON."),
+):
+    """Refuse closing reports that still carry an unfinished marker, such as `[[PENDENTE` (read-only).
+
+    Markers, in any case: `[[` followed by PENDENTE(S), PENDENCIA(S), PENDING, TODO, TBD, FIXME,
+    PREENCHER, A PREENCHER or A DEFINIR. PENDENTE(S) and PENDING also count anywhere inside `[[...]]`
+    on one line, as in `[[CI PENDENTE]]`. Inline code and closed fences are mentions and do not count.
+
+    Only an open status (draft, in-progress, in-discussion, wip, blocked, ready-for-intake,
+    or draft and in progress in Portuguese) accepts markers.
+    A missing or unknown status is a warning, and an error when there is a marker.
+
+    Exit 0 = no finding, 1 = marker in a closing report, 2 = read failure or nothing to check.
+
+    Examples:
+
+      mdd req report-gate REP-040
+
+      mdd req report-gate --path ../conn2flow --json
+    """
+    from .report_gate import exit_code, gate, render
+
+    report = gate(path, targets)
+    code = exit_code(report)
+    if as_json:
+        typer.echo(json.dumps(report | {"exit_code": code}, indent=2))  # ASCII escapes suit any output encoding.
+    else:
+        encoding = sys.stdout.encoding or "utf-8"  # A redirected cp1252 output cannot write every status or path.
+        for line in render(report):
+            typer.echo(line.encode(encoding, "backslashreplace").decode(encoding))
     if code:
         raise typer.Exit(code)
 
