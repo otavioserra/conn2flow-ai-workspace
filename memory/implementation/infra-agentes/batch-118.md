@@ -16,7 +16,7 @@ summary_medium: "Execução coordenada pelo Arquiteto de Execução usando subag
 
 # BATCH-118 · Doutrina do Arquiteto de Execução (`FEAT-030`)
 
-[REQ-116](../../human-requests/infra-agentes/req-116.md) · [FEAT-030](../../backlog/FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md). Aprovada por Otávio em 2026-12-17 para execução coordenada pelo Arquiteto de Execução. Os números abaixo são do estado final, depois da rodada de correção.
+[REQ-116](../../human-requests/infra-agentes/req-116.md) · [FEAT-030](../../backlog/archive/original/FEAT-030-doutrina-arquiteto-de-execucao-subagentes-e-alto-nivel.md). Aprovada por Otávio em 2026-12-17 para execução coordenada pelo Arquiteto de Execução. Os números abaixo são do estado final, depois da rodada de correção.
 
 ## Checklist de Evidências do Lote
 

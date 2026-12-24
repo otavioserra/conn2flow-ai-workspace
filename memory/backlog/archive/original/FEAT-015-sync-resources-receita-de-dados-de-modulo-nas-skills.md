@@ -1,6 +1,6 @@
 # FEAT-015 — Receita de dados de módulo por `sync_resources` nas skills de recursos e pipeline
 
-* **Status**: `COMPLETED` — implementação entregue para revisão no [BATCH-103](../implementation/batch-103.md)
+* **Status**: `COMPLETED` — implementação entregue para revisão no [BATCH-103](../../../implementation/batch-103.md)
 * **Tipo**: Conhecimento / Skills
 * **Autor**: Executor (`website-conn2flow`, BATCH-003), a pedido do Engenheiro Humano
 * **Data de Criação**: 2026-11-19

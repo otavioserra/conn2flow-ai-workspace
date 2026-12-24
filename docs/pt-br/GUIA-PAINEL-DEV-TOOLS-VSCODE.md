@@ -2,7 +2,7 @@
 verified_at: fb46fe7
 verified_in: BATCH-094
 sources:
-  - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
+  - ../../memory/backlog/archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../vscode-extension/src/providers/mddHubManager.ts
   - ../../vscode-extension/package.json
   - ../../vscode-extension/src/providers/conn2flowTreeProvider.ts

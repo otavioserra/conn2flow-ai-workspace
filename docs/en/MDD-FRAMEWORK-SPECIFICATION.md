@@ -2,7 +2,7 @@
 verified_at: fb46fe7
 verified_in: BATCH-094
 sources:
-  - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
+  - ../../memory/backlog/archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../memory/00-baseline-architecture.md
   - ../../memory/01-general-memory.md
   - ../../memory/02-policy.md

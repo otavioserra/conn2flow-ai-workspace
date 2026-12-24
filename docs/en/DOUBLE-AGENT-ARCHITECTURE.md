@@ -2,7 +2,7 @@
 verified_at: fb46fe7
 verified_in: BATCH-094
 sources:
-  - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
+  - ../../memory/backlog/archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../memory/02-policy.md
   - ../../.gemini/skills/c2f-persona-architect/SKILL.md
   - ../../.gemini/skills/c2f-persona-executor/SKILL.md

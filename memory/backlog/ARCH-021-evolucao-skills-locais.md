@@ -11,7 +11,7 @@ summary_medium: "Transformar erros comprovados em habilidades reutilizáveis no 
 
 # ARCH-021 · Aprendizado contínuo e skills locais dos projetos
 
-Prioridade estratégica 1 de Otávio. Complementa [ARCH-018](ARCH-018-autonomous-skills-evolution-personas-and-learnings.md) e [ARCH-019](ARCH-019-framework-agnostic-mdd-universal-installer.md). A persona c2f-persona-curator já prevê escopo local e o domínio generic do bootstrap já habilita a skill inicial. Verificar a adoção real antes de acrescentar outra ferramenta.
+Prioridade estratégica 1 de Otávio. Complementa [ARCH-018](archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md) e [ARCH-019](ARCH-019-framework-agnostic-mdd-universal-installer.md). A persona c2f-persona-curator já prevê escopo local e o domínio generic do bootstrap já habilita a skill inicial. Verificar a adoção real antes de acrescentar outra ferramenta.
 
 ## Ciclo proposto
 

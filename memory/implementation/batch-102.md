@@ -61,7 +61,7 @@ Matriz `conn2flow-ai-workspace` em `%USERPROFILE%/OneDrive/Documentos/GIT/conn2f
 - Removido apenas `.coverage` dentre os itens locais encontrados na faixa autorizada. Nenhum VSIX 1.0.0–1.1.6 estava presente. O 1.2.3 foi preservado por estar fora da faixa, junto com 1.1.7 e 1.2.4. `temp/`, `temp-images/` e `completions/` foram preservados.
 - Movidos os registros concluídos `REQ-041`, `REQ-042`, `REQ-044`, `REQ-045`, `REQ-046` e `REQ-047` para `tasks/archive/`. O Hub procura no arquivo após o diretório ativo. O probe da tríade e as referências históricas editáveis seguem o novo caminho.
 - Arquivados em `scripts/archive/` os protótipos `test-icons.html`, `test-stroke-icons.js` e `extract-icon.js`. As referências encontradas eram inventário de curadoria, a própria requisição e uma autorreferência. O instalador do kit Claude consome os três `CLAUDE.md` candidatos, que foram preservados.
-- [FEAT-015](../backlog/FEAT-015-sync-resources-receita-de-dados-de-modulo-nas-skills.md) já estava versionada em `4902f60` com a diretriz de 2026-12-01 e segue pronta para a REQ-101.
+- [FEAT-015](../backlog/archive/original/FEAT-015-sync-resources-receita-de-dados-de-modulo-nas-skills.md) já estava versionada em `4902f60` com a diretriz de 2026-12-01 e segue pronta para a REQ-101.
 
 ## Handoff
 

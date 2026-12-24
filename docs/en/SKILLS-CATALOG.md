@@ -2,7 +2,7 @@
 verified_at: 90af52a
 verified_in: BATCH-105
 sources:
-  - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
+  - ../../memory/backlog/archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../.gemini/skills/c2f-mdd-indexing-and-handoffs/SKILL.md
   - ../../.gemini/skills/c2f-ai-features/SKILL.md
   - ../../scripts/skills/sync-skills.cjs

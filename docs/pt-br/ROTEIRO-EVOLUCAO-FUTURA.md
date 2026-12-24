@@ -2,7 +2,7 @@
 verified_at: fb46fe7
 verified_in: BATCH-094
 sources:
-  - ../../memory/backlog/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
+  - ../../memory/backlog/archive/original/ARCH-018-autonomous-skills-evolution-personas-and-learnings.md
   - ../../memory/human-requests/CURRENT.md
   - ../../memory/backlog/BACKLOG-INDEX.md
   - ../../vscode-extension/package.json

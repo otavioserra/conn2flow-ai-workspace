@@ -12,7 +12,7 @@ summary_medium: "Pedido do operador em 2026-12-16 (REQ-268 do conn2flow-site) re
 
 # FEAT-030 — Doutrina do Arquiteto de Execução
 
-* **Status**: `COMPLETED` — entregue e homologado por Otávio em 2026-12-17 via [`REQ-116`](../human-requests/infra-agentes/req-116.md) / [`BATCH-118`](../implementation/infra-agentes/batch-118.md) (+ Adendo 1).
+* **Status**: `COMPLETED` — entregue e homologado por Otávio em 2026-12-17 via [`REQ-116`](../../../human-requests/infra-agentes/req-116.md) / [`BATCH-118`](../../../implementation/infra-agentes/batch-118.md) (+ Adendo 1).
 * **Tipo**: Governança / Skills / Processo
 * **Origem**: pedido do operador humano (Otávio) em 2026-12-16, durante a REQ-268 do `conn2flow-site`, refinado e aprovado para promoção em 2026-12-17.
 * **Onde a mudança entra**: fonte canônica `.gemini/skills/c2f-persona-execution-architect/SKILL.md` (nova seção após "Antes de distribuir (FEAT-028)" e ajuste do passo 3 do fluxo), propagada via `scripts/skills/sync-skills.cjs` (atualizado para incluir os 8 satélites no default, mantendo `--repos`) para `.claude`, `.codex`, `.cursor`, `.github`, `templates/` e os 8 satélites, além do caso `EVAL-028` em `tools/mdd-client/evals/skills/`.
