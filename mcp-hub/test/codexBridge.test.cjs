@@ -20,14 +20,13 @@ const { emitSignal } = require('../dist/tools/signals.js');
 const BRIDGE = path.join(__dirname, '..', 'dist', 'codexBridge.js');
 const THREAD = '0193a7c2-1f2e-7a10-9b3c-4d5e6f708192';
 const NONCE = '0123456789abcdef0123456789abcdef';
-const spawnedPids = new Set();
+const spawned = new Set();
 
 function tempDir(t, label) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `c2f-bridge-${label}-`));
   t.after(() => {
-    for (const pid of spawnedPids) {
-      try { process.kill(pid); } catch { /* already gone */ }
-    }
+    // By the handle, never by the number: Windows soon gives the number of an ended process to another one.
+    for (const child of spawned) child.kill();
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   });
   return dir;
@@ -389,15 +388,25 @@ function runInProcess(t, options) {
   fs.writeFileSync(script, RUNNER);
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [script, BRIDGE, JSON.stringify(options)], { stdio: ['ignore', 'pipe', 'pipe'] });
-    spawnedPids.add(child.pid);
+    spawned.add(child);
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', c => { stdout += c; });
     child.stderr.on('data', c => { stderr += c; });
     child.on('error', reject);
-    child.on('close', (code, sig) => resolve({ code, sig, stdout, stderr }));
+    child.on('close', (code, sig) => { spawned.delete(child); resolve({ code, sig, stdout, stderr }); });
   });
 }
+
+test('limpeza dos testes: processo que já terminou não é encerrado pelo número, que pode ser de outro', async t => {
+  const kill = process.kill;
+  const killed = [];
+  t.after(() => { process.kill = kill; });
+  process.kill = (pid, signal) => { killed.push(pid); throw Object.assign(new Error('ESRCH'), { code: 'ESRCH' }); };
+  await t.test('processo que termina sozinho', async sub => assert.notEqual((await runInProcess(sub, {})).code, null));
+  await t.test('teste seguinte', sub => { tempDir(sub, 'seguinte'); });
+  assert.deepEqual(killed, []);
+});
 
 test('queda após o envio do turn/start: segunda execução dá needs_inspection sem turn/start novo', async t => {
   const q = await setupQueue(t);

@@ -62,8 +62,10 @@ function rehearsal(t, { limit = LIMIT } = {}) {
     const waiting = [];
     readline.createInterface({ input: child.stdout }).on('line', line => waiting.shift().resolve(JSON.parse(line)));
     let ended = null;
+    let lastTurn = 'none';
     const closed = new Promise(resolve => child.on('close', (code, signal) => {
-      ended = `${program} ended (code ${code}, signal ${signal})`;
+      const foreign = code && !stderr.includes('[ensaio] own exit') ? ', without reporting an exit of its own: ended by another process, or crashed' : '';
+      ended = `${program} ended (code ${code}, signal ${signal}, pid ${child.pid}, last turn '${lastTurn}'${foreign})`;
       waiting.splice(0).forEach(({ reject }) => reject(new Error(`${ended}: ${stderr}`)));
       resolve();
     }));
@@ -77,6 +79,7 @@ function rehearsal(t, { limit = LIMIT } = {}) {
         }, limit);
         const settle = finish => value => { clearTimeout(timer); finish(value); };
         waiting.push({ resolve: settle(resolve), reject: settle(reject) });
+        lastTurn = name;
         child.stdin.write(`${JSON.stringify({ turn: name, ...args })}\n`);
       }),
       stop: () => {
@@ -86,6 +89,8 @@ function rehearsal(t, { limit = LIMIT } = {}) {
         return closed.then(() => clearTimeout(timer));
       },
       crash: () => { kill(); return closed; },
+      pid: child.pid,
+      closed,
       /** Goes on only from an answer of the Hub: without a session, the test would fail later and somewhere else. */
       join: async args => {
         const joined = await consumer.turn('join', args);
@@ -143,6 +148,22 @@ function rehearsal(t, { limit = LIMIT } = {}) {
 const outcome = (answer, expected) => { assert.equal(answer.outcome, expected, JSON.stringify(answer)); return answer; };
 const only = report => { assert.equal(outcome(report, 'checked').notices.length, 1, JSON.stringify(report)); return report.notices[0]; };
 const announcedIn = report => only({ ...report, notices: report.notices.filter(item => item.state === 'announced') });
+
+test('consumidor que acaba antes da vez: o erro diz se ele saiu sozinho, com o motivo, ou se foi encerrado por outro', async t => {
+  const r = rehearsal(t);
+  fs.writeFileSync(path.join(path.dirname(r.repo), 'estragado.json'), 'isto não é JSON');
+  const broken = r.coordinator('estragado');
+  await broken.closed;
+  await assert.rejects(broken.turn('status'), err => /code 1, signal null/.test(err.message) && /SyntaxError/.test(err.message) && /own exit, code 1/.test(err.message)
+    && !/ended by another process/.test(err.message));
+
+  const b = await r.participant('claude-code');
+  execFileSync(process.execPath, ['-e', `process.kill(${b.pid}, 'SIGKILL')`]);
+  await b.closed;
+  await assert.rejects(b.turn('check'), process.platform === 'win32'
+    ? /code 1, signal null, pid \d+, last turn 'join', without reporting an exit of its own: ended by another process/
+    : /code null, signal SIGKILL, pid \d+, last turn 'join'\)/);
+});
 
 test('operação completa: B ocupado impede, conclui, confirma; o Master faz um commit; C de outro projeto não vê nada', async t => {
   const r = rehearsal(t);

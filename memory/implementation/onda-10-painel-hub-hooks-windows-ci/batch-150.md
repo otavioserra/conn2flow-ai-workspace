@@ -19,7 +19,7 @@ request: "REQ-148"
 - [x] Atualizar dependências do `mcp-hub/` zerando as 2 vulnerabilidades críticas (`cross-spawn`, `proxy-addr`) e registrar antes/depois do `npm audit`.
 - [x] Implementar aviso explícito nos 2 casos restantes de perda de `"OK CÓDIGO"` (trava órfã e `EPERM > 2,5 s`) com testes em `mcp-hub/test/`.
 - [x] Recompilar `mcp-hub/dist/` em paridade exata com `mcp-hub/src/`.
-- [ ] Versionar `mcp-hub/dist/` (commit do fechamento).
+- [x] Versionar `mcp-hub/dist/`: `54f4055`.
 - [x] Atualizar `mcp-hub/README.md` com o teto de 20 s e os avisos novos.
 - [ ] Revisão independente favorável e Node CI verde em Windows e Ubuntu.
 - [ ] Homologação humana (Otávio).
@@ -108,3 +108,33 @@ Clones limpos com os passos da Node CI. Node 24.21.0 no Windows e 22.24.0 no Ubu
 
 - **Mutações:** 5 de 5 detectadas, no Windows. Incluem as três que sobreviviam: dono de outro usuário dado como morto e a retirada de cada trecho obrigatório dos avisos.
 - **Cenário do revisor refeito:** trava de um processo vivo do Windows e hook no WSL. O novo aviso saiu, e a trava ficou no lugar.
+
+## Falha na Node CI do Windows em `bda1fc3` · 24/12/2026
+
+O teste 118, de `gitNoticeRehearsal.test.cjs`, falhou na [execução 51679984956](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51679984956): o participante terminou com código 1, sem mensagem de erro.
+
+- **Causa mais provável: outro arquivo de teste encerrou o participante.** A limpeza de `codexBridge.test.cjs` mandava encerrar, depois de cada teste, os PIDs de processos já terminados. O Windows reaproveita esses números. O defeito é anterior a esta requisição (`9775a54`).
+- **Não é regressão da REQ-148.** O participante e os avisos Git não usam `atomicFile.ts` nem `challenges.ts`. `codexBridge.test.cjs` e `gitNotices.js` são iguais em `cbe64a6` e `bda1fc3`.
+- **O que sustenta a causa:**
+  - Encerrar o participante pelo PID, de outro processo, reproduz a mesma saída: código 1, sem sinal, só a linha do Hub.
+  - Pelo registro da CI, as durações dos testes são compatíveis com ele ter morrido enquanto essa limpeza rodava.
+  - Nesta máquina, com criação intensa de processos, 41,6% dos PIDs voltaram a ser usados em até 5 s.
+- **O que falta:** a CI não registrou quem encerrou o processo, e a falha completa não foi reproduzida.
+
+| Medição no Windows, Node 22.24.0 | `cbe64a6` | `bda1fc3` |
+| --- | --- | --- |
+| `codexBridge`, `gitNoticeRehearsal` e `gitNotices` juntos, 8 rodadas: falhas | 0 | 0 |
+| Encerramentos por PID nessas rodadas: em processo alheio / total | 0 / 528 | 0 / 528 |
+| `codexBridge` com criação intensa de processos, 4 rodadas: em processo alheio / total | 0 / 264 | 1 / 264 |
+
+Um interceptador só registrou os encerramentos, para não derrubar processos do operador. Por isso as falhas dessas rodadas não medem a taxa da CI.
+
+**Correção, só em `mcp-hub/test/`:**
+
+- `codexBridge.test.cjs` encerra pelo objeto do processo, e só o que ainda está aberto. Um teste novo reprova a limpeza antiga.
+- O erro do ensaio traz PID, último turno e se o consumidor saiu sozinho ou foi encerrado por outro. Um teste cobre os dois casos.
+- Nenhum tempo limite mudou.
+
+Suíte com a correção: 284 / 0 / 0 no Windows (Node 22.24.0) e 282 / 0 / 2 no Ubuntu.
+
+Revisão independente desta correção: favorável, 284 / 0 / 0 no Windows e 282 / 0 / 2 no Ubuntu; a falha completa não foi reproduzida.

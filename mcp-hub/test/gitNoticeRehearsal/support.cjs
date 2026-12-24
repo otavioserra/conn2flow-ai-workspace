@@ -7,6 +7,10 @@ const { spawn, execFileSync } = require('node:child_process');
 const HUB = path.join(__dirname, '..', '..', 'dist', 'index.js');
 const TOOLS = ['git_notice_join', 'git_notice_list', 'git_notice_open', 'git_notice_respond', 'git_notice_advance', 'git_notice_leave'];
 
+// An exit with an error always says so. A process ended by another one cannot: on Windows it also shows code 1 and
+// no signal, and without this line the two would look the same.
+process.on('exit', code => { if (code) fs.writeSync(2, `[ensaio] own exit, code ${code}\n`); });
+
 /** Error answered by a Git notice tool, with the code between brackets. */
 class HubRefusal extends Error {
   constructor(text) {
