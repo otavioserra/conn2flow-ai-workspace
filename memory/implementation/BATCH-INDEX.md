@@ -1,11 +1,13 @@
 # Batch Index
 
-## Onda 12 · Auditoria `FEAT-050`, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites (aprovada via `DEC-011`, pronta para execução) · [Guia](../human-requests/onda-12-rollout-satelites-feat050-kits-en/README.md)
+## Onda 12 · Auditoria `FEAT-050`, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites (encerrada tecnicamente) · [Guia](../human-requests/onda-12-rollout-satelites-feat050-kits-en/README.md)
 
-- [BATCH-157](onda-12-rollout-satelites-feat050-kits-en/batch-157.md) · [REQ-155](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-155.md) · Auditoria `FEAT-050` (PayPal global/trava deploy) e `scripts-e-caminhos-msys.md` na matriz. `planned`.
-- [BATCH-158](onda-12-rollout-satelites-feat050-kits-en/batch-158.md) · [REQ-156](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-156.md) · Kits privados EN 50/50, `AGENTS.md`/`GEMINI.md` EN e remoção da exceção 46/50 em `public-facts.cjs`. `planned`.
-- [BATCH-159](onda-12-rollout-satelites-feat050-kits-en/batch-159.md) · [REQ-157](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-157.md) · Rollout oficial consolidado de skills (`FEAT-050` + `FEAT-044`) aos satélites elegíveis. `planned`.
-- [BATCH-160](onda-12-rollout-satelites-feat050-kits-en/batch-160.md) · [REQ-158](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-158.md) · Rollout oficial da trava `PreToolUse` (`FEAT-040`) e regras `.claude/rules` (`FEAT-026`) aos satélites elegíveis. `planned`.
+**Fechamento técnico · 25/12.** Aprovada na [DEC-011](../decisions/DECISION-LOG.md). [Node CI 51823173221](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51823173221) verde em `cc67f72` e [MDD Python 51820313336](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51820313336) verde em `5226a43`. Decisões e roteiro manual: [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md). Homologação de Otávio pendente.
+
+- [BATCH-157](onda-12-rollout-satelites-feat050-kits-en/batch-157.md) · [REQ-155](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-155.md) · Skills da `FEAT-050` (PayPal por Gateways e trava de deploy remoto) e receita de barras invertidas. Reprovada com ressalvas na rodada 1, favorável na 2. Commit `5e824b7`.
+- [BATCH-158](onda-12-rollout-satelites-feat050-kits-en/batch-158.md) · [REQ-156](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-156.md) · Kits privados EN com 50 de 50 skills, guias EN em inglês e verificador sem exceção. Favorável. Commit `5226a43`.
+- [BATCH-159](onda-12-rollout-satelites-feat050-kits-en/batch-159.md) · [REQ-157](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-157.md) · Skills em `conn2flow-app` (`08cd717`) e `conn2flow-nexus` (`fb25213`). Favorável. Sete satélites pulados.
+- [BATCH-160](onda-12-rollout-satelites-feat050-kits-en/batch-160.md) · [REQ-158](../human-requests/onda-12-rollout-satelites-feat050-kits-en/req-158.md) · Trava em `conn2flow-app` (`8bdf803`) e `conn2flow-nexus` (`f6a90ac`), com instalador próprio (`cc67f72`). Favorável. **Parcial:** regras `.claude/rules` não trocadas. Falta a prova em sessão real.
 
 ## Onda 11 · Trava PowerShell & `FEAT-047`, Fonte Única (`FEAT-044`), Inbox Atômica (`FEAT-045`) e Sanitização (`FEAT-038`) (encerrada tecnicamente) · [Guia](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/README.md)
 

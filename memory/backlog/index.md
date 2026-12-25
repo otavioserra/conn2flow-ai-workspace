@@ -52,6 +52,8 @@
 | FEAT-049 | Retirar do Hub a dependência @modelcontextprotocol/sdk, sem uso | O mcp-hub declara o SDK do MCP, mas não o importa; retirá-lo reduz as dependências e os alertas de segurança. | [source](<FEAT-049-retirar-sdk-mcp-sem-uso-do-hub.md>) | ICEBOX |
 | FEAT-050 | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Revisar os commits locais 45e02b0 e 6df8390 na matriz de skills (c2f-environment-configuration e c2f-global-variables) e propagar oficialmente aos satélites. | [source](<FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md>) | APPROVED |
 | FEAT-051 | Sanitizar scripts setup-mcp-connectors e omitir link de raw/inbox no mdd index | Corrigir setup-mcp-connectors.{ps1,sh}/inject-mcp-connector.cjs (que gravam caminho pessoal) e evitar link quebrado de memory/index.md para memory/raw/inbox/index.md. | [source](<FEAT-051-sanitizar-setup-mcp-connectors-e-link-raw-inbox.md>) | ICEBOX |
+| FEAT-052 | Robustecer a trava de Git e as ferramentas de rollout | Fazer a trava valer em subpasta e corrigir os riscos de -Force, --apply e --help nas ferramentas de rollout. | [source](<FEAT-052-robustecer-trava-e-ferramental-de-rollout.md>) | PROPOSED |
+| FEAT-053 | Alinhar documentos dos kits, regras dos satélites e rollout dos sete satélites pulados | Unificar a regra de project:update-all, terminar a tradução dos kits EN, acertar regras e memórias e levar skills e trava a sete satélites. | [source](<FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md>) | PROPOSED |
 
 ## Directories
 

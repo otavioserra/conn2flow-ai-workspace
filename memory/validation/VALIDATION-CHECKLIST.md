@@ -1,5 +1,14 @@
 # Validation Checklist
 
+## Onda 12 · 25/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-157](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-157.md) · Reprovada com ressalvas na rodada 1, favorável na 2. [Node CI 51818734844](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734844) e [MDD Python 51818734743](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734743) verdes em `5e824b7`. Homologação de Otávio pendente.
+- [x] [BATCH-158](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-158.md) · Favorável. [Node CI 51820313346](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51820313346) e [MDD Python 51820313336](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51820313336) verdes em `5226a43`; 14 kits com 50 skills. Homologação de Otávio pendente.
+- [x] [BATCH-159](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-159.md) · Favorável. 250 skills iguais e 0 divergentes em cada um dos dois satélites, que não têm CI. Sete pulados. Homologação de Otávio pendente.
+- [x] [BATCH-160](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-160.md) · Favorável. [Node CI 51823173221](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51823173221) verde em `cc67f72`: instalador 15/0/0 no Windows e 8/0/0 no Ubuntu. **Parcial:** regras `.claude/rules` não trocadas. Sem sessão real; em subpasta, a trava não vale no Gemini CLI nem no Antigravity. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md).
+
 ## Onda 11 · 25/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) · Favorável na rodada 2. [Node CI 51797846667](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51797846667) verde em `701b150`: trava 59/0/3 no Windows e 43/0/6 no Ubuntu; instaladores 56/0/0 e 94/0/0 por rodada. **Parcial:** o tempo piorou em algumas entradas de 95 KB. Sem sessão real. Homologação de Otávio pendente.

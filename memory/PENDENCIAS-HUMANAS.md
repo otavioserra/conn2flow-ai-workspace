@@ -14,6 +14,8 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 ## Decisões
 
+- [ ] Decidir as regras `.claude/rules` de `conn2flow-app` e `conn2flow-nexus`: (A) renomear as memórias e depois trocar as regras, recomendada; (B) só acrescentar `project:deploy`; ou (C) dispensar ([REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md), seção 2).
+- [ ] Abrir `conn2flow-app` e `conn2flow-nexus` na raiz, em cada cliente de IA que usa, aceitar a confiança na pasta e nos hooks se for pedida (no Codex, `/hooks`) e pedir `git add -A` com a árvore limpa. Esperado: recusa da trava ([REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md), seção 5, passo 3).
 - [ ] Abrir cada cliente MCP na matriz (Claude Code, VS Code, Cursor e Codex) e conferir se os servidores sobem com a configuração nova ([REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md), seção 5, passo 6). A reversão está no [BATCH-156](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md).
 - [ ] Instalar a extensão 1.2.6 e recarregar as janelas do VS Code. O pacote existe só no computador de Otávio ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 1). Substitui o pedido de instalar a 1.2.5 ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md)).
 - [ ] Testar "Rerun Task" em uma janela real, com o Core falso ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 2).
@@ -33,9 +35,16 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
 - [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
 
-## Homologações: 50 lotes em 25/12/2026, após a Onda 11
+## Homologações: 54 lotes em 25/12/2026, após a Onda 12
 
-A lista vem do `status` de cada lote. São os 46 anteriores e os 4 da Onda 11. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+A lista vem do `status` de cada lote. São os 50 anteriores e os 4 da Onda 12. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 12
+
+- [ ] [BATCH-157](implementation/onda-12-rollout-satelites-feat050-kits-en/batch-157.md) / REQ-155 · Ler a Regra #2 da skill de deploy: PayPal por Gateways e trava de destino remoto · passos 1, 4 e 5 do [REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)
+- [ ] [BATCH-158](implementation/onda-12-rollout-satelites-feat050-kits-en/batch-158.md) / REQ-156 · Conferir os 14 kits com 50 skills e os guias EN em inglês · passos 1, 4 e 5 do [REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)
+- [ ] [BATCH-159](implementation/onda-12-rollout-satelites-feat050-kits-en/batch-159.md) / REQ-157 · Conferir as 50 skills em `conn2flow-app` e `conn2flow-nexus` · passo 1 do [REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)
+- [ ] [BATCH-160](implementation/onda-12-rollout-satelites-feat050-kits-en/batch-160.md) / REQ-158 · Ver a trava bloquear `git add -A` nos dois satélites e decidir as regras · passos 2, 3 e 5 do [REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)
 
 ### Onda 11
 

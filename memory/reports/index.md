@@ -32,6 +32,7 @@
 | REP-040 | Onda 9 · Higiene pública, Hub em dia, trava no Antigravity e no Gemini CLI, e memória enxuta | 384 arquivos fora do repositório público, Hub em dia, trava registrada em mais dois clientes e memória enxuta. Falta a homologação de Otávio. | [source](<REP-040-onda-9-higiene-publica-hub-hooks-memoria.md>) | ready-for-review |
 | REP-041 | Onda 10 · Painel 1.2.6, segurança do Hub, trava no Windows e verificadores na CI | Painel 1.2.6 com aceite de uso único, Hub sem vulnerabilidades conhecidas, trava correta no Windows e dois verificadores na CI. | [source](<REP-041-onda-10-painel-hub-hooks-windows-ci.md>) | ready-for-review |
 | REP-042 | Onda 11 · Trava em PowerShell, fonte única dos guias, inbox protegida e sanitização de caminhos | Trava com mais três bloqueios em PowerShell, guias com fonte única, inbox protegida contra leitura cortada e nome de usuário fora dos arquivos do Git. | [source](<REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md>) | ready-for-review |
+| REP-043 | Onda 12 · FEAT-050, kits EN completos e rollout de skills e trava aos satélites | Skills corrigidas, 14 kits com 50 skills e dois satélites com skills e trava. Regras .claude/rules parciais e sete satélites pulados. | [source](<REP-043-onda-12-rollout-satelites-feat050-kits-en.md>) | ready-for-review |
 
 ## Directories
 

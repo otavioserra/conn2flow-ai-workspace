@@ -39,3 +39,7 @@ Regras carregadas automaticamente contradizem o `CLAUDE.md`; o agente pode segui
 ## Onde se aplica
 
 Workspace, depois todos os satélites (`conn2flow`, `conn2flow-site` e demais).
+
+## Situação após a Onda 12 (25/12/2026)
+
+Rollout **não feito**. As regras de `conn2flow-app` e `conn2flow-nexus` já usam `memory/`, mas não citam `project:deploy`; as do kit apontam para memórias que lá têm outro nome. Aguarda a decisão de Otávio ([REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md), seção 2). Os demais satélites estão no [FEAT-053](FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md).

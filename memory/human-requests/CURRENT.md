@@ -1,20 +1,14 @@
 # Requisição Atual
 
-## Onda 12 · Auditoria `FEAT-050`, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites
+## Onda 12 · encerrada tecnicamente em 25/12/2026
 
-* **Status**: aprovada via [DEC-011](../decisions/DECISION-LOG.md) em 25/12/2026, pronta para acionamento do Arquiteto de Execução (base `aeab0c7`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace` (Etapa 1 na matriz) + satélites elegíveis com árvore limpa na `main` (Etapa 2, commit e push seletivos autorizados em `DEC-011`). Regras no [guia da Onda 12](onda-12-rollout-satelites-feat050-kits-en/README.md).
+[REQ-155](onda-12-rollout-satelites-feat050-kits-en/req-155.md) a [REQ-158](onda-12-rollout-satelites-feat050-kits-en/req-158.md) / `BATCH-157` a `BATCH-160`, com CIs verdes na matriz e [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md). Regras no [guia da Onda 12](onda-12-rollout-satelites-feat050-kits-en/README.md).
 
-| Etapa | Requisição | Lote | Frente |
-| --- | --- | --- | --- |
-| 1 | [REQ-155](onda-12-rollout-satelites-feat050-kits-en/req-155.md) | [BATCH-157](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-157.md) | Auditoria `FEAT-050` (PayPal/trava deploy) e `scripts-e-caminhos-msys.md` na matriz |
-| 1 | [REQ-156](onda-12-rollout-satelites-feat050-kits-en/req-156.md) | [BATCH-158](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-158.md) | Kits privados EN 50/50, `AGENTS.md`/`GEMINI.md` EN e `public-facts.cjs` |
-| 2 | [REQ-157](onda-12-rollout-satelites-feat050-kits-en/req-157.md) | [BATCH-159](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-159.md) | Rollout oficial consolidado de skills (`FEAT-050` + `FEAT-044`) aos satélites |
-| 2 | [REQ-158](onda-12-rollout-satelites-feat050-kits-en/req-158.md) | [BATCH-160](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-160.md) | Rollout oficial da trava (`FEAT-040`) e regras `.claude/rules` (`FEAT-026`) aos satélites |
+- **Feito:** skills da `FEAT-050` corrigidas, 14 kits com 50 skills, e skills e trava de Git publicadas em `conn2flow-app` e `conn2flow-nexus`.
+- **Parcial:** as regras `.claude/rules` dos dois satélites não foram trocadas; a decisão é de Otávio.
+- **Pulados por trabalho em andamento:** os outros sete satélites, que precisam de nova rodada ([FEAT-053](../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)).
 
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 12 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-043` + aviso no celular).
+**Próxima ação:** o Master confirma as decisões do REP-043 e escolhe a próxima onda. Aguarda homologação de Otávio.
 
 ## Onda 11 · encerrada tecnicamente em 25/12/2026
 

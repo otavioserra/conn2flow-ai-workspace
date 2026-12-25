@@ -1,0 +1,36 @@
+---
+id: "FEAT-053"
+title: "Alinhar documentos dos kits, regras dos satélites e rollout dos sete satélites pulados"
+status: "PROPOSED"
+date: "2026-12-25"
+author: "execution-architect"
+target_repo: "conn2flow-ai-workspace"
+summary_short: "Unificar a regra de project:update-all, terminar a tradução dos kits EN, acertar regras e memórias e levar skills e trava a sete satélites."
+---
+
+# FEAT-053 · Alinhar kits, regras e o rollout dos satélites pulados
+
+Origem: Onda 12, [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md). Rascunho para o Arquiteto Master; não autoriza execução. Relacionados: [FEAT-026](FEAT-026-alinhar-regras-claude-rules-com-memory-e-project-deploy.md), [FEAT-031](FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md) e [FEAT-052](FEAT-052-robustecer-trava-e-ferramental-de-rollout.md).
+
+## Parte 1 · Matriz
+
+1. **`project:update-all`:** os guias da raiz e a skill `c2f-persona-executor` o permitem em lote só de Core; os kits, não. Escolher uma regra e aplicá-la em todos.
+2. **Kits EN ainda em português:** no Gemini, `.gemini/rules/` (3 arquivos), `.gemini/agents/c2f_executor.json` e `.gemini/config.json`; no Claude, `CLAUDE.md` em `cli/`, `resources/` e `gestor/modulos/`.
+3. **`AGENTS.md` do kit Codex, PT-BR e EN:** catálogo de skills antigo e link para `memory/process/STARTER-PROMPTS.md`, que o kit não entrega.
+
+## Parte 2 · `conn2flow-app` e `conn2flow-nexus`
+
+1. **Regras `.claude/rules`:** depende da decisão de Otávio no REP-043 (renomear as memórias e trocar as regras, acrescentar só `project:deploy` ou dispensar).
+2. **`CLAUDE.md`:** cita `/start-sdd-slice` e `/continue-sdd-batch`, já aposentadas.
+3. **Nome de usuário** em arquivos antigos.
+
+## Parte 3 · Satélites pulados
+
+Levar skills, trava e regras a `conn2flow`, `conn2flow-site`, `lumix`, `transformamp`, `conn2flow-home`, `website-conn2flow` e `conn2flow-mkt`, cada um só quando estiver limpo na `main`. No `conn2flow`, validar também `php cli/c2f.php ai:sync`.
+
+## Aceite
+
+- [ ] Uma só regra de `project:update-all` na raiz, nos kits e nas skills.
+- [ ] Kits EN sem arquivos em português, catálogo atual e nenhum link para arquivo ausente.
+- [ ] Regras e `CLAUDE.md` dos dois satélites sem contradição nem comando aposentado.
+- [ ] Sete satélites atualizados pelo fluxo oficial, com commit e push autorizados.

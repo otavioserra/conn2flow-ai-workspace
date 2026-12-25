@@ -1,11 +1,11 @@
 ---
 id: "BATCH-158"
 title: "Completar os kits privados EN (50/50 skills), traduzir AGENTS.md/GEMINI.md EN e remover exceção de public-facts.cjs"
-status: "in-progress"
+status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-156 implementada: 14 kits com 50 skills, AGENTS.md/GEMINI.md EN em inglês e public-facts.cjs sem exceção. Faltam revisão, CI e homologação."
+summary_short: "REQ-156 implementada: 14 kits com 50 skills, AGENTS.md/GEMINI.md EN em inglês e public-facts.cjs sem exceção. Revisão favorável e CIs verdes; falta a homologação."
 request: "REQ-156"
 ---
 
@@ -19,7 +19,8 @@ request: "REQ-156"
 - [x] Incluir as 4 skills EN faltantes em `private-project-claude-kit` e `private-project-copilot-kit` (50/50 skills).
 - [x] Traduzir `AGENTS.md` e `GEMINI.md` dos kits EN para inglês e validar `check-agent-rules.cjs` e `check-installers-memory.cjs`.
 - [x] Remover a exceção 46/50 de `scripts/docs/public-facts.cjs` e validar `0 failure(s)` nos 14 kits.
-- [ ] Revisão independente favorável e Node CI 11/11 verde.
+- [x] Revisão independente favorável.
+- [x] Commit `5226a43`, com CIs verdes: [Node CI 51820313346](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51820313346) (11 de 11 jobs) e [MDD Python 51820313336](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51820313336) (4 de 4).
 - [ ] Homologação humana (Otávio).
 
 ## Evidências da implementação (25/12/2026, base `cac0da8`)
@@ -45,7 +46,7 @@ request: "REQ-156"
 | `check-installers-memory.cjs --shell ps1` | 1 · 149 de 150. O caso `caminho-com-espacos` passou de 260 caracteres na pasta temporária usada; em pasta curta, passou (0) |
 | `check-installers-memory.cjs --shell sh` | 0 · 150 de 150 |
 
-**Pendências para o Master** (fora do escopo da REQ-156):
+**Pendências para o Master** (fora do escopo da REQ-156, registradas no [FEAT-053](../../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)):
 
 - **`project:update-all`:** o `AGENTS.md` e o `GEMINI.md` da raiz também o permitem em lote só de Core, validado no Lab de um projeto `local: true`. Os kits PT-BR e EN, não. Decidir qual texto vale.
 - **Kits EN ainda em português:** no kit Gemini, `.gemini/rules/` (3 arquivos), `.gemini/agents/c2f_executor.json` e `.gemini/config.json`; no kit Claude, `cli/CLAUDE.md`, `resources/CLAUDE.md` e `gestor/modulos/CLAUDE.md`.
@@ -57,3 +58,5 @@ request: "REQ-156"
 
 - Parecer favorável, sem P0 a P2 em aberto.
 - A menção a `--skip-css` também saiu dos guias EN, igual ao par PT-BR.
+
+Retorno: [REP-043](../../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md).

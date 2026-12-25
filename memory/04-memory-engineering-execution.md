@@ -279,3 +279,11 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Regras da inbox são gêmeas** em `mdd-client` e `mdd-hub`, sem código comum: mudar as duas; um teste reprova a diferença.
 - **`check-public-paths.cjs` não tem mais exceções** e lê também o índice do Git: com só parte das correções preparada, reprova. Preparar tudo, conferir e então fazer cada commit com `git commit -- <caminhos>`.
 - **Não rodar `setup-mcp-connectors` nem `inject-mcp-connector.cjs`:** regravam o caminho pessoal nas configurações MCP do repositório.
+
+## 25/12/2026 · REQ-155 a REQ-158 · Arquiteto de Execução
+
+- Skills da `FEAT-050` (`5e824b7`), kits EN com 50 skills (`5226a43`), instalador da trava (`cc67f72`) e rollout a `conn2flow-app` e `conn2flow-nexus`; homologação pendente. Retorno em [REP-043](reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md).
+- **Rollout de skills:** `rollout-satellites.cjs --local --repos <satélite>`, revisar e só então fazer o commit. Não usar `--apply`: publica sem revisão, grava CRLF e, sem `--repos`, alcança satélites sujos.
+- **Trava em satélite:** `install-pre-tool-guard.ps1 -TargetRepoPath <raiz> -DryRun` antes da instalação. Não usar `-Force` do kit Claude: apaga `permissions.deny`.
+- **Barras invertidas:** somem em `bash.exe -c` iniciado por programa do Windows; `<<'EOF'` as preserva.
+- **A matriz é pública:** de satélite privado, registrar só a situação genérica, sem branch, `HEAD` nem contagem.

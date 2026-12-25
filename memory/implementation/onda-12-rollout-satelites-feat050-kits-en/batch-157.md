@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Trava de destino remoto e fim do PayPal global completados em PT-BR/EN; causa da redução de barras no Git Bash corrigida; aguarda revisão, CI e homologação."
+summary_short: "Trava de destino remoto e fim do PayPal global completados em PT-BR/EN; causa da redução de barras no Git Bash corrigida. Revisão favorável e CIs verdes; falta a homologação."
 request: "REQ-155"
 ---
 
@@ -19,7 +19,8 @@ request: "REQ-155"
 - [x] Auditar `45e02b0` e `6df8390` em `c2f-environment-configuration`, `c2f-global-variables` e `c2f-project-pipeline-and-tasks` (PT-BR e EN).
 - [x] Conferir empiricamente `<<'EOF'` no Git Bash e alinhar `scripts-e-caminhos-msys.md` (PT-BR e EN).
 - [x] Validar `generate-skills-index.cjs`, `translated.json` (SHA-256), `OVER: 0`, `sync-skills.cjs` apenas na matriz e `mdd eval` 100% verde.
-- [ ] Revisão independente favorável e CIs verdes na matriz.
+- [x] Revisão independente: reprovada com ressalvas na rodada 1, favorável na 2.
+- [x] Commit `5e824b7`, com CIs verdes: [Node CI 51818734844](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734844) (11 de 11 jobs) e [MDD Python 51818734743](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734743) (4 de 4).
 - [ ] Homologação humana (Otávio).
 
 ## Evidências (25/12/2026, Executor A, base `cac0da8`)
@@ -50,3 +51,5 @@ Quatro achados, conferidos no código do Core e corrigidos em PT-BR e EN:
 - **P3-2:** a descrição de `c2f-shell-and-windows-traps` não atribui mais bytes de controle ao heredoc.
 
 Réplicas, 7 kits EN, hashes e índice refeitos. Nova conferência do revisor em 25/12/2026: parecer favorável, sem P0 a P2 em aberto.
+
+Retorno: [REP-043](../../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md).

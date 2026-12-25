@@ -25,3 +25,10 @@ Encaminhado pelo Arquiteto Master de Sistema + Temas (`conn2flow:REQ-437` / `BAT
 - [ ] Garantir paridade bilíngue e hash pairing SHA-256 conforme `c2f-multilingual-skills-governance`.
 - [ ] Propagar oficialmente as skills atualizadas para os repositórios satélites (`conn2flow`, `conn2flow-site`, demais ativos) usando o fluxo oficial (`ai:sync` / sincronização de satélites), sem cópia manual.
 - [ ] Validar `php cli/c2f.php ai:sync` verde nos alvos aplicáveis e consolidar commit/push quando autorizado pelo Engenheiro Chefe.
+
+## Situação após a Onda 12 (25/12/2026)
+
+- **Feito:** auditoria e paridade bilíngue na matriz (`REQ-155`, commit `5e824b7`); skills publicadas em `conn2flow-app` e `conn2flow-nexus` (`REQ-157`).
+- **Aberto:** os outros sete satélites e `ai:sync` no `conn2flow` ([FEAT-053](FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)). O código correspondente ainda não está na `origin/main` do Core; as skills avisam disso.
+
+Aguarda homologação de Otávio ([REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)).

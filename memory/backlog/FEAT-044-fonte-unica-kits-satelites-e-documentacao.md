@@ -44,3 +44,7 @@ Continuam abertos:
 
 - **Satélites:** Onda 12 (`DEC-010`).
 - **Kits privados EN:** têm 46 das 50 skills. Faltam `c2f-ai-features`, `c2f-multilingual-skills-governance`, `c2f-persona-curator` e `c2f-persona-optimizer`. Isto corrige a evidência acima: as "50 pastas ou mais" incluíam skills próprias do kit.
+
+## Situação após a Onda 12 (25/12/2026)
+
+Kits privados EN completos, com 50 skills (`REQ-156`, commit `5226a43`), e skills da matriz em `conn2flow-app` e `conn2flow-nexus` (`REQ-157`). Continuam abertos os sete satélites pulados ([FEAT-053](FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)). Aguarda homologação de Otávio ([REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)).
