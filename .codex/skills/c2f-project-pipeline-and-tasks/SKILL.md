@@ -34,7 +34,7 @@ user-invocable: false
 ```bash
 ./c2f manager:update-all --target=<projectID> --transport=auto
 ```
-Na versão do Core com a REQ-314, confira `--help`. Use `--target=<projectID>` para selecionar um destino de `environment.json` e `--transport=auto|ssh|docker|api` para escolher o canal. Ordem em `auto`: SSH configurado (HestiaCP / VM / WSL) → Docker legado/opcional (configurado e com `conn2flow-app` ativo) → API remota com URL e token (`/_api/system/update`) → build local (também disponível com `--build-only`). Sem alvo ou transporte explícito, a falta de canal encerra após o build local. Use `--build-only` para compilar assets, recursos e Tailwind sem resolver um alvo nem sincronizar o runtime. Um alvo ou transporte explícito indisponível retorna erro. Alvo remoto exige autorização e `--confirmar-remoto`. A API instala uma release (a mais recente ou `--tag`) ou um pacote já presente no servidor (`--local-artifact`). Use SSH para sincronizar a árvore de trabalho com o runtime de testes.
+Na versão do Core com a REQ-314, confira `--help`. Use `--target=<projectID>` para selecionar um destino de `environment.json` e `--transport=auto|ssh|docker|api` para escolher o canal. Ordem em `auto`: SSH configurado (HestiaCP / VM / WSL) → Docker legado/opcional (configurado e com `conn2flow-app` ativo) → API remota com URL e token (`/_api/system/update`) → build local (também disponível com `--build-only`). Sem alvo ou transporte explícito, a falta de canal encerra após o build local. Use `--build-only` para compilar assets, recursos e Tailwind sem resolver um alvo nem sincronizar o runtime. Um alvo ou transporte explícito indisponível retorna erro. Alvo remoto exige autorização, `--target=<projectID>` escrito e `--confirmar-remoto` (Regra #2). A API instala uma release (a mais recente ou `--tag`) ou um pacote já presente no servidor (`--local-artifact`). Use SSH para sincronizar a árvore de trabalho com o runtime de testes.
 
 **Sequência conferida em ManagerUpdateAllCommand.php**:
 1. Minificação de JavaScript de autoria.
@@ -54,7 +54,7 @@ O deploy publica o projeto via `deploy-project-v2.sh`. Não atribua a ele as oit
 
 - **Lab (`local: true`) ou remoto com SSH (`deploy_mode="ssh"` + `ssh_public_path`):** `c2f css:rebuild --project=<id>` e `c2f assets:publish --project=<id>` aplicam-se normalmente quando necessários (ou via `project:update-all` quando houver mudança do Core).
 - **Remoto HTTP-only (`local: false`, sem SSH — `project:deploy <id>` via `/_api/project/update`):**
-  - Todo projeto sem `local: true` (booleano) exige o ID escrito e `--confirmar-remoto` (sem valor) em `project:deploy` e `project:update-system`; sem ID, só um projeto padrão local é aceito (Core `REQ-437`). A flag declara uma autorização já dada pelo operador; nunca a acrescente por conta própria.
+  - Exige o ID escrito e `--confirmar-remoto`, com autorização do operador (trava de destino remoto, Regra #2).
   - **Proibido** exigir ou rodar `c2f css:rebuild --project=<id>` ou `c2f assets:publish --project=<id>` contra o servidor remoto (exigem `.env` local ou `ssh_public_path` e falham em HTTP-only).
   - Derivados (`*.precompiled.css`, `*.min.js`) são compilados/minificados localmente antes (Categoria C ou JS) e empacotados no ZIP do `project:deploy`.
   - No destino, `public_html/dist/` é ressincronizado dentro do próprio `/_api/project/update` (sem CLI online nem SSH), com resumo em `installation.dist` (`criado`, `verificados`, `publicados`, `atualizados`, `inalterados`, `falhas`), conforme a `REQ-306` do Core (biblioteca PHP base que cria e atualiza `dist/`).
@@ -92,6 +92,20 @@ Antes de interagir com QUALQUER projeto, o agente DEVE inspecionar o campo `loca
 
 > [!WARNING]
 > Projetos existem em pares (ex: `transformamp` / `transformamp-local`, `snapphoton` / `snapphoton-local`). Os comandos de leitura parecem idênticos, mas o **destino do deploy** e o **banco de dados** são diferentes. Sempre verifique `local` antes de qualquer operação destrutiva.
+
+### Trava de destino remoto (Core `REQ-437`)
+
+É remoto todo destino sem `"local": true` booleano no `environment.json`; texto `"true"`, `1` ou chave ausente não provam que ele é local.
+
+| Comando | Destino remoto exige | Sem destino escrito |
+|---|---|---|
+| `project:deploy`, `project:update-system` | ID do projeto e `--confirmar-remoto`, qualquer que seja o `deploy_mode` | Só aceita o projeto padrão se ele for local |
+| `manager:update-all`, `manager:sync-files`, `db:update` | `--target=<projectID>` e `--confirmar-remoto` | Só usa destino padrão local; `--confirmar-remoto` sem `--target` é recusado |
+
+- `devEnvironment` que publica por SSH ou API também precisa de `"local": true`.
+- A flag não recebe valor: `--confirmar-remoto=sim` não confirma. Ela declara uma autorização já dada pelo operador; nunca a acrescente por conta própria.
+- Outros comandos também exigem a flag: `update:core`, `update:rollback`, `update:resolve` e `auth:cookie`; em destino SSH não local, `project:update-all`, `project:sync-core`, `project:sync-files`, `project:sync-db` e `project:sync-hooks`. Confira o `--help` do comando; num Core anterior, ele pode não recusar.
+- **Core sem a `REQ-437`** (`./c2f project:deploy --help` não cita `--confirmar-remoto`): `project:deploy` e `project:update-system` não recusam destino remoto e, sem ID, publicam no `devEnvironment.projectTarget`; `manager:update-all`, `manager:sync-files` e `db:update` aceitam `--confirmar-remoto` sem `--target`, e a flag confirma mesmo com valor (`=nao`). Confira `local`, escreva sempre o ID ou `--target` e peça a mesma autorização.
 
 ---
 

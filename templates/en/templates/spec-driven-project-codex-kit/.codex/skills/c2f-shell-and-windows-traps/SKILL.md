@@ -1,6 +1,6 @@
 ---
 name: c2f-shell-and-windows-traps
-description: "READ BEFORE Docker, cURL, Python/Node editing scripts or POST requests in Windows/Git Bash. Prevents MSYS path conversion, silent upload failures, quoting errors, PHP concurrency issues and rejected Gestor forms."
+description: "READ BEFORE Docker, cURL, Python/Node editing scripts or POST requests in Windows/Git Bash. Prevents MSYS path conversion, silent upload failures, quoting errors, lost backslashes, PHP concurrency issues and rejected Gestor forms."
 user-invocable: false
 ---
 
@@ -17,7 +17,7 @@ user-invocable: false
 # ⚡ MANDATORY TRIGGER
 - **TRIGGER**: Run Docker commands (`docker exec`), upload/POST curl, Python/Node scripts that generate files, or POST calls for Gestor forms in Windows/Git Bash environment.
 - **SKIP ONLY IF**: purely code reading or editing tasks without shell execution.
-- **CONSEQUENCE OF IGNORING**: corrupt Linux paths for `C:/Program Files/Git/...`, uploaded as local file reading, heredocs with `\b`/`\s` converted into control bytes, concurrency locking PHP processes and swallowing vital warns, and silently rejected forms for lack of hidden fields.
+- **CONSEQUENCE OF IGNORING**: corrupt Linux paths for `C:/Program Files/Git/...`, uploaded as local file reading, `\b` converted into a control byte by a regular Python string, `\\` reduced to `\`, concurrency locking PHP processes and swallowing vital warns, and silently rejected forms for lack of hidden fields.
 
 ---
 
@@ -80,7 +80,7 @@ curl --form-string "html=<div>teste</div>" http://localhost/api
 
 ### 3. Python Heredocs and Escape Sequences
 
-`\b` and `\s` inside a regular Python string become control bytes (backspace `0x08`). Use raw strings (`r"""..."""`) or `chr(92)`. Recipe: `subskills/scripts-e-caminhos-msys.md`.
+`\b` inside a regular Python string becomes a control byte (backspace `0x08`); `\s` is not a valid escape and only raises a warning. Use raw strings (`r"""..."""`) or `chr(92)`. Recipe: `subskills/scripts-e-caminhos-msys.md`.
 
 ### 4. Silent Failure Asserts in Intermediate Scripts
 
@@ -129,9 +129,9 @@ Tailwind CLI, Vite and ESBuild emit ANSI colors even when captured (`tailwindcss
 
 With a `750`/`700` home, `cd` runs as the SSH user and fails with `Permission denied`. Wrap everything in the elevated shell: `sudo -u tenant sh -c 'cd /home/tenant/web/dominio.com && php artisan migrate'`. Recipe: `subskills/cli-e-ssh.md`.
 
-### 10. Backslash Collapse in Git Bash (MSYS2) Heredocs
+### 10. Double Backslash Reduced to One in Git Bash (MSYS2)
 
-A Git Bash heredoc collapses `\\` into `\` without an error, corrupting Windows paths, regexes and PHP code. Use `DIRECTORY_SEPARATOR`, `printf` or a placeholder plus `sed`. Recipe: `subskills/scripts-e-caminhos-msys.md`.
+`<<'EOF'` preserves `\\`. What reduces `\\` to `\`, without an error, is an unquoted `<<EOF`, a double-quoted `bash -c "..."` and `bash.exe -c` started by a Windows program (Node, Python, PowerShell), which affects even `<<'EOF'`. Write the content with the file-writing tool or send the script through standard input, and check the bytes with `od -An -c`. Recipe: `subskills/scripts-e-caminhos-msys.md`.
 
 ### 11. `grep -rn` Timeouts and Hangs at the Repository Root on Windows
 
@@ -144,13 +144,13 @@ Narrow the folder, use `--exclude-dir={node_modules,.git,vendor,dist,build}`, `r
 
 PHP writes `"products\/add\/"`; `json.dumps()` writes `"products/add/"` and the diff marks the whole file. Detect `\/` in the original and restore it after serializing, with `ensure_ascii=False` and the original line endings. Recipe: `subskills/scripts-e-caminhos-msys.md`.
 
-### 13. Heredoc with apostrophe, crash or reverse bar: write the file, not heredoc
+### 13. Heredoc with an apostrophe, backtick or backslash: write the file, not the heredoc
 
 **Symptoms**: `unexpected EOF while looking for matching` or a `assert` that fails because `\\r\\n` has become something else.
 
-A Python or JavaScript script with apostrophes (`What's new`), crashes or `\r\n` inside a Git Bash heredoc breaks in different ways to each case, even with the quote delimiter.
+A heredoc with a quoted delimiter accepts apostrophes (`What's new`), backticks and backslashes. The script breaks when the delimiter is unquoted or when the whole command goes through another quoting layer or `bash.exe -c` (Trap 10), and it is not always possible to see which case applies.
 
-**Rule**: script with more than ten lines, or with any of these characters, is saved as file by the writing tool and then executed. Heredoc only for short cuts and no quotes.
+**Rule**: a script with more than about ten lines, or with any of these characters, is saved as a file by the writing tool and then executed. Use a heredoc only for short snippets without quotes.
 
 ### 14. Argument that starts with `/` past `node` or `curl`
 

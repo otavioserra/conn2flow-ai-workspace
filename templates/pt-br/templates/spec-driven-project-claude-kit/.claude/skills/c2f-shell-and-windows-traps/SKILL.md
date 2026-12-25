@@ -1,6 +1,6 @@
 ---
 name: c2f-shell-and-windows-traps
-description: "LEIA ANTES de executar comandos Docker, cURL, scripts Python/Node de edição ou chamadas POST no ambiente Windows/Git Bash. Se não ler: caminhos corrompidos por path conversion do MSYS, uploads falhando silenciosamente, heredocs com bytes de controle, concorrência travando processos PHP e mascarando warnings e formulários rejeitados pelo Gestor."
+description: "LEIA ANTES de executar comandos Docker, cURL, scripts Python/Node de edição ou chamadas POST no ambiente Windows/Git Bash. Se não ler: caminhos corrompidos por path conversion do MSYS, uploads falhando silenciosamente, barras invertidas perdidas em scripts, concorrência travando processos PHP e mascarando warnings e formulários rejeitados pelo Gestor."
 user-invocable: false
 ---
 
@@ -17,7 +17,7 @@ user-invocable: false
 # ⚡ Gatilho Obrigatório
 - **TRIGGER**: Executar comandos Docker (`docker exec`), cURL com upload/POST, scripts Python/Node que geram arquivos, ou chamadas POST para formulários do Gestor no ambiente Windows/Git Bash.
 - **SKIP APENAS SE**: Tarefas puramente de leitura de código ou edição de arquivos sem execução de shell.
-- **CONSEQUÊNCIA DE IGNORAR**: Caminhos Linux corrompidos para `C:/Program Files/Git/...`, uploads interpretados como leitura de arquivo local, heredocs com `\b`/`\s` convertidos em bytes de controle, concorrência travando processos PHP e engolindo warnings vitais, e formulários rejeitados silenciosamente por falta de campos ocultos.
+- **CONSEQUÊNCIA DE IGNORAR**: Caminhos Linux corrompidos para `C:/Program Files/Git/...`, uploads interpretados como leitura de arquivo local, `\b` convertido em byte de controle por string Python comum, `\\` reduzido a `\`, concorrência travando processos PHP e engolindo warnings vitais, e formulários rejeitados silenciosamente por falta de campos ocultos.
 
 ## 📚 Subskills (leitura sob demanda)
 
@@ -56,7 +56,7 @@ curl --form-string "html=<div>teste</div>" http://localhost/api
 
 ### 3. Python Heredocs e Sequências de Escape
 
-`\b` e `\s` dentro de string Python comum viram bytes de controle (backspace `0x08`). Use raw strings (`r"""..."""`) ou `chr(92)`. Receita: `subskills/scripts-e-caminhos-msys.md`.
+`\b` dentro de string Python comum vira byte de controle (backspace `0x08`); `\s` não é escape válido e só gera aviso. Use raw strings (`r"""..."""`) ou `chr(92)`. Receita: `subskills/scripts-e-caminhos-msys.md`.
 
 ### 4. Asserts com Falha Silenciosa em Scripts Intermediários
 
@@ -101,9 +101,9 @@ Tailwind CLI, Vite e ESBuild emitem cores ANSI mesmo capturados (`tailwindcss \x
 
 Com home `750`/`700`, o `cd` roda como o usuário SSH e falha com `Permission denied`. Encapsule tudo na shell elevada: `sudo -u tenant sh -c 'cd /home/tenant/web/dominio.com && php artisan migrate'`. Receita: `subskills/cli-e-ssh.md`.
 
-### 10. Colapso de Barra Invertida em Heredoc no Git Bash (MSYS2)
+### 10. Barra Invertida Dupla Reduzida a Uma no Git Bash (MSYS2)
 
-Heredoc do Git Bash colapsa `\\` em `\` sem erro, corrompendo caminhos Windows, regex e código PHP. Use `DIRECTORY_SEPARATOR`, `printf` ou placeholder + `sed`. Receita: `subskills/scripts-e-caminhos-msys.md`.
+`<<'EOF'` preserva `\\`. Quem reduz `\\` a `\`, sem erro, é o `<<EOF` sem aspas, o `bash -c "..."` entre aspas duplas e o `bash.exe -c` iniciado por programa Windows (Node, Python, PowerShell), que afeta até o `<<'EOF'`. Grave o conteúdo pela ferramenta de escrita ou envie o script pela entrada padrão, e confira os bytes com `od -An -c`. Receita: `subskills/scripts-e-caminhos-msys.md`.
 
 ### 11. Timeout e Travamento de `grep -rn` na Raiz de Repositórios no Windows
 
@@ -120,7 +120,7 @@ O PHP grava `"products\/add\/"`; o `json.dumps()` grava `"products/add/"` e o di
 
 **Sintoma**: `unexpected EOF while looking for matching` ou um `assert` que falha porque `\\r\\n` virou outra coisa.
 
-Um script Python ou JavaScript com apóstrofos (`What's new`), crases ou `\r\n` dentro de um heredoc do Git Bash quebra de formas diferentes a cada caso, mesmo com o delimitador entre aspas.
+O heredoc com delimitador entre aspas aceita apóstrofo (`What's new`), crase e barra invertida. O script quebra quando o delimitador está sem aspas ou quando o comando inteiro passa por outra camada de aspas ou por `bash.exe -c` (Armadilha 10), e nem sempre dá para ver qual é o caso.
 
 **Regra**: script com mais de umas dez linhas, ou com qualquer um desses caracteres, é gravado como arquivo pela ferramenta de escrita e depois executado. Heredoc só para trechos curtos e sem aspas.
 

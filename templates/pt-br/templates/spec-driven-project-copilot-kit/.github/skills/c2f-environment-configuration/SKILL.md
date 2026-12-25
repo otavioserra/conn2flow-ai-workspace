@@ -83,7 +83,7 @@ HTML_SANITIZE=true
 | **OAuth** | `oauth_google_client_id`, `oauth_google_secret` | `.env` |
 | **Email/SMTP** | `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass` | `.env` |
 | **Internacionalização / Idiomas** | `LANGUAGES` (`$_GESTOR['languages']`), `LANGUAGE_DEFAULT`, `LANGUAGE_COOKIE`, `LANGUAGE_WIDGET_ACTIVE`, `LANGUAGE_AUTO_DETECT` | `.env` → `config.php` |
-| **Pagamentos** | Contas PayPal e Stripe (`client_id`, `client_secret`, `webhook_secret`) | Cadastro de Gateways de Pagamento (tabela `gateways_pagamentos`), nunca `.env`. As chaves `PAYPAL_*` do `.env` não são mais lidas (Core REQ-382) |
+| **Pagamentos** | Contas PayPal (`client_id`, `client_secret`, `webhook_id`) e Stripe (`client_id`, `client_secret`, `webhook_secret`) | Cadastro de Gateways de Pagamento (tabela `gateways_pagamentos`), nunca `.env`. As chaves `PAYPAL_*` do `.env` não são mais lidas a partir da REQ-382 do Core; num Core anterior, `config.php` ainda as lê |
 | **APIs Externas** | `openai_api_key`, `anthropic_api_key` | `.env` |
 
 ---

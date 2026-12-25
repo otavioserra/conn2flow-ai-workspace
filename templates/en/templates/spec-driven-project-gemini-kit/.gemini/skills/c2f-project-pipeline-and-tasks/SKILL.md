@@ -34,7 +34,7 @@ user-invocable: false
 ```bash
 ./c2f manager:update-all --target=<projectID> --transport=auto
 ```
-On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime. An unavailable explicit target or transport returns an error. A remote target requires authorization and `--confirmar-remoto`. The API installs a release (latest or `--tag`) or a package already on the server (`--local-artifact`). Use SSH to synchronize the working copy to the test runtime.
+On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime. An unavailable explicit target or transport returns an error. A remote target requires authorization, a written `--target=<projectID>` and `--confirmar-remoto` (Rule #2). The API installs a release (latest or `--tag`) or a package already on the server (`--local-artifact`). Use SSH to synchronize the working copy to the test runtime.
 
 **Sequence checked in ManagerUpdateAllCommand.php**:
 1. JavaScript authoring.
@@ -54,7 +54,7 @@ Deploy publishes project via `deploy-project-v2.sh`. Do not assign to it the eig
 
 - **Lab (`local: true`) or remote with SSH (`deploy_mode="ssh"` + `ssh_public_path`):** `c2f css:rebuild --project=<id>` and `c2f assets:publish --project=<id>` apply normally when needed (or via `project:update-all` when the Core changed).
 - **Remote HTTP-only (`local: false`, no SSH — `project:deploy <id>` via `/_api/project/update`):**
-  - Any project without `local: true` (boolean) requires the written ID and `--confirmar-remoto` (no value) in `project:deploy` and `project:update-system`; without an ID, only a local default project is accepted (Core `REQ-437`). The flag states an authorization the operator has already given; never add it on your own.
+  - It requires the written ID and `--confirmar-remoto`, with the operator's authorization (remote destination guard, Rule #2).
   - **Forbidden** to require or run `c2f css:rebuild --project=<id>` or `c2f assets:publish --project=<id>` against the remote server (they need a local `.env` or `ssh_public_path` and fail on HTTP-only).
   - Derivatives (`*.precompiled.css`, `*.min.js`) are compiled/minified locally beforehand (Category C or JS) and packaged in the `project:deploy` ZIP.
   - On the target, `public_html/dist/` is resynchronized inside `/_api/project/update` itself (no online CLI or SSH), with a summary in `installation.dist` (`criado`, `verificados`, `publicados`, `atualizados`, `inalterados`, `falhas`), per Core `REQ-306` (base PHP library that creates and updates `dist/`).
@@ -70,7 +70,7 @@ Deploy publishes project via `deploy-project-v2.sh`. Do not assign to it the eig
 
 ## 🏷️ Rule #2: Declarative Authority of `devProjects.<id>.local`
 
-Before interacting with ANYproject, the agent MUST inspect the field`local`Doprojected`dev-environment/data/environment.json`:
+Before interacting with ANY project, the agent MUST inspect the project's `local` field in `dev-environment/data/environment.json`:
 
 ```json
 {
@@ -92,6 +92,20 @@ Before interacting with ANYproject, the agent MUST inspect the field`local`Dopro
 
 > [!WARNING]
 > Projects exist in pairs (e.g. `transformamp` / `transformamp-local`, `snapphoton` / `snapphoton-local`). Reading commands look identical, but **Deploy destination** and **database** are different. Always check `local` before any destructive operation.
+
+### Remote destination guard (Core `REQ-437`)
+
+Every destination without a boolean `"local": true` in `environment.json` is remote; the text `"true"`, `1` or a missing key does not prove that it is local.
+
+| Command | A remote destination requires | Without a written destination |
+|---|---|---|
+| `project:deploy`, `project:update-system` | Project ID and `--confirmar-remoto`, whatever the `deploy_mode` | Accepts the default project only if it is local |
+| `manager:update-all`, `manager:sync-files`, `db:update` | `--target=<projectID>` and `--confirmar-remoto` | Uses only a local default destination; `--confirmar-remoto` without `--target` is refused |
+
+- A `devEnvironment` that publishes over SSH or the API also needs `"local": true`.
+- The flag takes no value: `--confirmar-remoto=sim` does not confirm. It states an authorization the operator has already given; never add it on your own.
+- Other commands also require the flag: `update:core`, `update:rollback`, `update:resolve` and `auth:cookie`; on a non-local SSH destination, `project:update-all`, `project:sync-core`, `project:sync-files`, `project:sync-db` and `project:sync-hooks`. Check the command's `--help`; on an earlier Core, it may not refuse.
+- **Core without `REQ-437`** (`./c2f project:deploy --help` does not mention `--confirmar-remoto`): `project:deploy` and `project:update-system` do not refuse a remote destination and, without an ID, publish to `devEnvironment.projectTarget`; `manager:update-all`, `manager:sync-files` and `db:update` accept `--confirmar-remoto` without `--target`, and the flag confirms even with a value (`=nao`). Check `local`, always write the ID or `--target` and ask for the same authorization.
 
 ---
 

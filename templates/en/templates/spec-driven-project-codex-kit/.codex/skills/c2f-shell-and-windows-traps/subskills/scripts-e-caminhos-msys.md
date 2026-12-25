@@ -4,20 +4,18 @@ Subskill of `c2f-shell-and-windows-traps`. Read it before generating or transfor
 
 ## 3. Python heredocs and escape sequences
 
-**Problem**: When generating files with HTML/CSS/JS content using heredocs in Python, sequences such as `\b` (word union in regex) and `\s` (whitespace) are interpreted as bytes of control (backspace `0x08` and escaping sequences).
+**Problem**: When generating files with HTML/CSS/JS content using regular triple-quoted strings in Python, `\b` (word boundary in regex) becomes the backspace control byte (`0x08`). `\s` (whitespace) is not a valid escape: it stays literal and raises a `SyntaxWarning`.
 
 **Mandatory solution**: Use raw strings (`r"""..."""`) or build characters with `chr(92)` (backslash):
 ```python
-# ❌ ERRADO — \b e \s viram bytes de controle
+# ❌ WRONG — \b becomes byte 0x08
 content = """
-  border: 1px solid #ccc;
-  .selector { color: red; }
+  const re = /\bfoo\s/;
 """
 
-# ✅ CORRETO — raw string preserva literais
+# ✅ RIGHT — a raw string preserves literals
 content = r"""
-  border: 1px solid #ccc;
-  .selector { color: red; }
+  const re = /\bfoo\s/;
 """
 ```
 
@@ -40,42 +38,38 @@ with open(output_file, 'w') as f:
     f.write(result)
 ```
 
-## 10. Backslash collapse in Git Bash (MSYS2) heredocs
+## 10. Double backslash reduced to one in Git Bash (MSYS2)
 
-**Problem**: In Git Bash (MSYS2), heredocs in scripts Bash or inline invocations collapse double reverse bars (`\\`) in plain (`\`). This silently corrupts Windows paths, regular and constant PHP expressions like `DIRECTORY_SEPARATOR`.
+**Problem**: `\\` can reach the file as `\`, without an error, and corrupt Windows paths, regular expressions and PHP code. The cause is not the heredoc with a quoted delimiter, which writes every byte as is. Measured with `od -An -c` in Git Bash 5.2 on Windows 11:
 
-Example of the problem:
+| How the command reaches Bash | `\\` becomes | Note |
+| --- | --- | --- |
+| `<<'EOF'` in a `.sh` file or in a script sent through standard input | `\\` | Single, double and end-of-line backslashes stay intact |
+| `<<EOF` without quotes | `\` | `\` at the end of a line joins the next line; `$` and backticks are expanded |
+| Double-quoted `bash -c "..."` typed in a POSIX shell | `\` | The double quotes reduce it before the heredoc |
+| `bash.exe -c <command>` started by a Windows program (Node, Python, PowerShell) | `\` | The reduction happens while passing the argument and affects even `<<'EOF'` and `printf` |
+
+The agent's terminal tool can fall into any of these rows, depending on the client and version. Test it before relying on it:
+
 ```bash
-# ❌ No Git Bash, o heredoc colapsa \\ para \
-cat <<'EOF' > script.php
-$sep = DIRECTORY_SEPARATOR;  // OK
-$caminho = "C:\\Users\\usuario";  // Vira "C:\Users\usuario" (errado)
+cat <<'EOF' | od -An -c
+a\\b
 EOF
+# a \ \ b → preserved; a \ b → the layer that sent the command reduced it
 ```
 
 **Mandatory solution**:
-1. **For PHP paths**: Use `DIRECTORY_SEPARATOR` instead of literal backslashes:
+1. **Content with backslashes**: write the file with the client's file-writing tool and then execute it.
+2. **If it must go through the shell**: use `<<'EOF'`, with a quoted delimiter, after the test above. From a Windows program, send the script through the standard input of `bash`, not through `-c`.
+3. **Code immune to both situations**: `DIRECTORY_SEPARATOR` in PHP and `chr(92)` in Python:
 ```php
-// ✅ CORRETO — portável e imune ao heredoc
+// ✅ RIGHT — no backslash in the source code
 $caminho = 'C:' . DIRECTORY_SEPARATOR . 'Users' . DIRECTORY_SEPARATOR . 'usuario';
 ```
-
-2. **For generated scripts**: Use `printf` or `echo` with explicit escaping instead of heredoc:
-```bash
-# ✅ CORRETO — printf preserva as barras
-printf '%s\n' '$caminho = "C:\\\\Users\\\\usuario";' > script.php
-```
-
-3. **For inevitable heredocs**: Use post-generation `sed` replacement:
-```bash
-cat <<'EOF' > temp.php
-$caminho = "C:__SEP__Users__SEP__usuario";
-EOF
-sed -i 's/__SEP__/\\\\/g' temp.php
-```
+4. **Check the written bytes** with `od -An -c file`.
 
 > [!WARNING]
-> The collapse is **silent** — the file is generated without error, but the content is corrupted. Paths like `C:\Users` work on Windows but differ from expected `C:\\Users` in PHP source code.
+> Do not double the backslashes to compensate, not even with `printf` or `sed`: `printf '%s\n' 'C:\\\\Users'` writes four backslashes where there is no reduction and two where there is. The result then depends on who sent the command.
 
 ## 11. `grep -rn` timeouts and hangs at the repository root on Windows
 

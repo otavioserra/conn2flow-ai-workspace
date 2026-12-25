@@ -11,12 +11,6 @@ user-invocable: false
 
 ---
 
-﻿---
-name: c2f-global-variables
-description: "Use when consulting, accessing or modifying Conn2Flow Superglobals: $_GESTOR (runtime), $_CONFIG (central configuration), $_BANCO (DB connection) and $_ENV (environment)."
-user-invocable: false
----
-
 # Conn2Flow Superglobals (`$_GESTOR`, `$_CONFIG`, `$_BANCO`, `$_ENV`)
 
 See and apply the following conventions when accessing or defining properties in the Conn2Flow superglobals.
@@ -57,7 +51,7 @@ Array populated by `gestor/config.php` from `$_ENV` and standard values. Contain
 * **CSP/CORS Insurance**: `$_CONFIG['csp_policy']`, `$_CONFIG['cors_origins']`
 * **OAuth and Authentication**: `$_CONFIG['oauth_google_client_id']`, `$_CONFIG['oauth_google_secret']`
 * **Email/SMTP**: `$_CONFIG['smtp_host']`, `$_CONFIG['smtp_port']`, `$_CONFIG['smtp_user']`, `$_CONFIG['smtp_pass']`
-* **Payments**: no credential comes from `.env`. The libraries build `$_CONFIG['paypal']` and `$_CONFIG['stripe']` at runtime from the account chosen in the Payment Gateways registry (`gateways_pagamentos`). The `PAYPAL_*` keys in `.env` are no longer read (Core REQ-382)
+* **Payments**: no credential comes from `.env`. The libraries build `$_CONFIG['paypal']` and `$_CONFIG['stripe']` at runtime from the account chosen in the Payment Gateways registry (`gateways_pagamentos`). The `PAYPAL_*` keys in `.env` are no longer read from Core REQ-382 onwards; on an earlier Core, `config.php` still reads them
 
 ---
 

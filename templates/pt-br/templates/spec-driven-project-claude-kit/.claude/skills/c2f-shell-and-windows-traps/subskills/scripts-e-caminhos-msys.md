@@ -4,20 +4,18 @@ Subskill de `c2f-shell-and-windows-traps`. Leia antes de gerar ou transformar ar
 
 ## 3. Python Heredocs e Sequências de Escape
 
-**Problema**: Ao gerar arquivos com conteúdo HTML/CSS/JS usando heredocs em Python, sequências como `\b` (word boundary em regex) e `\s` (whitespace) são interpretadas como bytes de controle (backspace `0x08` e escape sequences).
+**Problema**: Ao gerar arquivos com conteúdo HTML/CSS/JS usando strings comuns de aspas triplas em Python, `\b` (word boundary em regex) vira o byte de controle backspace (`0x08`). `\s` (whitespace) não é escape válido: fica literal e gera `SyntaxWarning`.
 
 **Solução Obrigatória**: Usar raw strings (`r"""..."""`) ou construir caracteres com `chr(92)` (backslash):
 ```python
-# ❌ ERRADO — \b e \s viram bytes de controle
+# ❌ ERRADO — \b vira o byte 0x08
 content = """
-  border: 1px solid #ccc;
-  .selector { color: red; }
+  const re = /\bfoo\s/;
 """
 
 # ✅ CORRETO — raw string preserva literais
 content = r"""
-  border: 1px solid #ccc;
-  .selector { color: red; }
+  const re = /\bfoo\s/;
 """
 ```
 
@@ -40,42 +38,38 @@ with open(output_file, 'w') as f:
     f.write(result)
 ```
 
-## 10. Colapso de Barra Invertida em Heredoc no Git Bash (MSYS2)
+## 10. Barra invertida dupla reduzida a uma no Git Bash (MSYS2)
 
-**Problema**: No Git Bash (MSYS2), heredocs em scripts Bash ou invocações inline colapsam barras invertidas duplas (`\\`) em simples (`\`). Isso corrompe silenciosamente caminhos Windows, expressões regulares e constantes PHP como `DIRECTORY_SEPARATOR`.
+**Problema**: `\\` pode chegar ao arquivo como `\`, sem erro, e corromper caminhos Windows, expressões regulares e código PHP. A causa não é o heredoc com delimitador entre aspas, que grava cada byte como está. Medido com `od -An -c` no Git Bash 5.2 do Windows 11:
 
-Exemplo do problema:
+| Como o comando chega ao Bash | `\\` vira | Observação |
+| --- | --- | --- |
+| `<<'EOF'` num arquivo `.sh` ou num script enviado pela entrada padrão | `\\` | Barra simples, dupla e no fim da linha ficam intactas |
+| `<<EOF` sem aspas | `\` | `\` no fim da linha emenda a linha seguinte; `$` e crase são expandidos |
+| `bash -c "..."` entre aspas duplas, digitado num shell POSIX | `\` | As aspas duplas reduzem antes do heredoc |
+| `bash.exe -c <comando>` iniciado por programa Windows (Node, Python, PowerShell) | `\` | A redução ocorre na passagem do argumento e atinge até `<<'EOF'` e `printf` |
+
+A ferramenta de terminal do agente pode cair em qualquer uma dessas linhas, conforme o cliente e a versão. Teste antes de depender dela:
+
 ```bash
-# ❌ No Git Bash, o heredoc colapsa \\ para \
-cat <<'EOF' > script.php
-$sep = DIRECTORY_SEPARATOR;  // OK
-$caminho = "C:\\Users\\usuario";  // Vira "C:\Users\usuario" (errado)
+cat <<'EOF' | od -An -c
+a\\b
 EOF
+# a \ \ b → preserva; a \ b → a camada que enviou o comando reduziu
 ```
 
 **Solução Obrigatória**:
-1. **Para caminhos PHP**: Use `DIRECTORY_SEPARATOR` em vez de barras invertidas literais:
+1. **Conteúdo com barra invertida**: grave o arquivo pela ferramenta de escrita do cliente e depois execute-o.
+2. **Se precisar ser pelo shell**: use `<<'EOF'`, com aspas no delimitador, depois do teste acima. Num programa Windows, envie o script pela entrada padrão do `bash`, não por `-c`.
+3. **Código imune às duas situações**: `DIRECTORY_SEPARATOR` em PHP e `chr(92)` em Python:
 ```php
-// ✅ CORRETO — portável e imune ao heredoc
+// ✅ CORRETO — nenhuma barra invertida no código-fonte
 $caminho = 'C:' . DIRECTORY_SEPARATOR . 'Users' . DIRECTORY_SEPARATOR . 'usuario';
 ```
-
-2. **Para scripts gerados**: Use `printf` ou `echo` com escape explícito em vez de heredoc:
-```bash
-# ✅ CORRETO — printf preserva as barras
-printf '%s\n' '$caminho = "C:\\\\Users\\\\usuario";' > script.php
-```
-
-3. **Para heredocs inevitáveis**: Use substituição `sed` pós-geração:
-```bash
-cat <<'EOF' > temp.php
-$caminho = "C:__SEP__Users__SEP__usuario";
-EOF
-sed -i 's/__SEP__/\\\\/g' temp.php
-```
+4. **Confira os bytes gravados** com `od -An -c arquivo`.
 
 > [!WARNING]
-> O colapso é **silencioso** — o arquivo é gerado sem erro, mas o conteúdo está corrompido. Caminhos como `C:\Users` funcionam no Windows mas diferem do esperado `C:\\Users` no código-fonte PHP.
+> Não dobre as barras para compensar, nem com `printf` ou `sed`: `printf '%s\n' 'C:\\\\Users'` grava quatro barras onde não há redução e duas onde há. O resultado passa a depender de quem enviou o comando.
 
 ## 11. Timeout e Travamento de `grep -rn` na Raiz de Repositórios no Windows
 
