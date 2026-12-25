@@ -27,7 +27,7 @@ The historical filename is retained so existing links keep working. MDD extends 
 | Reviewer | Inspect diffs and current sources, report findings by severity with evidence, issue an independent opinion | Does not claim PASS for checks not run; review does not itself homologate |
 | Human | Direct priorities, authorize scope and review consolidation | Retains the approval gate required by the selected workflow |
 
-The role procedures are [Architect](../../.gemini/skills/c2f-persona-architect/SKILL.md), [Executor](../../.gemini/skills/c2f-persona-executor/SKILL.md) and [Reviewer](../../.gemini/skills/c2f-persona-reviewer/SKILL.md). The 48-skill [catalog](SKILLS-CATALOG.md) explains task-specific procedures.
+The role procedures are [Architect](../../.gemini/skills/c2f-persona-architect/SKILL.md), [Executor](../../.gemini/skills/c2f-persona-executor/SKILL.md) and [Reviewer](../../.gemini/skills/c2f-persona-reviewer/SKILL.md). The 50-skill [catalog](SKILLS-CATALOG.md) explains task-specific procedures.
 
 ## Shared memory and lifecycle
 

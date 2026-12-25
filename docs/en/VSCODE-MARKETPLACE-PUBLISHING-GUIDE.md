@@ -15,7 +15,7 @@ sources:
 
 ## Package metadata
 
-The [manifest](../../vscode-extension/package.json) declares version 1.2.0, publisher `conn2flow` and the MIT license.
+The [manifest](../../vscode-extension/package.json) declares version 1.2.6, publisher `conn2flow` and the MIT license. The `.vsix` package is not stored in Git and this repository has no GitHub release with it, so you build the file from your clone.
 
 ## Prepare and verify locally
 
@@ -27,14 +27,14 @@ npm test
 npm run version:bump:dry-run
 ```
 
-The dry run reports the next patch without writing. Read the [bump script](../../vscode-extension/scripts/bump-version.cjs) before packaging. Keep package.json and package-lock.json aligned, update the changelog for the actual release, and inspect the resulting diff.
+The dry run reports the next patch without writing. Read the [bump script](../../vscode-extension/scripts/bump-version.cjs) before packaging. Keep package.json and package-lock.json aligned, update the changelog for the actual release, and inspect the resulting diff. After a version change, run `node scripts/docs/public-facts.cjs --write` from the repository root to update the version in the READMEs and guides, and add the matching entry to the root [changelog](../../CHANGELOG.md).
 
 ## Package the selected version
 
 For a release whose manifest and lockfile already match, run from `vscode-extension/`:
 
 ```sh
-npx @vscode/vsce package --out conn2flow-tools-1.2.0.vsix
+npx @vscode/vsce package --out conn2flow-tools-1.2.6.vsix
 ```
 
 `vscode:prepublish` compiles the extension. `npm run package` increments the patch before packaging, so use it only when you intend another patch bump.

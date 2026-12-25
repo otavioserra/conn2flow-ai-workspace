@@ -26,11 +26,11 @@ A matriz possui memory/, política de quatro camadas, índices hierárquicos, n�
 | REQ-069 / BATCH-071 | MDD Client e Hub Python | Disponíveis a partir do código-fonte |
 | REQ-070 / BATCH-072 | Docs públicas bilíngues e READMEs concisos | Escopo documental desta revisão |
 | ARCH-018 / REQ-087–091 | Personas canônicas e evolução de skills | Concluído com feedback, aprendizados, budgets e evals |
-| REQ-092 / BATCH-094 | VSIX v1.2.0 | Pacote local com MDD Hub & Skills Control |
+| REQ-092 / BATCH-094 | VSIX v1.2.0 | Pacote local com MDD Hub & Skills Control <!-- docs-fact: history 1.2.0 --> |
 
 ## Arquitetura incubada
 
-ARCH-014 propõe modos mais amplos de Cliente/Desenvolvedor no VS Code. O ARCH-018 entregou controles de processos e triagem de feedback na v1.2.0. ARCH-013 explora memória vetorial/NoSQL para codebases maiores. Acompanhe as frentes aprovadas em [CURRENT](../../memory/human-requests/CURRENT.md) e no [índice de backlog](../../memory/backlog/BACKLOG-INDEX.md).
+ARCH-014 propõe modos mais amplos de Cliente/Desenvolvedor no VS Code. O ARCH-018 entregou controles de processos e triagem de feedback na v1.2.0. ARCH-013 explora memória vetorial/NoSQL para codebases maiores. Acompanhe as frentes aprovadas em [CURRENT](../../memory/human-requests/CURRENT.md) e no [índice de backlog](../../memory/backlog/BACKLOG-INDEX.md). <!-- docs-fact: history 1.2.0 -->
 
 ## Trilha de aprendizado
 

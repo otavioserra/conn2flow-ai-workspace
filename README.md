@@ -8,7 +8,7 @@
 
 Long-running AI projects lose context between sessions. **Memory-Driven Development (MDD)** keeps specifications, decisions, execution evidence and reusable procedures in Git so the next agent can resume from a small index and verified sources.
 
-**MDD is the foundation of Conn2Flow.** The file layout follows Spec-Driven Development (SDD) conventions. Persistent memory connects specifications, decisions, implementation and validation across sessions. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.5 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
+**MDD is the foundation of Conn2Flow.** The file layout follows Spec-Driven Development (SDD) conventions. Persistent memory connects specifications, decisions, implementation and validation across sessions. The workspace provides MDD Client for local memory, the Python MDD Hub for reports and documentation monitoring, and Conn2Flow Tools v1.2.6 for VS Code. General skills apply to any project, while Conn2Flow skills support its PHP and resource ecosystem.
 
 ## How it fits together
 
@@ -51,7 +51,7 @@ Verified lessons live in [`memory/learnings/`](memory/learnings/index.md), and i
    npx @vscode/vsce package --no-dependencies
    ```
 
-   This compiles the extension and creates `vscode-extension/conn2flow-tools-1.2.5.vsix` without changing the version. Do not use `npm run package` here, because it raises the version first. In VS Code, open **Extensions**, choose **Install from VSIX...** in the `...` menu, select that file and reload the window. The [panel guide](docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) explains configuration and controls.
+   This compiles the extension and creates `vscode-extension/conn2flow-tools-1.2.6.vsix` without changing the version. Do not use `npm run package` here, because it raises the version first. In VS Code, open **Extensions**, choose **Install from VSIX...** in the `...` menu, select that file and reload the window. The [panel guide](docs/en/VSCODE-DEV-TOOLS-PANEL-GUIDE.md) explains configuration and controls.
 3. **Open the request and activate a persona.** Read `memory/human-requests/CURRENT.md` when available and the relevant `index.md`. Select repository scope, topology and autonomy, invoke the persona by skill name and record the checks before review.
 
 ## Keep project skills up to date

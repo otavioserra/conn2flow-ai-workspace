@@ -197,7 +197,9 @@ jobs:
       - if: ${{ !cancelled() }}
         run: npm run check
         working-directory: tools/devtools-catalog
-      # Links, pares PT/EN e contagem de skills dos guias públicos. Não tem dependências.
+      - if: ${{ !cancelled() }}
+        run: node --test --test-timeout=240000 scripts/tests/check-public-facts.test.cjs
+      # Links e pares PT/EN dos guias públicos; total de skills, versão da extensão e kits, conferidos com a fonte.
       - if: ${{ !cancelled() }}
         run: node scripts/docs/validate-public-docs.cjs
 

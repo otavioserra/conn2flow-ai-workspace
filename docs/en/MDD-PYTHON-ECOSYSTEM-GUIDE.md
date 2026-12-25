@@ -126,4 +126,4 @@ python tools/verify_mdd.py --output temp/mdd-smoke.json --live-docs
 
 61 tests passed with 97.23% coverage on Windows/Python 3.12.4: initialization, retention, local preservation, API, real HTTP submission, parsing, retries and three evolution modes with real Git. All 11 CLI checks and live collection of seven sources passed. See [evidence](../../completions/BATCH-071-smoke.json) and [implementation record](../../memory/implementation/archive/batch-071.md). One Starlette/AnyIO deprecation warning remains, without failures. CI is configured for Windows/Linux and Python 3.11/3.12; remote execution is not part of this local evidence.
 
-Conn2Flow Tools v1.2.0 manages the Client daemon and the TypeScript MCP Hub from **MDD Hub & Skills Control**, which also lists and triages skill feedback. The Python HTTP Hub runs independently. See the [panel guide](VSCODE-DEV-TOOLS-PANEL-GUIDE.md).
+Conn2Flow Tools v1.2.6 manages the Client daemon and the TypeScript MCP Hub from **MDD Hub & Skills Control**, which also lists and triages skill feedback. The Python HTTP Hub runs independently. See the [panel guide](VSCODE-DEV-TOOLS-PANEL-GUIDE.md).

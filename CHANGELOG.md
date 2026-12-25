@@ -1,5 +1,20 @@
 # Conn2Flow AI Workspace changelog
 
+## Workspace tools — 2026-12-25
+
+- The Brazilian Portuguese private project kits for Claude and Copilot now include all 50 canonical skills. Nine were missing, among them the Architect and Executor personas.
+- The English private project kits still lack four skills: `c2f-ai-features`, `c2f-multilingual-skills-governance`, `c2f-persona-curator` and `c2f-persona-optimizer`.
+- The READMEs and guides now cite the current extension version and skill total. `node scripts/docs/public-facts.cjs --write` updates these numbers from their sources and leaves doubtful ones for review.
+- Continuous integration now fails when a guide cites another extension version or skill total, when a kit loses a skill, or when a Portuguese kit differs from the source skills.
+
+## 1.2.6 — 2026-12-24
+
+VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.
+
+- The panel now works with the Core that requires `--confirmar-remoto` for remote targets. It adds the flag only after you accept the confirmation form, and only to that run.
+- An accepted command runs only once. "Rerun Task" or restoring the window no longer repeats it.
+- The [extension changelog](vscode-extension/CHANGELOG.md) lists the other changes.
+
 ## 1.2.5 — 2026-12-23
 
 VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.

@@ -15,7 +15,7 @@ sources:
 
 ## Metadados do pacote
 
-O [manifesto](../../vscode-extension/package.json) declara a versão 1.2.0, o publisher `conn2flow` e a licença MIT.
+O [manifesto](../../vscode-extension/package.json) declara a versão 1.2.6, o publisher `conn2flow` e a licença MIT. O pacote `.vsix` não é versionado no Git, e este repositório não tem release no GitHub com ele. Gere o arquivo a partir do seu clone.
 
 ## Prepare e verifique localmente
 
@@ -27,14 +27,14 @@ npm test
 npm run version:bump:dry-run
 ```
 
-O dry run informa o próximo patch sem escrever. Leia o [script de bump](../../vscode-extension/scripts/bump-version.cjs) antes de empacotar. Mantenha package.json e package-lock.json alinhados, atualize o changelog para a versão real e inspecione o diff resultante.
+O dry run informa o próximo patch sem escrever. Leia o [script de bump](../../vscode-extension/scripts/bump-version.cjs) antes de empacotar. Mantenha package.json e package-lock.json alinhados, atualize o changelog para a versão real e inspecione o diff resultante. Depois de mudar a versão, rode `node scripts/docs/public-facts.cjs --write` na raiz do repositório para atualizar os READMEs e guias e acrescente a entrada correspondente ao [changelog](../../CHANGELOG.md) da raiz.
 
 ## Empacote a versão selecionada
 
 Com manifesto e lockfile na mesma versão, rode em `vscode-extension/`:
 
 ```sh
-npx @vscode/vsce package --out conn2flow-tools-1.2.0.vsix
+npx @vscode/vsce package --out conn2flow-tools-1.2.6.vsix
 ```
 
 `vscode:prepublish` compila a extensão. `npm run package` incrementa o patch antes de empacotar, então use esse script quando quiser outro incremento de patch.
