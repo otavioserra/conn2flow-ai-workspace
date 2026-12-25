@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "infra_version": 1,
-  "checked_at": "2026-12-12T17:38:11.906039+00:00",
+  "checked_at": "2026-12-25T14:31:49.336283+00:00",
   "status": "ok",
   "checks": {
     "mdd_cli_in_path": true,
@@ -14,5 +14,5 @@
   },
   "pending": [],
   "feedback_channel": "matrix",
-  "repair_command": "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --matrix C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace --core C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow"
+  "repair_command": ".venv-mdd\\Scripts\\python.exe -m mdd_client.cli doctor --fix --refresh --path . --matrix . --core ..\\conn2flow"
 }

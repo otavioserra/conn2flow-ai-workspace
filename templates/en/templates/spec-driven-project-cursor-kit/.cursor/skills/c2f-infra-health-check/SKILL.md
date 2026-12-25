@@ -24,12 +24,12 @@ If `mdd` is absent from PATH, use the Python environment that installed `tools/m
 
 ## State contract
 
-The JSON stores `schema_version`, `infra_version`, UTC `checked_at`, `status` (`ok` | `needs_setup`), boolean `checks`, `pending`, `feedback_channel` and `repair_command`.
+The JSON stores `schema_version`, `infra_version`, UTC `checked_at`, `status` (`ok` | `needs_setup`), boolean `checks`, `pending`, `feedback_channel` and `repair_command`. The `repair_command` uses relative paths: run it from the project root.
 
 | Check | Required evidence |
 | --- | --- |
 | `mdd_cli_in_path` | CLI resolves on PATH and `mdd --help` returns zero |
-| `mcp_conn2flow_hub` | active `.gemini/mcp_config.json` entry, local command and artifact present |
+| `mcp_conn2flow_hub` | active `.gemini/mcp_config.json` entry, local command and artifact present; a relative path is resolved from the project root |
 | `memory_learnings_dir` | `memory/learnings/index.md` exists |
 | `memory_raw_active_dir` | `memory/raw/active/` exists |
 | `personas_v2_synced` | five `c2f-persona-*` in every existing kit, no legacy aliases |

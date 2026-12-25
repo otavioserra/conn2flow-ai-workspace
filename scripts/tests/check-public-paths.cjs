@@ -4,6 +4,7 @@
  * REQ-135 · barreira contra caminhos com o nome de usuário local (Users/<usuário>) em arquivos rastreados.
  * REQ-141 · recusa também pacotes, binários e arquivos acima de 256 KB em completions/ e memory/raw/.
  * REQ-143 · sem exceções legadas (REP-038, DEC-008) e com modo para a CI, que audita as evidências sem o nome.
+ * REQ-154 · lista de exceções vazia; nome ausente é aceito quando é o da pasta pessoal desta máquina.
  *
  * Uso local: node scripts/tests/check-public-paths.cjs --user <nome> [--root dir] [--list] [--allow-absent]
  *   PowerShell: --user $env:USERNAME · Git Bash: --user "$USERNAME"
@@ -14,7 +15,9 @@
  *   --list          lista todas as ocorrências por classe, inclusive as em exceção. Exceção não reprova;
  *                   ocorrência fora dela reprova também neste modo.
  *   --allow-absent  aceita um nome que não aparece em lugar nenhum. Sem ela o resultado é INCONCLUSIVO (saída 2),
- *                   porque nome errado e repositório limpo dariam a mesma resposta.
+ *                   porque nome errado e repositório limpo dariam a mesma resposta. Não é preciso quando o nome é o da
+ *                   pasta pessoal desta máquina, fora da CI: aí ele está conferido. O nome da conta não basta, porque a
+ *                   pasta pode ter outro, e é o da pasta que aparece nos caminhos.
  *   --archives-and-size-only
  *                   examina só pacotes, binários e tamanho em todos os arquivos rastreados de completions/ e memory/raw/.
  *                   NÃO verifica nome de usuário e diz isso na saída. Com --user, --list ou --allow-absent sai com 2, para
@@ -36,23 +39,9 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-// Entrada terminada em "/" cobre a pasta; as demais, só o arquivo exato. Remover quando a origem for migrada.
-const SKILLS = 'skill canônica com pareamento SHA-256 e distribuição aos satélites; exige lote próprio';
-const LOCAL = 'configuração local com caminho em uso pela ferramenta';
-const SCRIPT = 'script avulso com caminho em uso; migração em lote próprio';
-const TEXT = 'sem efeito funcional; correção em lote próprio: ';
-const EXCEPTIONS = [
-  ...['.gemini', '.claude', '.codex', '.github', '.cursor'].map((c) => [`${c}/skills/`, 'skills', SKILLS]),
-  ['templates/', 'templates', 'kits distribuídos aos satélites, com pareamento SHA-256; exigem lote próprio'],
-  ['mcp-hub/src/tools/c2fCommand.ts', 'código funcional', 'caminho de busca do c2f usado em execução'],
-  ['mcp-hub/dist/tools/c2fCommand.js', 'código funcional', 'compilado de c2fCommand.ts'],
-  ...['.mcp.json', '.vscode/mcp.json', '.cursor/mcp.json', '.codex/config.toml', '.gemini/mcp_config.json',
-    '.gemini/c2f-infra-state.json'].map((f) => [f, 'configuração local', LOCAL]),
-  ...['scripts/normalize-symbol.js', 'scripts/generate-pure-symbol.js', 'scripts/extract-symbol.js',
-    'scripts/archive/extract-icon.js'].map((f) => [f, 'scripts', SCRIPT]),
-  ['scripts/git/create-agent-worktree.ps1', 'scripts', `${TEXT}exemplo na ajuda do comando`],
-  ['scripts/memory/batch-069.cjs', 'scripts', `${TEXT}texto de handoff de um lote encerrado`],
-].map(([target, group, reason]) => ({ target, group, reason }));
+// Exceções à busca pelo nome: [caminho, grupo, motivo]. Caminho terminado em "/" cobre a pasta; os demais, só o arquivo exato.
+// Vazia desde a REQ-154. Entrada nova exige motivo no lote.
+const EXCEPTIONS = [].map(([target, group, reason]) => ({ target, group, reason }));
 
 // REQ-141 · evidência pública. Sem exceções desde a REQ-143.
 const EVIDENCE = /^(?:completions|memory\/raw)\//i;
@@ -112,6 +101,11 @@ function parseArgs(argv, env) {
   }
   return opts;
 }
+
+// Fora da CI, o nome da pasta pessoal desta máquina não é erro de digitação: a ausência dele vale como resultado.
+// O da conta não serve: se a pasta tiver outro nome, aprovar por ele esconderia o nome que de fato vaza.
+const sameName = (a, b) => a.normalize('NFC').toLowerCase() === b.normalize('NFC').toLowerCase();
+const homeFolder = () => path.basename(os.homedir());
 
 // Aceita o caractere acentuado literal ou escapado em JSON (\u00e9). Depois do nome não pode vir letra, dígito
 // nem separador seguido deles: "ana" não casa com "anabela", "ana.lima" ou "ana-2", mas casa com "ana." no fim da frase.
@@ -329,8 +323,15 @@ function main() {
   }
   if (refused.length) console.log(refusedNote(refused));
   if (failures || refused.length) return 1;
-  if (absent && !opts.allowAbsent) {
-    throw new CheckError('INCONCLUSIVO: o nome não aparece nem nas exceções. Confira o nome; se estiver certo, repita com --allow-absent');
+  if (absent) {
+    const local = !process.env.CI && sameName(opts.user, homeFolder());
+    if (!local && !opts.allowAbsent) {
+      if (!process.env.CI && sameName(opts.user, os.userInfo().username)) {
+        throw new CheckError(`INCONCLUSIVO: o nome informado é o da conta, mas a pasta pessoal desta máquina tem outro. Repita com --user "${homeFolder()}"`);
+      }
+      throw new CheckError('INCONCLUSIVO: o nome não aparece em nenhum arquivo rastreado e não é o da pasta pessoal desta máquina. Confira o nome; se estiver certo, repita com --allow-absent');
+    }
+    console.log(`NENHUMA OCORRÊNCIA do nome nos arquivos rastreados. Aceito porque ${local ? 'o nome é o da pasta pessoal desta máquina' : '--allow-absent foi informado'}.`);
   }
   console.log('APROVADO: nenhuma ocorrência fora das exceções e nenhuma evidência recusada.');
   return 0;

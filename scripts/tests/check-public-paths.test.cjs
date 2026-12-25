@@ -1,5 +1,5 @@
 'use strict';
-// REQ-135, REQ-141 e REQ-143 · testes de check-public-paths.cjs. Uso: node --test scripts/tests/check-public-paths.test.cjs
+// REQ-135, REQ-141, REQ-143 e REQ-154 · testes de check-public-paths.cjs. Uso: node --test scripts/tests/check-public-paths.test.cjs
 // Cada caso cria um repositório Git temporário fora da árvore, com nomes de usuário fictícios.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,7 +10,7 @@ const { spawnSync } = require('node:child_process');
 
 const SCRIPT = path.join(__dirname, 'check-public-paths.cjs');
 const USER = 'fulano';
-const EXCEPTED = { 'templates/log.txt': `C:/Users/${USER}/x\n` }; // mantém o nome presente em exceção
+const BASE = { 'templates/log.txt': 'limpo\n' }; // arquivo rastreado sem o nome
 const RUNNER_REFUSED = 'ERRO: o nome informado é o do runner da CI, que não prova nada sobre o repositório. NADA FOI VERIFICADO\n';
 const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CI$|C2F_PUBLIC_PATHS_USER$)/i.test(k)));
 
@@ -29,8 +29,9 @@ function repo(t, files) {
   }
   return root;
 }
-function check(root, { user = USER, before = [], args = [], env = {}, node = [], script = SCRIPT } = {}) {
-  const argv = [...node, script, ...before, '--root', root, ...(user ? ['--user', user] : []), ...args];
+// Sem exceções, o repositório de teste limpo não tem o nome: absent: false liga a exigência de presença.
+function check(root, { user = USER, before = [], args = [], env = {}, node = [], script = SCRIPT, absent = true } = {}) {
+  const argv = [...node, script, ...before, '--root', root, ...(user && absent ? ['--allow-absent'] : []), ...(user ? ['--user', user] : []), ...args];
   const res = spawnSync(process.execPath, argv, { env: { ...cleanEnv, ...env }, encoding: 'utf8' });
   return { code: res.status, out: res.stdout + res.stderr };
 }
@@ -44,7 +45,7 @@ test('reprova cada forma do caminho e não ecoa o nome', (t) => {
     'enfase.md': '_C:/Users/fulano_', 'url.md': 'file:///c%3A%5CUsers%5Cfulano%5Cx', 'url2.md': 'c%3a%2fusers%2ffulano%2fx',
     'u005c.json': '"C:\\u005cUsers\\u005cfulano\\u005cx"', 'u002f.json': '"C:\\u002FUsers\\u002Ffulano"',
   };
-  const { code, out } = check(repo(t, { ...EXCEPTED, ...forms }));
+  const { code, out } = check(repo(t, { ...BASE, ...forms }));
   assert.equal(code, 1, out);
   for (const name of Object.keys(forms)) assert.ok(out.includes(`  ${name}: linha(s) `), `${name}\n${out}`);
   assert.match(out, /crlf\.md: linha\(s\) 2\n/);
@@ -53,7 +54,7 @@ test('reprova cada forma do caminho e não ecoa o nome', (t) => {
 
 test('aprova nomes mais longos, placeholders e arquivo não rastreado', (t) => {
   const root = repo(t, {
-    ...EXCEPTED,
+    ...BASE,
     'ok.md': ['fulanos', 'fulano2', 'fulanoé', 'fulano.silva', 'fulano-2', 'fulano_b', 'fulano\u0335', '<usuário>', 'sicrano']
       .map((n) => `C:/Users/${n}/x`).join('\n') + '\n%USERPROFILE%/x\n$env:USERPROFILE\\x\nfulano\nUsers%20fulano Users%5Cfulanos Users u005cfulano\n',
     'latin1.md': Buffer.from('C:/Users/fulanoé/x', 'latin1'),
@@ -67,7 +68,7 @@ test('aprova nomes mais longos, placeholders e arquivo não rastreado', (t) => {
 
 test('metacaracteres do nome são literais', (t) => {
   const user = 'a.b+(c)$';
-  const raw = { 'templates/x': `Users/${user}/` };
+  const raw = { 'templates/x': 'limpo' };
   assert.equal(check(repo(t, { ...raw, 'n.md': 'Users/aXb+(c)$/ Users/a.bb(c)/' }), { user }).code, 0);
   assert.equal(check(repo(t, { ...raw, 'n.md': `Users/${user}/` }), { user }).code, 1);
 });
@@ -85,7 +86,7 @@ test('nome com acento e espaço: UTF-8, NFD, Latin-1 e escape JSON', (t) => {
 test('binário, UTF-16, nomes de arquivo especiais e caminho no próprio nome', (t) => {
   const utf16 = Buffer.from('\uFEFFa\nC:\\Users\\fulano\\x\n', 'utf16le');
   const { code, out } = check(repo(t, {
-    ...EXCEPTED,
+    ...BASE,
     'bin.dat': Buffer.concat([Buffer.from([0, 1, 2, 255]), Buffer.from('C:/Users/fulano/x')]),
     'bin16.dat': Buffer.concat([Buffer.from([1]), Buffer.from('C:/Users/fulano/x', 'utf16le')]),
     'bin16par.dat': Buffer.from('a\nC:/Users/fulano/x', 'utf16le'), 'cstr.dat': 'C:/Users/fulano\0outro',
@@ -106,7 +107,7 @@ test('binário, UTF-16, nomes de arquivo especiais e caminho no próprio nome', 
 test('log UTF-16 com linhas UTF-8 acrescentadas, em qualquer alinhamento, sem contar linha em dobro', (t) => {
   const u16 = (text) => Buffer.from(text, 'utf16le');
   const { code, out } = check(repo(t, {
-    ...EXCEPTED,
+    ...BASE,
     'utf8.log': Buffer.concat([u16('\uFEFFlog\n'), Buffer.from('C:/Users/fulano/x\n')]),
     'impar.log': Buffer.concat([u16('\uFEFFlog\n'), Buffer.from('abc\n!'), u16('C:/Users/fulano/x\n')]),
     'misto.log': Buffer.concat([u16('\uFEFFC:/Users/fulano/x\n'), Buffer.from('ok\nC:/Users/fulano/x\n')]),
@@ -126,7 +127,7 @@ test('nome fora do Latin-1 em UTF-16, com e sem deslocamento', (t) => {
 });
 
 test('UTF-16 sem ocorrência é examinado até o fim: par, ímpar, com e sem BOM, no disco e no índice', (t) => {
-  const files = { ...EXCEPTED, 'um.dat': Buffer.from([0]), 'dois.dat': Buffer.from([0, 0]) };
+  const files = { ...BASE, 'um.dat': Buffer.from([0]), 'dois.dat': Buffer.from([0, 0]) };
   for (let i = 0; i < 20; i++) {
     const text = 'linha limpa\r\n'.repeat(20 + 7 * i);
     for (const [kind, content] of [['bom', `\uFEFF${text}`], ['sem-bom', text]]) {
@@ -145,7 +146,7 @@ test('UTF-16 sem ocorrência é examinado até o fim: par, ímpar, com e sem BOM
 });
 
 test('disco e índice divergentes: qualquer das versões reprova', (t) => {
-  const root = repo(t, { ...EXCEPTED, 'indice.md': 'C:/Users/fulano/x', 'disco.md': 'limpo', 'nenhum.md': 'limpo' });
+  const root = repo(t, { ...BASE, 'indice.md': 'C:/Users/fulano/x', 'disco.md': 'limpo', 'nenhum.md': 'limpo' });
   fs.writeFileSync(path.join(root, 'indice.md'), 'limpo agora');
   fs.writeFileSync(path.join(root, 'disco.md'), 'C:/Users/fulano/x');
   fs.writeFileSync(path.join(root, 'nenhum.md'), 'limpo agora');
@@ -160,8 +161,8 @@ test('disco e índice divergentes: qualquer das versões reprova', (t) => {
 });
 
 test('GIT_DIR e afins herdados não desviam a verificação; GIT_INDEX_FILE é respeitado', (t) => {
-  const root = repo(t, { ...EXCEPTED, 'n.md': 'C:/Users/fulano/x' });
-  const other = repo(t, EXCEPTED);
+  const root = repo(t, { ...BASE, 'n.md': 'C:/Users/fulano/x' });
+  const other = repo(t, BASE);
   const gitDir = path.join(other, '.git');
   assert.equal(check(root, { env: { GIT_DIR: gitDir } }).code, 1);
   assert.equal(check(root, { env: { GIT_DIR: gitDir, GIT_WORK_TREE: other, GIT_COMMON_DIR: gitDir, GIT_PREFIX: 'x/' } }).code, 1);
@@ -178,7 +179,7 @@ test('GIT_DIR e afins herdados não desviam a verificação; GIT_INDEX_FILE é r
 });
 
 test('submódulo não examinado sai com 2', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   git(root, 'update-index', '--add', '--cacheinfo', `160000,${'a'.repeat(40)},sub`);
   const { code, out } = check(root);
   assert.equal(code, 2, out);
@@ -187,7 +188,7 @@ test('submódulo não examinado sai com 2', (t) => {
 });
 
 test('mensagens de erro não expõem o nome', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   const nowhere = path.join(root, 'Users', USER, 'nada');
   for (const res of [
     check(nowhere), check(nowhere, { user: 'sicrano' }), check(root, { user: null, args: [`--user=${USER}`] }),
@@ -210,49 +211,90 @@ test('mensagens de erro não expõem o nome', (t) => {
   }
 });
 
-test('lista de exceções é exatamente a aprovada na REQ-135, sem memory/raw/ (REQ-143)', (t) => {
-  const { out } = check(repo(t, EXCEPTED), { args: ['--list'] });
-  assert.deepEqual([...out.matchAll(/^  motivo · (.+?) · .+$/gm)].map((m) => m[1]).sort(), [
-    '.gemini/skills/', '.claude/skills/', '.codex/skills/', '.github/skills/', '.cursor/skills/', 'templates/',
-    'mcp-hub/src/tools/c2fCommand.ts', 'mcp-hub/dist/tools/c2fCommand.js',
+test('lista de exceções vazia: os caminhos isentos pela REQ-135 reprovam (REQ-154)', (t) => {
+  const hit = 'C:/Users/fulano/x';
+  const old = ['.gemini/skills/s/SKILL.md', '.claude/skills/s/SKILL.md', '.codex/skills/s/SKILL.md', '.github/skills/s/SKILL.md',
+    '.cursor/skills/s/SKILL.md', 'templates/en/a.md', 'mcp-hub/src/tools/c2fCommand.ts', 'mcp-hub/dist/tools/c2fCommand.js',
     '.mcp.json', '.vscode/mcp.json', '.cursor/mcp.json', '.codex/config.toml', '.gemini/mcp_config.json', '.gemini/c2f-infra-state.json',
     'scripts/normalize-symbol.js', 'scripts/generate-pure-symbol.js', 'scripts/extract-symbol.js', 'scripts/archive/extract-icon.js',
-    'scripts/git/create-agent-worktree.ps1', 'scripts/memory/batch-069.cjs',
-  ].sort());
+    'scripts/git/create-agent-worktree.ps1', 'scripts/memory/batch-069.cjs'];
+  const { code, out } = check(repo(t, Object.fromEntries(old.map((name) => [name, hit]))), { args: ['--list'] });
+  assert.equal(code, 1, out);
+  assert.match(out, new RegExp(`^FORA DAS EXCEÇÕES: ${old.length} arquivo\\(s\\)`));
+  for (const name of old) assert.ok(out.includes(`\n  ${name}: linha(s) 1\n`), `${name}\n${out}`);
+  assert.doesNotMatch(out, /motivo ·|obsoleta/);
+});
+
+test('nome da pasta pessoal desta máquina: ausência aprovada fora da CI; o da conta e outros, não (REQ-154)', (t) => {
+  const root = repo(t, BASE);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const preload = path.join(dir, 'conta.cjs');
+  fs.writeFileSync(preload, "const os = require('node:os'); const real = os.userInfo; os.userInfo = () => ({ ...real(), username: 'Contá' }); os.homedir = () => require('node:path').join('x', 'Pasta.Pessoál');");
+  const as = (user, env = {}, where = root) => check(where, { user, env, absent: false, node: ['--require', preload] });
+  for (const user of ['pasta.pessoál', 'PASTA.PESSOÁL'.normalize('NFD')]) {
+    const { code, out } = as(user);
+    assert.equal(code, 0, out);
+    assert.match(out, /NENHUMA OCORRÊNCIA do nome nos arquivos rastreados\. Aceito porque o nome é o da pasta pessoal desta máquina\.\nAPROVADO/);
+    assert.doesNotMatch(out, /contá|pasta\.pessoál/i);
+  }
+  for (const [user, env] of [['conta', {}], ['pasta', {}], ['x', {}], ['contá', {}], ['contá', { CI: 'true' }], ['pasta.pessoál', { CI: 'true' }]]) {
+    const { code, out } = as(user, env);
+    assert.equal(code, 2, out);
+    assert.doesNotMatch(out, /APROVADO|Aceito/);
+  }
+  // Conta diferente da pasta: indica a pasta, sem o caminho, mesmo com o nome dela vazado no repositório.
+  const leaked = repo(t, { 'a.md': 'C:/Users/Pasta.Pessoál/x' });
+  for (const where of [root, leaked]) {
+    const { code, out } = as('CONTÁ', {}, where);
+    assert.equal(code, 2, out);
+    assert.match(out, /ERRO: INCONCLUSIVO: o nome informado é o da conta, .*Repita com --user "Pasta\.Pessoál"\n$/);
+    assert.doesNotMatch(out, /x[\\/]Pasta/);
+  }
+  assert.equal(as('pasta.pessoál', {}, leaked).code, 1, 'presente continua reprovando');
 });
 
 test('rastreado ausente do disco é lido do índice', (t) => {
-  const root = repo(t, { ...EXCEPTED, 'some.md': 'C:/Users/fulano/x' });
+  const root = repo(t, { ...BASE, 'some.md': 'C:/Users/fulano/x' });
   fs.rmSync(path.join(root, 'some.md'));
   const { code, out } = check(root);
   assert.equal(code, 1, out);
   assert.match(out, /some\.md \(ausente do disco, lido do índice\)/);
 });
 
-test('exceções: pasta por prefixo, arquivo só exato, obsoletas avisadas, --list por classe', (t) => {
+test('exceções, quando houver: pasta por prefixo, arquivo só exato, obsoletas avisadas, --list por classe', (t) => {
   const hit = 'C:/Users/fulano/x';
-  const excepted = { ...EXCEPTED, '.claude/skills/s/SKILL.md': hit, 'templates/en/a.md': hit, '.mcp.json': hit, 'scripts/extract-symbol.js': hit };
-  const ok = check(repo(t, excepted));
+  const excepted = { ...BASE, '.claude/skills/s/SKILL.md': hit, 'templates/en/a.md': hit, '.mcp.json': hit, 'scripts/extract-symbol.js': hit };
+  // A lista real está vazia: o mecanismo é provado numa cópia do script com entradas.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const script = path.join(dir, 'c.cjs');
+  const source = fs.readFileSync(SCRIPT, 'utf8');
+  const entries = [['.claude/skills/', 'skills'], ['templates/', 'templates'], ['.mcp.json', 'config'], ['.vscode/mcp.json', 'config'], ['scripts/extract-symbol.js', 'scripts']].map((e) => [...e, 'motivo de teste']);
+  const listFrom = 'const EXCEPTIONS = [].map(';
+  assert.ok(source.includes(listFrom));
+  fs.writeFileSync(script, source.replace(listFrom, `const EXCEPTIONS = ${JSON.stringify(entries)}.map(`));
+  const ok = check(repo(t, excepted), { script, absent: false });
   assert.equal(ok.code, 0, ok.out);
   assert.match(ok.out, /exceção obsoleta, não casa com nada: \.vscode\/mcp\.json/);
   assert.doesNotMatch(ok.out, /obsoleta[^\n]*(templates|\.mcp\.json\n[^A])/);
   assert.doesNotMatch(ok.out, /SKILL\.md/);
 
-  const listed = check(repo(t, excepted), { args: ['--list'] });
+  const listed = check(repo(t, excepted), { script, args: ['--list'] });
   assert.equal(listed.code, 0, listed.out);
   assert.match(listed.out, /skills: 1 arquivo\(s\), 1 linha\(s\)[\s\S]*SKILL\.md: linha\(s\) 1/);
 
-  const near = check(repo(t, { ...excepted, 'sub/.mcp.json': hit, 'scripts/extract-symbol.js.md': hit, 'memory/rawx/a.md': hit, 'docs/templates/a.md': hit }), { args: ['--list'] });
+  const near = check(repo(t, { ...excepted, 'sub/.mcp.json': hit, 'scripts/extract-symbol.js.md': hit, 'memory/rawx/a.md': hit, 'docs/templates/a.md': hit }), { script, args: ['--list'] });
   assert.equal(near.code, 1, near.out);
   assert.match(near.out, /FORA DAS EXCEÇÕES: 4 arquivo\(s\)/);
 });
 
 test('sem nome, uso inválido e fora do Git saem com 2', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   const none = check(root, { user: null, env: { USERNAME: USER, USER } });
   assert.equal(none.code, 2, none.out);
   assert.match(none.out, /NADA FOI VERIFICADO/);
-  assert.equal(check(root, { user: null, env: { C2F_PUBLIC_PATHS_USER: USER } }).code, 0);
+  assert.equal(check(root, { user: null, env: { C2F_PUBLIC_PATHS_USER: USER }, args: ['--allow-absent'] }).code, 0);
   assert.equal(check(root, { user: '  ' }).code, 2);
   assert.equal(check(root, { user: 'Users/fulano' }).code, 2);
   assert.equal(check(root, { args: ['--lista'] }).code, 2);
@@ -269,12 +311,14 @@ test('sem nome, uso inválido e fora do Git saem com 2', (t) => {
 });
 
 test('nome ausente é inconclusivo e o nome do runner é recusado na CI', (t) => {
-  const root = repo(t, EXCEPTED);
-  const absent = check(root, { user: 'sicrano' });
+  const root = repo(t, BASE);
+  const absent = check(root, { user: 'sicrano', absent: false });
   assert.equal(absent.code, 2, absent.out);
   assert.match(absent.out, /INCONCLUSIVO/);
   assert.doesNotMatch(absent.out, /APROVADO/);
-  assert.equal(check(root, { user: 'sicrano', args: ['--allow-absent'] }).code, 0);
+  const allowed = check(root, { user: 'sicrano' });
+  assert.equal(allowed.code, 0, allowed.out);
+  assert.match(allowed.out, /NENHUMA OCORRÊNCIA do nome nos arquivos rastreados\. Aceito porque --allow-absent foi informado\./);
   const account = os.userInfo().username;
   for (const user of [account.toLowerCase(), account.toUpperCase()]) {
     const runner = check(root, { user, env: { CI: 'true' } });
@@ -284,7 +328,7 @@ test('nome ausente é inconclusivo e o nome do runner é recusado na CI', (t) =>
 });
 
 test('conta da CI chamada runner ou runneradmin: o texto fixo sobrevive e o nome não vaza', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const account of ['runner', 'runneradmin', 'nome', 'git']) {
@@ -303,7 +347,7 @@ test('conta da CI chamada runner ou runneradmin: o texto fixo sobrevive e o nome
 });
 
 test('B2: argumento desconhecido antes do nome e caminho com o nome fora de Users/ não o expõem', (t) => {
-  const root = repo(t, { ...EXCEPTED, 'notas/fulano/a.md': 'C:/Users/fulano/x', 'notas/Fulano-2.md': 'C:/Users/fulano/x', 'src/Users/tela/fulanos.md': 'C:/Users/fulano/x' });
+  const root = repo(t, { ...BASE, 'notas/fulano/a.md': 'C:/Users/fulano/x', 'notas/Fulano-2.md': 'C:/Users/fulano/x', 'src/Users/tela/fulanos.md': 'C:/Users/fulano/x' });
   const unknown = 'ERRO: argumento desconhecido: --<usuário>\n';
   for (const options of [
     { before: ['--fulano'] }, { before: ['--FULANO=1'] }, { before: ['--fulano'], user: ' fulano ' }, { before: ['--fulano'], user: 'C:/Users/fulano' },
@@ -333,14 +377,14 @@ const text = (size, eol = '\n') => `${'x'.repeat(63)}${eol}`.repeat(Math.ceil(si
 test('evidência: cada extensão recusada, em qualquer caixa, só em completions/ e memory/raw/', (t) => {
   const types = ['zip', '7z', 'rar', 'tar', 'gz', 'tgz', 'vsix', 'sqlite', 'db', 'tar.gz', 'ZIP', 'Tar.Gz'];
   const bad = types.flatMap((type, i) => [`completions/p${i}.${type}`, `memory/raw/active/x/p${i}.${type}`]);
-  const { code, out } = check(repo(t, { ...EXCEPTED, ...Object.fromEntries(bad.map((name) => [name, 'x'])) }));
+  const { code, out } = check(repo(t, { ...BASE, ...Object.fromEntries(bad.map((name) => [name, 'x'])) }));
   assert.equal(code, 1, out);
   for (const name of bad) assert.ok(out.includes(`\n  ${name}: pacote ou binário\n`), `${name}\n${out}`);
   assert.match(out, new RegExp(`EVIDÊNCIAS: ${bad.length} recusada\\(s\\)`));
   assert.match(out, /REPROVADO: 24 evidência\(s\) recusada\(s\)/);
   assert.doesNotMatch(out, /APROVADO/);
   const ok = check(repo(t, {
-    ...EXCEPTED, 'dist/a.zip': 'x', 'completionsx/a.zip': 'x', 'memory/rawx/a.db': 'x', 'sub/completions/a.zip': 'x', 'docs/g.txt': text(LIMIT + 1),
+    ...BASE, 'dist/a.zip': 'x', 'completionsx/a.zip': 'x', 'memory/rawx/a.db': 'x', 'sub/completions/a.zip': 'x', 'docs/g.txt': text(LIMIT + 1),
     'completions/zip': 'x', 'completions/a.zip.md': 'x', 'completions/a.dbx': 'x', 'completions/azip': 'x', 'completions/a.png': 'x', 'completions/a.json': '{}',
   }));
   assert.equal(ok.code, 0, ok.out);
@@ -349,7 +393,7 @@ test('evidência: cada extensão recusada, em qualquer caixa, só em completions
 
 test('evidência: 262144 bytes passam e 262145 reprovam', (t) => {
   const { code, out } = check(repo(t, {
-    ...EXCEPTED, 'completions/igual.json': text(LIMIT), 'memory/raw/igual.log': text(LIMIT),
+    ...BASE, 'completions/igual.json': text(LIMIT), 'memory/raw/igual.log': text(LIMIT),
     'completions/mais.json': text(LIMIT + 1), 'memory/raw/mais.log': text(LIMIT + 1),
   }));
   assert.equal(code, 1, out);
@@ -359,7 +403,7 @@ test('evidência: 262144 bytes passam e 262145 reprovam', (t) => {
 
 test('evidência: índice e disco divergentes, ausente do disco, CRLF do checkout e nome oculto', (t) => {
   const file = 'completions/a.json';
-  const root = repo(t, { ...EXCEPTED, [file]: text(LIMIT + 1) });
+  const root = repo(t, { ...BASE, [file]: text(LIMIT + 1) });
   fs.writeFileSync(path.join(root, file), 'leve');
   assert.match(check(root).out, /a\.json: 262145 bytes, acima de 262144\n/);
   fs.rmSync(path.join(root, file));
@@ -376,14 +420,14 @@ test('evidência: índice e disco divergentes, ausente do disco, CRLF do checkou
   const crlf = check(root);
   assert.equal(crlf.code, 0, crlf.out);
 
-  const named = check(repo(t, { ...EXCEPTED, 'completions/fulano/a.zip': 'x' }));
+  const named = check(repo(t, { ...BASE, 'completions/fulano/a.zip': 'x' }));
   assert.equal(named.code, 1, named.out);
   assert.match(named.out, /completions\/<usuário>\/a\.zip: pacote ou binário/);
   assert.doesNotMatch(named.out, /fulano/i);
 });
 
 test('evidência não rastreada só gera aviso; preparada, reprova', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   fs.mkdirSync(path.join(root, 'completions'));
   fs.mkdirSync(path.join(root, 'memory/raw'), { recursive: true });
   fs.writeFileSync(path.join(root, 'completions/a.zip'), 'x');
@@ -412,13 +456,13 @@ test('B2: nome composto ou decomposto e nome dentro de outra palavra', (t) => {
 });
 
 test('evidência: pasta com outra caixa também é examinada', (t) => {
-  const { code, out } = check(repo(t, { ...EXCEPTED, 'Completions/a.zip': 'x', 'docs/a.md': 'x' }));
+  const { code, out } = check(repo(t, { ...BASE, 'Completions/a.zip': 'x', 'docs/a.md': 'x' }));
   assert.equal(code, 1, out);
   assert.match(out, /^  Completions\/a\.zip: pacote ou binário$/m);
 });
 
 test('evidência: objeto do índice ausente sai com 2, sem aprovar', (t) => {
-  const root = repo(t, { ...EXCEPTED, 'completions/a.json': 'conteúdo só deste arquivo' });
+  const root = repo(t, { ...BASE, 'completions/a.json': 'conteúdo só deste arquivo' });
   const oid = spawnSync('git', ['-C', root, 'rev-parse', ':completions/a.json'], { env: cleanEnv, encoding: 'utf8' }).stdout.trim();
   fs.rmSync(path.join(root, '.git', 'objects', oid.slice(0, 2), oid.slice(2)), { force: true });
   const { code, out } = check(root);
@@ -427,7 +471,7 @@ test('evidência: objeto do índice ausente sai com 2, sem aprovar', (t) => {
 });
 
 test('aviso de não rastreado ignora o que o Git ignora e pasta com nome de pacote', (t) => {
-  const root = repo(t, { ...EXCEPTED, '.gitignore': 'ignorado.zip\n' });
+  const root = repo(t, { ...BASE, '.gitignore': 'ignorado.zip\n' });
   fs.mkdirSync(path.join(root, 'completions/pasta.zip'), { recursive: true });
   git(path.join(root, 'completions/pasta.zip'), 'init', '-q');
   fs.writeFileSync(path.join(root, 'completions/ignorado.zip'), 'x');
@@ -440,7 +484,7 @@ test('aviso de não rastreado ignora o que o Git ignora e pasta com nome de paco
 
 test('submódulo nas pastas de evidência é recusado pelo caminho', (t) => {
   for (const dir of ['completions/sub', 'memory/raw/sub']) {
-    const root = repo(t, EXCEPTED);
+    const root = repo(t, BASE);
     git(root, 'update-index', '--add', '--cacheinfo', `160000,${'a'.repeat(40)},${dir}`);
     const { code, out } = check(root);
     assert.deepEqual([code, out], [2, `ERRO: submódulo não examinado: ${dir}\n`]);
@@ -448,7 +492,7 @@ test('submódulo nas pastas de evidência é recusado pelo caminho', (t) => {
 });
 
 test('link simbólico não rastreado com nome de pacote gera aviso', (t) => {
-  const root = repo(t, EXCEPTED);
+  const root = repo(t, BASE);
   try {
     fs.mkdirSync(path.join(root, 'memory/raw'), { recursive: true });
     fs.symlinkSync('log.txt', path.join(root, 'memory/raw/a.zip'));
@@ -463,7 +507,7 @@ test('link simbólico não rastreado com nome de pacote gera aviso', (t) => {
 });
 
 test('nome de usuário em memory/raw/ e completions/ reprova: não há mais exceção (REQ-143)', (t) => {
-  const { code, out } = check(repo(t, { ...EXCEPTED, 'memory/raw/active/a.log': 'C:/Users/fulano/x', 'completions/a.json': 'C:/Users/fulano/x' }));
+  const { code, out } = check(repo(t, { ...BASE, 'memory/raw/active/a.log': 'C:/Users/fulano/x', 'completions/a.json': 'C:/Users/fulano/x' }));
   assert.equal(code, 1, out);
   assert.match(out, /FORA DAS EXCEÇÕES: 2 arquivo\(s\)/);
   assert.match(out, /^  memory\/raw\/active\/a\.log: linha\(s\) 1$/m);
@@ -473,7 +517,7 @@ test('nome de usuário em memory/raw/ e completions/ reprova: não há mais exce
 test('os quatro caminhos que eram exceção legada voltam a ser recusados pelo tamanho (REQ-143)', (t) => {
   const old = ['completions/BATCH-078-css-audit.json', 'completions/BATCH-079-worktree-audit.json',
     'memory/raw/active/onda-2212-r2/coordenacao/manifest-sha256.txt', 'memory/raw/active/onda-2212-r3/coordenacao/manifest-sha256.txt'];
-  const { code, out } = check(repo(t, { ...EXCEPTED, ...Object.fromEntries(old.map((name) => [name, text(LIMIT + 1)])) }));
+  const { code, out } = check(repo(t, { ...BASE, ...Object.fromEntries(old.map((name) => [name, text(LIMIT + 1)])) }));
   assert.equal(code, 1, out);
   for (const name of old) assert.ok(out.includes(`  ${name}: 262145 bytes, acima de 262144\n`), out);
   // O conteúdo exato que tinha exceção também não pode reaparecer na lista do script.
@@ -538,7 +582,7 @@ test('modo da CI: versão do disco acima do limite reprova; ausente do disco val
 });
 
 test('modo da CI: combinado com opções do nome sai com 2, sem examinar e sem ecoar o nome', (t) => {
-  const root = repo(t, { ...EXCEPTED, ...CLEAN });
+  const root = repo(t, { ...BASE, ...CLEAN });
   const refused = /^ERRO: --archives-and-size-only não verifica nome de usuário e não aceita --user, --list nem --allow-absent\. .*NADA FOI VERIFICADO\n$/;
   for (const args of [['--user', USER], ['--user', ''], ['--list'], ['--allow-absent']]) {
     for (const order of [{ args }, { before: args }]) {

@@ -49,7 +49,7 @@ Example of the problem:
 # ❌ No Git Bash, o heredoc colapsa \\ para \
 cat <<'EOF' > script.php
 $sep = DIRECTORY_SEPARATOR;  // OK
-$caminho = "C:\\Users\\otavi";  // Vira "C:\Users\otavi" (errado)
+$caminho = "C:\\Users\\usuario";  // Vira "C:\Users\usuario" (errado)
 EOF
 ```
 
@@ -57,19 +57,19 @@ EOF
 1. **For PHP paths**: Use `DIRECTORY_SEPARATOR` instead of literal backslashes:
 ```php
 // ✅ CORRETO — portável e imune ao heredoc
-$caminho = 'C:' . DIRECTORY_SEPARATOR . 'Users' . DIRECTORY_SEPARATOR . 'otavi';
+$caminho = 'C:' . DIRECTORY_SEPARATOR . 'Users' . DIRECTORY_SEPARATOR . 'usuario';
 ```
 
 2. **For generated scripts**: Use `printf` or `echo` with explicit escaping instead of heredoc:
 ```bash
 # ✅ CORRETO — printf preserva as barras
-printf '%s\n' '$caminho = "C:\\\\Users\\\\otavi";' > script.php
+printf '%s\n' '$caminho = "C:\\\\Users\\\\usuario";' > script.php
 ```
 
 3. **For inevitable heredocs**: Use post-generation `sed` replacement:
 ```bash
 cat <<'EOF' > temp.php
-$caminho = "C:__SEP__Users__SEP__otavi";
+$caminho = "C:__SEP__Users__SEP__usuario";
 EOF
 sed -i 's/__SEP__/\\\\/g' temp.php
 ```

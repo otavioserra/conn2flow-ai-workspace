@@ -13,7 +13,7 @@
 .PARAMETER WorktreePath
     Custom path for the worktree. Defaults to '<RepoPath>\worktrees\<BranchName>'.
 .EXAMPLE
-    .\create-agent-worktree.ps1 -RepoPath "C:\Users\otavi\OneDrive\Documentos\GIT\conn2flow" -BranchName "feat-req-013-reporting"
+    .\create-agent-worktree.ps1 -RepoPath "$env:USERPROFILE\OneDrive\Documentos\GIT\conn2flow" -BranchName "feat-req-013-reporting"
 #>
 
 [CmdletBinding()]

@@ -10,7 +10,7 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 130 | 15094 | 200 | OK | yes | — | en 2026-12-22 |
+| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 130 | 15104 | 200 | OK | yes | — | en 2026-12-25 |
 | [`c2f-persona-curator`](c2f-persona-curator/SKILL.md) | 69 | 6127 | 200 | OK | yes | — | en 2026-11-24 |
 | [`c2f-persona-execution-architect`](c2f-persona-execution-architect/SKILL.md) | 96 | 8553 | 200 | OK | yes | — | en 2026-12-24 |
 | [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 162 | 20136 | 200 | NEAR | yes | [concurrent-main.md](c2f-persona-executor/subskills/concurrent-main.md) (11)<br>[friction-report.md](c2f-persona-executor/subskills/friction-report.md) (13)<br>[public-writing.md](c2f-persona-executor/subskills/public-writing.md) (11) | en 2026-12-22 |
@@ -49,10 +49,10 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 | [`c2f-project-pipeline-and-tasks`](c2f-project-pipeline-and-tasks/SKILL.md) | 217 | 17913 | 300 | OK | no | [api-memory-diagnosis.md](c2f-project-pipeline-and-tasks/subskills/api-memory-diagnosis.md) (21)<br>[deployment-verification.md](c2f-project-pipeline-and-tasks/subskills/deployment-verification.md) (33)<br>[tasks-cli.md](c2f-project-pipeline-and-tasks/subskills/tasks-cli.md) (19) | en 2026-12-24 |
 | [`c2f-projects-system`](c2f-projects-system/SKILL.md) | 95 | 4381 | 300 | OK | no | — | en 2026-11-05 |
 | [`c2f-resources-system`](c2f-resources-system/SKILL.md) | 132 | 10823 | 300 | OK | no | [project-tables-sync-resources.md](c2f-resources-system/subskills/project-tables-sync-resources.md) (203) | en 2026-12-01 |
-| [`c2f-shell-and-windows-traps`](c2f-shell-and-windows-traps/SKILL.md) | 202 | 16988 | 300 | OK | no | [cli-e-ssh.md](c2f-shell-and-windows-traps/subskills/cli-e-ssh.md) (92)<br>[scripts-e-caminhos-msys.md](c2f-shell-and-windows-traps/subskills/scripts-e-caminhos-msys.md) (148)<br>[worktrees-e-junctions.md](c2f-shell-and-windows-traps/subskills/worktrees-e-junctions.md) (71) | en 2026-11-24 |
+| [`c2f-shell-and-windows-traps`](c2f-shell-and-windows-traps/SKILL.md) | 202 | 16988 | 300 | OK | no | [cli-e-ssh.md](c2f-shell-and-windows-traps/subskills/cli-e-ssh.md) (92)<br>[scripts-e-caminhos-msys.md](c2f-shell-and-windows-traps/subskills/scripts-e-caminhos-msys.md) (148)<br>[worktrees-e-junctions.md](c2f-shell-and-windows-traps/subskills/worktrees-e-junctions.md) (71) | en 2026-12-25 |
 | [`c2f-system-tasks`](c2f-system-tasks/SKILL.md) | 45 | 2941 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-tailwind-css-architecture`](c2f-tailwind-css-architecture/SKILL.md) | 133 | 9026 | 300 | OK | no | — | en 2026-12-01 |
-| [`c2f-tailwind-module-migration`](c2f-tailwind-module-migration/SKILL.md) | 56 | 8194 | 300 | OK | no | — | en 2026-11-24 |
+| [`c2f-tailwind-module-migration`](c2f-tailwind-module-migration/SKILL.md) | 56 | 8203 | 300 | OK | no | — | en 2026-12-25 |
 | [`c2f-variables-system`](c2f-variables-system/SKILL.md) | 106 | 3348 | 300 | OK | no | — | en 2026-12-01 |
 | [`c2f-widget-development`](c2f-widget-development/SKILL.md) | 107 | 5237 | 300 | OK | no | — | en 2026-12-01 |
 
@@ -60,8 +60,8 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-infra-health-check`](c2f-infra-health-check/SKILL.md) | 55 | 4153 | 200 | OK | no | — | en 2026-12-10 |
-| [`c2f-mdd-indexing-and-handoffs`](c2f-mdd-indexing-and-handoffs/SKILL.md) | 114 | 9749 | 200 | OK | no | — | en 2026-12-22 |
+| [`c2f-infra-health-check`](c2f-infra-health-check/SKILL.md) | 55 | 4277 | 200 | OK | no | — | en 2026-12-25 |
+| [`c2f-mdd-indexing-and-handoffs`](c2f-mdd-indexing-and-handoffs/SKILL.md) | 114 | 9648 | 200 | OK | no | — | en 2026-12-25 |
 | [`c2f-multilingual-skills-governance`](c2f-multilingual-skills-governance/SKILL.md) | 75 | 8517 | 200 | OK | no | — | en 2026-11-24 |
 | [`continue-mdd-batch`](continue-mdd-batch/SKILL.md) | 27 | 1281 | 200 | OK | yes | — | en 2026-11-24 |
 | [`mdd-memory-gardening`](mdd-memory-gardening/SKILL.md) | 88 | 9016 | 200 | OK | no | — | en 2026-12-10 |

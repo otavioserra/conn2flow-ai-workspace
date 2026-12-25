@@ -39,7 +39,7 @@ O Antigravity suporta 3 papéis distintos no ecossistema:
 - **Atuação**: Inspeção e auditoria técnica independente antes do fechamento de lotes.
 - **Responsabilidades**:
   * Auditar diffs de código (`git diff`) checando padrões de segurança, `variables.json` mandatório e CSRF.
-  * Executar `php cli/c2f.php ai:sync` para validar os contratos das 49 skills.
+  * Executar `php cli/c2f.php ai:sync` para validar os contratos das 50 skills.
   * Executar `c2f css:audit` para assegurar que não haja classes órfãs ou dívidas em PHP/JS.
   * Gerar o relatório de homologação técnica em `memory/validation/review-YYY.md`.
 
@@ -86,7 +86,7 @@ O arquivo `.gemini/config.json` é o ponto canônico de configuração por proje
 ## ⚡ Protocolo de Inicialização Zero-Prompt (Auto-Boot)
 
 Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
-1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
+1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
 2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
 3. Aplique a escolha da persona MDD definida no início deste documento.
 4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
@@ -100,14 +100,14 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 3. **Reserva Atômica de Requisições**: Ao criar uma nova requisição, verificar a sequência existente em `memory/human-requests/` após `git pull`, commitando e enviando para o repositório imediatamente para evitar colisões entre agentes.
 4. **Fonte da Verdade em Runtime**: O runtime serve HTML e CSS exclusivamente do banco de dados SQL. `resources/` é a semente de autoria.
 5. **Version Bump Mandatório**: Ao alterar scripts JS ou estilos estáticos, incremente a versão no metadado `<id>.json` do recurso.
-6. **Identificação de Repositório em Prompts para Agentes**: Sempre que o Macro-Arquiteto preparar mensagens para o usuário repassar a agentes executores ou revisores, DEVE incluir o identificador e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) para evitar confusão de contexto em sessões com múltiplos repositórios abertos.
+6. **Identificação de Repositório em Prompts para Agentes**: Sempre que o Macro-Arquiteto preparar mensagens para o usuário repassar a agentes executores ou revisores, DEVE incluir o identificador e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) para evitar confusão de contexto em sessões com múltiplos repositórios abertos.
 
 
 ---
 
 ## 📦 Skills e Ferramentas
 
-O workspace possui **49 skills oficiais** em `.gemini/skills/` que seguem o padrão aberto de progressive disclosure (`SKILL.md`):
+O workspace possui **50 skills oficiais** em `.gemini/skills/` que seguem o padrão aberto de progressive disclosure (`SKILL.md`):
 - Papéis da Tríade SDD: `c2f-persona-architect`, `c2f-persona-executor`, `c2f-persona-reviewer` (consulte [memory/process/00-START-HERE.md](memory/process/00-START-HERE.md) para modelos de abertura rápida de chat).
 - Planejamento e fluxo SDD: `mdd-workflow`, `start-mdd-slice`, `continue-mdd-batch`.
 - Mudanças e Governança: `raise-spec-change`, `mdd-memory-gardening`, `project-validation`.

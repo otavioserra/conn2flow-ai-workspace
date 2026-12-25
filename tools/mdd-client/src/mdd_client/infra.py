@@ -68,13 +68,49 @@ def expose_cli() -> None:
     _user_path(scripts)
 
 
-def _hub_valid(config: dict) -> bool:
+def _portable(root: Path, path: Path) -> str:
+    """Path relative to the project for files that may be versioned; it never names the user folder."""
+    path = Path(os.path.abspath(path))
+    path = path.parent.resolve() / path.name  # A venv interpreter is a link: only its folder is resolved.
+    try:
+        home = Path.home().resolve()
+    except RuntimeError:  # No HOME or USERPROFILE: there is no user folder to hide.
+        home = None
+    if home and path.is_relative_to(home) and not root.is_relative_to(home):
+        return os.path.join("~", path.relative_to(home))
+    try:
+        return os.path.relpath(path, root)
+    except ValueError:  # Another Windows drive.
+        return str(path)
+
+
+def _repair_command(root: Path, matrix: Path | None, core: Path | None, cli: str | None) -> str:
+    """Command to run from the project root."""
+    executable = _portable(root, Path(sys.executable))
+    if executable.startswith("~"):  # Quoted, no shell expands it as a command.
+        launcher = ["mdd"] if cli else ["python" if os.name == "nt" else "python3", "-m", "mdd_client.cli"]
+    else:
+        launcher = [executable if os.path.dirname(executable) else os.path.join(".", executable), "-m", "mdd_client.cli"]
+    args = [*launcher, "doctor", "--fix", "--refresh", "--path", "."]
+    for option, folder in (("--matrix", matrix), ("--core", core)):
+        if folder:
+            args += [option, _portable(root, folder)]
+    return subprocess.list2cmdline(args) if os.name == "nt" else shlex.join(args)
+
+
+def _hub_entry(root: Path, hub: Path) -> str:
+    """MCP clients do not expand ``~``, so only a relative path replaces the absolute one."""
+    relative = _portable(root, hub)
+    return str(hub) if relative.startswith("~") else Path(relative).as_posix()
+
+
+def _hub_valid(config: dict, root: Path) -> bool:
     server = config.get("mcpServers", {}).get("conn2flow-hub", {})
     if not isinstance(server, dict) or server.get("disabled") is True:
         return False
     command, args = server.get("command"), server.get("args")
     return (isinstance(command, str) and bool(shutil.which(command)) and isinstance(args, list)
-            and len(args) == 1 and isinstance(args[0], str) and Path(args[0]).is_file())
+            and len(args) == 1 and isinstance(args[0], str) and (root / args[0]).is_file())
 
 
 def _archive_v2(core: Path | None) -> bool:
@@ -89,14 +125,14 @@ def _archive_v2(core: Path | None) -> bool:
 
 def doctor(root: Path, *, matrix: Path | None = None, core: Path | None = None,
            fix: bool = False, refresh: bool = False) -> dict:
-    root = root.resolve()
+    root = root.expanduser().resolve()
     if not root.is_dir():
         raise ValueError("Target folder does not exist")
     contained(root, root / STATE)
     if not fix and not refresh and (state := cached(root)):
         return state
-    matrix = matrix.resolve() if matrix else None
-    core = core.resolve() if core else None
+    matrix = matrix.expanduser().resolve() if matrix else None
+    core = core.expanduser().resolve() if core else None
     with lock(root):
         config_path = contained(root, root / ".gemini/mcp_config.json")
         config = _json(config_path)
@@ -113,7 +149,7 @@ def doctor(root: Path, *, matrix: Path | None = None, core: Path | None = None,
             if hub and hub.is_file() and shutil.which("node"):
                 servers = config.setdefault("mcpServers", {})
                 if "conn2flow-hub" not in servers:
-                    servers["conn2flow-hub"] = {"command": shutil.which("node"), "args": [str(hub)]}
+                    servers["conn2flow-hub"] = {"command": "node", "args": [_hub_entry(root, hub)]}
                     write(root, config_path, json.dumps(config, indent=2, ensure_ascii=False) + "\n")
             for relative, purpose in (("memory/learnings", "Verified repository learnings"),
                                       ("memory/raw/active", "Temporary observations and heavy evidence")):
@@ -129,7 +165,7 @@ def doctor(root: Path, *, matrix: Path | None = None, core: Path | None = None,
         cli = shutil.which("mdd")
         checks = {
             "mdd_cli_in_path": bool(cli and _runs([cli, "--help"])),
-            "mcp_conn2flow_hub": _hub_valid(config),
+            "mcp_conn2flow_hub": _hub_valid(config, root),
             "memory_learnings_dir": (root / "memory/learnings/index.md").is_file(),
             "memory_raw_active_dir": (root / "memory/raw/active").is_dir(),
             "personas_v2_synced": personas,
@@ -137,16 +173,11 @@ def doctor(root: Path, *, matrix: Path | None = None, core: Path | None = None,
             "cloud_feedback_channel": local or bool(shutil.which("gh") and _runs(["gh", "auth", "status"])),
         }
         pending = [key for key, value in checks.items() if not value]
-        repair_args = [sys.executable, "-m", "mdd_client.cli", "doctor", "--fix", "--refresh", "--path", str(root)]
-        if matrix:
-            repair_args += ["--matrix", str(matrix)]
-        if core:
-            repair_args += ["--core", str(core)]
         state = {"schema_version": SCHEMA_VERSION, "infra_version": INFRA_VERSION,
                  "checked_at": datetime.now(UTC).isoformat(),
                  "status": "needs_setup" if pending else "ok", "checks": checks, "pending": pending,
                  "feedback_channel": "matrix" if local else "github",
-                 "repair_command": subprocess.list2cmdline(repair_args) if os.name == "nt" else shlex.join(repair_args)}
+                 "repair_command": _repair_command(root, matrix, core, cli)}
         previous = _json(root / STATE)
         # A repeated audit with unchanged facts preserves the original timestamp and bytes.
         if {k: v for k, v in previous.items() if k != "checked_at"} == {k: v for k, v in state.items() if k != "checked_at"}:

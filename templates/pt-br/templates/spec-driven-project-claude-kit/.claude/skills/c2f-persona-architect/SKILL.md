@@ -83,7 +83,7 @@ Para orientar o Executor na requisição: **Exceção de último recurso.** Use 
 ### 6. Handoffs de Prompts com Identificação de Repositório
 - Sempre que preparar instruções para o usuário repassar aos agentes executores ou revisores, **SEMPRE** explicite:
   * O nome do repositório (ex: `conn2flow-ai-workspace` ou `conn2flow`).
-  * O caminho absoluto da raiz do workspace alvo (ex: `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`).
+  * O caminho absoluto da raiz do workspace alvo (ex: `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`; no prompt, escreva o caminho já resolvido).
   * A skill recomendada para o papel (`c2f-persona-executor` ou `c2f-persona-reviewer`).
 
 #### Gate Final Obrigatório — caixinha copiável enxuta (REQ-081 / REQ-102)
@@ -95,7 +95,7 @@ A caixinha contém somente a skill alvo (`c2f-persona-executor` ou `c2f-persona-
 Na requisição, reserve `--skip-css` à Categoria A com `manager:update-all` ou à exceção `project:update-all <id>` para validar o Core no Lab de um projeto `local: true`. Categoria B usa apenas checks locais.
 
 ```text
-Ative c2f-persona-executor em conn2flow-ai-workspace, raiz C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, branch main.
+Ative c2f-persona-executor em conn2flow-ai-workspace, raiz <raiz absoluta do workspace>, branch main.
 Leia memory/human-requests/CURRENT.md e memory/human-requests/req-XXX.md (REQ-XXX / BATCH-YYY).
 Topologia dupla | Autonomia supervisionado
 Atualize e valide as skills indicadas na requisição.

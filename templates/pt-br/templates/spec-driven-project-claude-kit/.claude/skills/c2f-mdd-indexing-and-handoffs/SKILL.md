@@ -98,7 +98,7 @@ API reutilizável: `mdd_client.core.indexer.index(repo, target=None)`, `get(repo
 
 Combine uma linha de cada tabela. Topologia não amplia autonomia; nenhuma combinação autoriza homologação humana fictícia ou produção. Se MCP Hub não estiver disponível, registre a limitação e use recibo em arquivo; não alegue despacho remoto.
 
-Todo prompt contém: projeto, raiz absoluta, REQ, BATCH, topologia, autonomia, escopo, caminhos de evidência, estado técnico, pendências e ação esperada. Para BATCH-074 declare ambos: conn2flow-ai-workspace em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace e conn2flow em C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow.
+Todo prompt contém: projeto, raiz absoluta, REQ, BATCH, topologia, autonomia, escopo, caminhos de evidência, estado técnico, pendências e ação esperada. Em lote com mais de um repositório, declare o nome e a raiz absoluta de cada um.
 
 ## Inbox de homologação
 

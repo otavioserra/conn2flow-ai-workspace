@@ -98,7 +98,7 @@ Reusable API: `mdd_client.core.indexer.index(repo, target=None)`, `get(repo, tar
 
 Combine one row of each table. Topology does not expand autonomy; no combination authorizes human fictional human acceptance or production. If MCP Hub is not available, register the limitation and use receipt in file; do not claim remote dispatch.
 
-Every prompt contains: project, absolute root, REQ, BATCH, topology, autonomy, scope, paths of evidence, technical status, pending and expected action. For BATCH-074 declare both: conn2flow-ai-workspace in C:/Users/otavi/OneDrive/Documents/GIT/conn2flow-ai-workspace and conn2flow in C:/Users/otavi/OneDrive/Documents/GIT/conn2flow.
+Every prompt contains: project, absolute root, REQ, BATCH, topology, autonomy, scope, evidence paths, technical status, pending items and expected action. In a batch with more than one repository, state the name and absolute root of each one.
 
 ## human acceptance Inbox
 

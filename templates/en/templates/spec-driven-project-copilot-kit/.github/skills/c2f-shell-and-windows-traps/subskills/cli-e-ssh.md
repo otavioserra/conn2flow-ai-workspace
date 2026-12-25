@@ -20,7 +20,7 @@ Exit code 12 does not produce a readable message without `-v`.
 ```bash
 MSYS_NO_PATHCONV=1 rsync -avz \
   -e "C:/cwrsync/bin/ssh.exe -T -i $HOME/.ssh/id_ed25519" \
-  "/cygdrive/c/Users/otavi/projeto/src/" \
+  "/cygdrive$(cygpath -u "$USERPROFILE")/projeto/src/" \
   "usuario@host:/opt/projeto/src/"
 ```
 

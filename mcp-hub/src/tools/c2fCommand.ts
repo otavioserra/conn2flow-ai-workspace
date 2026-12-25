@@ -17,12 +17,26 @@ export interface C2fCommandResult {
   success: boolean;
 }
 
+export const CORE_ROOT_ENV = 'C2F_CORE_ROOT';
+
+const isCoreRoot = (dir: string): boolean => fs.existsSync(path.join(dir, 'cli/c2f.php'));
+
 /**
- * Locate the conn2flow root repository path.
+ * Locate the conn2flow root repository path: explicit path, C2F_CORE_ROOT, folders near the
+ * working directory, the sibling of the workspace that contains this Hub, container mount.
  */
 export function resolveConn2FlowRoot(customPath?: string): string {
   if (customPath && fs.existsSync(customPath)) {
     return path.resolve(customPath);
+  }
+
+  // An operator setting that is present and wrong is an error: never run another Core instead.
+  const configured = process.env[CORE_ROOT_ENV];
+  if (configured !== undefined) {
+    if (!path.isAbsolute(configured) || !isCoreRoot(configured)) {
+      throw new Error(`Invalid ${CORE_ROOT_ENV}: expected the absolute path of a conn2flow checkout with cli/c2f.php`);
+    }
+    return path.resolve(configured);
   }
 
   // Look in parent directory or adjacent folders
@@ -30,12 +44,12 @@ export function resolveConn2FlowRoot(customPath?: string): string {
     path.resolve(process.cwd(), '../conn2flow'),
     path.resolve(process.cwd(), '../../conn2flow'),
     path.resolve(process.cwd(), 'conn2flow'),
-    'C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow',
+    path.resolve(__dirname, '../../../../conn2flow'),
     '/workspace/conn2flow'
   ];
 
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate) && fs.existsSync(path.join(candidate, 'cli/c2f.php'))) {
+    if (isCoreRoot(candidate)) {
       return candidate;
     }
   }

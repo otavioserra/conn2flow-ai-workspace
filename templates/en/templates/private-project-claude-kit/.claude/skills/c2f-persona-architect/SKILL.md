@@ -83,7 +83,7 @@ Include this instruction for the Executor: **Last-resort exception.** Use a PHP 
 ### 6. Prompt Handoffs with Repository Identification
 - Whenever preparing instructions for the user to pass on to the executing agents or reviewers, **ALWAYS** explain:
   * The repository name (e.g. `conn2flow-ai-workspace` or `conn2flow`).
-  * The absolute root path of the target workspace (e.g. `c:\Users\otavi\OneDrive\Documentos\GIT\conn2flow-ai-workspace`).
+  * The absolute root path of the target workspace (e.g. `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`; in the prompt, write the resolved path).
   * The recommended skill for paper (`c2f-persona-executor` or `c2f-persona-reviewer`).
 
 #### Mandatory Final Gate — compact copy-and-paste box (REQ-081 / REQ-102)
@@ -95,7 +95,7 @@ The box contains only the target skill (`c2f-persona-executor` or `c2f-persona-r
 In the request, reserve `--skip-css` for Category A with `manager:update-all` or the `project:update-all <id>` exception for Core validation in a `local: true` project lab. Category B uses local checks only.
 
 ```text
-Activate c2f-persona-executor in conn2flow-ai-workspace, root C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace, branch main.
+Activate c2f-persona-executor in conn2flow-ai-workspace, root <absolute workspace root>, branch main.
 Read memory/human-requests/CURRENT.md and memory/human-requests/req-XXX.md (REQ-XXX / BATCH-YYY).
 Topology dupla | Autonomy supervisionado
 Update and validate the skills listed in the request.

@@ -16,6 +16,16 @@ correlacionar o recibo com o despacho. Quando o papel é informado, o Hub manté
 em `completions/<batch>-<role>-receipt.json`, sincroniza o recibo canônico e transiciona a tarefa
 identificada para `completed` ou `failed`.
 
+### Onde fica o Core (`c2f_run_command`, REQ-154)
+
+A primeira opção válida vence:
+
+1. `repoPath` da chamada, se a pasta existir.
+2. `C2F_CORE_ROOT`, no processo do Hub: caminho absoluto do checkout do `conn2flow`. Presente e inválida é erro.
+3. `conn2flow` ao lado, dois níveis acima ou dentro do diretório de trabalho.
+4. `conn2flow` ao lado do workspace que contém o Hub. É o caso da execução local.
+5. `/workspace/conn2flow`, no contêiner.
+
 ### Sessões do lote (`log_session_event`, REQ-115)
 
 Cada evento é acrescentado a `memory/sessions/<batch>-stream.md`, e a resposta traz `sessionFile` relativo à raiz,

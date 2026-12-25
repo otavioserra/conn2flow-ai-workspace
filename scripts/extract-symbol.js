@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 
-const content = fs.readFileSync('C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow/gestor/assets/images/Logomarca.svg', 'utf8');
+const content = fs.readFileSync(path.resolve(__dirname, '../../conn2flow/gestor/assets/images/Logomarca.svg'), 'utf8');
 
 const pathRegex = /<path\s+[^>]*d="([^"]+)"[^>]*id="(path\d+)"/g;
 let m;

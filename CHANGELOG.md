@@ -6,6 +6,13 @@
 - The English private project kits still lack four skills: `c2f-ai-features`, `c2f-multilingual-skills-governance`, `c2f-persona-curator` and `c2f-persona-optimizer`.
 - The READMEs and guides now cite the current extension version and skill total. `node scripts/docs/public-facts.cjs --write` updates these numbers from their sources and leaves doubtful ones for review.
 - Continuous integration now fails when a guide cites another extension version or skill total, when a kit loses a skill, or when a Portuguese kit differs from the source skills.
+- The command guard now also blocks `$x=git add -A`, `git add ., b` and `git add @(".")` in PowerShell.
+- The `.ps1` installers now work when started from PowerShell 7.
+- The installer check now fails when a protected kit does not register the command guard.
+- `mdd` and the Python MDD Hub now write the inbox index under the same lock and try again when Windows denies access. They detect an incomplete read and repeat it, so notes are not dropped.
+- Skills, kits, scripts and MCP settings no longer contain local paths with a user name. `scripts/tests/check-public-paths.cjs` has no exceptions left and accepts a clean repository when you give it the name of your own user folder.
+- `mdd doctor` now saves a repair command with relative paths. Run it from the project root.
+- `conn2flow-hub` finds the Core next to this workspace. Set `C2F_CORE_ROOT` to use another folder.
 
 ## 1.2.6 — 2026-12-24
 

@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 
-const svgFile = 'C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow/gestor/assets/images/Logomarca.svg';
+const svgFile = path.resolve(__dirname, '../../../conn2flow/gestor/assets/images/Logomarca.svg');
 const content = fs.readFileSync(svgFile, 'utf8');
 
 // Extract layer1
@@ -38,5 +39,5 @@ ${cleanPaths}
 </svg>
 `;
 
-fs.writeFileSync('C:/Users/otavi/OneDrive/Documentos/GIT/conn2flow-ai-workspace/vscode-extension/resources/icon.svg', finalSvg);
+fs.writeFileSync(path.resolve(__dirname, '../../vscode-extension/resources/icon.svg'), finalSvg);
 console.log('Successfully generated clean vector icon in vscode-extension/resources/icon.svg');

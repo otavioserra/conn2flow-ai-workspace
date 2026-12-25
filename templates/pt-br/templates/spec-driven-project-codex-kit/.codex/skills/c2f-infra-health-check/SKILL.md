@@ -24,12 +24,12 @@ Sem `mdd` no PATH, use o Python do ambiente que instalou `tools/mdd-client`: `<p
 
 ## Contrato do estado
 
-O JSON contém `schema_version`, `infra_version`, `checked_at` UTC, `status` (`ok` | `needs_setup`), mapa booleano `checks`, `pending`, `feedback_channel` e `repair_command`.
+O JSON contém `schema_version`, `infra_version`, `checked_at` UTC, `status` (`ok` | `needs_setup`), mapa booleano `checks`, `pending`, `feedback_channel` e `repair_command`. O `repair_command` usa caminhos relativos: execute-o na raiz do projeto.
 
 | Check | Prova exigida |
 | --- | --- |
 | `mdd_cli_in_path` | CLI resolve no PATH e `mdd --help` retorna zero |
-| `mcp_conn2flow_hub` | entrada ativa em `.gemini/mcp_config.json`, comando e artefato locais presentes |
+| `mcp_conn2flow_hub` | entrada ativa em `.gemini/mcp_config.json`, comando e artefato locais presentes; caminho relativo vale a partir da raiz do projeto |
 | `memory_learnings_dir` | `memory/learnings/index.md` presente |
 | `memory_raw_active_dir` | `memory/raw/active/` presente |
 | `personas_v2_synced` | cinco `c2f-persona-*` em cada kit existente, sem aliases legados |
