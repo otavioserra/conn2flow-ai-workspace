@@ -47,74 +47,8 @@ function Copy-GeminiFile {
     Write-Host "Installed: $DestinationPath"
 }
 
-# Hook registration (REQ-149): an existing JSON is never overwritten, not even with -Force. The kit
-# block is inserted as text, so every byte of the user stays. Same scanner and rules as the .sh pair.
-$script:jsonToken = [regex]'\G(?:(?<s>"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]))*")|(?<n>-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)|(?<l>true|false|null)|(?<p>[{}\[\]:,]))'
-
-function Read-JsonToken($j) {
-    while ($j.P -lt $j.S.Length -and " `t`r`n".IndexOf($j.S[$j.P]) -ge 0) { $j.P++ }
-    $j.TS = $j.P
-    if ($j.P -ge $j.S.Length) { $j.T = 'eof'; return }
-    $m = $script:jsonToken.Match($j.S, $j.P)
-    if (-not $m.Success) { throw 'invalid JSON' }
-    $j.P += $m.Length
-    $j.T = if ($m.Groups['p'].Success) { $m.Value } elseif ($m.Groups['s'].Success) { 's' } else { 'v' }
-}
-function Get-JsonTokenText($j) { return $j.S.Substring($j.TS, $j.P - $j.TS) }
-
-# Id: r = root, c = container, e = event array. Records where each one starts, ends and accepts members.
-function Read-JsonValue($j, [int]$Depth, [string]$Id, [string]$Key) {
-    if ($j.T -ceq 's' -or $j.T -ceq 'v') {
-        if ($j.T -ceq 's' -and $Key -ceq '"command"' -and $j.K[2] -ceq $j.Event -and ($j.AnyContainer -or $j.K[1] -ceq $j.Container)) {
-            $text = Get-JsonTokenText $j
-            if ($text.Contains('pre-tool-guard.')) { $j.Commands.Add($text) }
-        }
-        return
-    }
-    if (($j.T -cne '{' -and $j.T -cne '[') -or $Depth -gt 60) { throw 'invalid JSON' }
-    $open = $j.T
-    $close = if ($open -ceq '{') { '}' } else { ']' }
-    if ($Id) { $j.Type[$Id] = $open; $j.Open[$Id] = $j.P }
-    Read-JsonToken $j
-    if ($j.T -ceq $close) { return }
-    while ($true) {
-        $child = ''; $name = ''; $start = $j.TS
-        if ($open -ceq '{') {
-            if ($j.T -cne 's') { throw 'invalid JSON' }
-            $name = Get-JsonTokenText $j
-            if ($Depth -le 1 -and $name.Contains('\')) { throw 'escaped key' }
-            Read-JsonToken $j
-            if ($j.T -cne ':') { throw 'invalid JSON' }
-            Read-JsonToken $j
-            if ($Depth -eq 0 -and $name -ceq $j.Container) { $child = 'c' } elseif ($Id -ceq 'c' -and $name -ceq $j.Event) { $child = 'e' }
-        }
-        if ($Depth -lt 2) { $j.K[$Depth + 1] = $name }
-        if ($child) {
-            if ($j.Start.ContainsKey($child)) { throw 'duplicate key' }
-            $j.Start[$child] = $start
-        }
-        Read-JsonValue $j ($Depth + 1) $child $name
-        if ($child) { $j.End[$child] = $j.P }
-        if ($Id) { $j.Last[$Id] = $j.P }
-        if ($Id -ceq 'e' -and -not $j.Start.ContainsKey('i')) { $j.Start['i'] = $start; $j.End['i'] = $j.P }
-        Read-JsonToken $j
-        if ($j.T -ceq $close) { return }
-        if ($j.T -cne ',') { throw 'invalid JSON' }
-        Read-JsonToken $j
-    }
-}
-function Read-HookJson([string]$Text, [string]$Container, [string]$EventName, [bool]$AnyContainer) {
-    $j = @{ S = $Text; P = 0; TS = 0; T = ''; K = @('', '', ''); Container = "`"$Container`""; Event = "`"$EventName`""; AnyContainer = $AnyContainer
-        Type = @{}; Open = @{}; Last = @{}; Start = @{}; End = @{}; Commands = [System.Collections.Generic.List[string]]::new() }
-    if ($Text.StartsWith([string][char]239 + [char]187 + [char]191, [StringComparison]::Ordinal)) { $j.P = 3 }
-    Read-JsonToken $j
-    if ($j.T -cne '{') { throw 'not an object' }
-    Read-JsonValue $j 0 'r' ''
-    Read-JsonToken $j
-    if ($j.T -cne 'eof') { throw 'invalid JSON' }
-    if (($j.Start.ContainsKey('c') -and $j.Type['c'] -cne '{') -or ($j.Start.ContainsKey('e') -and $j.Type['e'] -cne '[')) { throw 'unexpected type' }
-    return $j
-}
+# Hook registration (REQ-149): an existing JSON is never overwritten, not even with -Force. The merge itself
+# (Get-MddHookMerge) lives in scripts/lib/mdd-memory.ps1, shared with install-pre-tool-guard.ps1.
 function Install-HookRegistration {
     param([string]$RelativePath, [string]$Container, [string]$EventName, [switch]$AnyContainer)
 
@@ -122,32 +56,15 @@ function Install-HookRegistration {
     $destination = Join-Path $targetRoot $RelativePath
     if (-not (Test-Path -LiteralPath $destination)) { Copy-GeminiFile -SourcePath $source -DestinationPath $destination; return }
 
-    # Latin-1 maps each byte to one character: nothing outside the inserted block changes.
-    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
     try {
-        $kitText = $latin1.GetString([System.IO.File]::ReadAllBytes($source)).Replace("`r", '')
-        $userText = $latin1.GetString([System.IO.File]::ReadAllBytes($destination))
-        $kit = Read-HookJson $kitText $Container $EventName ([bool]$AnyContainer)
-        $user = Read-HookJson $userText $Container $EventName ([bool]$AnyContainer)
-        if ($user.Commands.Count -gt 0) {
-            if ($user.Commands.Contains($kit.Commands[0])) { Write-Host "Governance hook already registered: $destination" }
-            else { Write-Host "Warning: $destination registers the governance hook with a command different from the kit. The file was kept; compare it with $source" }
-            return
-        }
-        # Deepest level that already exists: r gets the container, c gets the event, e gets the item.
-        $at = 'r'; $piece = 'c'; $indent = ''
-        if ($user.Start.ContainsKey('e')) { $at = 'e'; $piece = 'i'; $indent = '    ' } elseif ($user.Start.ContainsKey('c')) { $at = 'c'; $piece = 'e'; $indent = '  ' }
-        $block = "`n$indent  " + $kitText.Substring($kit.Start[$piece], $kit.End[$piece] - $kit.Start[$piece])
-        if ($user.Last.ContainsKey($at)) { $position = $user.Last[$at]; $block = ',' + $block }
-        else { $position = $user.Open[$at]; $block += "`n$indent" }
-        if ($userText.Contains("`r`n")) { $block = $block.Replace("`n", "`r`n") }
-        $merged = $userText.Insert($position, $block)
-        if (-not (Read-HookJson $merged $Container $EventName ([bool]$AnyContainer)).Commands.Contains($kit.Commands[0])) { throw 'merge check failed' }
+        $merge = Get-MddHookMerge -KitBytes ([System.IO.File]::ReadAllBytes($source)) -UserBytes ([System.IO.File]::ReadAllBytes($destination)) -Container $Container -EventName $EventName -AnyContainer:$AnyContainer
     } catch {
         Write-Host "Warning: $destination was kept unchanged: it is not plain JSON (comments, syntax error) or its hooks have an unexpected format. Add the hook block by hand from $source"
         return
     }
-    [System.IO.File]::WriteAllBytes($destination, $latin1.GetBytes($merged))
+    if ($merge.Status -ceq 'registered') { Write-Host "Governance hook already registered: $destination"; return }
+    if ($merge.Status -ceq 'different') { Write-Host "Warning: $destination registers the governance hook with a command different from the kit. The file was kept; compare it with $source"; return }
+    [System.IO.File]::WriteAllBytes($destination, $merge.Bytes)
     Write-Host "Merged governance hook into: $destination"
 }
 

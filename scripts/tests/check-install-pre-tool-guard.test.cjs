@@ -1,0 +1,201 @@
+'use strict';
+// REQ-158 · scripts/install-pre-tool-guard.ps1. Uso: node --test scripts/tests/check-install-pre-tool-guard.test.cjs
+// Só usa repositórios temporários, sem rede. Os comandos proibidos são texto no payload do hook; nenhum é executado.
+// Roda no Windows PowerShell e no pwsh, os que existirem. Outro pwsh: variável C2F_TEST_PWSH.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const WIN = process.platform === 'win32';
+const INSTALLER = path.join(ROOT, 'scripts/install-pre-tool-guard.ps1');
+const SCRIPTS = ['.claude', '.codex', '.gemini'].flatMap((d) => [`${d}/hooks/pre-tool-guard.ps1`, `${d}/hooks/pre-tool-guard.sh`]);
+const JSONS = {
+  '.claude/settings.json': { kit: 'claude', get: (j) => j.hooks.PreToolUse },
+  '.codex/hooks.json': { kit: 'codex', get: (j) => j.hooks.PreToolUse },
+  '.gemini/settings.json': { kit: 'gemini', get: (j) => j.hooks.BeforeTool },
+  '.agents/hooks.json': { kit: 'gemini', get: (j) => j['governance-guard'].PreToolUse },
+};
+const DELIVERED = [...SCRIPTS, ...Object.keys(JSONS)].sort();
+const PS_ARGS = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'install-guard-'));
+test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+// O Git não pode herdar a configuração da máquina nem o repositório de quem chamou o teste.
+const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CLAUDE_|GEMINI_)/i.test(k)));
+Object.assign(env, { GIT_CONFIG_GLOBAL: path.join(tmp, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1' });
+fs.writeFileSync(env.GIT_CONFIG_GLOBAL, '[user]\n\tname = Teste\n\temail = teste@example.com\n[core]\n\tautocrlf = false\n');
+
+const exec = (cmd, args, opts = {}) => {
+  const res = spawnSync(cmd, args, { env, encoding: 'utf8', timeout: 120000, ...opts });
+  if (res.error) throw res.error;
+  return res;
+};
+const has = (cmd) => spawnSync(cmd, ['-NoProfile', '-Command', 'exit 0'], { env }).status === 0;
+const pwsh = process.env.C2F_TEST_PWSH || 'pwsh';
+const ENGINES = [WIN && has('powershell') && 'powershell', has(pwsh) && pwsh].filter(Boolean);
+// No Windows, o bash do PATH pode ser o do WSL: usa o que acompanha o Git.
+const bash = !WIN ? 'bash' : (() => {
+  const base = exec('git', ['--exec-path']).stdout.trim();
+  return ['../../../bin/bash.exe', '../../bin/bash.exe'].map((p) => path.resolve(base, p)).find((p) => fs.existsSync(p));
+})();
+
+const put = (dir, rel, content) => { const to = path.join(dir, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, content); };
+const git = (dir, ...args) => { const r = exec('git', ['-C', dir, ...args]); assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`); return r.stdout; };
+// Todo repositório já traz o que o instalador não pode tocar.
+const PRESERVED = {
+  '.gemini/mcp_config.json': '{"mcpServers":{}}\n', '.agents/mcp_config.json': '{}\n', '.claude/rules/sdd.md': 'regra local\n', 'CLAUDE.md': 'c\n',
+  'AGENTS.md': 'a\n', 'GEMINI.md': 'g\n', 'memory/README.md': 'm\n', '.claude/agents/sdd-reviewer.md': 'name: sdd-reviewer\n', 'README.md': 'r\n',
+};
+function repo(files = {}, name = "alvo d'ação ") {
+  const dir = fs.mkdtempSync(path.join(tmp, name));
+  git(dir, 'init', '-q', '-b', 'main');
+  for (const [rel, content] of Object.entries({ ...PRESERVED, ...files })) put(dir, rel, content);
+  commit(dir);
+  return dir;
+}
+function commit(dir) {
+  const files = git(dir, 'ls-files', '-z', '-m', '-o').split('\0').filter(Boolean);
+  git(dir, 'add', '--', ...files); git(dir, 'commit', '-q', '-m', 'x');
+}
+// Conteúdo de todos os arquivos, para provar que nada mudou.
+const snapshot = (dir) => Object.fromEntries(fs.readdirSync(dir, { recursive: true, withFileTypes: true })
+  .map((e) => path.join(e.parentPath, e.name)).filter((f) => !path.relative(dir, f).startsWith('.git' + path.sep) && fs.statSync(f).isFile())
+  .map((f) => [path.relative(dir, f).replaceAll('\\', '/'), fs.readFileSync(f, 'latin1')]));
+const install = (engine, dir, ...args) => exec(engine, [...PS_ARGS, INSTALLER, '-TargetRepoPath', dir, ...args]);
+const kitJson = (rel, lang) => JSON.parse(fs.readFileSync(path.join(ROOT, `templates/${lang}/templates/spec-driven-project-${JSONS[rel].kit}-kit`, rel), 'utf8'));
+const DENY = { deny: ['Read(./.env)', 'Read(./secrets/**)'] };
+const settings = (eol = '\n') => JSON.stringify({ language: 'português', permissions: DENY, hooks: { SessionStart: [{ hooks: [{ type: 'command', command: "echo 'ação'" }] }] } }, null, 2).replaceAll('\n', eol) + eol;
+
+test('há PowerShell para testar', { skip: !WIN && !ENGINES.length && !process.env.CI && 'pwsh ausente: o instalador não foi exercitado' }, () => {
+  assert.ok(ENGINES.length > 0, 'PowerShell ausente: o instalador não foi exercitado');
+  if (WIN) assert.ok(ENGINES.includes('powershell'), 'Windows PowerShell ausente');
+  assert.ok(bash, 'bash ausente');
+});
+
+for (const engine of ENGINES) {
+  const label = path.basename(engine);
+
+  for (const [lang, eol] of [['pt-br', '\n'], ['en', '\r\n']]) test(`${label} · ${lang}: instala só a trava, preserva o resto e não repete`, () => {
+    const dir = repo({ '.claude/settings.json': settings(eol) });
+    const before = snapshot(dir);
+
+    const dry = install(engine, dir, '-Language', lang, '-DryRun');
+    assert.equal(dry.status, 0, dry.stderr);
+    assert.match(dry.stdout, /merge: \.claude\/settings\.json/);
+    assert.deepEqual(snapshot(dir), before, 'a simulação gravou');
+
+    const res = install(engine, dir, '-Language', lang);
+    assert.equal(res.status, 0, res.stderr);
+    const after = snapshot(dir);
+    assert.deepEqual(Object.keys(after).filter((f) => after[f] !== before[f]).sort(), DELIVERED, 'arquivos alterados');
+    for (const f of SCRIPTS) assert.ok(!after[f].includes('\r'), `${f} com CR`);
+    for (const [rel, { get }] of Object.entries(JSONS)) {
+      const text = fs.readFileSync(path.join(dir, rel), 'utf8'), now = JSON.parse(text);
+      assert.deepEqual(get(now), get(kitJson(rel, lang)), `registro em ${rel}`);
+      if (rel !== '.claude/settings.json') { assert.deepEqual(Object.keys(now), [rel === '.agents/hooks.json' ? 'governance-guard' : 'hooks'], `${rel} trouxe mais que a trava`); continue; }
+      // Retirado o registro, sobra o que era do usuário, na mesma ordem.
+      delete now.hooks.PreToolUse;
+      assert.equal(JSON.stringify(now), JSON.stringify(JSON.parse(settings())));
+      assert.deepEqual(now.permissions, DENY);
+      if (eol === '\r\n') assert.ok(!/[^\r]\n/.test(text), 'fim de linha misturado');
+    }
+
+    commit(dir);
+    const again = install(engine, dir, '-Language', lang);
+    assert.equal(again.status, 0, again.stderr);
+    assert.match(again.stdout, /\(0 files changed\)/);
+    assert.deepEqual(snapshot(dir), after, 'a segunda execução mudou algo');
+  });
+
+  test(`${label}: a trava instalada bloqueia git add -A e libera git add arquivo`, () => {
+    const dir = repo({ '.claude/settings.json': settings() });
+    assert.equal(install(engine, dir).status, 0);
+    const claude = JSON.parse(fs.readFileSync(path.join(dir, '.claude/settings.json'), 'utf8')).hooks.PreToolUse[0].hooks[0].command;
+    const ask = (cmd, args, input) => exec(cmd, args, { cwd: dir, input: JSON.stringify(input), env: { ...env, CLAUDE_PROJECT_DIR: dir.replaceAll('\\', '/') } });
+    const std = (command) => ({ tool_name: 'Bash', tool_input: { command } });
+    const agy = (command) => ({ toolCall: { name: 'run_command', args: { CommandLine: command } } });
+    const ways = ['.claude', '.codex', '.gemini'].flatMap((d) => [
+      [`${d} ps1`, engine, [...PS_ARGS, `${d}/hooks/pre-tool-guard.ps1`]], [`${d} sh`, bash, [`${d}/hooks/pre-tool-guard.sh`]],
+    ]).map(([name, cmd, args]) => (name.startsWith('.gemini') ? [name, cmd, [...args, 'antigravity'], agy, true] : [name, cmd, args, std, false]));
+    ways.push(['registro do Claude Code', bash, ['-c', claude], std, false]);
+    for (const [name, cmd, args, wrap, json] of ways) {
+      const no = ask(cmd, args, wrap('git add -A')), yes = ask(cmd, args, wrap('git add README.md'));
+      assert.equal(no.status, json ? 0 : 2, `${name}: git add -A (${no.stderr})`);
+      if (json) assert.equal(JSON.parse(no.stdout).decision, 'deny', name);
+      assert.equal(yes.status, 0, `${name}: git add README.md (${yes.stderr})`);
+      assert.ok(!yes.stdout.includes('deny'), `${name}: git add README.md`);
+    }
+  });
+
+  test(`${label}: recusa fora da main, árvore suja, pasta que não é a raiz e alvo vinculado`, () => {
+    const cases = {
+      'outra branch': [(d) => { git(d, 'switch', '-q', '-c', 'feat/x'); return d; }, /not on main/],
+      'HEAD solto': [(d) => { git(d, 'switch', '-q', '--detach'); return d; }, /not on main/],
+      'arquivo alterado': [(d) => { put(d, 'README.md', 'outro\n'); return d; }, /uncommitted changes/],
+      'arquivo novo': [(d) => { put(d, 'novo/arquivo.txt', 'x'); return d; }, /uncommitted changes/],
+      'alteração preparada': [(d) => { put(d, 'README.md', 'outro\n'); git(d, 'add', '--', 'README.md'); return d; }, /uncommitted changes/],
+      subpasta: [(d) => path.join(d, 'memory'), /not the root/],
+      'pasta inexistente': [(d) => path.join(d, 'nada'), /not found/],
+      // A junção é ignorada pelo Git: sem a recusa, a trava seria gravada fora do repositório.
+      'pasta vinculada': [(d) => {
+        put(d, '.git/info/exclude', '.codex\n'); const out = fs.mkdtempSync(path.join(tmp, 'fora-'));
+        fs.symlinkSync(out, path.join(d, '.codex'), 'junction'); return d;
+      }, /Symbolic link or junction/],
+    };
+    for (const [name, [prepare, message]] of Object.entries(cases)) {
+      const dir = repo(), target = prepare(dir), before = snapshot(dir);
+      const res = install(engine, target);
+      assert.equal(res.status, 2, `${name}: ${res.stderr}`);
+      assert.match(res.stderr, message, name); assert.match(res.stderr, /Nothing was written/, name);
+      assert.deepEqual(snapshot(dir), before, name);
+    }
+  });
+
+  test(`${label}: JSON inválido ou trava diferente param tudo antes da primeira gravação`, () => {
+    const cases = {
+      'Claude com vírgula a mais': { '.claude/settings.json': '{"language": "x",}' },
+      'Claude com comentário': { '.claude/settings.json': '{\n  // meu\n  "a": 1\n}\n' },
+      'Claude vazio': { '.claude/settings.json': '' },
+      'hooks de tipo inesperado': { '.gemini/settings.json': '{"hooks": []}' },
+      // O último a ser lido: os outros já estavam planejados.
+      'Antigravity cortado': { '.claude/settings.json': settings(), '.agents/hooks.json': '{"a": {' },
+      'registro com outra linha de comando': { '.claude/settings.json': '{"hooks":{"PreToolUse":[{"hooks":[{"type":"command","command":"bash .claude/hooks/pre-tool-guard.sh || true"}]}]}}' },
+      'script local diferente': { '.codex/hooks/pre-tool-guard.sh': '#!/bin/sh\nexit 0\n' },
+    };
+    for (const [name, files] of Object.entries(cases)) {
+      const dir = repo(files), before = snapshot(dir), rel = Object.keys(files).at(-1);
+      for (const args of [['-DryRun'], []]) {
+        const res = install(engine, dir, ...args);
+        assert.equal(res.status, 4, `${name}: ${res.stderr}`);
+        assert.ok(res.stderr.includes(rel), `${name}: ${res.stderr}`);
+        assert.deepEqual(snapshot(dir), before, name);
+      }
+    }
+  });
+
+  // Sem permissão de escrita no último arquivo, os nove anteriores voltam ao que eram.
+  const root = !WIN && process.getuid() === 0;
+  test(`${label}: falha de gravação desfaz o que já foi escrito`, { skip: root && 'o root grava em arquivo só de leitura' }, () => {
+    const dir = repo({ '.claude/settings.json': settings(), '.agents/hooks.json': '{}\n' }), before = snapshot(dir);
+    fs.chmodSync(path.join(dir, '.agents/hooks.json'), 0o444);
+    const res = install(engine, dir);
+    fs.chmodSync(path.join(dir, '.agents/hooks.json'), 0o644);
+    assert.equal(res.status, 5, res.stderr);
+    assert.match(res.stderr, /were restored/);
+    assert.deepEqual(snapshot(dir), before);
+  });
+
+  // Clone do Windows com core.autocrlf=true: os .sh já instalados chegam em CRLF e não contam como diferentes.
+  test(`${label}: reconhece a trava em um clone com CRLF`, () => {
+    const dir = repo(); assert.equal(install(engine, dir).status, 0); commit(dir);
+    const clone = path.join(tmp, `clone-${label}`);
+    assert.equal(exec('git', ['clone', '-q', '-c', 'core.autocrlf=true', dir, clone]).status, 0);
+    assert.ok(fs.readFileSync(path.join(clone, SCRIPTS[1]), 'utf8').includes('\r\n'), 'clone sem CRLF');
+    const res = install(engine, clone);
+    assert.equal(res.status, 0, res.stderr); assert.match(res.stdout, /\(0 files changed\)/);
+  });
+}

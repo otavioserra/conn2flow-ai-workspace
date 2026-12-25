@@ -1,5 +1,5 @@
 # mdd-memory.ps1 - single memory/ selection and authorized sdd/ migration (CR-002 R2, BATCH-116).
-# Dot-sourced by the seven scripts/install-*.ps1. Windows PowerShell 5.1 and pwsh, no external modules.
+# Dot-sourced by every scripts/install-*.ps1. Windows PowerShell 5.1 and pwsh, no external modules.
 # Contract: memory/raw/active/batch-116/contrato-comum.md (same semantics as scripts/lib/mdd-memory.sh).
 #
 # Exit codes: 0 ok, 1 usage, 2 unsafe target, 3 sdd/ without -MigrateSdd, 4 conflict,
@@ -1176,6 +1176,103 @@ function Write-MddHookTargetWarnings {
         }
     }
     return (-not $bad)
+}
+
+# Hook registration (REQ-149, REQ-158): the kit block is inserted as text, so every byte of the user stays.
+# Same scanner and rules as install-spec-driven-gemini-kit.sh.
+$script:MddJsonToken = [regex]'\G(?:(?<s>"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]))*")|(?<n>-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)|(?<l>true|false|null)|(?<p>[{}\[\]:,]))'
+
+function Read-MddJsonToken($j) {
+    while ($j.P -lt $j.S.Length -and " `t`r`n".IndexOf($j.S[$j.P]) -ge 0) { $j.P++ }
+    $j.TS = $j.P
+    if ($j.P -ge $j.S.Length) { $j.T = 'eof'; return }
+    $m = $script:MddJsonToken.Match($j.S, $j.P)
+    if (-not $m.Success) { throw 'invalid JSON' }
+    $j.P += $m.Length
+    $j.T = if ($m.Groups['p'].Success) { $m.Value } elseif ($m.Groups['s'].Success) { 's' } else { 'v' }
+}
+function Get-MddJsonTokenText($j) { return $j.S.Substring($j.TS, $j.P - $j.TS) }
+
+# Id: r = root, c = container, e = event array. Records where each one starts, ends and accepts members.
+function Read-MddJsonValue($j, [int]$Depth, [string]$Id, [string]$Key) {
+    if ($j.T -ceq 's' -or $j.T -ceq 'v') {
+        if ($j.T -ceq 's' -and $Key -ceq '"command"' -and $j.K[2] -ceq $j.Event -and ($j.AnyContainer -or $j.K[1] -ceq $j.Container)) {
+            $text = Get-MddJsonTokenText $j
+            if ($text.Contains('pre-tool-guard.')) { $j.Commands.Add($text) }
+        }
+        return
+    }
+    if (($j.T -cne '{' -and $j.T -cne '[') -or $Depth -gt 60) { throw 'invalid JSON' }
+    $open = $j.T
+    $close = if ($open -ceq '{') { '}' } else { ']' }
+    if ($Id) { $j.Type[$Id] = $open; $j.Open[$Id] = $j.P }
+    Read-MddJsonToken $j
+    if ($j.T -ceq $close) { return }
+    while ($true) {
+        $child = ''; $name = ''; $start = $j.TS
+        if ($open -ceq '{') {
+            if ($j.T -cne 's') { throw 'invalid JSON' }
+            $name = Get-MddJsonTokenText $j
+            if ($Depth -le 1 -and $name.Contains('\')) { throw 'escaped key' }
+            Read-MddJsonToken $j
+            if ($j.T -cne ':') { throw 'invalid JSON' }
+            Read-MddJsonToken $j
+            if ($Depth -eq 0 -and $name -ceq $j.Container) { $child = 'c' } elseif ($Id -ceq 'c' -and $name -ceq $j.Event) { $child = 'e' }
+        }
+        if ($Depth -lt 2) { $j.K[$Depth + 1] = $name }
+        if ($child) {
+            if ($j.Start.ContainsKey($child)) { throw 'duplicate key' }
+            $j.Start[$child] = $start
+        }
+        Read-MddJsonValue $j ($Depth + 1) $child $name
+        if ($child) { $j.End[$child] = $j.P }
+        if ($Id) { $j.Last[$Id] = $j.P }
+        if ($Id -ceq 'e' -and -not $j.Start.ContainsKey('i')) { $j.Start['i'] = $start; $j.End['i'] = $j.P }
+        Read-MddJsonToken $j
+        if ($j.T -ceq $close) { return }
+        if ($j.T -cne ',') { throw 'invalid JSON' }
+        Read-MddJsonToken $j
+    }
+}
+function Read-MddHookJson([string]$Text, [string]$Container, [string]$EventName, [bool]$AnyContainer) {
+    $j = @{ S = $Text; P = 0; TS = 0; T = ''; K = @('', '', ''); Container = "`"$Container`""; Event = "`"$EventName`""; AnyContainer = $AnyContainer
+        Type = @{}; Open = @{}; Last = @{}; Start = @{}; End = @{}; Commands = [System.Collections.Generic.List[string]]::new() }
+    if ($Text.StartsWith([string][char]239 + [char]187 + [char]191, [StringComparison]::Ordinal)) { $j.P = 3 }
+    Read-MddJsonToken $j
+    if ($j.T -cne '{') { throw 'not an object' }
+    Read-MddJsonValue $j 0 'r' ''
+    Read-MddJsonToken $j
+    if ($j.T -cne 'eof') { throw 'invalid JSON' }
+    if (($j.Start.ContainsKey('c') -and $j.Type['c'] -cne '{') -or ($j.Start.ContainsKey('e') -and $j.Type['e'] -cne '[')) { throw 'unexpected type' }
+    return $j
+}
+
+# Returns Status = registered | different | merged and, for merged, the new Bytes. Never writes. Throws when
+# the user file is not plain JSON or its hooks have an unexpected format. Only the given event is inserted.
+function Get-MddHookMerge {
+    param([byte[]]$KitBytes, [byte[]]$UserBytes, [string]$Container, [string]$EventName, [switch]$AnyContainer)
+
+    # Latin-1 maps each byte to one character: nothing outside the inserted block changes.
+    $kitText = $script:MddLatin1.GetString($KitBytes).Replace("`r", '')
+    $userText = $script:MddLatin1.GetString($UserBytes)
+    $kit = Read-MddHookJson $kitText $Container $EventName ([bool]$AnyContainer)
+    $user = Read-MddHookJson $userText $Container $EventName ([bool]$AnyContainer)
+    if ($user.Commands.Count -gt 0) {
+        $status = $(if ($user.Commands.Contains($kit.Commands[0])) { 'registered' } else { 'different' })
+        return [pscustomobject]@{ Status = $status; Bytes = $null }
+    }
+    # Deepest level that already exists: r gets the container, c gets the event, e gets the item.
+    $at = 'r'; $piece = 'e'; $indent = ''
+    if ($user.Start.ContainsKey('e')) { $at = 'e'; $piece = 'i'; $indent = '    ' } elseif ($user.Start.ContainsKey('c')) { $at = 'c'; $indent = '  ' }
+    $block = $kitText.Substring($kit.Start[$piece], $kit.End[$piece] - $kit.Start[$piece])
+    if ($at -ceq 'r') { $block = "`"$Container`": {`n    $block`n  }" }
+    $block = "`n$indent  " + $block
+    if ($user.Last.ContainsKey($at)) { $position = $user.Last[$at]; $block = ',' + $block }
+    else { $position = $user.Open[$at]; $block += "`n$indent" }
+    if ($userText.Contains("`r`n")) { $block = $block.Replace("`n", "`r`n") }
+    $merged = $userText.Insert($position, $block)
+    if (-not (Read-MddHookJson $merged $Container $EventName ([bool]$AnyContainer)).Commands.Contains($kit.Commands[0])) { throw 'merge check failed' }
+    return [pscustomobject]@{ Status = 'merged'; Bytes = $script:MddLatin1.GetBytes($merged) }
 }
 
 # Final check after the kit copy (section 9, I2): warning only, the exit code does not change.

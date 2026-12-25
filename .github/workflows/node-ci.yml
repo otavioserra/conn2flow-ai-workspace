@@ -18,7 +18,7 @@ on:
       # Examinados pela guarda de arquivos públicos.
       - 'completions/**'
       - 'memory/raw/**'
-      # Instaladores e bibliotecas conferidos por check-installers-memory e check-pre-tool-guard.
+      # Instaladores e bibliotecas conferidos por check-installers-memory, check-pre-tool-guard e check-install-pre-tool-guard.
       - 'scripts/install-*'
       - 'scripts/lib/**'
       - 'scripts/sync-all-repos.ps1'
@@ -57,7 +57,7 @@ on:
       # Examinados pela guarda de arquivos públicos.
       - 'completions/**'
       - 'memory/raw/**'
-      # Instaladores e bibliotecas conferidos por check-installers-memory e check-pre-tool-guard.
+      # Instaladores e bibliotecas conferidos por check-installers-memory, check-pre-tool-guard e check-install-pre-tool-guard.
       - 'scripts/install-*'
       - 'scripts/lib/**'
       - 'scripts/sync-all-repos.ps1'
@@ -173,8 +173,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    # Os dois arquivos de teste podem chegar a 4 e 8 minutos; o job precisa durar mais que a soma.
-    timeout-minutes: 20
+    # Os arquivos de teste têm limites de 4, 8, 4 e 4 minutos; o job precisa durar mais que a soma.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -189,6 +189,8 @@ jobs:
         run: node scripts/tests/check-public-paths.cjs --archives-and-size-only
       - if: ${{ !cancelled() }}
         run: node --test --test-timeout=480000 scripts/tests/check-pre-tool-guard.test.cjs
+      - if: ${{ !cancelled() }}
+        run: node --test --test-timeout=240000 scripts/tests/check-install-pre-tool-guard.test.cjs
       # O catálogo não tem dependências: dispensa npm ci. Se `check` falhar porque a extensão mudou,
       # revise as regras e rode `npm run generate` em tools/devtools-catalog.
       - if: ${{ !cancelled() }}
