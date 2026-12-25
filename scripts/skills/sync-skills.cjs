@@ -22,6 +22,27 @@ const translations = require('./translations.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const args = process.argv.slice(2);
+// Antes de qualquer leitura: a ajuda não abre a matriz nem os satélites.
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(`Uso: node scripts/skills/sync-skills.cjs [opções] [skill ...]
+
+Audita ou propaga as skills canônicas (.gemini/skills). Sem --apply, só lê e compara.
+
+  (sem opções)                 audita os kits da matriz, os templates e os satélites
+  --apply <skill ...>          propaga só as skills citadas
+  --apply --all                propaga todas
+  --repos a,b                  limita os satélites
+  --target PASTA               só os cinco kits de um cliente
+  --existing-kits              com --target: só os kits que já têm skills
+  --new-files-lf               grava em LF o arquivo que ainda não existe no destino
+  --report ARQUIVO.json        grava o relatório
+  --update-translation-hash <skill> <idioma> [--translator nome]
+                               registra a revisão de uma tradução
+  -h, --help                   mostra esta ajuda e sai
+
+Saída: 0 sem divergência, 1 com divergência ou erro.`);
+  process.exit(0);
+}
 const valor = (nome) => { const i = args.indexOf(nome); return i === -1 ? null : args[i + 1]; };
 const apply = args.includes('--apply');
 const todas = args.includes('--all');
@@ -48,6 +69,13 @@ const EXPECTED_SKILLS = 50;
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 const normalize = translations.normalizeLineEndings;
+// O arquivo que já existe mantém o seu fim de linha, mesmo com a fonte em CRLF (checkout do Windows).
+// O novo, ou sem nenhuma quebra de linha, sai igual à fonte; com --new-files-lf, em LF (rollout-satellites, que grava no Git sem conversão).
+const novosEmLF = args.includes('--new-files-lf');
+const comFimDeLinhaDe = (atual, bytes) => {
+  if (!atual || !atual.includes('\n')) return novosEmLF ? normalize(bytes) : bytes;
+  return atual.includes('\r\n') ? Buffer.from(normalize(bytes).toString('latin1').replace(/\n/g, '\r\n'), 'latin1') : normalize(bytes);
+};
 const ler = (arquivo) => (fs.existsSync(arquivo) ? fs.readFileSync(arquivo) : null);
 
 const canonDir = path.join(root, '.gemini/skills');
@@ -226,7 +254,7 @@ if (apply) {
       if (intentional(destino, atual, canonical.get(nome))) continue;
       if (atual && normalize(atual).equals(canonicalLF.get(nome))) continue;
       fs.mkdirSync(path.dirname(destino), { recursive: true });
-      fs.writeFileSync(destino, canonical.get(nome));
+      fs.writeFileSync(destino, comFimDeLinhaDe(atual, canonical.get(nome)));
       escritos.push(path.relative(path.dirname(root), destino).replace(/\\/g, '/'));
     }
     // Subskills follow the parent: only where the parent exists and is not a registered translation.
@@ -238,7 +266,7 @@ if (apply) {
         const atual = ler(destino);
         if (atual && normalize(atual).equals(normalize(bytes))) continue;
         fs.mkdirSync(path.dirname(destino), { recursive: true });
-        fs.writeFileSync(destino, bytes);
+        fs.writeFileSync(destino, comFimDeLinhaDe(atual, bytes));
         escritos.push(path.relative(path.dirname(root), destino).replace(/\\/g, '/'));
       }
     }

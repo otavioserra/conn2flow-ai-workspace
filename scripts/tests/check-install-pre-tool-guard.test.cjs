@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -70,6 +71,42 @@ const kitJson = (rel, lang) => JSON.parse(fs.readFileSync(path.join(ROOT, `templ
 const DENY = { deny: ['Read(./.env)', 'Read(./secrets/**)'] };
 const settings = (eol = '\n') => JSON.stringify({ language: 'português', permissions: DENY, hooks: { SessionStart: [{ hooks: [{ type: 'command', command: "echo 'ação'" }] }] } }, null, 2).replaceAll('\n', eol) + eol;
 
+// REQ-159 · versões antigas da trava, como os kits as entregaram: scripts do commit 921b789 e registros de caminho relativo.
+const OLD_PS = 'powershell -NoProfile -ExecutionPolicy Bypass -File @/hooks/pre-tool-guard.ps1';
+const OLD_LINES = {
+  '.claude/settings.json': OLD_PS.replace('@', '.claude'),
+  '.codex/hooks.json': OLD_PS.replace('@', '.codex'),
+  '.gemini/settings.json': `echo \`# <#\` >/dev/null; if command -v powershell >/dev/null 2>&1; then ${OLD_PS} antigravity; else bash @/hooks/pre-tool-guard.sh antigravity; fi; exit 0 #> > $null; ${OLD_PS} antigravity; exit 0`.replaceAll('@', '.gemini'),
+  '.agents/hooks.json': `${OLD_PS} antigravity || bash @/hooks/pre-tool-guard.sh antigravity`.replaceAll('@', '.gemini'),
+};
+const oldScript = (ext) => fs.readFileSync(path.join(__dirname, 'fixtures/pre-tool-guard-old', `pre-tool-guard.${ext}`), 'utf8').replaceAll('\r\n', '\n');
+const OWN = { matcher: 'Bash', hooks: [{ type: 'command', command: "echo 'próprio'", commandWindows: 'echo proprio' }] };
+/** Registro antigo com personalização: chaves, hook próprio antes, matcher e timeout do projeto. */
+function oldJson(rel, line = OLD_LINES[rel]) {
+  const event = rel === '.gemini/settings.json' ? 'BeforeTool' : 'PreToolUse';
+  const group = { matcher: 'Bash|PowerShell|run_command|run_shell_command|meu', hooks: [{ type: 'command', command: line, timeout: 42 }] };
+  return { nota: { texto: 'ação' }, permissions: DENY, [rel === '.agents/hooks.json' ? 'governance-guard' : 'hooks']: { [event]: [OWN, group], Stop: [OWN] } };
+}
+const oldFiles = (eol = '\n') => ({
+  ...Object.fromEntries(SCRIPTS.map((f) => [f, oldScript(path.extname(f).slice(1)).replaceAll('\n', eol)])),
+  ...Object.fromEntries(Object.keys(JSONS).map((rel) => [rel, JSON.stringify(oldJson(rel), null, 2).replaceAll('\n', eol) + eol])),
+});
+
+test('o instalador conhece todas as versões antigas da trava', (t) => {
+  // Com a configuração da máquina: sem o safe.directory dela, o Git pode recusar a pasta.
+  const run = (...args) => exec('git', ['-C', ROOT, ...args], { env: process.env, maxBuffer: 64 * 1024 * 1024 });
+  const shallow = run('rev-parse', '--is-shallow-repository');
+  if (shallow.status !== 0 || shallow.stdout.trim() !== 'false') return t.skip('sem o histórico completo do Git');
+  const known = fs.readFileSync(INSTALLER, 'utf8'), hash = (text) => crypto.createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
+  for (const ext of ['ps1', 'sh']) {
+    const rel = `.claude/hooks/pre-tool-guard.${ext}`, now = hash(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+    for (const commit of run('log', '--format=%H', '--', rel).stdout.split('\n').filter(Boolean)) {
+      const old = run('show', `${commit}:${rel}`);
+      if (old.status === 0 && hash(old.stdout) !== now) assert.ok(known.includes(hash(old.stdout)), `${rel} de ${commit.slice(0, 7)} fora da lista de versões antigas`);
+    }
+  }
+});
+
 test('há PowerShell para testar', { skip: !WIN && !ENGINES.length && !process.env.CI && 'pwsh ausente: o instalador não foi exercitado' }, () => {
   assert.ok(ENGINES.length > 0, 'PowerShell ausente: o instalador não foi exercitado');
   if (WIN) assert.ok(ENGINES.includes('powershell'), 'Windows PowerShell ausente');
@@ -129,6 +166,60 @@ for (const engine of ENGINES) {
       assert.equal(yes.status, 0, `${name}: git add README.md (${yes.stderr})`);
       assert.ok(!yes.stdout.includes('deny'), `${name}: git add README.md`);
     }
+  });
+
+  for (const [lang, eol] of [['pt-br', '\n'], ['en', '\r\n']]) test(`${label} · ${lang}: -UpdateGuard troca só a trava antiga`, () => {
+    const dir = repo(oldFiles(eol)), before = snapshot(dir);
+    const refused = install(engine, dir, '-Language', lang);
+    assert.equal(refused.status, 4, refused.stderr);
+    assert.equal(refused.stderr.match(/Run again with -UpdateGuard/g)?.length, DELIVERED.length, refused.stderr);
+    const dry = install(engine, dir, '-Language', lang, '-UpdateGuard', '-DryRun');
+    assert.equal(dry.status, 0, dry.stderr); assert.equal(dry.stdout.match(/^update: /gm)?.length, DELIVERED.length);
+    assert.deepEqual(snapshot(dir), before, 'recusa e simulação não gravam');
+
+    const res = install(engine, dir, '-Language', lang, '-UpdateGuard');
+    assert.equal(res.status, 0, res.stderr);
+    const after = snapshot(dir);
+    assert.deepEqual(Object.keys(after).filter((f) => after[f] !== before[f]).sort(), DELIVERED, 'arquivos alterados');
+    for (const f of SCRIPTS) assert.equal(after[f], fs.readFileSync(path.join(ROOT, '.claude/hooks', path.basename(f)), 'latin1').replaceAll('\r\n', '\n'), f);
+    for (const [rel, { get }] of Object.entries(JSONS)) {
+      const text = fs.readFileSync(path.join(dir, rel), 'utf8'), kit = get(kitJson(rel, lang))[0].hooks[0], want = oldJson(rel, kit.command);
+      if (kit.commandWindows) get(want)[1].hooks[0].commandWindows = kit.commandWindows;
+      // assert.deepEqual não confere a ordem das chaves: a troca não pode mover nada além do commandWindows inserido.
+      assert.deepEqual(JSON.parse(text), want, rel);
+      if (eol === '\r\n') assert.ok(!/[^\r]\n/.test(text), `${rel}: fim de linha misturado`); else assert.ok(!text.includes('\r'), `${rel} com CR`);
+    }
+    commit(dir);
+    const again = install(engine, dir, '-Language', lang, '-UpdateGuard');
+    assert.equal(again.status, 0, again.stderr); assert.match(again.stdout, /\(0 files changed\)/);
+  });
+
+  test(`${label}: -UpdateGuard aceita JSON regravado pelo PowerShell, com outros escapes`, () => {
+    const rel = '.agents/hooks.json', esc = JSON.stringify(oldJson(rel)).replaceAll('&', '\\u0026').replaceAll("'", '\\u0027');
+    const dir = repo({ [rel]: esc });
+    assert.equal(install(engine, dir, '-UpdateGuard').status, 0);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')), oldJson(rel, JSONS[rel].get(kitJson(rel, 'pt-br'))[0].hooks[0].command));
+  });
+
+  test(`${label}: -UpdateGuard não troca trava personalizada nem grava pela metade`, () => {
+    const two = oldJson('.claude/settings.json'); two.hooks.PreToolUse.push(two.hooks.PreToolUse[1]);
+    const win = oldJson('.codex/hooks.json'); win.hooks.PreToolUse[1].hooks[0].commandWindows = 'powershell meu.ps1';
+    const cases = {
+      'script antigo com linha do projeto': { '.codex/hooks/pre-tool-guard.sh': oldScript('sh') + '# minha regra\n' },
+      'comando antigo com acréscimo': { '.agents/hooks.json': JSON.stringify(oldJson('.agents/hooks.json', OLD_LINES['.agents/hooks.json'] + ' || true')) },
+      'duas travas registradas': { '.claude/settings.json': JSON.stringify(two) },
+      'commandWindows do projeto': { '.codex/hooks.json': JSON.stringify(win) },
+      'JSON cortado': { '.agents/hooks.json': '{"a": {' },
+    };
+    for (const [name, files] of Object.entries(cases)) {
+      const dir = repo({ ...oldFiles(), ...files }), before = snapshot(dir);
+      const res = install(engine, dir, '-UpdateGuard');
+      assert.equal(res.status, 4, `${name}: ${res.stderr}`);
+      assert.ok(res.stderr.includes(Object.keys(files)[0]), `${name}: ${res.stderr}`);
+      assert.deepEqual(snapshot(dir), before, name);
+    }
+    const dirty = repo(oldFiles()); put(dirty, 'README.md', 'outro\n');
+    assert.equal(install(engine, dirty, '-UpdateGuard').status, 2, 'árvore suja');
   });
 
   test(`${label}: recusa fora da main, árvore suja, pasta que não é a raiz e alvo vinculado`, () => {

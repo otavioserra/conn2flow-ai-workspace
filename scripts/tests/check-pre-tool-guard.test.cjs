@@ -412,7 +412,7 @@ test('configurações executadas como cada cliente faz, em caminho com espaço e
   }
   const ways = [];
   if (c.dir === '.claude') {
-    ways.push(viaSh(h.command, sub, { CLAUDE_PROJECT_DIR: root }));
+    ways.push(viaSh(h.command, sub, { CLAUDE_PROJECT_DIR: root }), viaSh(h.command, root, { CLAUDE_PROJECT_DIR: root }));
     // Windows sem Git Bash: o cliente usa pwsh ou powershell e reescreve o placeholder para ${env:...}.
     // Qualquer saída diferente de 0 e 2 poderia bloquear todos os comandos.
     const line = h.command.replaceAll('${CLAUDE_PROJECT_DIR}', '${env:CLAUDE_PROJECT_DIR}');
@@ -477,16 +477,27 @@ const REG = {
     },
   },
 };
+const RELATIVE = {
+  antigravity: 'powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity || bash .claude/hooks/pre-tool-guard.sh antigravity',
+  gemini: 'echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity; else bash .claude/hooks/pre-tool-guard.sh antigravity; fi; exit 0 #> > $null; powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity; exit 0',
+};
 const select = (c, json) => c.groups(json, c.event)
   .filter((g) => !g.matcher || g.matcher === '*' || new RegExp(g.matcher).test(c.tool)).flatMap((g) => g.hooks);
-function project(home, withGuard = true) {
+function project(home, withGuard = true, repo = true) {
   const root = fs.mkdtempSync(path.join(tmp, "projeto d'ação "));
+  if (repo) eq(spawnSync('git', ['init', '-q', root], { env: cleanEnv() }).status, 0, 'git init');
   fs.mkdirSync(path.join(root, home.scripts, 'hooks'), { recursive: true });
   if (withGuard) for (const ext of ['ps1', 'sh']) fs.writeFileSync(path.join(root, home.scripts, 'hooks', `pre-tool-guard.${ext}`), lf(path.join(ROOT, home.base, home.scripts, `hooks/pre-tool-guard.${ext}`)));
   return root;
 }
+/** Kit instalado em subpasta de um repositório que não tem a trava na raiz. */
+function nested(home) {
+  const top = project(home, false), root = path.join(top, 'a b', 'ção');
+  fs.mkdirSync(path.dirname(root)); fs.renameSync(project(home, true, false), root);
+  return root;
+}
 const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(GIT_|CLAUDE_|GEMINI_)/i.test(k)));
-// Executa como o cliente e devolve a decisão final. Sem hook aplicável, o comando passa.
+// Executa como o cliente e devolve a decisão final. Sem hook aplicável, o comando passa. `root` é a pasta de onde ele chama.
 async function ask(c, json, way, root, command, env = cleanEnv()) {
   const hooks = select(c, json);
   if (!hooks.length) return { ran: 0, deny: false };
@@ -513,9 +524,11 @@ for (const [client, c] of Object.entries(REG)) {
     for (const kit of kits) eq(kit, matrix, 'paridade do kit');
   });
 
-  test(`${client}: linha registrada, executada como o cliente faz`, () => pool(HOMES.flatMap((home) => c.ways().map((way) => ({ home, way }))), async ({ home, way }) => {
+  test(`${client}: linha registrada, executada como o cliente faz`, () => pool(HOMES.flatMap((home) => c.ways().flatMap((way) => ['raiz', 'subpasta', 'raiz sem Git'].map((where) => ({ home, way, where })))), async ({ home, way, where }) => {
     const json = read(path.posix.join(home.base, c.file));
-    const root = project(home);
+    const top = project(home, true, where !== 'raiz sem Git');
+    const root = where === 'subpasta' ? path.join(top, 'a b', 'ção') : top;
+    fs.mkdirSync(root, { recursive: true });
     for (const [cmd, kind] of [['git add -A', 'add'], ['git commit -am "ação"', 'commit'], ['cp a dev-environment/data/sites/x', 'copy']]) {
       const got = await ask(c, json, way, root, cmd);
       eq(got.deny, true, cmd); eq(got.reason, MSG[kind], 'motivo');
@@ -548,7 +561,38 @@ for (const [client, c] of Object.entries(REG)) {
       const json = good(); mutate(json);
       eq((await ask(c, json, way, root, 'git add -A')).deny, false, name);
     }
+    // REQ-159: a linha anterior, com caminho relativo, bloqueia na raiz e não acha a trava em subpasta.
+    const sub = path.join(root, 'sub'), json = good(); fs.mkdirSync(sub);
+    group(json).hooks[0].command = RELATIVE[client];
+    eq((await ask(c, json, way, root, 'git add -A')).deny, true, 'relativo na raiz');
+    eq((await ask(c, json, way, sub, 'git add -A')).deny, false, 'relativo em subpasta');
+    eq((await ask(c, good(), way, sub, 'git add -A')).deny, true, 'registro atual em subpasta');
   });
+
+  // REQ-159, rodada 2: a trava da pasta atual vem antes da raiz que o Git informa.
+  test(`${client}: kit fora da raiz do Git e GIT_DIR/GIT_WORK_TREE de outra raiz`, () => pool(HOMES.flatMap((home) => c.ways().flatMap((way) => ['kit em subpasta', 'GIT_DIR', 'GIT_DIR e GIT_WORK_TREE'].map((where) => ({ home, way, where })))), async ({ home, way, where }) => {
+    const json = read(path.posix.join(home.base, c.file)), env = cleanEnv();
+    let root;
+    if (where === 'kit em subpasta') root = nested(home);
+    else {
+      const other = project(home, false); // outra raiz, sem a trava
+      root = project(home); env.GIT_DIR = path.join(other, '.git');
+      if (where === 'GIT_DIR e GIT_WORK_TREE') env.GIT_WORK_TREE = other;
+    }
+    const got = await ask(c, json, way, root, 'git add -A', env);
+    eq(got.deny, true, 'proibido'); eq(got.reason, MSG.add, 'motivo'); eq(got.res.code, 0, 'saída');
+    const ok = await ask(c, json, way, root, 'git add a.txt', env);
+    eq(ok.deny, false, 'permitido'); eq(ok.failed, undefined, 'falha do hook');
+  }));
+
+  // Fora da árvore de GIT_WORK_TREE, o --show-cdup responde com o caminho absoluto dela.
+  test(`${client}: nome de pasta não vira comando`, () => pool(HOMES.flatMap((home) => c.ways().map((way) => ({ home, way }))), async ({ home, way }) => {
+    const outer = path.join(fs.mkdtempSync(path.join(tmp, 'nome ')), 'a$(mkdir INJETADO);mkdir INJETADO;b'), env = cleanEnv();
+    eq(spawnSync('git', ['init', '-q', outer], { env }).status, 0, 'git init');
+    const root = project(home, false);
+    const got = await ask(c, read(path.posix.join(home.base, c.file)), way, root, 'git status', { ...env, GIT_DIR: path.join(outer, '.git'), GIT_WORK_TREE: outer });
+    eq(got.deny, false, 'guard ausente'); assert.ok(!fs.existsSync(path.join(root, 'INJETADO')), 'o nome da pasta foi executado');
+  }));
 
   test(`${client}: falha do hook não bloqueia comando permitido`, () => pool(c.ways(), async (way) => {
     const got = await ask(c, read(c.file), way, project(HOMES[0], false), 'git status');
@@ -566,6 +610,17 @@ for (const [client, c] of Object.entries(REG)) {
     eq(ok.deny, false, 'permitido'); eq(ok.failed, undefined, 'falha do hook');
   }));
 }
+
+test('antigravity: no cmd sem powershell, o bash assume', { skip: !WIN || !bash }, () => pool(HOMES.flatMap((home) => ['raiz', 'subpasta', 'kit em subpasta'].map((where) => ({ home, where }))), async ({ home, where }) => {
+  const c = REG.antigravity, env = cleanEnv();
+  for (const k of Object.keys(env)) if (/^path$/i.test(k)) delete env[k];
+  env.PATH = [path.dirname(bash), path.join(path.dirname(bash), '..', 'cmd'), path.dirname(process.execPath)].join(path.delimiter);
+  const top = where === 'kit em subpasta' ? nested(home) : project(home);
+  const root = where === 'subpasta' ? path.join(top, 'a b', 'ção') : top;
+  fs.mkdirSync(root, { recursive: true });
+  const got = await ask(c, read(path.posix.join(home.base, c.file)), 'cmd', root, 'git add -A', env);
+  eq(got.deny, true, 'proibido'); eq(got.reason, MSG.add, 'motivo');
+}));
 
 test('kits: .gemini/settings.json preserva o bloco context', () => {
   for (const { base } of GEMINI_KITS) {

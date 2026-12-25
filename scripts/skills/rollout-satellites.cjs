@@ -52,6 +52,8 @@ function parseArgs(args) {
   if (['--dry-run', '--apply', '--local'].filter(flag => flags.has(flag)).length > 1) {
     throw new Error('Choose --dry-run, --apply or --local');
   }
+  // --apply publica na origin/main: os alvos precisam ser citados um a um.
+  if (flags.has('--apply') && !values.has('--repos')) throw new Error('--apply requires --repos with the target satellites');
   const skillNames = fs.readdirSync(catalog).filter(name => fs.existsSync(path.join(catalog, name, 'SKILL.md'))).sort();
   const repos = values.has('--repos') ? values.get('--repos').split(',') : satellites;
   const skills = values.has('--skills') ? values.get('--skills').split(',') : skillNames;
@@ -95,7 +97,7 @@ function assertNoLinks(worktree) {
 function sync(worktree, report, selected, apply) {
   fs.rmSync(report, { force: true });
   const result = run(matrix, process.execPath, [
-    path.join(__dirname, 'sync-skills.cjs'), '--target', worktree, '--existing-kits',
+    path.join(__dirname, 'sync-skills.cjs'), '--target', worktree, '--existing-kits', '--new-files-lf',
     '--report', report, ...(apply ? ['--apply'] : []), ...selected,
   ], { codes: [0, 1] });
   if (!fs.existsSync(report)) throw new Error('Canonical sync failed: ' + result.stderr.toString());
@@ -253,6 +255,13 @@ function updateLocal(repo, selected, entry) {
   }
 }
 
+// The publication uses its own worktree, but work in progress in the checkout means the satellite is in use.
+function assertPublishable(repo) {
+  const branch = git(repo, 'branch', '--show-current').toString().trim();
+  if (branch !== 'main') throw new Error('Refused: satellite is not on main (' + (branch || 'detached HEAD') + ')');
+  if (git(repo, 'status', '--porcelain=v1', '-z').length) throw new Error('Refused: satellite has uncommitted changes');
+}
+
 function rollout(repo, selected, { apply, local }, entry) {
   if (!fs.existsSync(path.join(repo, '.git'))) throw new Error('Satellite checkout missing: ' + repo);
   const resolved = path.resolve(git(repo, 'rev-parse', '--show-toplevel').toString().trim());
@@ -263,6 +272,7 @@ function rollout(repo, selected, { apply, local }, entry) {
   }
 
   if (local) return updateLocal(repo, selected, entry);
+  if (apply) assertPublishable(repo);
 
   git(repo, 'fetch', 'origin');
   const base = git(repo, 'rev-parse', 'refs/remotes/origin/main').toString().trim();
@@ -301,6 +311,7 @@ function rollout(repo, selected, { apply, local }, entry) {
       entry.remote = base;
       return;
     }
+    assertPublishable(repo);
     git(repo, 'fetch', 'origin');
     if (git(repo, 'rev-parse', 'refs/remotes/origin/main').toString().trim() !== base || remoteMain(repo) !== base) {
       throw new Error('origin/main advanced before commit');
@@ -342,7 +353,8 @@ function rollout(repo, selected, { apply, local }, entry) {
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    console.log('Usage: node scripts/skills/rollout-satellites.cjs [--dry-run | --apply | --local] [--repos a,b] [--skills a,b] [--report file.json]');
+    console.log('Usage: node scripts/skills/rollout-satellites.cjs [--dry-run | --apply --repos a,b | --local] [--repos a,b] [--skills a,b] [--report file.json]\n' +
+      '--apply publishes to origin/main: it requires --repos and refuses a satellite off main or with uncommitted changes.');
     return;
   }
   const report = { mode: options.local ? 'local' : options.apply ? 'apply' : 'dry-run', skills: options.skills, satellites: [] };

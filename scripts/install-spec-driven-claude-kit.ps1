@@ -159,6 +159,23 @@ function Migrate-AgentNames {
     }
 }
 
+# An existing settings.json is never overwritten, not even with -Force (REQ-159): it holds permissions.deny and
+# hooks of the project. Only the guard registration is inserted. Get-MddHookMerge lives in scripts/lib/mdd-memory.ps1.
+function Merge-ClaudeSettings {
+    param([string]$SourcePath, [string]$DestinationPath)
+
+    try {
+        $merge = Get-MddHookMerge -KitBytes ([System.IO.File]::ReadAllBytes($SourcePath)) -UserBytes ([System.IO.File]::ReadAllBytes($DestinationPath)) -Container 'hooks' -EventName 'PreToolUse'
+    } catch {
+        Write-Host "Warning: $DestinationPath was kept unchanged: it is not plain JSON (comments, syntax error) or its hooks have an unexpected format. Add the hook block by hand from $SourcePath"
+        return
+    }
+    if ($merge.Status -ceq 'registered') { Write-Host "Governance hook already registered: $DestinationPath"; return }
+    if ($merge.Status -ceq 'different') { Write-Host "Warning: $DestinationPath registers the governance hook with a command different from the kit. The file was kept; compare it with $SourcePath or, for an older kit version, run scripts/install-pre-tool-guard.ps1 -UpdateGuard"; return }
+    [System.IO.File]::WriteAllBytes($DestinationPath, $merge.Bytes)
+    Write-Host "Merged governance hook into: $DestinationPath. The existing file was kept: only the guard was added, and the other settings of the kit were not applied. To replace a guard of an older kit version, run scripts/install-pre-tool-guard.ps1 -UpdateGuard."
+}
+
 function Copy-MergedTree {
     param(
         [string]$SourceRoot,
@@ -185,6 +202,11 @@ function Copy-MergedTree {
 
         $targetDir = Split-Path -Parent $targetPath
         New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
+
+        if ($relativePath -eq 'settings.json' -and (Test-Path -LiteralPath $targetPath)) {
+            Merge-ClaudeSettings -SourcePath $_.FullName -DestinationPath $targetPath
+            return
+        }
 
         if ((Test-Path $targetPath) -and -not $Overwrite) {
             Write-Host "Skipping existing file: $targetPath"

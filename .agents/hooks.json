@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-tool-guard.ps1 antigravity || bash .claude/hooks/pre-tool-guard.sh antigravity",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path -LiteralPath .claude/hooks/pre-tool-guard.ps1 -PathType Leaf) { & ./.claude/hooks/pre-tool-guard.ps1 antigravity } else { & ('./' + (& { try { git rev-parse --show-cdup } catch { } }) + '.claude/hooks/pre-tool-guard.ps1') antigravity }\" || bash -c \"if [ -f .claude/hooks/pre-tool-guard.sh ]; then bash .claude/hooks/pre-tool-guard.sh antigravity; else bash ./$(git rev-parse --show-cdup 2>/dev/null | tr -cd ./).claude/hooks/pre-tool-guard.sh antigravity; fi\"",
             "timeout": 15
           }
         ]

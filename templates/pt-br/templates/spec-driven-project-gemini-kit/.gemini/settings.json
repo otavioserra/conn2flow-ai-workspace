@@ -15,7 +15,7 @@
           {
             "name": "governance-guard",
             "type": "command",
-            "command": "echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1 antigravity; else bash .gemini/hooks/pre-tool-guard.sh antigravity; fi; exit 0 #> > $null; powershell -NoProfile -ExecutionPolicy Bypass -File .gemini/hooks/pre-tool-guard.ps1 antigravity; exit 0",
+            "command": "echo `# <#` >/dev/null; if command -v powershell >/dev/null 2>&1; then f=.gemini/hooks/pre-tool-guard.ps1; [ -f $f ] || f=./$(git rev-parse --show-cdup 2>/dev/null)$f; powershell -NoProfile -ExecutionPolicy Bypass -File \"$f\" antigravity; else f=.gemini/hooks/pre-tool-guard.sh; [ -f $f ] || f=./$(git rev-parse --show-cdup 2>/dev/null)$f; bash \"$f\" antigravity; fi; exit 0 #> > $null; $f = '.gemini/hooks/pre-tool-guard.ps1'; if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { $f = './' + (& { try { git rev-parse --show-cdup 2>$null } catch { } }) + $f }; powershell -NoProfile -ExecutionPolicy Bypass -File $f antigravity; exit 0",
             "timeout": 15000
           }
         ]
