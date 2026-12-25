@@ -1,25 +1,25 @@
-# 🎨 Contexto Especializado: Sistema de Recursos (`resources/`)
+# 🎨 Specialized Context: Resource System (`resources/`)
 
-Ao atuar no diretório de recursos (`resources/` ou `gestor/resources/`), você está manipulando a semente de compilação de layouts, páginas, componentes e assets.
+When working in the resources directory (`resources/` or `gestor/resources/`), you are handling the compilation seed for layouts, pages, components and assets.
 
-## ⛔ Regras Invioláveis de Recursos
-1. **Fonte da Verdade em Runtime (Banco vs Disco)**:
-   - O runtime do Conn2Flow serve HTML e CSS exclusivamente do **BANCO DE DADOS** SQL (`gestor.php:2782`).
-   - O diretório `resources/` é a **semente de compilação de autoria** — arquivos em disco NÃO chegam ao visitante até que o pipeline oficial seja executado:
-     * Para o sistema: `./c2f manager:update-all` (4 etapas com `css:rebuild`)
-     * Para projetos: `./c2f project:deploy <id>` (pipeline padrão do projeto; não é o pipeline de seis etapas do Core)
-2. **Os 11 Tipos Canônicos de Recursos**:
-   - Todo recurso reside sob `<idioma>/<tipo>/<id>/<id>.html` e `<id>.json`.
-   - Proibido arquivos soltos `.html`, `.css` ou `.md` fora da taxonomia oficial (`c2f-html-css-pages-and-components`).
-3. **Regra Mandatória de Version Bump**:
-   - Ao alterar qualquer arquivo JavaScript ou CSS estático, **obrigatoriamente incremente o campo `"versao"`** no arquivo de metadados `<id>.json` (`c2f-resources-system` e `c2f-javascript-ajax`). Isso previne cache stale em navegadores de clientes e agentes de teste.
-4. **Governança do Tailwind CSS v4**:
-   - Nunca execute comandos Tailwind CLI manuais (`npx tailwindcss`). Use `./c2f resources:sync`.
-   - Separação estrita: `html`/`css` = AUTORIA vs `css_precompiled`/`css_compiled` = DERIVADO. Para recalcular CSS use `./c2f css:rebuild`.
+## ⛔ Inviolable Resource Rules
+1. **Runtime Source of Truth (Database vs Disk)**:
+   - The Conn2Flow runtime serves HTML and CSS exclusively from the SQL **DATABASE** (`gestor.php:2782`).
+   - The `resources/` directory is the **authoring compilation seed** — files on disk do NOT reach the visitor until the official pipeline runs:
+     * For the system: `./c2f manager:update-all` (4 steps with `css:rebuild`)
+     * For projects: `./c2f project:deploy <id>` (the project's default pipeline; it is not the Core's six-step pipeline)
+2. **The 11 Canonical Resource Types**:
+   - Every resource lives under `<language>/<type>/<id>/<id>.html` and `<id>.json`.
+   - Loose `.html`, `.css` or `.md` files outside the official taxonomy are forbidden (`c2f-html-css-pages-and-components`).
+3. **Mandatory Version Bump Rule**:
+   - When changing any static JavaScript or CSS file, you **must increment the `"versao"` field** in the `<id>.json` metadata file (`c2f-resources-system` and `c2f-javascript-ajax`). This prevents stale caches in client browsers and test agents.
+4. **Tailwind CSS v4 Governance**:
+   - Never run manual Tailwind CLI commands (`npx tailwindcss`). Use `./c2f resources:sync`.
+   - Strict separation: `html`/`css` = AUTHORING vs `css_precompiled`/`css_compiled` = DERIVED. To recalculate CSS use `./c2f css:rebuild`.
 
-## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
+## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` é proibido na rotina de projeto; permitido exclusivamente em lote que altera Core e projeto simultaneamente.
-- Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
-- Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
-- DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all` (with `--skip-css` in Category A). `./c2f project:update-all <id>` is forbidden in the pure project routine; allowed when the batch changes Core and needs to sync/validate it in the Lab of a project with `local: true` (mixed Core + project batch, or Core-only batch validated against a project's Lab, with `--skip-css` in Category A).
+- Before deploying, check `git branch --show-current` and `git status --short` at the source; do not publish someone else's or unfinished work. Check the destination and its authorization. Category B (skills/documentation/tests/memory): local checks only, no deploy. Sequential, foreground execution, logs and locks remain mandatory.
+- Worktrees for convenience are forbidden. Create one only under proven multi-agent concurrency in the same repository; when in doubt, ask the human first. Record the original root, temporary path and concurrency in the request and batch. On completion/approval, audit unique work, integration into main and junctions, then run `git worktree remove <path>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve it and report blockers.
+- DEC-136: keep by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. A removal becomes a pending conflict; use `--confirmar-retirada` only when the operator asks for it. An incomplete source does not authorize removal.

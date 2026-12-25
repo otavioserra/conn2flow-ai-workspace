@@ -1,32 +1,32 @@
-# Governança MDD e Regras Invioláveis de Operação
+# MDD Governance and Inviolable Operating Rules
 
-## 1. Fonte da Verdade Normativa
-- Os arquivos numerados em `memory/` (`SPEC.md`, `0X-*.md`) e os registros de decisão em `memory/decisions/` são a fonte única e soberana da verdade.
-- `memory/human-requests/` é a área de intake. Antes de alterar qualquer arquivo, consulte `memory/human-requests/CURRENT.md` para validar a requisição e lote autorizados.
-- Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.
+## 1. Normative Source of Truth
+- The numbered files in `memory/` (`SPEC.md`, `0X-*.md`) and the decision records in `memory/decisions/` are the single, sovereign source of truth.
+- `memory/human-requests/` is the intake area. Before changing any file, check `memory/human-requests/CURRENT.md` to validate the authorized request and batch.
+- A legacy project that still keeps the `sdd` folder (pending MDD migration): run the installer with `--migrate-sdd` (`-MigrateSdd`); until then, no agent operates on the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.
 
-## 2. Proibição Absoluta de `git add -A` e `git add .`
-- Commits devem SEMPRE listar caminhos específicos explicitamente (`git add <caminho1> <caminho2>`).
-- Nunca inclua arquivos acidentais, caches, `.env` ou alterações de outras branches.
+## 2. Absolute Prohibition of `git add -A` and `git add .`
+- Commits must ALWAYS list specific paths explicitly (`git add <path1> <path2>`).
+- Never include accidental files, caches, `.env` or changes from other branches.
 
-## 3. Proibição Estrita de Cópia Manual para Ambientes de Teste
-- NUNCA copie arquivos manualmente (`cp`, `copy`, `Copy-Item`) para pastas de teste ou espelhos (`dev-environment/data/sites/`).
-- Use sempre o pipeline oficial: `./c2f manager:update-all` (sistema) ou `./c2f project:deploy <id>` (projetos).
+## 3. Strict Prohibition of Manual Copy to Test Environments
+- NEVER copy files manually (`cp`, `copy`, `Copy-Item`) to test folders or mirrors (`dev-environment/data/sites/`).
+- Always use the official pipeline: `./c2f manager:update-all` (system) or `./c2f project:deploy <id>` (projects).
 
-## 4. Execução Sequencial Exclusiva
-- Comandos de compilação em lote (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`) devem executar um por vez em primeiro plano com logs desbufferizados, sem supressão de warnings PHP.
+## 4. Exclusively Sequential Execution
+- Batch compilation commands (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`) must run one at a time in the foreground with unbuffered logs, without suppressing PHP warnings.
 
-## 5. Eliminação do Estado Híbrido Pós-Deploy
-- Mudanças de HTML/classes/CSS/fontes de compilação exigem CSS derivado correspondente. Backend sem essas mudanças não exige rebuild de Tailwind; documentação/skills/testes/memória usam apenas checks locais, sem deploy. Respeite o pipeline aplicável e as flags realmente suportadas.
-- `manager:update-all` e `project:update-all` (este somente na exceção de lote misto Core + projeto) já executam a regeneração do CSS derivado (`css:rebuild`) como etapa própria, exceto com `--skip-css`. `project:deploy` não chama `css:rebuild`: o `update-resource-data.sh` compila o Tailwind por recurso antes de empacotar. Não rode `css:rebuild` por rotina após esses comandos; use-o para reparar o derivado de um projeto, tipo ou recurso específico (`--project`, `--tipo`, `--id`).
+## 5. Eliminating the Post-Deploy Hybrid State
+- Changes to HTML/classes/CSS/compilation sources require the matching derived CSS. Backend work without those changes does not require a Tailwind rebuild; documentation/skills/tests/memory use local checks only, without deploy. Respect the applicable pipeline and the flags that are actually supported.
+- `manager:update-all` and `project:update-all` (the latter only when the batch changes Core and needs a project's Lab) already regenerate the derived CSS (`css:rebuild`) as a step of their own, except with `--skip-css`. `project:deploy` does not call `css:rebuild`: `update-resource-data.sh` compiles Tailwind per resource before packaging. Do not run `css:rebuild` routinely after these commands; use it to repair the derived CSS of a specific project, type or resource (`--project`, `--tipo`, `--id`).
 
-## 6. Gestão de Memórias de Engenharia
-- Respeite os tetos canônicos de memória: poda proibida abaixo de 50 KB / 200 linhas, alerta nesse patamar, teto mandatório em 75 KB / 300 linhas e alvo pós-poda de ~25 KB com 20 a 25 tarefas recentes.
-- Nunca modifique `03-memory-engineering-chief.md` sem autorização expressa do usuário humano.
+## 6. Engineering Memory Management
+- Respect the canonical memory limits: pruning is forbidden below 50 KB / 200 lines, a warning applies at that level, the mandatory ceiling is 75 KB / 300 lines, and the post-pruning target is ~25 KB with the 20 to 25 most recent tasks.
+- Never modify `03-memory-engineering-chief.md` without explicit authorization from the human user.
 
-## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
+## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` é proibido na rotina de projeto; permitido exclusivamente em lote que altera Core e projeto simultaneamente.
-- Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
-- Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
-- DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all` (with `--skip-css` in Category A). `./c2f project:update-all <id>` is forbidden in the pure project routine; allowed when the batch changes Core and needs to sync/validate it in the Lab of a project with `local: true` (mixed Core + project batch, or Core-only batch validated against a project's Lab, with `--skip-css` in Category A).
+- Before deploying, check `git branch --show-current` and `git status --short` at the source; do not publish someone else's or unfinished work. Check the destination and its authorization. Category B (skills/documentation/tests/memory): local checks only, no deploy. Sequential, foreground execution, logs and locks remain mandatory.
+- Worktrees for convenience are forbidden. Create one only under proven multi-agent concurrency in the same repository; when in doubt, ask the human first. Record the original root, temporary path and concurrency in the request and batch. On completion/approval, audit unique work, integration into main and junctions, then run `git worktree remove <path>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve it and report blockers.
+- DEC-136: keep by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. A removal becomes a pending conflict; use `--confirmar-retirada` only when the operator asks for it. An incomplete source does not authorize removal.

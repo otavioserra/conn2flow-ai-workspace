@@ -1,7 +1,7 @@
 ﻿{
   "project": {
     "name": "TEMPLATE_PROJECT_NAME",
-    "description": "Descrição do projeto — substitua ao instalar o kit.",
+    "description": "Project description — replace it when installing the kit.",
     "version": "2.16.0"
   },
   "discovery": {
@@ -10,7 +10,7 @@
     "agents": ".gemini/agents/"
   },
   "preferences": {
-    "language": "pt-br",
+    "language": "en",
     "defaultModel": "gemini-2.5-pro",
     "codeStyle": {
       "indentation": "spaces",

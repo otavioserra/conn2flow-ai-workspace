@@ -53,5 +53,5 @@ alwaysApply: false
 
 ## Pipeline e preservação (REQ-077 / DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão; `./c2f project:update-all <id>` somente em lote que altera Core e projeto simultaneamente. Core: `./c2f manager:update-all`.
+- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all` (com `--skip-css` na Categoria A). `./c2f project:update-all <id>` é proibido na rotina pura de projeto; permitido quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto `local: true` (lote misto Core + projeto ou lote só de Core validado contra Lab de projeto, com `--skip-css` na Categoria A).
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano.

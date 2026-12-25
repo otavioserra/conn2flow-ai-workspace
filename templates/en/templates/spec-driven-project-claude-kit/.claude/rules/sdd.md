@@ -35,5 +35,5 @@ Explicitly invoke the corresponding skill BEFORE editing code or closing batches
 
 ## Pipeline and preservation (REQ-077 / DEC-136)
 
-- Project: `./c2f project:deploy <id>` is the default; `./c2f project:update-all <id>` only in a batch that changes Core and project together. Core: `./c2f manager:update-all`.
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all` (with `--skip-css` in Category A). `./c2f project:update-all <id>` is forbidden in the pure project routine; allowed when the batch changes Core and needs to sync/validate it in the Lab of a project with `local: true` (mixed Core + project batch, or Core-only batch validated against a project's Lab, with `--skip-css` in Category A).
 - DEC-136: keep by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator.

@@ -30,30 +30,38 @@ Also accept the Portuguese phrases (“assuma a persona ...”, “assuma o pers
 
 All **50 skills** of the framework are available in `.claude/skills/` and `.gemini/skills/` (mirrored to the other clients) and follow the open progressive disclosure standard (`SKILL.md`):
 
-### 1. SDD Triad Role Skills (3 Skills):
-> See [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) for quick chat-opening templates ready to copy and paste.
+### 1. Canonical MDD Personas (6 Skills):
 - `c2f-persona-architect`: Master Architect (macro governance, living documentation, backlog and restriction on direct editing).
+- `c2f-persona-execution-architect`: Execution Architect (technical planning and coordination).
 - `c2f-persona-executor`: Tactical Micro-Executor (Live Todo List `[ ]` ➔ `[x]`, official compilation and compliance with contracts).
 - `c2f-persona-reviewer`: Technical Reviewer / Quality Auditor (findings-first inspection of `git diff`, CSRF, `variables.json`).
+- `c2f-persona-curator`: Curator of learnings and skills (local project scope with `memory/learnings/` and local skills).
+- `c2f-persona-optimizer`: Long-term catalog optimizer (*Skill Budget*, merging redundancies and extraction to `subskills/`).
 
-### 2. Framework Core Skills (34 Skills):
+### 2. Core, Module and Infrastructure Skills (34 Skills):
+- `c2f-ai-features`
 - `c2f-agent-visual-inspection`
 - `c2f-database-operations`
+- `c2f-database-testing`
 - `c2f-dev-scripts`
 - `c2f-docker-environment`
+- `c2f-documentation`
 - `c2f-documentation-governance`
 - `c2f-environment-configuration`
-- `c2f-file-system-operations`
+- `c2f-gd-image-safety`
 - `c2f-gestor-functions`
 - `c2f-global-variables`
 - `c2f-hooks-system`
 - `c2f-html-css-pages-and-components`
 - `c2f-interface-v2-architecture`
 - `c2f-javascript-ajax`
-- `c2f-layout-engine-architecture`
+- `c2f-json-resources-sync`
 - `c2f-modelo-templates`
 - `c2f-module-crud-scaffolding`
+- `c2f-module-visual-assets`
 - `c2f-multilingual-system`
+- `c2f-mysql-utf8-emoji-encoding`
+- `c2f-payment-gateways`
 - `c2f-plugin-architecture`
 - `c2f-preview-modals-system`
 - `c2f-project-pipeline-and-tasks`
@@ -62,12 +70,12 @@ All **50 skills** of the framework are available in `.claude/skills/` and `.gemi
 - `c2f-shell-and-windows-traps`
 - `c2f-system-tasks`
 - `c2f-tailwind-css-architecture`
+- `c2f-tailwind-module-migration`
 - `c2f-variables-system`
-- `c2f-widgets-system`
-- `c2f-quill-editor`
-- `c2f-assets-management`
+- `c2f-widget-development`
 
-### 3. SDD Governance and Workflow Skills (10 Skills):
+### 3. MDD Governance and Workflow Skills (10 Skills):
+- `c2f-mdd-indexing-and-handoffs`
 - `mdd-workflow`
 - `start-mdd-slice`
 - `continue-mdd-batch`
@@ -75,6 +83,8 @@ All **50 skills** of the framework are available in `.claude/skills/` and `.gemi
 - `review-current-batch`
 - `project-validation`
 - `mdd-memory-gardening`
+- `c2f-multilingual-skills-governance`: governance of skill translations and SHA-256 hash pairing.
+- `c2f-infra-health-check`: persistent infrastructure state (REQ-103).
 
 ---
 
@@ -102,13 +112,11 @@ When the user opens a chat and sends short commands (e.g. `"start"`, `"go"`, `"r
 
 ## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` is forbidden in the project routine; allowed exclusively in a batch that changes Core and project simultaneously.
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all` (with `--skip-css` in Category A). `./c2f project:update-all <id>` is forbidden in the pure project routine; allowed when the batch changes Core and needs to sync/validate it in the Lab of a project with `local: true` (mixed Core + project batch, or Core-only batch validated against a project's Lab, with `--skip-css` in Category A).
 - On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime.
 - Before deploying, check `git branch --show-current` and `git status --short` at the source; do not publish someone else's or unfinished work. Check the destination and its authorization. Category B (skills/documentation/tests/memory): local checks only, no deploy. Sequential, foreground execution, logs and locks remain mandatory.
 - Worktrees for convenience are forbidden. Create one only under proven multi-agent concurrency in the same repository; when in doubt, ask the human first. Record the original root, temporary path and concurrency in the request and batch. On completion/approval, audit unique work, integration into main and junctions, then run `git worktree remove <path>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve it and report blockers.
 - DEC-136: keep by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. A removal becomes a pending conflict; use `--confirmar-retirada` only when the operator asks for it. An incomplete source does not authorize removal.
-
-- `c2f-multilingual-skills-governance`: governance of skill translations and SHA-256 hash pairing.
 
 ## REQ-103 — Thematic folders and evidence
 
@@ -116,8 +124,5 @@ Agents may freely create thematic folders under `memory/` and domain subfolders.
 The Rule of 10 Active Files applies recursively to every canonical and thematic folder. Archive only eligible approved excess, preserving pending work: `archive/original/` stores the full original and `archive/compacted/` its summary, with deterministic link repair. Use `ai:archive-memory` v2 (Core REQ-341); confirm support in `--help`. Earlier Core versions cannot prove recursive dual retention.
 `memory/raw/active/` holds scratchpads, logs, dumps and heavy evidence; record only observations and shareable decision summaries, never private reasoning or secrets. At batch closure/acceptance, preserve conclusions in `memory/raw/archive/compacted/` and a recoverable original in `memory/raw/archive/original/` before cleaning authorized binaries/temporary files (DEC-136). Without removal authorization, preserve and report.
 `memory/validation/` contains only lightweight Markdown checklists, objective results and opinions, within ten batches. Screenshots and dumps belong in `raw/active/`. This does not authorize pruning healthy execution memory.
-
-
-- `c2f-infra-health-check`: persistent infrastructure state (REQ-103).
 
 - A legacy project that still keeps the `sdd` folder (pending MDD migration): run the installer with `--migrate-sdd` (`-MigrateSdd`); until then, no agent operates on the legacy memory. Never keep both memories active, and never rename or overwrite the existing one without a human request (DEC-136); do not create `sdd` in a new project.

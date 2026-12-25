@@ -1,22 +1,22 @@
-# ⚡ Contexto Especializado: Core CLI (`cli/`)
+# ⚡ Specialized Context: Core CLI (`cli/`)
 
-Ao atuar no diretório `cli/`, você está mantendo o console próprio de automação e orquestração do Conn2Flow (`c2f`).
+When working in the `cli/` directory, you are maintaining Conn2Flow's own automation and orchestration console (`c2f`).
 
 > [!IMPORTANT]
-> O console **não usa Symfony Console**. Os contratos são próprios, em `Conn2Flow\Cli\Contracts`.
-> Nunca escreva `Symfony\Component\Console\Command\Command`, `configure()`, `InputArgument`, `addOption()`
-> ou `#[AsCommand]`: nada disso existe aqui e o comando não será registrado.
+> The console **does not use Symfony Console**. The contracts are its own, in `Conn2Flow\Cli\Contracts`.
+> Never write `Symfony\Component\Console\Command\Command`, `configure()`, `InputArgument`, `addOption()`
+> or `#[AsCommand]`: none of that exists here and the command will not be registered.
 
-## ⛔ Regras Invioláveis do Core CLI
-1. **Padrão Conn2Flow CLI**:
-   - Novos comandos implementam `Conn2Flow\Cli\Contracts\CommandInterface` (ou estendem `Conn2Flow\Cli\Commands\BaseProcessCommand`) e são registrados no `Application.php`.
-   - A superfície obrigatória da interface é `getName(): string`, `getDescription(): string`, `getAliases(): array`, `getHelp(): string` e `execute(InputInterface $input, OutputInterface $output): int` (`0` = sucesso).
-   - Leia argumentos por `$input->getArgument(<indice>, <padrao>)` — nunca por `$argv` — e resolva caminhos a partir de `$this->rootPath`, nunca de `getcwd()`.
-   - `BaseProcessCommand` recebe `string $rootPath` no construtor e oferece `runShell(string $cmd, OutputInterface $output, ?string $cwd = null): int` para orquestrar processos externos com streaming de saída e propagação de exit code.
-   - Sempre utilize métodos semânticos do console (`$output->title()`, `$output->info()`, `$output->success()`, `$output->error()`).
-2. **Pipeline Mandatório e Sem Paralelismo**:
-   - Comandos de lote (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`, `db:migrate`) devem executar as etapas em sequência estrita, finalizando com `css:rebuild` para evitar o estado híbrido pós-deploy.
-   - Proibição de paralelismo ou concorrência em lote no mesmo ambiente (evita travamento do PHP e supressão de warnings).
-3. **Validação de Skills em `AiSyncCommand.php`**:
-   - O comando `c2f ai:sync` audita rigorosamente todas as **37 Skills** e seus blocos contratuais (`# ⚡ Gatilho Obrigatório` e `**TRIGGER**:`) nos 5 kits de IA (`.claude`, `.cursor`, `.gemini`, `.github`, `.codex`).
-   - Qualquer nova skill deve ser adicionada à constante `REQUIRED_SKILLS` de `AiSyncCommand.php` em ordem alfabética.
+## ⛔ Inviolable Core CLI Rules
+1. **Conn2Flow CLI Standard**:
+   - New commands implement `Conn2Flow\Cli\Contracts\CommandInterface` (or extend `Conn2Flow\Cli\Commands\BaseProcessCommand`) and are registered in `Application.php`.
+   - The interface's required surface is `getName(): string`, `getDescription(): string`, `getAliases(): array`, `getHelp(): string` and `execute(InputInterface $input, OutputInterface $output): int` (`0` = success).
+   - Read arguments with `$input->getArgument(<index>, <default>)` — never from `$argv` — and resolve paths from `$this->rootPath`, never from `getcwd()`.
+   - `BaseProcessCommand` receives `string $rootPath` in the constructor and offers `runShell(string $cmd, OutputInterface $output, ?string $cwd = null): int` to orchestrate external processes with output streaming and exit code propagation.
+   - Always use the console's semantic methods (`$output->title()`, `$output->info()`, `$output->success()`, `$output->error()`).
+2. **Mandatory Pipeline Without Parallelism**:
+   - Batch commands (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`, `db:migrate`) must run their steps in strict sequence, ending with `css:rebuild` to avoid the post-deploy hybrid state.
+   - Parallelism or batch concurrency in the same environment is forbidden, to avoid PHP lockups and suppressed warnings.
+3. **Skill Validation in `AiSyncCommand.php`**:
+   - The `c2f ai:sync` command strictly audits all the skills in the `REQUIRED_SKILLS` constant and their contract blocks (`# ⚡ Gatilho Obrigatório` and `**TRIGGER**:`) in the 5 AI kits (`.claude`, `.cursor`, `.gemini`, `.github`, `.codex`).
+   - Any new skill must be added to the `REQUIRED_SKILLS` constant in `AiSyncCommand.php` in alphabetical order.

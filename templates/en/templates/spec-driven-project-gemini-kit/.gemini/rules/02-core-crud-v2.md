@@ -1,23 +1,23 @@
-# Padrões de Módulos CRUD Interface V2 e Segurança
+# Interface V2 CRUD Module and Security Standards
 
-## 1. Arquitetura do Scaffold CRUD V2
-- Todo módulo administrativo reside em `gestor/modulos/<modulo>/`.
-- O módulo é composto pelo controlador `<modulo>.php`, configuração `<modulo>.json`, e templates em `resources/<idioma>/templates/<modulo>/`.
+## 1. CRUD V2 Scaffold Architecture
+- Every administrative module lives in `gestor/modulos/<module>/`.
+- The module consists of the controller `<module>.php`, the configuration `<module>.json`, and templates in `resources/<language>/templates/<module>/`.
 
-## 2. Arquivo `variables.json` Mandatório
-- É estritamente proibido hardcodar strings visuais em código PHP ou HTML.
-- Todas as mensagens, rótulos de campos, títulos e tooltips devem ser declarados no `variables.json` do módulo e referenciados via `gestor_variaveis()`.
+## 2. Mandatory `variables.json` File
+- Hardcoding visible strings in PHP or HTML code is strictly forbidden.
+- All messages, field labels, titles and tooltips must be declared in the module's `variables.json` and referenced through `gestor_variaveis()`.
 
-## 3. Proteção CSRF e Chamadas AJAX
-- Formulários do Gestor são `multipart/form-data` e exigem os campos ocultos:
-  * `_gestor-atualizar`: Sinaliza envio válido;
-  * `_gestor-registro-id`: Identifica o registro alvo;
-  * `ajax`: `sim` para requisições assíncronas;
-  * `_gestor-token`: Token CSRF obrigatório para validação server-side.
+## 3. CSRF Protection and AJAX Calls
+- Gestor forms are `multipart/form-data` and require these hidden fields:
+  * `_gestor-atualizar`: Signals a valid submission;
+  * `_gestor-registro-id`: Identifies the target record;
+  * `ajax`: `sim` for asynchronous requests;
+  * `_gestor-token`: CSRF token required for server-side validation.
 
-## 4. Controle de Acesso e Permissões
-- Verifique permissões em cada operação com `gestor_acesso(<modulo>, <operacao>)`.
+## 4. Access Control and Permissions
+- Check permissions in every operation with `gestor_acesso(<module>, <operation>)`.
 
-## 5. Regra de 2 Níveis do `HTML_SANITIZE`
-- **Nível Público**: Sanitização rigorosa contra XSS para submissões de usuários não autenticados.
-- **Nível Administrativo / Live Editor / Agentes**: Bypass 100% para usuários admin autenticados, preservando marcadores de widgets (`<!-- widget:id -->`), scripts autorizados e marcação Tailwind intacta.
+## 5. Two-Level `HTML_SANITIZE` Rule
+- **Public Level**: Strict sanitization against XSS for submissions from unauthenticated users.
+- **Administrative Level / Live Editor / Agents**: 100% bypass for authenticated admin users, preserving widget markers (`<!-- widget:id -->`), authorized scripts and intact Tailwind markup.

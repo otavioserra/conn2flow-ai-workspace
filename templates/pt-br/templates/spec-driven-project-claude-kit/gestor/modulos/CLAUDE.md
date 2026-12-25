@@ -13,4 +13,4 @@ Ao atuar no diretório `gestor/modulos/`, você está manipulando a camada de co
    - Formulários utilizam tokens de segurança do Gestor (`_gestor-atualizar`, `_gestor-registro-id`).
    - Requisições AJAX via Vanilla Fetch devem obrigatoriamente incluir `ajax: 'sim'` no payload para evitar erro `403 Forbidden` (`c2f-javascript-ajax`).
 4. **Sanitização e Segurança**:
-   - Valide tipos de dados, parâmetros numéricos via `banco_escape_field()` e uploads via `c2f-file-system-operations`.
+   - Valide tipos de dados, parâmetros numéricos via `banco_escape_field()` e uploads via `c2f-javascript-ajax`.

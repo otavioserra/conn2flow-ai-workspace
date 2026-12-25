@@ -35,7 +35,7 @@ user-invocable: false
 - Tooltips: `data-c2f-dica` (`data-tooltip` is CSS of Fomantic).
 - Do not touch `controles.js`/`controles.css`/`controles.php`, `interface.php` or `html-editor.php` out of its scope: ask the owner of the req-219 to report.
 - Comment on resource never cites placeholder (`#x#`, `@[[x]]@`): the exchange takes the first occurrence, within the comment.
-- project Pipeline: a round of `project:deploy <id>`; check assets mined on delivery. `project:update-all` only for mixed batch Core + project.
+- project Pipeline: a round of `project:deploy <id>`; check assets mined on delivery. `project:update-all` only when the batch changes Core (mixed or Core-only) and must be validated in the Lab of a project with `local: true`.
 - Minimum validation: PHP contract test (original x variable, metadata, HTML without `class="ui `), Vitest move on JS, Playwright script on Lab (without Fomantic asset in the main document — `request.frame() === page.mainFrame()` —, save without 403, 390 px without scrolling, no visible `.ui.modal` loose) and the same Fomantic control module without change.
 - Shared Lab: lock it with `mkdir ~/OneDrive/Documentos/GIT/.c2f-lab-lock`, with no quotes around the path (failed = another agent is using it; wait), run `git merge origin/main` in your branch before `project:deploy conn2flow-site-local` (run it twice when changing JS) and before the test script, and release the lock with `rmdir` when done.
 - Human pendency goes to `conn2flow-site/memory/PENDENCIAS-HUMANAS.md`, item of the unique script of the req-219.
@@ -50,7 +50,7 @@ The historical orientation of two JS publications does not apply to the current 
 
 ## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` is prohibited in the routine of project; allowed exclusively in batch altering Core and project simultaneously.
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all` (with `--skip-css` in Category A). `./c2f project:update-all <id>` is forbidden in the pure project routine; allowed when the batch changes Core and needs to sync/validate it in the Lab of a project with `local: true` (mixed Core + project batch, or Core-only batch validated against a project's Lab, with `--skip-css` in Category A).
 - Before deploy, check `git branch --show-current` and `git status --short` at the origin; do not publish other/unfinished work. Check your destination and your clearance. Category B (skills/documentation/tests/memory): only local checks, without deploy. Sequence execution, foreground, logs and locks remain mandatory.
 - Worktrees for convenience are forbidden. Only create with concurrency multi-agent proven in the same repository; in doubt consult the human before. Register original root, temporary path and concurrency on request and batch. When completing/homologing, audit unique work, integration into main and junctions, then `git worktree remove <caminho>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve and report impediments.
 - DEC-136: maintain by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. Withdrawal turns clash pending; `--confirmar-retirada` only when requested by the operator. Source incomplete does not authorize withdrawal.

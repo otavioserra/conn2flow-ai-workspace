@@ -30,30 +30,38 @@ Aceite também “assuma o persona” e variações de caixa e acentuação. Se 
 
 Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `.gemini/skills/` (com espelhamento nos demais clientes) e seguem o padrão aberto de progressive disclosure (`SKILL.md`):
 
-### 1. Skills de Papéis da Tríade SDD (3 Skills):
-> Consulte [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar.
+### 1. Personas Canônicas MDD (6 Skills):
 - `c2f-persona-architect`: Arquiteto Master (governança macro, documentação viva, backlog e restrição de edição direta).
+- `c2f-persona-execution-architect`: Arquiteto de Execução (planejamento técnico e coordenação).
 - `c2f-persona-executor`: Micro-Executor Tático (Live Todo List `[ ]` ➔ `[x]`, compilação oficial e obediência a contratos).
 - `c2f-persona-reviewer`: Revisor Técnico / Auditor de Qualidade (inspeção findings-first de `git diff`, CSRF, `variables.json`).
+- `c2f-persona-curator`: Curador de aprendizados e skills (escopo local do projeto com `memory/learnings/` e skills locais).
+- `c2f-persona-optimizer`: Otimizador de longo prazo do catálogo (*Skill Budget*, fusão de redundâncias e extração para `subskills/`).
 
-### 2. Skills Core do Framework (34 Skills):
+### 2. Skills Core, Módulos e Infraestrutura (34 Skills):
+- `c2f-ai-features`
 - `c2f-agent-visual-inspection`
 - `c2f-database-operations`
+- `c2f-database-testing`
 - `c2f-dev-scripts`
 - `c2f-docker-environment`
+- `c2f-documentation`
 - `c2f-documentation-governance`
 - `c2f-environment-configuration`
-- `c2f-file-system-operations`
+- `c2f-gd-image-safety`
 - `c2f-gestor-functions`
 - `c2f-global-variables`
 - `c2f-hooks-system`
 - `c2f-html-css-pages-and-components`
 - `c2f-interface-v2-architecture`
 - `c2f-javascript-ajax`
-- `c2f-layout-engine-architecture`
+- `c2f-json-resources-sync`
 - `c2f-modelo-templates`
 - `c2f-module-crud-scaffolding`
+- `c2f-module-visual-assets`
 - `c2f-multilingual-system`
+- `c2f-mysql-utf8-emoji-encoding`
+- `c2f-payment-gateways`
 - `c2f-plugin-architecture`
 - `c2f-preview-modals-system`
 - `c2f-project-pipeline-and-tasks`
@@ -62,12 +70,12 @@ Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `
 - `c2f-shell-and-windows-traps`
 - `c2f-system-tasks`
 - `c2f-tailwind-css-architecture`
+- `c2f-tailwind-module-migration`
 - `c2f-variables-system`
-- `c2f-widgets-system`
-- `c2f-quill-editor`
-- `c2f-assets-management`
+- `c2f-widget-development`
 
-### 3. Skills de Governança e Workflow SDD (10 Skills):
+### 3. Skills de Governança e Workflow MDD (10 Skills):
+- `c2f-mdd-indexing-and-handoffs`
 - `mdd-workflow`
 - `start-mdd-slice`
 - `continue-mdd-batch`
@@ -75,6 +83,8 @@ Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `
 - `review-current-batch`
 - `project-validation`
 - `mdd-memory-gardening`
+- `c2f-multilingual-skills-governance`: governança das traduções de skills e hash pairing SHA-256.
+- `c2f-infra-health-check`: estado persistente de infraestrutura (REQ-103).
 
 ---
 
@@ -102,13 +112,11 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 
 ## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` é proibido na rotina de projeto; permitido exclusivamente em lote que altera Core e projeto simultaneamente.
+- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all` (com `--skip-css` na Categoria A). `./c2f project:update-all <id>` é proibido na rotina pura de projeto; permitido quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto `local: true` (lote misto Core + projeto ou lote só de Core validado contra Lab de projeto, com `--skip-css` na Categoria A).
 - Na versão do Core com a REQ-314, confira `--help`. Use `--target=<projectID>` para selecionar um destino de `environment.json` e `--transport=auto|ssh|docker|api` para escolher o canal. Ordem em `auto`: SSH configurado (HestiaCP / VM / WSL) → Docker legado/opcional (configurado e com `conn2flow-app` ativo) → API remota com URL e token (`/_api/system/update`) → build local (também disponível com `--build-only`). Sem alvo ou transporte explícito, a falta de canal encerra após o build local. Use `--build-only` para compilar assets, recursos e Tailwind sem resolver um alvo nem sincronizar o runtime.
 - Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
 - Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
-
-- `c2f-multilingual-skills-governance`: governança das traduções de skills e hash pairing SHA-256.
 
 ## REQ-103 — Pastas temáticas e evidências
 
@@ -116,8 +124,5 @@ Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `
 A Regra dos 10 Ativos vale recursivamente para todas as pastas canônicas e temáticas. Arquive somente excedentes homologados/elegíveis, sem esconder pendências: `archive/original/` preserva o original e `archive/compacted/` a síntese, com reparo determinístico de links. Use `ai:archive-memory` v2 (Core REQ-341); confirme suporte no `--help`. Core anterior não comprova retenção recursiva dual.
 `memory/raw/active/` recebe scratchpads, logs, dumps e evidências pesadas; registre apenas observações e sínteses compartilháveis de decisões, nunca raciocínio privado ou segredos. No fechamento/homologação, preserve rastro de conclusões em `memory/raw/archive/compacted/` e original recuperável em `memory/raw/archive/original/` antes de limpar binários/temporários autorizados (DEC-136). Sem autorização de retirada, preserve e reporte.
 `memory/validation/` contém exclusivamente checklists, resultados objetivos e pareceres leves Markdown, janela de dez lotes. Screenshots e dumps pertencem a `raw/active/`. Isto não autoriza podar a memória de execução saudável.
-
-
-- `c2f-infra-health-check`: estado persistente de infraestrutura (REQ-103).
 
 - Projeto legado que ainda mantém a pasta `sdd` (migração MDD pendente): rode o instalador com `--migrate-sdd` (`-MigrateSdd`); antes disso, nenhum agente opera sobre a memória legada. Nunca mantenha as duas memórias ativas nem renomeie ou sobrescreva a existente sem pedido humano (DEC-136); não crie `sdd` em projeto novo.

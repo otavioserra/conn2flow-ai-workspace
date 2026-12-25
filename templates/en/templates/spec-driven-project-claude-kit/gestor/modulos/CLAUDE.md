@@ -1,16 +1,16 @@
-# 🧩 Contexto Especializado: Desenvolvimento de Módulos Gestor (CRUD V2)
+# 🧩 Specialized Context: Gestor Module Development (CRUD V2)
 
-Ao atuar no diretório `gestor/modulos/`, você está manipulando a camada de controladores e lógica de negócios administrativa do Conn2Flow.
+When working in the `gestor/modulos/` directory, you are handling Conn2Flow's administrative controller and business logic layer.
 
-## ⛔ Regras Invioláveis de Módulos
-1. **Arquitetura CRUD V2 (`interface.php`)**:
-   - Todo módulo administrativo padrão deve seguir o scaffold canônico V2 baseado em `modulos-grupos` (`c2f-module-crud-scaffolding`).
-   - Telas de listagem, adição e edição utilizam a biblioteca `interface.php` (`interface_tabela()`, `interface_formulario()`).
-2. **Proibição Estrita de Strings Hardcoded (`variables.json`)**:
-   - **NUNCA** insira textos, mensagens de erro, alertas de warning ou labels diretamente em PHP, HTML ou JavaScript (`c2f-variables-system`).
-   - Todo texto deve ser registrado em `variables.json` do módulo (ou `gestor/resources/<idioma>/variaveis/`) e referenciado via `gestor_variaveis()` ou `__t()`.
-3. **Proteção Contra CSRF e Requisições AJAX**:
-   - Formulários utilizam tokens de segurança do Gestor (`_gestor-atualizar`, `_gestor-registro-id`).
-   - Requisições AJAX via Vanilla Fetch devem obrigatoriamente incluir `ajax: 'sim'` no payload para evitar erro `403 Forbidden` (`c2f-javascript-ajax`).
-4. **Sanitização e Segurança**:
-   - Valide tipos de dados, parâmetros numéricos via `banco_escape_field()` e uploads via `c2f-file-system-operations`.
+## ⛔ Inviolable Module Rules
+1. **CRUD V2 Architecture (`interface.php`)**:
+   - Every standard administrative module must follow the canonical V2 scaffold based on `modulos-grupos` (`c2f-module-crud-scaffolding`).
+   - List, add and edit screens use the `interface.php` library (`interface_tabela()`, `interface_formulario()`).
+2. **Strict Prohibition of Hardcoded Strings (`variables.json`)**:
+   - **NEVER** insert text, error messages, warning alerts or labels directly in PHP, HTML or JavaScript (`c2f-variables-system`).
+   - All text must be registered in the module's `variables.json` (or `gestor/resources/<language>/variaveis/`) and referenced through `gestor_variaveis()` or `__t()`.
+3. **CSRF Protection and AJAX Requests**:
+   - Forms use Gestor security tokens (`_gestor-atualizar`, `_gestor-registro-id`).
+   - AJAX requests with Vanilla Fetch must include `ajax: 'sim'` in the payload to avoid the `403 Forbidden` error (`c2f-javascript-ajax`).
+4. **Sanitization and Security**:
+   - Validate data types, numeric parameters with `banco_escape_field()` and uploads with `c2f-javascript-ajax`.
