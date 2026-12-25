@@ -26,12 +26,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const CLIENTS = ['.gemini', '.claude', '.cursor', '.codex', '.github'];
-// Lacunas conhecidas, com a lista exata: faltar outra skill ou completar o kit reprova até esta lista ser corrigida.
-const EN_PRIVATE = ['c2f-ai-features', 'c2f-multilingual-skills-governance', 'c2f-persona-curator', 'c2f-persona-optimizer'];
-const KNOWN_KIT_GAPS = {
-  'en/private-project-claude-kit/.claude': EN_PRIVATE,
-  'en/private-project-copilot-kit/.github': EN_PRIVATE,
-};
 const NEAR_TOTAL = [0.8, 1.2];
 
 const SP = '(?:[ \\t\\u00a0\\u2009\\u202f]|&nbsp;)';
@@ -132,7 +126,8 @@ function subskillFiles(dir, prefix = 'subskills') {
   return fs.readdirSync(base, { withFileTypes: true }).flatMap(e => e.isDirectory() ? subskillFiles(dir, `${prefix}/${e.name}`) : [`${prefix}/${e.name}`]);
 }
 
-function checkKits(root, facts, knownGaps = KNOWN_KIT_GAPS) {
+// Todo kit, em qualquer idioma, traz todas as skills da fonte. Não há exceção (REQ-156).
+function checkKits(root, facts) {
   const failures = [], kits = [], byLanguage = new Map();
   const source = path.join(root, '.gemini/skills');
   for (const language of listDirs(path.join(root, 'templates'))) {
@@ -144,11 +139,9 @@ function checkKits(root, facts, knownGaps = KNOWN_KIT_GAPS) {
       if (!clients.length) failures.push(`Kit without skills: templates/${language}/templates/${kit}`);
       for (const client of clients) {
         const id = `${language}/${kit}/${client}`, dir = path.join(base, kit, client, 'skills');
-        const missing = facts.skills.filter(skill => !hasSkill(dir, skill)), known = knownGaps[id] || [];
+        const missing = facts.skills.filter(skill => !hasSkill(dir, skill));
         kits.push({ kit: id, canonical: facts.skillCount - missing.length, missing });
-        const unexpected = missing.filter(skill => !known.includes(skill)), closed = known.filter(skill => !missing.includes(skill));
-        if (unexpected.length) failures.push(`Incomplete kit: ${id} has ${facts.skillCount - missing.length} of ${facts.skillCount} canonical skills; missing or empty: ${unexpected.join(', ')}`);
-        if (closed.length) failures.push(`Outdated KNOWN_KIT_GAPS in scripts/docs/public-facts.cjs: ${id} no longer lacks ${closed.join(', ')}`);
+        if (missing.length) failures.push(`Incomplete kit: ${id} has ${facts.skillCount - missing.length} of ${facts.skillCount} canonical skills; missing or empty: ${missing.join(', ')}`);
         for (const skill of facts.skills) if (!missing.includes(skill)) for (const file of subskillFiles(path.join(source, skill))) {
           if (!filled(path.join(dir, skill, file))) failures.push(`Incomplete kit: ${id} lacks ${skill}/${file}`);
         }
@@ -173,7 +166,7 @@ function guideFiles(root) {
   return [...['README.md', 'README-PT-BR.md'].filter(file => fs.existsSync(path.join(root, file))), ...walk('docs')].sort();
 }
 
-function check(root, { write = false, knownGaps } = {}) {
+function check(root, { write = false } = {}) {
   const facts = loadFacts(root), failures = [], updated = [];
   for (const file of guideFiles(root)) {
     const full = path.join(root, file), text = fs.readFileSync(full, 'utf8');
@@ -184,7 +177,7 @@ function check(root, { write = false, knownGaps } = {}) {
     fs.writeFileSync(full, edits.reduce((out, p) => out.slice(0, p.start) + p.value + out.slice(p.end), text));
     updated.push(...edits.map(p => p.message).reverse());
   }
-  const kits = checkKits(root, facts, knownGaps);
+  const kits = checkKits(root, facts);
   failures.push(...checkChangelog(root, facts), ...kits.failures);
   return { facts, kits: kits.kits, failures, updated };
 }

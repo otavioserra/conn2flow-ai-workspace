@@ -31,7 +31,7 @@ function fixture(t) {
   put(root, 'docs/en/GUIDE.md', `Run conn2flow-tools-${VERSION}.vsix.\n`);
   return root;
 }
-const run = root => check(root, { knownGaps: {} });
+const run = root => check(root);
 const only = (root, pattern) => { const { failures } = run(root); assert.equal(failures.length, 1, failures.join('\n')); assert.match(failures[0], pattern); };
 const scan = text => scanGuide('g.md', text, FACTS).map(p => p.message);
 
@@ -79,7 +79,7 @@ const written = (root, text, version) => {
   put(root, 'docs/en/GUIDE.md', text);
   put(root, 'vscode-extension/package.json', JSON.stringify({ version }));
   put(root, 'CHANGELOG.md', `## ${version}\n`);
-  const { failures } = check(root, { write: true, knownGaps: {} });
+  const { failures } = check(root, { write: true });
   return { failures, text: fs.readFileSync(path.join(root, 'docs/en/GUIDE.md'), 'utf8') };
 };
 
@@ -161,13 +161,29 @@ test('SKILL.md vazio reprova em qualquer idioma; no kit PT-BR, o conteúdo segue
   only(root, /Outdated kit: pt-br.*skill-01\/subskills\/topic\.md differs.*--apply skill-01 --repos conn2flow-ai-workspace$/);
 });
 
-test('lacuna conhecida vale só para a lista exata', t => {
-  const root = fixture(t), knownGaps = { 'en/kit-a/.claude': ['skill-07'] };
-  assert.match(check(root, { knownGaps }).failures[0], /no longer lacks skill-07/);
-  fs.rmSync(path.join(root, `templates/${KITS[0]}/skills/skill-07`), { recursive: true });
-  assert.deepEqual(check(root, { knownGaps }).failures, []);
-  fs.rmSync(path.join(root, `templates/${KITS[0]}/skills/skill-08`), { recursive: true });
-  assert.match(check(root, { knownGaps }).failures[0], /missing or empty: skill-08/);
+test('kit privado EN com 49 de 50 skills reprova, sem exceção para as que já faltaram', async t => {
+  const formerGaps = ['c2f-ai-features', 'c2f-multilingual-skills-governance', 'c2f-persona-curator', 'c2f-persona-optimizer'];
+  const privateKits = ['private-project-claude-kit/.claude', 'private-project-copilot-kit/.github'];
+  const skills = [...formerGaps, ...Array.from({ length: 46 }, (_, i) => `skill-${i + 1}`)];
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-public-facts-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const dirs = ['.gemini', ...['en', 'pt-br'].flatMap(language => privateKits.map(kit => `templates/${language}/templates/${kit}`))];
+  for (const dir of dirs) for (const id of skills) put(root, `${dir}/skills/${id}/SKILL.md`, id);
+  put(root, 'vscode-extension/package.json', JSON.stringify({ version: VERSION }));
+  put(root, 'CHANGELOG.md', `## ${VERSION}\n`);
+  assert.deepEqual(run(root).failures, []);
+  for (const kit of privateKits) for (const skill of formerGaps) await t.test(`${kit} sem ${skill}`, () => {
+    const file = `templates/en/templates/${kit}/skills/${skill}/SKILL.md`;
+    fs.rmSync(path.join(root, file));
+    assert.deepEqual(run(root).failures, [`Incomplete kit: en/${kit} has 49 of 50 canonical skills; missing or empty: ${skill}`]);
+    put(root, file, skill);
+  });
+});
+
+test('os 14 kits deste repositório trazem todas as skills', () => {
+  const { facts, kits } = check(REPO);
+  assert.equal(kits.length, 14);
+  assert.deepEqual(kits.filter(kit => kit.canonical !== facts.skillCount), []);
 });
 
 test('--write atualiza guias, preserva CRLF e o CHANGELOG e deixa número distante para revisão', t => {
@@ -177,7 +193,7 @@ test('--write atualiza guias, preserva CRLF e o CHANGELOG e deixa número distan
   put(root, 'vscode-extension/package.json', JSON.stringify({ version: '3.4.6' }));
   put(root, 'docs/en/SUBSET.md', 'Load 3 skills.\nskills: 20 skills\n');
   const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
-  const { failures } = check(root, { write: true, knownGaps: {} });
+  const { failures } = check(root, { write: true });
   assert.equal(fs.readFileSync(path.join(root, 'README.md'), 'utf8'),
     '![21 canonical skills](https://img/skills-21-blue)\r\n\r\nConn2Flow Tools v3.4.6, **21 skills**.\r\n');
   assert.equal(fs.readFileSync(path.join(root, 'docs/en/SUBSET.md'), 'utf8'), 'Load 3 skills.\nskills: 21 skills\n');

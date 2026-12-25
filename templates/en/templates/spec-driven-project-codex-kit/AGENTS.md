@@ -1,40 +1,42 @@
-# Agentes SDD — Configuração Multi-Agente OpenAI Codex & Antigravity
+# SDD Agents — Multi-Agent Configuration for OpenAI Codex & Antigravity
 
 ## MDD persona selection
 
-Only the human is Chief Engineer. Follow the human's latest explicit role selection at any time, regardless of model or client. Read the corresponding local SKILL.md and preserve pending work and approval boundaries. Role mentions and quoted prompts do not switch roles.
+Only the human is Chief Engineer. At any time, including mid-conversation, follow the human's latest explicit role selection, regardless of client, model or previous persona. Read the corresponding SKILL.md in the local kit or in `.gemini/skills/` and preserve the batch, pending work and approval boundaries. Role mentions and quoted prompts do not switch roles.
 
-- Master Architect (Arquiteto Master) uses `c2f-persona-architect` for scope and acceptance criteria.
-- Execution Architect (Arquiteto de Execução) uses `c2f-persona-execution-architect` for technical planning and delegation.
-- Implementer or Executor (Implementador or Executor) uses `c2f-persona-executor` for implementation and validation.
-- Reviewer, Curator and Optimizer use `c2f-persona-reviewer`, `c2f-persona-curator` and `c2f-persona-optimizer` respectively.
+- “Assume the Master Architect persona” (Arquiteto Master) activates `c2f-persona-architect` for scope, decisions and acceptance criteria.
+- “Assume the Execution Architect persona” (Arquiteto de Execução) activates `c2f-persona-execution-architect` for the technical plan, delegation and integration.
+- “Assume the Implementer persona” or “Assume the Executor persona” (Implementador or Executor) activates `c2f-persona-executor` for implementation, tests and evidence.
+- Reviewer, Curator and Optimizer activate `c2f-persona-reviewer`, `c2f-persona-curator` and `c2f-persona-optimizer` respectively.
 
-## 👥 Papéis de Agente Duplo
+Also accept the Portuguese phrases (“assuma a persona ...”, “assuma o persona ...”) and variations in case and accents. If no persona has been set yet, use the task and the MDD context to identify the role. When in doubt between planning and executing, confirm the intent before changing files.
 
-### 🏛️ Arquiteto (Macro-Orquestrador)
-- **Responsabilidade**: Traduzir necessidades humanas e briefings em especificações normativas (`memory/SPEC.md`), registros de decisão (`memory/decisions/`) e requisições formais (`memory/human-requests/req-XXX.md`).
-- **Regra**: Nunca realiza commits ou push de código diretamente no core ou módulos.
+## 👥 Dual-Agent Roles
 
-### ⚙️ Executor (Micro-Operador)
-- **Responsabilidade**: Implementar código, compilar recursos, rodar testes e registrar evidências no lote em `memory/implementation/batch-YYY.md` e `memory/validation/VALIDATION-CHECKLIST.md`.
-- **Regra**: Lê o briefing em `memory/human-requests/CURRENT.md` antes de iniciar qualquer alteração e atualiza a Live Todo List (`[ ]` ➔ `[x]`).
+### 🏛️ Architect (Macro-Orchestrator)
+- **Responsibility**: Translate human needs and briefings into normative specifications (`memory/SPEC.md`), decision records (`memory/decisions/`) and formal requests (`memory/human-requests/req-XXX.md`).
+- **Rule**: Never commits or pushes code directly to the core or modules.
 
-### 👨‍💻 Humano-no-Loop (Você)
-- **Responsabilidade**: Direcionar o Arquiteto e revisar diffs de código antes da consolidação final.
+### ⚙️ Executor (Micro-Operator)
+- **Responsibility**: Implement code, compile resources, run tests and record evidence in the batch at `memory/implementation/batch-YYY.md` and in `memory/validation/VALIDATION-CHECKLIST.md`.
+- **Rule**: Reads the briefing in `memory/human-requests/CURRENT.md` before starting any change and updates the Live Todo List (`[ ]` ➔ `[x]`).
+
+### 👨‍💻 Human-in-the-Loop (You)
+- **Responsibility**: Direct the Architect and review code diffs before final consolidation.
 
 ---
 
-## 📦 Configuração de Skills (50 Skills Oficiais)
+## 📦 Skills Configuration (50 Official Skills)
 
-Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `.gemini/skills/` (com espelhamento nos demais clientes) e seguem o padrão aberto de progressive disclosure (`SKILL.md`):
+All **50 skills** of the framework are available in `.claude/skills/` and `.gemini/skills/` (mirrored to the other clients) and follow the open progressive disclosure standard (`SKILL.md`):
 
-### 1. Skills de Papéis da Tríade SDD (3 Skills):
-> Consulte [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) para modelos de abertura rápida de chat prontos para copiar e colar.
-- `c2f-persona-architect`: Arquiteto Master (governança macro, documentação viva, backlog e restrição de edição direta).
-- `c2f-persona-executor`: Micro-Executor Tático (Live Todo List `[ ]` ➔ `[x]`, compilação oficial e obediência a contratos).
-- `c2f-persona-reviewer`: Revisor Técnico / Auditor de Qualidade (inspeção findings-first de `git diff`, CSRF, `variables.json`).
+### 1. SDD Triad Role Skills (3 Skills):
+> See [memory/process/STARTER-PROMPTS.md](memory/process/STARTER-PROMPTS.md) for quick chat-opening templates ready to copy and paste.
+- `c2f-persona-architect`: Master Architect (macro governance, living documentation, backlog and restriction on direct editing).
+- `c2f-persona-executor`: Tactical Micro-Executor (Live Todo List `[ ]` ➔ `[x]`, official compilation and compliance with contracts).
+- `c2f-persona-reviewer`: Technical Reviewer / Quality Auditor (findings-first inspection of `git diff`, CSRF, `variables.json`).
 
-### 2. Skills Core do Framework (34 Skills):
+### 2. Framework Core Skills (34 Skills):
 - `c2f-agent-visual-inspection`
 - `c2f-database-operations`
 - `c2f-dev-scripts`
@@ -65,7 +67,7 @@ Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `
 - `c2f-quill-editor`
 - `c2f-assets-management`
 
-### 3. Skills de Governança e Workflow SDD (10 Skills):
+### 3. SDD Governance and Workflow Skills (10 Skills):
 - `mdd-workflow`
 - `start-mdd-slice`
 - `continue-mdd-batch`
@@ -76,37 +78,37 @@ Todas as **50 skills** do framework estão disponíveis em `.claude/skills/` e `
 
 ---
 
-## ⚡ Protocolo de Inicialização Zero-Prompt (Auto-Boot)
+## ⚡ Zero-Prompt Initialization Protocol (Auto-Boot)
 
-Quando o usuário abrir um chat e enviar comandos curtos (ex: `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`, `"status"`):
-1. **Identificação Automática**: O agente assume imediatamente o contexto do repositório `conn2flow-ai-workspace` em `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
-2. **Leitura Mandatória de `CURRENT.md`**: O agente abre `memory/human-requests/CURRENT.md` para inspecionar o ponteiro da requisição ativa (`req-XXX.md`), o lote correspondente e o modo de autonomia (`supervisionado`, `autonomo_monitorado` ou `autonomo_headless`).
-3. Aplique a escolha da persona MDD definida no início deste documento.
-4. **Integração MCP Automática**: Utiliza o MCP Hub (`conn2flow-hub`) para operações de CLI (`c2f_run_command`), despacho (`dispatch_task`) e recibos de conclusão (`report_completion`).
+When the user opens a chat and sends short commands (e.g. `"start"`, `"go"`, `"run"`, `"status"`, or in Portuguese `"começa aí"`, `"chefe"`, `"inicia"`, `"bora"`, `"executa"`):
+1. **Automatic Identification**: The agent immediately assumes the context of the `conn2flow-ai-workspace` repository at `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`.
+2. **Mandatory Reading of `CURRENT.md`**: The agent opens `memory/human-requests/CURRENT.md` to inspect the active request pointer (`req-XXX.md`), the corresponding batch and the autonomy mode (`supervisionado`, `autonomo_monitorado` or `autonomo_headless`).
+3. Apply the MDD persona selection defined at the beginning of this document.
+4. **Automatic MCP Integration**: Uses the MCP Hub (`conn2flow-hub`) for CLI operations (`c2f_run_command`), dispatch (`dispatch_task`) and completion receipts (`report_completion`).
 
 ---
 
-## 🛡️ Regras Invioláveis de Governança
+## 🛡️ Inviolable Governance Rules
 
-1. **Proibição Absoluta de `git add -A` e `git add .`**: Commits devem SEMPRE listar arquivos específicos (`git add <caminhos-especificos>`).
-2. **Proibição de Sincronização por Cópia Manual**: NUNCA copie arquivos manualmente (`cp`, `copy`, `Copy-Item`) para pastas de teste/espelho (`dev-environment/data/sites/`). Use sempre `./c2f manager:update-all` (sistema) ou `./c2f project:deploy <id>` (projeto).
-3. **Execução Sequencial Exclusiva**: Comandos de compilação em lote (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`) devem executar um por vez em foreground com logs desbufferizados.
-4. **Fonte da Verdade em Runtime**: O runtime serve HTML e CSS exclusivamente do banco de dados SQL. `resources/` é a semente de autoria.
-5. **Version Bump Mandatório**: Ao alterar scripts JS ou estilos estáticos, incremente a versão no metadado `<id>.json` do recurso.
-6. **Goal Mode (`/goal`)**: Utilize `/goal` no prompt para execução ininterrupta de fatias complexas no modo Autônomo Monitorado até cumprimento de todos os critérios de aceite do `VALIDATION-CHECKLIST.md`.
-7. **Identificação de Repositório em Handoffs e Prompts**: Sempre explicitar o identificador do projeto e o caminho absoluto da raiz do repositório alvo (ex: `conn2flow-ai-workspace` em `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) nas mensagens de acionamento para outros agentes.
-8. **Boost Mode (`/boost`)**: Utilize `/boost` no prompt para tarefas que exigem raciocínio analítico profundo, planejamento multi-etapa, múltiplas perspectivas e validação cruzada rigorosa.
-9. **Configuração por Projeto em `.gemini/config.json`**: O arquivo `.gemini/config.json` é o ponto canônico de configuração por projeto no Antigravity v2.16+. As configurações, skills, MCP servers e discovery ficam em `.gemini/`. O `.agents/hooks.json` é o caminho oficial dos hooks do Antigravity: não o remova em faxinas.
+1. **Absolute Prohibition of `git add -A` and `git add .`**: Commits must ALWAYS list specific files (`git add <specific-paths>`).
+2. **Prohibition of Synchronization by Manual Copy**: NEVER copy files manually (`cp`, `copy`, `Copy-Item`) to test/mirror folders (`dev-environment/data/sites/`). Always use `./c2f manager:update-all` (system) or `./c2f project:deploy <id>` (project).
+3. **Exclusively Sequential Execution**: Batch compilation commands (`manager:update-all`, `project:update-all`, `css:rebuild`, `resources:sync`) must run one at a time in the foreground with unbuffered logs.
+4. **Runtime Source of Truth**: The runtime serves HTML and CSS exclusively from the SQL database. `resources/` is the authoring seed.
+5. **Mandatory Version Bump**: When changing JS scripts or static styles, increment the version in the resource's `<id>.json` metadata.
+6. **Goal Mode (`/goal`)**: Use `/goal` in the prompt for uninterrupted execution of complex slices in Monitored Autonomous mode until all acceptance criteria in `VALIDATION-CHECKLIST.md` are met.
+7. **Repository Identification in Handoffs and Prompts**: Always state the project identifier and the absolute path of the target repository root (e.g. `conn2flow-ai-workspace` at `%USERPROFILE%\OneDrive\Documentos\GIT\conn2flow-ai-workspace`) in messages that trigger other agents.
+8. **Boost Mode (`/boost`)**: Use `/boost` in the prompt for tasks that require deep analytical reasoning, multi-step planning, multiple perspectives and rigorous cross-validation.
+9. **Per-Project Configuration in `.gemini/config.json`**: The `.gemini/config.json` file is the canonical per-project configuration point in Antigravity v2.16+. Settings, skills, MCP servers and discovery live in `.gemini/`. `.agents/hooks.json` is the official path for Antigravity hooks: do not remove it in cleanups.
 
-## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
+## REQ-077 — Pipeline, worktrees and preservation (DEC-136)
 
-- Project changes use `./c2f project:deploy <id>`. For an isolated Core update use `./c2f manager:update-all` with `--skip-css` in Category A. Use `./c2f project:update-all <id>` only to validate Core changes in a project lab (`local: true`).
+- Project: `./c2f project:deploy <id>` is the default (95% of cases). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` is forbidden in the project routine; allowed exclusively in a batch that changes Core and project simultaneously.
 - On a Core version with REQ-314, check `--help`. Use `--target=<projectID>` to select a destination from `environment.json` and `--transport=auto|ssh|docker|api` to select the channel. Order in `auto`: configured SSH (HestiaCP / VM / WSL) → Docker (legacy/optional, configured and `conn2flow-app` running) → remote API with URL and token (`/_api/system/update`) → local build (also available with `--build-only`). When both target and transport are implicit, an unavailable channel ends the pipeline after the local build. Use `--build-only` to compile assets, resources and Tailwind without resolving a target or synchronizing the runtime.
-- Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
-- Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
-- DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
+- Before deploying, check `git branch --show-current` and `git status --short` at the source; do not publish someone else's or unfinished work. Check the destination and its authorization. Category B (skills/documentation/tests/memory): local checks only, no deploy. Sequential, foreground execution, logs and locks remain mandatory.
+- Worktrees for convenience are forbidden. Create one only under proven multi-agent concurrency in the same repository; when in doubt, ask the human first. Record the original root, temporary path and concurrency in the request and batch. On completion/approval, audit unique work, integration into main and junctions, then run `git worktree remove <path>` and `git worktree prune`. Never use force to destroy unintegrated work; preserve it and report blockers.
+- DEC-136: keep by default; nothing is removed (file, `status='D'`, `DELETE`) without explicit confirmation from the human operator. A removal becomes a pending conflict; use `--confirmar-retirada` only when the operator asks for it. An incomplete source does not authorize removal.
 
-- `c2f-multilingual-skills-governance`: governança das traduções de skills e hash pairing SHA-256.
+- `c2f-multilingual-skills-governance`: governance of skill translations and SHA-256 hash pairing.
 
 ## REQ-103 — Thematic folders and evidence
 
