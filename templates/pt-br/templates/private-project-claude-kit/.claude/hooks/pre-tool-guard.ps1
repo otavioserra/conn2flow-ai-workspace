@@ -31,8 +31,25 @@ $wrap = @{
 $plain = [regex]'\G[A-Za-z0-9_./:=,+%~^!*?-]+'
 # Atalho para sequencias de palavras simples: sem ele, comandos grandes levam segundos.
 $words = [regex]'\G(?:(?:(?<w>[A-Za-z0-9_./:=,+%~^!*?-]+)|"(?<w>[^"$`\\]*)"|''(?<w>[^'']*)'')[ \t]+)+'
+# O mesmo atalho no modo ps, com a virgula depois do texto citado.
+$psWords = [regex]'\G(?:(?:(?<w>[A-Za-z0-9_./:=,+%~^!*?-]+)|"(?<w>[^"$`\\]*)",?|''(?<w>[^'']*)'',?)[ \t]+)+'
+$hereOpen = [regex]'\G@["''][ \t\r]*\n'
 $hereEnd = [regex]'\n''@'
 $hereStop = [regex]'\n"@|\$\(|`'
+# Marcas do modo ps, que separam a sintaxe do texto citado: virgula e @ de @(...) fora de aspas.
+# Sao de uso privado porque o pwsh ignora caracteres de controle ao comparar textos.
+$comma = [char]0xE001; $at = [char]0xE002; $quotes = [char[]](34, 39); $blank = [char[]](9, 32)
+# $x=, $x+=, $x.y= e [tipo]$x=, no inicio da palavra.
+$assign = [regex]'^(\[[^$=]*\])?\$[^=(]*='
+# Textos e variaveis de uma lista @(...). Para no primeiro item calculado (operador, chamada, comando).
+$item = '(?:"(?<w>(?>[^"`]+|`[\s\S]|"")*)"|''(?<w>(?>[^'']+|'''')*)''|(?<w>\$[^ \t\r\n,;()\[\].+*/=<>|&"''`-]+))'
+$note = '(?>#[^\n]*)'
+$gap = '(?>(?:\s+|' + $note + ')*)'; $sep = '(?>(?:[\s;]+|' + $note + ')*)'
+$array = [regex]('^\uE002\(' + $sep + '(?:(?>(?:,' + $gap + ')?' + $item + '(?:[ \t\r]*,' + $gap + $item + ')*)[ \t\r]*' + $note + '?(?=[;\n)])' + $sep + ')*')
+# Lista @(...) so de textos: nada executa dentro dela, e ela e copiada de uma vez.
+$literals = [regex]'\G@(?<w>\((?>(?:[\s,;]+|(?<=[\s,;(])#[^\n]*|"(?>[^"$`]+|\$(?!\())*"|''[^'']*'')*)\))'
+# Argumentos do git add que podem abranger tudo, na linha unida por virgulas. Os demais nem sao vistos.
+$hot = [regex]'(?<![^\uE001])(?:[-:$(`\uE002][^\uE001]*|[.*/\\]+(?![^\uE001]))'
 $maxLength = 100000
 $ord = [StringComparison]::Ordinal
 $script:R = ''; $script:Open = $false; $script:Level = 0
@@ -118,19 +135,35 @@ function Read-HereString($f, [string]$quote) {
     $script:Open = $true; Add-Text $f $text.ToString()
 }
 function Complete-Redirect($f) { if ($f.B -cmatch '^[0-9*]$') { $f.B = ''; $f.H = $false } else { Complete-Word $f } }
+# No PowerShell, a linha que termina em virgula continua na seguinte.
+function Test-Continue($f) {
+    $w = if ($f.H) { $f.B } elseif ($f.W.Count) { $f.W[$f.W.Count - 1] } else { '' }
+    $w.Length -and $w[$w.Length - 1] -ceq $comma
+}
 function Read-Commands([string]$term) {
-    $f = New-Frame
+    $f = New-Frame; $ps = $script:M -ceq 'ps'
     while ($script:P -lt $script:N -and -not $script:R) {
         $i = $script:P; $c = Get-Char $i
         if ($term -ne '' -and $c -ceq $term) { $script:P++; break }
         if (-not $f.H -and $f.K -eq 0) {
-            $m = $words.Match($script:S, $i)
-            if ($m.Success) { foreach ($x in $m.Groups['w'].Captures) { $f.W.Add($x.Value) }; $script:P += $m.Length; continue }
+            $m = $(if ($ps) { $psWords } else { $words }).Match($script:S, $i)
+            if ($m.Success) {
+                if ($ps -and $m.Value.IndexOfAny($quotes) -lt 0) { $f.W.AddRange($m.Value.Replace([char]44, $comma).Split($blank, [StringSplitOptions]::RemoveEmptyEntries)) }
+                elseif ($ps -and $m.Value.Contains(',')) {
+                    foreach ($x in $m.Groups['w'].Captures) {
+                        $e = $x.Index + $x.Length
+                        if (-not $x.Index -or $script:S[$x.Index - 1] -cnotin $quotes) { $f.W.Add($x.Value.Replace([char]44, $comma)) }
+                        elseif ($script:S[$e + 1] -ceq [char]44) { $f.W.Add($x.Value + $comma) } else { $f.W.Add($x.Value) }
+                    }
+                } else { foreach ($x in $m.Groups['w'].Captures) { $f.W.Add($x.Value) } }
+                $script:P += $m.Length; continue
+            }
         }
         $m = $plain.Match($script:S, $i)
-        if ($m.Success) { Add-Text $f $m.Value; $script:P += $m.Length; continue }
-        $n = Get-Char ($i + 1); $ps = $script:M -ceq 'ps'
+        if ($m.Success) { Add-Text $f $(if ($ps) { $m.Value.Replace([char]44, $comma) } else { $m.Value }); $script:P += $m.Length; continue }
+        $n = Get-Char ($i + 1)
         if ($c -ceq ' ' -or $c -ceq "`t" -or $c -ceq "`r") { Complete-Word $f; $script:P++ }
+        elseif ($c -ceq "`n" -and $ps -and (Test-Continue $f)) { Complete-Word $f; $script:P++ }
         elseif ($c -ceq "`n") { Complete-Command $f; $script:P++; if ($script:Docs.Count) { Skip-Heredocs } }
         elseif ($c -ceq '\' -and -not $ps) {
             if ($n -ceq "`n") { $script:P += 2 }
@@ -144,8 +177,12 @@ function Read-Commands([string]$term) {
             elseif ($n -ceq "`r") { $script:P += 3 }
             else { Add-Text $f $n; $script:P += 2 }
         }
-        elseif ($ps -and $c -ceq '@' -and ($h = [regex]::Match($script:S.Substring($i), '^@["''][ \t\r]*\n')).Success) {
+        elseif ($ps -and $c -ceq '@' -and ($h = $hereOpen.Match($script:S, $i)).Success) {
             $script:P += $h.Length - 1; Read-HereString $f $n
+        }
+        elseif ($ps -and $c -ceq '@' -and $n -ceq '(') {
+            $m = $literals.Match($script:S, $i)
+            if ($m.Success) { Add-Text $f ($at + $m.Groups['w'].Value); $script:P += $m.Length } else { Add-Text $f $at; $script:P++ }
         }
         elseif ($c -ceq "'") {
             $f.H = $true; $f.Q = $true; $e = $script:S.IndexOf("'", $i + 1, $ord)
@@ -184,6 +221,7 @@ function Test-Text([string]$text, [string]$mode) {
     if ($script:Level -gt 6 -or $script:R) { return }
     $saved = $script:S, $script:P, $script:N, $script:M, $script:Docs
     $script:Level++
+    $text = $text.Replace($comma, [char]44).Replace($at, [char]64)
     $script:S = $text; $script:P = 0; $script:N = $text.Length; $script:M = $mode
     $script:Docs = New-Object 'System.Collections.Generic.List[string]'
     Read-Commands ''
@@ -202,6 +240,13 @@ function Test-Command([string[]]$w) {
     while ($i -lt $n) {
         $x = $w[$i]
         if ($x -cmatch '^[A-Za-z_][A-Za-z0-9_]*\+?=' -or $reserved.Contains($x)) { $i++; continue }
+        if ($script:M -ceq 'ps' -and $x -and '$['.IndexOf($x[0]) -ge 0) {
+            # $x=git, $x= git, $x =git e $x = git: o comando e o que vem depois do sinal.
+            $j = $i; if ($i + 1 -lt $n -and $w[$i + 1] -cmatch '^(\?\?|[-+*/%])?=') { $j++; $x += $w[$j] }
+            $m = $assign.Match($x)
+            if ($m.Success) { $i = $j; if ($m.Length -lt $x.Length) { $w[$i] = $x.Substring($m.Length) } else { $i++ }; continue }
+            $x = $w[$i]
+        }
         if ($x.StartsWith('$') -and $i + 1 -lt $n -and $w[$i + 1] -ceq '=') { $i += 2; continue }
         $b = Get-Base $x
         if (-not $wrap.ContainsKey($b)) { break }
@@ -241,6 +286,14 @@ function Test-Mirror([string]$w) {
     $w -cmatch '(^|[^a-z0-9_.-])dev-environment/([^ ]*/)?sites([^a-z0-9_.-]|$)' -or $w -cmatch '^(\./)?data/sites(/|$)' -or
         $w -cmatch '(^|[^a-z0-9_.-])sites/([^/ ]*\.)?(localhost|local|test)([^a-z0-9_.-]|$)'
 }
+# No PowerShell, um argumento pode ser uma lista: a, b ou @("a", "b").
+function Get-HotArgs([string]$line) {
+    foreach ($m in $hot.Matches($line)) {
+        if ($m.Value[0] -cne $at) { $m.Value; continue }
+        $m.Value.Substring(1)
+        Get-HotArgs ([string]::Join([string]$comma, [object[]]@($array.Match($m.Value).Groups['w'].Captures)))
+    }
+}
 function Test-Git([string[]]$w, [int]$i) {
     $n = $w.Length
     while ($i -lt $n -and $w[$i].StartsWith('-')) { if ($gitArg.Contains($w[$i++])) { $i++ } }
@@ -248,8 +301,7 @@ function Test-Git([string[]]$w, [int]$i) {
     $sub = $w[$i++]
     if ($sub -ceq 'add' -or $sub -ceq 'stage') {
         $ops = $false
-        for (; $i -lt $n; $i++) {
-            $x = $w[$i]
+        foreach ($x in (Get-HotArgs ([string]::Join([string]$comma, $w, $i, $n - $i)))) {
             if (-not $ops -and $x -ceq '--') { $ops = $true; continue }
             if (-not $ops -and $x.StartsWith('--')) { $hit = $x -ceq '--no-ignore-removal' -or '--all'.StartsWith($x, $ord) -or '--update'.StartsWith($x, $ord) }
             elseif (-not $ops -and $x -cmatch '^-[A-Za-z]+$') { $hit = $x -cmatch '[Au]' }

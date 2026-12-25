@@ -1,5 +1,5 @@
 'use strict';
-// REQ-140, REQ-145 e REQ-149 · trava PreToolUse/BeforeTool (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
+// REQ-140, REQ-145, REQ-149 e REQ-151 · trava PreToolUse/BeforeTool (pre-tool-guard.ps1 e .sh). Uso: node --test scripts/tests/check-pre-tool-guard.test.cjs
 // Os comandos proibidos são apenas texto no payload do hook; nenhum é executado.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -96,6 +96,29 @@ const GEMINI_ALLOWED = [
   'git add a.txt; if ($?) { git commit -m "x" }', 'Copy-Item C:\\a\\b.txt C:\\temp\\', 'Get-ChildItem C:\\x\\ | Select-String "git add -A"', 'git diff HEAD@{1} -- .',
 ];
 
+// REQ-151 · atribuição, vírgula e @(...), que só existem no PowerShell.
+const PS_BLOCKED = [
+  // O comando atribuído a uma variável.
+  ['$x=git add -A', 'add'], ['$x = git add -A', 'add'], ['$x= git add .', 'add'], ['$x =git add .', 'add'], ['$x+=git add -A', 'add'], ['$x += git add -A', 'add'], ['$null=git commit -am x', 'commit'],
+  ['$script:x=git add -A', 'add'], ['${x}=git add -A', 'add'], ['$h.a=git add -A', 'add'], ['$h["a"]=git add -A', 'add'], ['[string]$x=git add -A', 'add'], ['[string[]]$x = git add .', 'add'], ['$a=$b=git add -A', 'add'],
+  ['$x=git.exe add -A', 'add'], ['$x=C:\\git\\bin\\git.exe add -A', 'add'], ['if ($x=git add -A) { 1 }', 'add'], ['$x=1; $y=git add -A', 'add'], ['$x=Copy-Item a dev-environment\\data\\sites\\x', 'copy'],
+  // Lista por vírgula.
+  ['git add ., b', 'add'], ['git add b, .', 'add'], ['git add . ,b', 'add'], ['git add b ,.', 'add'], ['git add . , b', 'add'], ['git add a,., b', 'add'], ['git add a,\n  .', 'add'], ['git add ".", "b"', 'add'], ["git add 'b', '.'", 'add'],
+  ['git add b, -A', 'add'], ['git add b, "-A"', 'add'], ['git add --all, b', 'add'], ['git add b, .\\', 'add'], ['git add $PWD, b', 'add'], ['git -C x add ., b', 'add'], ['$x=git add ., b', 'add'],
+  // Lista em @(...).
+  ['git add @(".")', 'add'], ["git add @('.')", 'add'], ['git add @(".","b")', 'add'], ['git add @("b", ".")', 'add'], ['git add @("-A")', 'add'], ['git add @( "b"; "." )', 'add'], ['git add @(\n  "b"\n  "."\n)', 'add'], ['git add @(,".")', 'add'],
+  ['git add @(\n  # tudo\n  "."\n)', 'add'], ['git add @("a", # x\n  ".")', 'add'], ['git add @("a" # it\'s (x)\n  "." # fim)\n)', 'add'], ['git add @("b", # x\n  $pwd)', 'add'],
+  ['git add @($pwd)', 'add'], ['git add @(pwd)', 'add'], ['git add @("$pwd", "b")', 'add'], ['git add b, @(".")', 'add'], ['git add @("b"), "."', 'add'], ['git add @("a)b", ".")', 'add'], ['git add @(".")[0]', 'add'], ['$x=git add @(".")', 'add'],
+];
+const PS_ALLOWED = [
+  '$x=git status', '$x=git add a.txt', '$x = "git add -A"', "$x='git add -A'", '$x="git", "add", "-A"', '$x="C:\\bin\\git"', '$x = @("git", "add", "-A")', 'if ($x -eq "a=git") { 1 }', 'Write-Output "$x=git add -A"', '$x.Run("a=git add -A")', '$x=1',
+  'git add a, b', 'git add ./a, b', 'git add a.txt, .gitignore', 'git add a, ./b, ../c/d', "git add 'a, .'", "git add 'a,.'", "git add '.,'", "git add 'a,.' b", '"git", "add", "-A"', "'git' , 'add', '-A'", 'git add "a, -A"', 'git add a`,.', 'git add -- a, -A', 'git commit -m "git add ., b"', "git commit -m '$x=git add -A'", 'git commit -m "x", "git add @(1)"',
+  'git add @("a", "b")', 'git add @("./a")', 'git add @(\n  # "."\n  "a"\n)', 'git add @("a", # ".", "-A"\n  "b")', 'git add @("a" # ; "."\n)', 'git add @("#", "a # .")', 'git add @($a, # "."\n  "b")', "git add @('a, .')", 'git add @("*.md")', 'git add -- @("-A")', "git add '@(\".\")'", 'git commit -m "git add @(\".\")"', 'git add @(git diff --name-only .)', 'git add @(Get-ChildItem . -Filter *.md)',
+  "git add @($files -replace '\\\\', '/')", 'git add @($files -split ".")', 'git add @("a" + ".")', 'git add @("." + "x")', 'git add @($pwd + "/a")', 'git add @files', '# git add @(".")', 'git log @{u}..', '$m = @("a", ".")',
+];
+// Os mesmos textos na ferramenta Bash não são PowerShell.
+const SH_ALLOWED = ['$x=git add -A', '[string]$x=git add -A', 'git add ., b', 'git add .,b', 'git add b,.', "git add '@(\".\")'", 'git add ./arquivo, b', 'git commit -m "$x=git add -A"', "git commit -m 'git add @(\".\") e git add ., b'"];
+
 // ---------------------------------------------------------------- motores
 function has(cmd, args = ['--version']) { const r = spawnSync(cmd, args, { timeout: 60000 }); return !r.error && r.status === 0; }
 function findBash() {
@@ -181,8 +204,7 @@ for (const e of ENGINES) {
   }
   // No PowerShell, abrir um processo por comando é caro: vão em grupos, e um comando proibido no fim
   // prova que nenhum anterior engoliu o resto.
-  test(`${e.name}: permite comandos legítimos`, () => {
-    const cases = pick(ALLOWED);
+  const allows = (cases) => {
     if (e.cmd === bash) return pool(cases, async ([c, tool]) => silent(await call(payload.claude(c, tool))));
     const groups = ['Bash', PS].flatMap((tool) => {
       const own = cases.filter(([, t = 'Bash']) => t === tool).map(([c]) => c);
@@ -192,6 +214,39 @@ for (const e of ENGINES) {
       silent(await call(payload.claude(c, tool)));
       denied(await call(payload.claude(`${c}\ngit add -A`, tool)), 'add');
     });
+  };
+  test(`${e.name}: permite comandos legítimos`, () => allows(pick(ALLOWED)));
+
+  test(`${e.name}: atribuição, vírgula e @(...) do PowerShell`, async () => {
+    await pool([...PS_BLOCKED.filter((_, i) => e.full || i % 4 === 0).map(([c, kind]) => [c, PS, kind]),
+      // Entregues por outro shell a um PowerShell filho.
+      ["powershell -Command '$x=git add -A'", 'Bash', 'add'], ['pwsh -c "git add ., b"', 'Bash', 'add'], ["powershell -NoProfile -Command 'git add @(\".\")'", 'Bash', 'add'],
+    ], async ([c, tool, kind]) => denied(await call(payload.claude(c, tool)), kind));
+    await allows([...PS_ALLOWED.filter((_, i) => e.full || i % 4 === 0).map((c) => [c, PS]), ...SH_ALLOWED.map((c) => [c])]);
+  });
+
+  // Medido contra a abertura do próprio interpretador, para não depender da máquina.
+  test(`${e.name}: listas de 95 KB em menos de 1 s`, { skip: !e.full }, async (t) => {
+    const fill = (item, sep) => Array(Math.floor(95000 / (item.length + sep.length))).fill(item).join(sep);
+    const time = async (command, kind) => {
+      let best = Infinity;
+      for (let i = 0; i < 3 && best >= 1000; i++) {
+        const start = Date.now(), res = await call(payload.claude(command, PS));
+        best = Math.min(best, Date.now() - start);
+        if (kind) denied(res, kind); else silent(res);
+      }
+      return best;
+    };
+    const base = await time('git add a.txt');
+    for (const [name, command, kind] of [
+      ['vírgulas com espaço', `git add ${fill('src/pasta/arquivo.txt', ', ')}, .`, 'add'], ['vírgulas sem espaço', `git add ${fill('./pasta/arquivo.txt', ',')}`],
+      ['itens citados', `git add ${fill('"src/pasta/arquivo.txt"', ', ')}, "."`, 'add'], ['@(...)', `git add @(${fill('"./pasta/arquivo.txt"', ', ')}, ".")`, 'add'], ['@(...) em linhas', `git add @(\n${fill("'src/pasta/arquivo.txt'", '\n')}\n)`],
+      ['texto único em @(...)', `git add @("${'x'.repeat(95000)}")`], ['só vírgulas', `git add a${','.repeat(95000)}b`], ['atribuição', `$x="${'='.repeat(95000)}"; $y=git add -A`, 'add'],
+    ]) {
+      const ms = await time(command, kind);
+      t.diagnostic(`${name}: ${ms} ms (comando curto: ${base} ms)`);
+      assert.ok(ms - base < 1000, `${name}: ${ms} ms, com ${base} ms de abertura`);
+    }
   });
 
   test(`${e.name}: formatos de payload`, async () => {

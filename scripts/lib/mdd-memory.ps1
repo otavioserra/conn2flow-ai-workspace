@@ -103,7 +103,15 @@ function Get-MddTreeEntries {
 
 function Get-MddHash {
     param([string]$Path)
-    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+    # .NET, not Get-FileHash: a powershell.exe 5.1 started from pwsh 7 through another process inherits
+    # its PSModulePath, loads the wrong Microsoft.PowerShell.Utility and loses that function.
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try { return [System.BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
+        finally { $sha.Dispose() }
+    }
+    finally { $stream.Dispose() }
 }
 
 # Files of a tree as an ordinal dictionary rel -> @{ Hash; Size; Full }.

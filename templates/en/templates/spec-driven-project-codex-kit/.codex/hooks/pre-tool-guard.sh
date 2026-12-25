@@ -82,6 +82,8 @@ fi
 # Imprime add, commit, copy ou nada.
 verdict="$(printf '%s' "$command" | LC_ALL=C awk -v mode="$mode" '
 function set(name, list,   a, n, i) { n = split(list, a, " "); for (i = 1; i <= n; i++) T[name, a[i]] = 1 }
+# Troca de caractere. O gsub do gawk do Git Bash leva segundos com milhares de trocas.
+function swap(s, from, to,   a, n, i) { if (!index(s, from)) return s; n = split(s, a, from); s = a[1]; for (i = 2; i <= n; i++) s = s to a[i]; return s }
 function put(d, s) { B[d] = B[d] s; H[d] = 1 }
 function endw(d,   s) {
     if (!H[d]) return
@@ -139,6 +141,7 @@ function herestring(d, quote,   st, c, two) {
     put(d, substr(S, st)); UNT = 1
 }
 function redirect(d) { if (B[d] ~ /^[0-9*]$/) { B[d] = ""; H[d] = 0 } else endw(d) }
+function open_list(d,   w) { w = H[d] ? B[d] : C[d] ? W[d, C[d] - 1] : ""; return w != "" && substr(w, length(w)) == COMMA }
 function parse(term,   d, c, n, e, st) {
     d = ++D; C[d] = 0; B[d] = ""; H[d] = 0; Q[d] = 0; K[d] = 0
     while (P <= N && R == "") {
@@ -146,9 +149,12 @@ function parse(term,   d, c, n, e, st) {
         if (c == term) { P++; break }
         if (c ~ PLAIN) {
             st = P; while (P <= N && substr(S, P, 1) ~ PLAIN) P++
-            put(d, substr(S, st, P - st))
+            e = substr(S, st, P - st); if (M == "ps") e = swap(e, ",", COMMA)
+            put(d, e)
         }
         else if (c == " " || c == "\t" || c == "\r") { endw(d); P++ }
+        # No PowerShell, a linha que termina em virgula continua na seguinte.
+        else if (c == "\n" && M == "ps" && open_list(d)) { endw(d); P++ }
         else if (c == "\n") { flush(d); P++; if (HN) heredocs() }
         else if (c == "\\" && M == "sh") {
             if (n == "\n") P += 2
@@ -162,7 +168,8 @@ function parse(term,   d, c, n, e, st) {
             else if (n == "\r") P += 3
             else { put(d, n); P += 2 }
         }
-        else if (M == "ps" && c == "@" && match(substr(S, P), /^@["\047][ \t\r]*\n/)) {
+        else if (M == "ps" && c == "@" && n == "(") { put(d, AT); P++ }
+        else if (M == "ps" && c == "@" && (n == "\"" || n == "\047") && match(substr(S, P), /^@["\047][ \t\r]*\n/)) {
             P += RLENGTH - 1; herestring(d, n)
         }
         else if (c == "\047") {
@@ -203,6 +210,7 @@ function parse(term,   d, c, n, e, st) {
 function analyze(text, m,   s, p, n, om, hn) {
     if (LV > 6 || R != "") return
     s = S; p = P; n = N; om = M; hn = HN; LV++
+    text = swap(swap(text, COMMA, ","), AT, "@")
     S = text; P = 1; N = length(S); M = m; HN = 0
     parse("")
     S = s; P = p; N = n; M = om; HN = hn; LV--
@@ -214,11 +222,18 @@ function join(d, i, n,   s, w) {
     for (; i < n; i++) { w = W[d, i]; if ((w == "" || w ~ /[ \t\n;&|<>()#\047]/) && w !~ /"/) w = "\"" w "\""; s = s " " w }
     return s
 }
-function check(d,   n, i, j, w, b, l) {
+function check(d,   n, i, j, w, b, l, e) {
     n = C[d]; i = 0
     while (i < n) {
         w = W[d, i]
         if (w ~ /^[A-Za-z_][A-Za-z0-9_]*[+]?=/ || (("res", w) in T)) { i++; continue }
+        if (M == "ps") {
+            # $x=git, $x= git, $x =git e $x = git: o comando e o que vem depois do sinal.
+            j = i; if (i + 1 < n && W[d, i + 1] ~ /^([?][?]|[-+*\/%])?=/) w = w W[d, ++j]
+            # $x=, $x+=, $x.y= e [tipo]$x=, no inicio da palavra.
+            if (match(w, /^(\[[^$=]*\])?[$][^=(]*=/)) { i = j; e = substr(w, RLENGTH + 1); if (e != "") W[d, i] = e; else i++; continue }
+            w = W[d, i]
+        }
         if (w ~ /^\$/ && i + 1 < n && W[d, i + 1] == "=") { i += 2; continue }
         b = base(w)
         if (!(("wrap", b) in T)) break
@@ -258,13 +273,55 @@ function mirror(w) {
         || w ~ /^(\.\/)?data\/sites(\/|$)/ \
         || w ~ /(^|[^a-z0-9_.-])sites\/([^\/ ]*\.)?(localhost|local|test)([^a-z0-9_.-]|$)/
 }
-function git(d, i, n,   w, s, c, k, ops) {
+# Argumentos do PowerShell separados por virgula ou dentro de @(...). Grava em V e devolve o total.
+function expand(w, t,   a, n, i) {
+    n = split(w, a, COMMA)
+    for (i = 1; i <= n; i++) {
+        if (substr(a[i], 1, 1) != AT) V[++t] = a[i]
+        else { V[++t] = substr(a[i], 2); t = items(a[i], t) }
+    }
+    return t
+}
+# Textos e variaveis de uma lista @(...). Para no primeiro item calculado (operador, chamada, comando).
+# at guarda o estado: inicio da instrucao, depois de um item ou depois da virgula.
+function items(s, t,   n, i, j, c, at, ok) {
+    n = length(s); ok = t; at = 0
+    for (i = 3; i <= n; ) {
+        c = substr(s, i, 1)
+        if (c == " " || c == "\t" || c == "\r") i++
+        else if (c == "#") { while (i <= n && substr(s, i, 1) != "\n") i++ }
+        else if (c == "\n" || c == ";" || c == ")") {
+            if (at == 2 && c == "\n") { i++; continue }
+            if (at == 2) return ok
+            ok = t; at = 0; i++
+            if (c == ")") return ok
+        }
+        else if (c == ",") { if (at == 2) return ok; at = 2; i++ }
+        else if (at == 1) return ok
+        else if (c == "\"" || c == "\047") {
+            for (j = i + 1; j <= n; j++) {
+                if (c == "\"" && substr(s, j, 1) == "`") j++
+                else if (substr(s, j, 1) == c) { if (substr(s, j + 1, 1) != c) break; j++ }
+            }
+            if (j > n) return ok
+            V[++t] = substr(s, i + 1, j - i - 1); at = 1; i = j + 1
+        }
+        else if (c == "$") {
+            for (j = i + 1; j <= n && substr(s, j, 1) !~ /[] \t\r\n,;().+*\/=[<>|&"\047`-]/; j++);
+            V[++t] = substr(s, i, j - i); at = 1; i = j
+        }
+        else return ok
+    }
+    return ok
+}
+function git(d, i, n,   w, s, c, k, ops, t) {
     while (i < n && W[d, i] ~ /^-/) { w = W[d, i++]; if (("git", w) in T) i++ }
     if (i >= n) return
     s = W[d, i++]
     if (s == "add" || s == "stage") {
-        for (; i < n; i++) {
-            w = W[d, i]
+        for (; i < n; i++) t = expand(W[d, i], t + 0)
+        for (i = 1; i <= t; i++) {
+            w = V[i]
             if (!ops && w == "--") { ops = 1; continue }
             if (!ops && w ~ /^--/) {
                 if (w == "--no-ignore-removal" || (length(w) > 2 && (index("--all", w) == 1 || index("--update", w) == 1))) { R = "add"; return }
@@ -314,6 +371,8 @@ END {
     T["timeout", "-s"]; T["timeout", "-k"]; T["stdbuf", "-i"]; T["stdbuf", "-o"]; T["stdbuf", "-e"]
     T["xargs", "-I"]; T["xargs", "-n"]; T["xargs", "-P"]; T["xargs", "-L"]; T["xargs", "-d"]; T["xargs", "-a"]; T["xargs", "-s"]; T["xargs", "-E"]
     T["wsl", "-d"]; T["wsl", "--distribution"]; T["wsl", "-u"]; T["wsl", "--user"]; T["wsl", "--cd"]
+    # Marcas do modo ps, que separam a sintaxe do texto citado: virgula e @ de @(...) fora de aspas.
+    COMMA = "\001"; AT = "\002"
     PLAIN = "[A-Za-z0-9_./:=,+%~^!*?-]"
     analyze(TXT, mode)
     # Aspas abertas em modo sh costumam ser PowerShell ("C:\pasta\"): tenta de novo como ps.

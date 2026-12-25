@@ -28,6 +28,25 @@ const KITS = [
   'spec-driven-cursor-kit',
   'spec-driven-gemini-kit',
 ];
+/*
+ * Trava de Git (pre-tool-guard) que cada kit instala: um registro por cliente, com as ferramentas de comando que
+ * ele precisa cobrir. Kit sem a trava declara o motivo. Todo kit de KITS precisa estar aqui.
+ */
+const CLAUDE_GUARD = [{ file: '.claude/settings.json', event: 'PreToolUse', tools: ['Bash', 'PowerShell'], script: '.claude/hooks/pre-tool-guard' }];
+const GUARDS = {
+  'private-project-claude-kit': CLAUDE_GUARD,
+  'spec-driven-claude-kit': CLAUDE_GUARD,
+  'spec-driven-codex-kit': [{ file: '.codex/hooks.json', event: 'PreToolUse', tools: ['Bash', 'PowerShell', 'run_command'], script: '.codex/hooks/pre-tool-guard' }],
+  'spec-driven-gemini-kit': [
+    { file: '.gemini/settings.json', event: 'BeforeTool', tools: ['run_shell_command'], script: '.gemini/hooks/pre-tool-guard' }, // Gemini CLI
+    { file: '.agents/hooks.json', event: 'PreToolUse', tools: ['run_command'], script: '.gemini/hooks/pre-tool-guard' }, // Antigravity
+    { file: '.gemini/hooks.json', event: 'PreToolUse', tools: ['run_command'], script: '.gemini/hooks/pre-tool-guard' }, // cópia da anterior
+  ],
+  'private-project-copilot-kit': 'só instala o aviso SessionStart em .github/hooks/; a trava não foi escrita para o Copilot',
+  'spec-driven-copilot-kit': 'só instala o aviso SessionStart em .github/hooks/; a trava não foi escrita para o Copilot',
+  'spec-driven-cursor-kit': 'não instala hooks; a trava não foi escrita para o Cursor',
+};
+for (const kit of KITS) if (!GUARDS[kit] || !GUARDS[kit].length) throw new Error(`${kit}: declare em GUARDS a trava de Git ou o motivo de não ter`);
 const SHELLS = ['sh', 'ps1'];
 const LANGS = ['pt-br', 'en'];
 const STATES = ['nenhuma', 'so-memory', 'so-sdd', 'ambas'];
@@ -151,6 +170,14 @@ function seed(root, state) {
 const GIT_BASH = ['C:/Program Files/Git/bin/bash.exe', 'C:/Program Files (x86)/Git/bin/bash.exe'].find(exists) || 'bash';
 const PS_FLAG = { '--force': '-Force', '--dry-run': '-DryRun', '--migrate-sdd': '-MigrateSdd' };
 
+/** Algum caminho do PSModulePath é o de módulos do pwsh 7 (tem o Microsoft.PowerShell.Utility da edição Core). */
+function hasPwshModules() {
+  const value = Object.entries(process.env).filter(([k]) => k.toLowerCase() === 'psmodulepath').map(([, v]) => v).join(';');
+  return value.split(';').some((dir) => {
+    try { return /CompatiblePSEditions\s*=\s*@\(\s*["']Core["']\s*\)/.test(fs.readFileSync(path.join(dir, 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Utility.psd1'), 'utf8')); } catch { return false; }
+  });
+}
+
 function runInstaller(kit, shell, target, args, extraEnv) {
   const env = Object.assign({}, process.env, extraEnv || {});
   return new Promise((resolve) => {
@@ -160,8 +187,7 @@ function runInstaller(kit, shell, target, args, extraEnv) {
       argv = [path.join(ROOT, 'scripts', `install-${kit}.sh`), target, ...args];
     } else {
       cmd = 'powershell.exe';
-      // Aberto pelo pwsh 7 (o padrão do Windows na CI), o PSModulePath herdado traz os módulos dele, e o 5.1 perde Get-FileHash.
-      for (const key of Object.keys(env)) if (key.toLowerCase() === 'psmodulepath') delete env[key];
+      // O ambiente vai como está: na CI, aberta pelo pwsh 7, o PSModulePath herdado prova que o instalador não depende dele.
       const psArgs = [];
       for (let i = 0; i < args.length; i++) {
         const a = args[i];
@@ -249,6 +275,27 @@ function checkHooks(root) {
   }
   if ((scripts > 0 || cfgs.length > 0) && mentionMemory === 0) fails.push('nenhum script de hook resolve memory/');
   return { fails, scripts, cfgs: cfgs.length };
+}
+/** Trava de Git declarada em GUARDS: registrada no evento, para cada ferramenta, com os dois scripts instalados. */
+function checkGuard(root, kit) {
+  const guard = GUARDS[kit];
+  if (typeof guard === 'string') { // sem trava: se ela passar a existir, a declaração precisa mudar
+    return walk(root).filter((e) => e.kind === 'file' && /(^|\/)pre-tool-guard\.(sh|ps1)$/.test(e.rel)).map((e) => `${e.rel} instalado, mas GUARDS declara o kit sem trava`);
+  }
+  const fails = [];
+  for (const { file, event, tools, script } of guard) {
+    let json;
+    try { json = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { fails.push(`trava ausente: ${file} não foi lido (${e.message})`); continue; }
+    // { hooks: { evento: [...] } } ou, no Antigravity, { nome: { evento: [...] } }.
+    const groups = Object.values(json).filter((h) => h && h.enabled !== false && Array.isArray(h[event])).flatMap((h) => h[event]);
+    for (const tool of tools) {
+      const hooks = groups.filter((g) => !g.matcher || g.matcher === '*' || new RegExp(`^(?:${g.matcher})$`).test(tool)).flatMap((g) => g.hooks || []);
+      const lines = hooks.filter((h) => h.type === 'command').map((h) => [h.command, h.commandWindows].join('\n'));
+      if (!lines.some((l) => l.includes(`${script}.ps1`) && l.includes(`${script}.sh`))) fails.push(`trava ausente: ${file} não registra ${script}.{ps1,sh} em ${event} para ${tool}`);
+    }
+    for (const ext of ['ps1', 'sh']) if (!exists(path.join(root, `${script}.${ext}`))) fails.push(`trava ausente: ${script}.${ext} não foi instalado`);
+  }
+  return [...new Set(fails)];
 }
 function linksOk(root, relFile, depth = 0, seen = new Set()) {
   const fails = [];
@@ -379,6 +426,7 @@ async function matrixCase(kit, shell, lang, state) {
       }
     }
   }
+  if (r.code === 0) fails.push(...checkGuard(root, kit));
   // idempotência: só vale se a primeira instalação funcionou
   if (!fails.length) {
     const afterFirst = files(path.join(root, 'memory'));
@@ -819,6 +867,10 @@ async function main() {
   say(`raiz=${ROOT}`);
   say(`work-dir=${WORK}`);
   say(`bash=${GIT_BASH}`);
+  // O pwsh 7 põe os próprios módulos no PSModulePath, e o processo filho os herda.
+  if (process.platform === 'win32' && opts.shell !== 'sh' && !hasPwshModules()) {
+    say('AVISO: esta rodada não foi iniciada do PowerShell 7 (pwsh). Ela não prova que os instaladores .ps1 funcionam com o PSModulePath herdado dele.');
+  }
   if (NO_PS1) say('Instaladores .ps1 NÃO conferidos: exigem o Windows PowerShell. Rode também no Windows.');
   let all = [];
 
