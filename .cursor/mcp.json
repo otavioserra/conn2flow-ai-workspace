@@ -3,7 +3,7 @@
     "conn2flow-hub": {
       "command": "node",
       "args": [
-        "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\mcp-hub\\dist\\index.js"
+        "${workspaceFolder}/mcp-hub/dist/index.js"
       ]
     },
     "chrome-devtools": {
@@ -11,9 +11,9 @@
       "args": [
         "-y",
         "chrome-devtools-mcp@^1.14.0",
-        "--config=C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\.gemini\\cd4a.config.json",
+        "--config=${workspaceFolder}/.gemini/cd4a.config.json",
         "--watchConfig",
-        "--filesystemRoot=C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace"
+        "--filesystemRoot=${workspaceFolder}"
       ]
     }
   },
@@ -22,7 +22,7 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "C:\\Users\\otavi\\OneDrive\\Documentos\\GIT\\conn2flow-ai-workspace\\mcp-hub\\dist\\index.js"
+        "${workspaceFolder}/mcp-hub/dist/index.js"
       ]
     }
   }
