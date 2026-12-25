@@ -2,7 +2,7 @@
 id: "PENDENCIAS-HUMANAS"
 title: "Pendências humanas do conn2flow-ai-workspace"
 status: "waiting-human-check"
-date: "2026-12-24"
+date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Fila única do que depende de Otávio: homologações e decisões, para conferir em janeiro de 2027."
@@ -14,6 +14,7 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 ## Decisões
 
+- [ ] Abrir cada cliente MCP na matriz (Claude Code, VS Code, Cursor e Codex) e conferir se os servidores sobem com a configuração nova ([REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md), seção 5, passo 6). A reversão está no [BATCH-156](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md).
 - [ ] Instalar a extensão 1.2.6 e recarregar as janelas do VS Code. O pacote existe só no computador de Otávio ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 1). Substitui o pedido de instalar a 1.2.5 ([REP-037](reports/REP-037-onda-7-blindagem-ci-vsix.md)).
 - [ ] Testar "Rerun Task" em uma janela real, com o Core falso ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 2).
 - [ ] Decidir se o histórico do Git será reescrito para eliminar o que já foi retirado: o arquivo do [FEAT-042](backlog/FEAT-042-evidencias-pesadas-completions-repo-publico.md) e as 384 evidências da REQ-143. A [DEC-008](decisions/DECISION-LOG.md) não autorizou a reescrita. Recomendação no [REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2.
@@ -21,8 +22,8 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [ ] Conferir a classificação das ações do catálogo para a 1.2.6 ([BATCH-149](implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md)). Substitui a conferência da 1.2.5 ([BATCH-144](implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md)).
 - [ ] Guardar uma cópia das 384 evidências fora do repositório. **Fazer primeiro:** um comando comum do Git pode apagar as cópias locais ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 5, passo 1).
 - [ ] Testar a trava de Git em uma sessão real do Antigravity e, se instalado, do Gemini CLI ([BATCH-147](implementation/onda-9-higiene-publica-hub-hooks-memoria/batch-147.md), "Roteiro para sessão real", mais o comando do [REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 5).
-- [ ] Reiniciar o Hub, fechando e abrindo os clientes, para ele usar a versão das Ondas 9 e 10 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 3).
-- [ ] Apagar os temporários dos testes da Onda 9 ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2) e da Onda 10 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 2), exceto `~/onda7-b`. Ver também o espaço no disco C:, que tinha 62 GB livres na noite de 24/12/2026.
+- [ ] Reiniciar o Hub, fechando e abrindo os clientes, para ele usar a versão das Ondas 9 a 11 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 5, passo 3).
+- [ ] Apagar os temporários dos testes da Onda 9 ([REP-040](reports/REP-040-onda-9-higiene-publica-hub-hooks-memoria.md), seção 2), da Onda 10 ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 2) e da Onda 11 ([REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md), seção 2), exceto `~/onda7-b`. Ver também o espaço no disco C:, que tinha 62 GB livres na noite de 24/12/2026.
 - [ ] Decidir se três JSON grandes de `memory/raw/`, já fora do Git, podem ser retirados desta máquina, depois da cópia das 384 evidências ([REP-041](reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md), seção 2).
 - [ ] Dizer se os lotes 105, 109 e 132 a 134 foram homologados: os registros se contradizem ([BATCH-152](implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md), "Checklist").
 - [ ] Criar um remoto para o `conn2flow-mkt`, que só tem commits locais ([BATCH-119](implementation/infra-agentes/batch-119.md)).
@@ -32,9 +33,16 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
 - [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
 
-## Homologações: 46 lotes em 24/12/2026, após a Onda 10
+## Homologações: 50 lotes em 25/12/2026, após a Onda 11
 
-A lista vem do `status` de cada lote. São os 42 anteriores e os 4 da Onda 10. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+A lista vem do `status` de cada lote. São os 46 anteriores e os 4 da Onda 11. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 11
+
+- [ ] [BATCH-153](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) / REQ-151 · Trava de Git bloqueia mais três formas em PowerShell, e instaladores funcionam a partir do PowerShell 7 · roteiro no [REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)
+- [ ] [BATCH-154](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) / REQ-152 · Números dos guias conferidos contra a fonte, e kits privados PT-BR com as 50 skills · roteiro no [REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)
+- [ ] [BATCH-155](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) / REQ-153 · Índice da inbox protegido contra leitura cortada · roteiro no [REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)
+- [ ] [BATCH-156](implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) / REQ-154 · Nome de usuário fora dos arquivos do Git e configurações MCP sem caminho pessoal · roteiro no [REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)
 
 ### Onda 10
 

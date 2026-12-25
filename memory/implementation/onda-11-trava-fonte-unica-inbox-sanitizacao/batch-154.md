@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-152 executada: kits privados PT-BR com 50 skills, fonte única em scripts/docs/ e guias na 1.2.6. Revisão favorável; faltam CI e homologação; os kits privados EN seguem com 46."
+summary_short: "REQ-152 executada: kits privados PT-BR com 50 skills, fonte única em scripts/docs/ e guias na 1.2.6. Revisão favorável e CIs verdes; falta a homologação. Os kits privados EN seguem com 46."
 request: "REQ-152"
 ---
 
@@ -19,8 +19,9 @@ request: "REQ-152"
 - [x] Completar as 9 skills faltantes nos kits privados PT-BR (`private-project-claude-kit` e `private-project-copilot-kit`).
 - [x] Implementar fonte única/checagem determinística em `scripts/docs/` para contagem de skills, versão da extensão (`1.2.6`) e paridade dos kits.
 - [x] Alinhar `README.md`, `README-PT-BR.md`, `CHANGELOG.md`, `docs/pt-br/` e `docs/en/`.
-- [x] Implementação validada em Windows e Ubuntu, com revisão independente favorável na rodada 2.
-- [ ] Node CI verde.
+- [x] Implementação validada em Windows e Ubuntu.
+- [x] Revisão independente favorável na rodada 2. Os ajustes posteriores foram conferidos só pela coordenação.
+- [x] Commit `3139df7`, com CIs verdes: [Node CI 51783099174](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099174) e [MDD Python 51783099309](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099309).
 - [ ] Homologação humana (Otávio).
 
 ## Execução, 25/12/2026
@@ -59,7 +60,7 @@ Os kits privados **EN** não têm as 50 skills: cada um tem 46. Faltam `c2f-ai-f
 
 ### Limites
 
-- O passo novo da Node CI só será provado na publicação. Os casos complementares dos instaladores e a suíte Python inteira não foram rodados nesta frente.
+- O passo novo da Node CI, os casos complementares dos instaladores e a suíte Python inteira só foram provados na CI publicada (fim do lote).
 - A conferência reconhece números em algarismos. "Cinquenta skills", "1.2" ou "48 no total" passam.
 - Mudar a versão da extensão reprova a Node CI até rodar `--write` e criar a entrada no `CHANGELOG.md`.
 - A conferência dos kits olha a presença das skills e subskills. O conteúdo é conferido pelo `sync-skills.cjs`, que não roda na CI.
@@ -75,7 +76,7 @@ Favorável com ressalvas, informada pela coordenação: três importantes e nota
 - **História**: `history` agora vale também para a versão atual e para totais de skills, então o próximo bump não falsifica a frase. Os guias não tinham frase histórica da 1.2.6 para marcar.
 - **Mais formas reconhecidas**: tabela "Skills canônicas | 48", número em HTML, "48+ skills", espaço não separável, "48 Conn2Flow/agent/shared skills", "Version: 1.2.5" e `"version": "1.2.5"`.
 - **Kits**: `SKILL.md` ou subskill vazia reprova. Nos kits PT-BR, o conteúdo precisa ser igual ao da fonte, sem contar CRLF. Isso substitui o limite da rodada 1 sobre conteúdo.
-- **CHANGELOG**: as ferramentas desta onda ficaram em "Workspace tools — 2026-12-25", acima da 1.2.6, com a lacuna de 4 skills dos kits EN. Completar esses kits é decisão do Master, a registrar no REP-042.
+- **CHANGELOG**: as ferramentas desta onda ficaram em "Workspace tools — 2026-12-25", acima da 1.2.6, com a lacuna de 4 skills dos kits EN. Completar esses kits é decisão do Master, pedida no [REP-042](../../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).
 
 | Verificação (Node 22.24.0) | Windows | Ubuntu (WSL) |
 | --- | --- | --- |
@@ -97,10 +98,16 @@ Favorável com ressalvas, informada pela coordenação: três importantes e nota
 
 ### Parecer da rodada 2
 
-Favorável, do Revisor D, informado pela coordenação. Ajustes finais feitos depois do parecer:
+Favorável, do Revisor D, informado pela coordenação. Os ajustes abaixo são posteriores ao parecer. A coordenação os conferiu pela leitura do diff e pela saída do verificador, sem nova revisão independente:
 
 - `--write` só troca totais entre 80% e 120% do real. "1200 skills" e "2026 skills" reprovam e ficam para revisão. Uma data em tabela não é lida como total.
 - "Até o Conn2Flow Tools v1.2.5" não é mais reescrito.
 - A mensagem de kit desatualizado traz o comando do `sync-skills.cjs` que o corrige.
 
 Depois dos ajustes, com Node 22.24.0, em Windows e Ubuntu: 24 testes aprovados e 0 falhas; `validate-public-docs.cjs` com saída 0; 20 de 20 mutações reprovadas e 2 casos legítimos aceitos.
+
+## CI publicada · 25/12/2026
+
+[Node CI 51783099174](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099174) (11 de 11 jobs) e [MDD Python 51783099309](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099309) (4 de 4 jobs) verdes em `3139df7`, na primeira execução. `check-public-facts.test.cjs`: 24 aprovados e 0 falhas, em Windows e Ubuntu.
+
+Retorno: [REP-042](../../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).

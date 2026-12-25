@@ -35,3 +35,12 @@ Relacionados: [FEAT-031](FEAT-031-higiene-satelites-auditoria-e-padronizacao-gat
 ## Situação após a Onda 8 (23/12/2026)
 
 README, `README-PT-BR.md` e `CHANGELOG.md` da raiz corrigidos para a 1.2.5 e 50 skills, com a forma de obter o `.vsix` (`REQ-142` / `BATCH-144`). Continuam abertos o gerador, os kits e os satélites; `docs/` ainda cita 48 skills, e os guias do Marketplace, a 1.2.0.
+
+## Situação após a Onda 11 (25/12/2026)
+
+Parte da matriz entregue (`REQ-152` / [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md), commit `3139df7`): kits privados PT-BR com as 50 skills, números dos guias conferidos contra a fonte na CI e guias na 1.2.6. Aguarda homologação de Otávio ([REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)).
+
+Continuam abertos:
+
+- **Satélites:** Onda 12 (`DEC-010`).
+- **Kits privados EN:** têm 46 das 50 skills. Faltam `c2f-ai-features`, `c2f-multilingual-skills-governance`, `c2f-persona-curator` e `c2f-persona-optimizer`. Isto corrige a evidência acima: as "50 pastas ou mais" incluíam skills próprias do kit.

@@ -1,13 +1,17 @@
 # Validation Checklist
 
+## Onda 11 · 25/12/2026 · encerrada tecnicamente
+
+- [x] [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) · Favorável na rodada 2. [Node CI 51797846667](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51797846667) verde em `701b150`: trava 59/0/3 no Windows e 43/0/6 no Ubuntu; instaladores 56/0/0 e 94/0/0 por rodada. **Parcial:** o tempo piorou em algumas entradas de 95 KB. Sem sessão real. Homologação de Otávio pendente.
+- [x] [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) · Favorável na rodada 2; ajustes posteriores conferidos só pela coordenação. [Node CI 51783099174](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099174) e [MDD Python 51783099309](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51783099309) verdes em `3139df7`. Kits privados EN com 46 de 50 skills. Homologação de Otávio pendente.
+- [x] [BATCH-155](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) · Favorável na rodada 2. [MDD Python 51799481093](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481093), 4 de 4 jobs, e [Node CI 51799481029](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481029) verdes em `48b3abb`; cobertura de 96,58% a 96,72%. **Parcial:** recibos e ponto de retomada do MDD Hub sob travas próprias; alguns cortes não dão sinal. Homologação de Otávio pendente.
+- [x] [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) · Favorável na rodada 2. [Node CI 51809604726](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604726), 11 de 11 jobs, e [MDD Python 51809604820](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604820), 4 de 4, verdes em `f54fa3b`. Verificador de caminhos sem exceções e com saída 0. Clientes MCP não abertos. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).
+
 ## Onda 10 · 24/12/2026 · encerrada tecnicamente
 
-- [x] [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) · Rodada 1 desfavorável, rodada 2 favorável com ressalvas. [Node CI 51682295777](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682295777) verde em `38fc3f3`: extensão 429/0/4 no Windows e 427/0/6 no Ubuntu. Sem janela real. Instalação da 1.2.6, conferência do catálogo e homologação de Otávio pendentes.
-- [x] [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) · Favorável na rodada 2. `npm audit` com 0 vulnerabilidades. [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405) verde em `b90cb76`, 11 de 11 jobs: Hub 284/0/0 no Windows e 282/0/2 no Ubuntu. Uma [execução anterior](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51679984956) reprovou por um teste do Hub; causa provável corrigida. Homologação de Otávio pendente.
-- [x] [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) · Favorável na rodada 2. A [primeira execução](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51678497323) reprovou por defeito do teste, corrigido em `bda1fc3`. Trava 54/0/2 no Windows e 40/0/5 no Ubuntu, na Node CI 51682295777. Sem sessão real de Gemini CLI e Antigravity. Homologação de Otávio pendente.
-- [x] [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) · Rodada 1 desfavorável, rodada 2 favorável com ressalvas. [Node CI 51682787461](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787461), 11 de 11 jobs, e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419), 4 de 4, verdes em `7f59e8a`. Instaladores 56/0/0 e 94/0/0 por rodada. Homologação de Otávio pendente.
-
-Resumo e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md).
+- [x] BATCH-149 a BATCH-152 · Pareceres favoráveis na rodada 2, com ressalvas nos lotes 149 e 152. [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405) verde em `b90cb76` e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419) verde em `7f59e8a`; duas execuções anteriores vermelhas, corrigidas. Sem janela real da 1.2.6 nem sessão real de Gemini CLI e Antigravity. Números e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Instalação da 1.2.6, conferência do catálogo e homologação de Otávio pendentes.
 
 ## Onda 9 · 24/12/2026 · encerrada tecnicamente
 
@@ -15,12 +19,7 @@ Resumo e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-w
 
 ## Onda 8 · 23/12/2026 · encerrada tecnicamente
 
-- [x] [BATCH-141](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-141.md) · Favorável na rodada 2. Cinco rodadas completas seguidas em cada sistema: 260/0/0 no Windows e 258/0/2 no Linux. [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963) verde, 6 de 6 jobs. Homologação de Otávio pendente.
-- [x] [BATCH-142](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-142.md) · Rodada 1 reprovada, rodada 2 favorável. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde: 27/0/1 no Windows e 21/0/0 no Ubuntu. Sem sessão real de Codex, Antigravity e Gemini CLI. Homologação de Otávio pendente.
-- [x] [BATCH-143](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-143.md) · Favorável na rodada 3. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde: 32/0/0 nos dois sistemas. Nada retirado do Git. Decisão e homologação de Otávio pendentes.
-- [x] [BATCH-144](../implementation/onda-8-estabilidade-hooks-higiene-catalogo/batch-144.md) · Favorável na rodada 2. [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) verde, 6 de 6 jobs, e [MDD Python 51443532146](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443532146) verde, 4 de 4. Conferência do catálogo e homologação de Otávio pendentes.
-
-Resumo e roteiro manual: [REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md).
+- [x] BATCH-141 a BATCH-144 · Pareceres favoráveis; o lote 142 foi reprovado na rodada 1 e o 143 teve três rodadas. [Node CI 51446290963](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51446290963), [Node CI 51443531996](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443531996) e [MDD Python 51443532146](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51443532146) verdes. Sem sessão real de Codex, Antigravity e Gemini CLI. Números e roteiro manual: [REP-039](../reports/REP-039-onda-8-estabilidade-hooks-higiene-catalogo.md). Conferência do catálogo e homologação de Otávio pendentes.
 
 ## Onda 7 · 23/12/2026 · encerrada tecnicamente
 

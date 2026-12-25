@@ -24,5 +24,9 @@ Origem: Onda 10, [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-
 
 ## Aceite
 
-- [ ] Instalação dos 7 kits a partir do `pwsh` 7, sem a proteção do verificador.
-- [ ] Retirar o `PreToolUse` de um kit reprova o verificador.
+- [x] Instalação dos 7 kits a partir do `pwsh` 7, sem a proteção do verificador.
+- [x] Retirar o `PreToolUse` de um kit reprova o verificador.
+
+## Situação após a Onda 11 (25/12/2026)
+
+Critérios atendidos (`REQ-151` / [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md), commit `701b150`). O segundo vale para os 4 kits que instalam a trava; os dois do Copilot e o do Cursor não a têm. Aguarda homologação de Otávio ([REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)).

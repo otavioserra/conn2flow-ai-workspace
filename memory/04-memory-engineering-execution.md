@@ -268,3 +268,14 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Mudou `src/`, `package.json`, README ou CHANGELOG da extensão:** gerar o VSIX de novo e rever `tools/devtools-catalog`.
 - **Skill nova ou retirada:** a Node CI reprova guia público com outro total. Atualizar `docs/` no mesmo commit.
 - **Não encerrar processo de teste pelo PID depois que ele terminou:** o Windows reaproveita o número, e a limpeza pode derrubar outro teste. Usar o objeto do processo (`b90cb76`; causa provável de uma falha na CI, não reproduzida).
+
+## 25/12/2026 · REQ-151 a REQ-154 · Arquiteto de Execução
+
+- Trava e instaladores (`701b150`), fonte única dos guias (`3139df7`), índice da inbox (`48b3abb`) e sanitização (`93abebb` e `f54fa3b`); homologação pendente. Retorno em [REP-042](reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).
+- **Mudou a versão da extensão ou o total de skills:** rodar `node scripts/docs/public-facts.cjs --write` e criar a entrada no `CHANGELOG.md`; sem isso, a Node CI reprova. Número que não é o atual leva o comentário `docs-fact` na mesma linha.
+- **Skill editada na matriz sem `sync-skills.cjs` reprova a Node CI** desde a REQ-152. O sync só atualiza skill que o kit privado já traz: a primeira cópia é manual.
+- **`pre-tool-guard.sh` no Git Bash:** até um comentário dentro do `awk` mudou o tempo em 0,2 s por chamada. Medir de novo a cada edição.
+- **Arquivo em troca no Windows:** `resolve()` pode devolver a cópia apagada, fora do projeto. Conferir pela pasta do arquivo.
+- **Regras da inbox são gêmeas** em `mdd-client` e `mdd-hub`, sem código comum: mudar as duas; um teste reprova a diferença.
+- **`check-public-paths.cjs` não tem mais exceções** e lê também o índice do Git: com só parte das correções preparada, reprova. Preparar tudo, conferir e então fazer cada commit com `git commit -- <caminhos>`.
+- **Não rodar `setup-mcp-connectors` nem `inject-mcp-connector.cjs`:** regravam o caminho pessoal nas configurações MCP do repositório.

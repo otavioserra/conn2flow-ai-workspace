@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-153 executada: índice da inbox gravado sob a mesma trava por mdd-client e mdd-hub, e leitura pela metade detectada. Faltam revisão, CI e homologação."
+summary_short: "REQ-153 executada: índice da inbox gravado sob a mesma trava por mdd-client e mdd-hub, e leitura pela metade detectada. Revisão favorável e CIs verdes; falta a homologação."
 request: "REQ-153"
 ---
 
@@ -19,7 +19,8 @@ request: "REQ-153"
 - [x] Garantir escrita atômica (`temp + os.replace` sob lock) nos escritores Python da inbox em `tools/mdd-client/src/` e `tools/mdd-hub/src/`.
 - [x] Implementar validação estrutural contra leitura parcial/truncada de `memory/raw/inbox/index.md` sem quebrar testes de retry existentes.
 - [x] Cobrir truncamento parcial e concorrência em `tools/mdd-client/tests/` e `tools/mdd-hub/tests/` (`pytest >= 95%`, `ruff` 0 erros).
-- [ ] Revisão independente favorável e MDD Python CI 4/4 verde.
+- [x] Revisão independente favorável na rodada 2.
+- [x] Commit `48b3abb`, com CIs verdes: [MDD Python 51799481093](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481093), 4 de 4 jobs, e [Node CI 51799481029](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481029), 11 de 11.
 - [ ] Homologação humana (Otávio).
 
 ## Inventário (antes da mudança)
@@ -72,7 +73,7 @@ Os testes usaram só pastas temporárias. A inbox real não foi tocada. Os teste
 - **Alarme falso** (2 s e um aviso, sem perda) continua possível em índice legítimo, quando há algo a gravar: última linha sem quebra; lista sem notas com dois ou mais recibos novos; só o título com três ou mais recibos; lista com linha em branco no fim quando um recibo saiu; cerca ou comentário deixado aberto; régua `---` no topo seguida de uma linha como `Nota: texto`. São iguais a um corte, e na dúvida preferimos o aviso à perda.
 - Trava abandonada por processo morto continua exigindo remoção manual. O Hub espera por ela cerca de 31 a 34 s e falha com erro claro, guardando o recibo. Essa espera se soma por fonte alterada: cinco fontes levam perto de três minutos no mesmo ciclo.
 - O Core em PHP não espera a trava: pode recusar um comando no instante em que o Hub grava. A versão lida grava por arquivo temporário e troca. A correção do Core que preserva as notas da inbox ainda não está na `main` dele: nessa versão, `memory:index` troca o índice da inbox por uma tabela genérica e as notas se perdem. Isso não se resolve aqui.
-- Python 3.11 não foi testado aqui: fica para a CI.
+- Python 3.11 só foi testado na CI publicada (fim do lote).
 - Tabela genérica do Core (`# Index — inbox`) cortada entre linhas, com recibo novo, ainda perde em silêncio as notas abaixo dela. É raro, porque o Core troca o arquivo de uma vez.
 - Uma referência manual idêntica a uma entrada, como última linha sem quebra, é retirada do texto e mostrada no aviso.
 - No Hub, falta teste direto para "linha em branco sobrando em lista em dia".
@@ -97,8 +98,19 @@ Favorável com ressalvas: uma regressão obrigatória, cortes detectáveis que p
 | Testes novos da REQ, somadas as rodadas | 131 |
 | Mutações (Ubuntu), sem os testes que comparam os gêmeos | 46 de 46 detectadas; três exigiram reforço nos testes desta rodada |
 
-Faltam a nova revisão, a CI (que também cobre Python 3.11) e a homologação.
-
 ## Revisão independente · rodada 2 (25/12/2026)
 
 **Parecer favorável**, informado pela coordenação: nenhuma posição nova de perda no corte byte a byte, 1354 aprovados e 3 pulados no Ubuntu e 131 testes novos aprovados no Windows.
+
+## CI publicada · 25/12/2026
+
+[MDD Python 51799481093](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481093) (4 de 4 jobs) e [Node CI 51799481029](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51799481029) (11 de 11 jobs) verdes em `48b3abb`, na primeira execução.
+
+| MDD Python | Aprovados / falhas / pulados | Cobertura |
+| --- | --- | --- |
+| Ubuntu, Python 3.11 | 1353 / 0 / 4 | 96,58% |
+| Ubuntu, Python 3.12 | 1354 / 0 / 3 | 96,58% |
+| Windows, Python 3.11 | 1356 / 0 / 1 | 96,72% |
+| Windows, Python 3.12 | 1357 / 0 / 0 | 96,72% |
+
+Retorno: [REP-042](../../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).

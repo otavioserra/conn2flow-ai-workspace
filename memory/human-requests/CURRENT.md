@@ -1,24 +1,21 @@
 # Requisição Atual
 
-## Onda 11 · Trava PowerShell & `FEAT-047`, Fonte Única (`FEAT-044`), Inbox Atômica (`FEAT-045`) e Sanitização (`FEAT-038`)
+## Onda 11 · encerrada tecnicamente em 25/12/2026
 
-* **Status**: aprovada via [DEC-010](../decisions/DECISION-LOG.md) em 25/12/2026, pronta para acionamento do Arquiteto de Execução (base `4e4ecd6`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B (apenas matriz; rollout aos satélites + `FEAT-050` reservados para a Onda 12). Regras no [guia da Onda 11](onda-11-trava-fonte-unica-inbox-sanitizacao/README.md).
+Trava em PowerShell, fonte única dos guias, índice da inbox e sanitização de caminhos, só na matriz. Aprovada na [DEC-010](../decisions/DECISION-LOG.md). Último commit de código: `f54fa3b`. Resultado, CIs, decisões e roteiro manual: [REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md). Aguarda homologação de Otávio.
 
-| Etapa | Requisição | Lote | Frente |
-| --- | --- | --- | --- |
-| 1 | [REQ-151](onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) | [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) | Trava PowerShell (3 fugas) e `FEAT-047` (`pwsh 7` + presença da trava) |
-| 1 | [REQ-152](onda-11-trava-fonte-unica-inbox-sanitizacao/req-152.md) | [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) | Fonte única para kits, contagens e versões na matriz (`FEAT-044`) |
-| 1 | [REQ-153](onda-11-trava-fonte-unica-inbox-sanitizacao/req-153.md) | [BATCH-155](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) | Blindagem contra leitura truncada da inbox (`FEAT-045`) |
-| 2 | [REQ-154](onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) | [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) | Sanitização de skills, templates, `mcp-hub`, scripts e `mdd doctor` (`FEAT-038`) |
+| Requisição | Lote | Frente |
+| --- | --- | --- |
+| [REQ-151](onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) | [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) | Trava em PowerShell e instaladores no PowerShell 7 (`FEAT-047`) |
+| [REQ-152](onda-11-trava-fonte-unica-inbox-sanitizacao/req-152.md) | [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) | Fonte única de skills e versões (`FEAT-044`) |
+| [REQ-153](onda-11-trava-fonte-unica-inbox-sanitizacao/req-153.md) | [BATCH-155](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) | Índice da inbox contra leitura cortada (`FEAT-045`) |
+| [REQ-154](onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) | [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) | Sanitização de caminhos (`FEAT-038`) |
 
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 11 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-042`).
+**Próxima ação (Master):** responder às decisões do REP-042, seção 2, e abrir a Onda 12, já reservada na DEC-010 para levar aos satélites o `FEAT-050`, o `FEAT-040`, o `FEAT-026` e os kits e skills atualizados. Nenhuma requisição está aberta para execução.
 
 ## Onda 10 · encerrada tecnicamente em 24/12/2026
 
-[REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) a [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) / `BATCH-149` a `BATCH-152` publicadas em `4e4ecd6`, com Node CI 11/11, MDD Python 4/4 e [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Aguarda homologação de Otávio.
+[REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) a [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md), com [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Aguarda homologação de Otávio.
 
 ## Onda 9 · encerrada tecnicamente em 24/12/2026
 
@@ -35,7 +32,7 @@ Fila única: [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md). Ela não bloquei
 
 ## Histórico
 
-Ondas de 21/12 a 24/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
+Ondas de 21/12 a 25/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
 
 - [CURRENT.md integral até 24/12/2026](archive/original/CURRENT-f9a7e1505689.md)
 - [Requisições](index.md) e [arquivo](archive/index.md)

@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "REQ-154 executada: nenhum arquivo rastreado traz o nome de usuário e o verificador não tem exceções. Faltam revisão, CI, homologação e a conferência dos clientes MCP."
+summary_short: "REQ-154 executada: nenhum arquivo rastreado traz o nome de usuário e o verificador não tem exceções. Revisão favorável. CIs verdes. Faltam a conferência dos clientes MCP e a homologação."
 request: "REQ-154"
 ---
 
@@ -20,7 +20,10 @@ request: "REQ-154"
 - [x] Sanitizar `AGENTS.md`/`GEMINI.md` nos templates PT-BR/EN e validar `check-agent-rules.cjs`.
 - [x] Neutralizar caminhos fixos em `mcp-hub/src/` (recompilando `mcp-hub/dist/`) e corrigir `mdd doctor` em `tools/mdd-client/src/` + scripts remanescentes.
 - [x] Remover exceções legadas de `scripts/tests/check-public-paths.cjs`, atualizar testes e aprovar `check-public-paths.cjs --user $env:USERNAME`.
-- [ ] Revisão independente favorável e Node CI + MDD Python CI verdes.
+- [x] Revisão independente favorável na rodada 2.
+- [x] Commits `93abebb` (133 arquivos) e `f54fa3b` (5 configurações MCP), no mesmo push.
+- [x] CIs verdes em `f54fa3b`: [Node CI 51809604726](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604726) e [MDD Python 51809604820](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604820).
+- [ ] Conferência dos clientes MCP (Otávio).
 - [ ] Homologação humana (Otávio).
 
 ## Execução, 25/12/2026
@@ -49,7 +52,7 @@ Antes havia 109 arquivos com o nome, todos em exceção: 21 de skills, 74 de tem
 | `.codex/config.toml` | `.gemini/cd4a.config.json` e `.` | **Relativo não documentado**; só vale aberto na raiz de projeto confiável |
 | `.gemini/mcp_config.json` | `mcp-hub/dist/index.js`, `.gemini/cd4a.config.json` e `.` | O Antigravity documenta outros dois arquivos, não este; quem o lê com certeza é o `mdd doctor` |
 
-**Para reverter:** `git revert <commit das configurações>`. Se for só um cliente, `git checkout 48b3abb -- <arquivo>`. À mão, troque o começo do caminho pelo valor antigo, com o nome real no lugar de `<usuário>`:
+**Para reverter:** `git revert f54fa3b`. Se for só um cliente, `git checkout 48b3abb -- <arquivo>`. À mão, troque o começo do caminho pelo valor antigo, com o nome real no lugar de `<usuário>`:
 
 | Arquivo | Troque | Por |
 | --- | --- | --- |
@@ -131,3 +134,26 @@ Favorável com ressalvas, sem bloqueante, informada pela coordenação. Corrigid
 | `pytest` da CI | 1362 aprovados, 1 pulado, cobertura 96,73% | 1360 aprovados, 3 pulados, cobertura 96,59% |
 
 11 de 11 mutações novas detectadas no Ubuntu, incluídas as quatro da revisão. A do link do venv só é pega onde há links simbólicos, como no Ubuntu. As demais suítes da rodada 1 não foram repetidas: o código que elas cobrem não mudou.
+
+### Parecer da rodada 2
+
+**Favorável**, informado pela coordenação. Dois achados menores foram aceitos por ela como limites:
+
+- Quando a conta e a pasta pessoal têm nomes diferentes, a mensagem do verificador mostra o nome da pasta, embora o cabeçalho do script prometa ocultá-lo.
+- Sem `USERPROFILE` e `HOME` no ambiente, o `mdd doctor` ainda pode gravar caminho absoluto no estado, e `--matrix "~/x"` termina em traceback.
+
+## CI publicada · 25/12/2026
+
+[Node CI 51809604726](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604726) (11 de 11 jobs) e [MDD Python 51809604820](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51809604820) (4 de 4 jobs) verdes em `f54fa3b`, que contém `93abebb`, na primeira execução.
+
+| Verificação na CI (aprovados / falhas / pulados) | Windows | Ubuntu |
+| --- | --- | --- |
+| Verificador de caminhos | 38 / 0 / 0 | 38 / 0 / 0 |
+| `mcp-hub` | 288 / 0 / 0 | 286 / 0 / 2 |
+| Python 3.11 | 1362 / 0 / 1 | 1359 / 0 / 4 |
+| Python 3.12 | 1363 / 0 / 0 | 1360 / 0 / 3 |
+| Cobertura Python | 96,73% | 96,59% |
+
+Com os dois commits publicados, `check-public-paths.cjs --user $env:USERNAME` deu saída 0 no Windows: 3.591 arquivos rastreados, nenhuma ocorrência.
+
+Retorno: [REP-042](../../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).

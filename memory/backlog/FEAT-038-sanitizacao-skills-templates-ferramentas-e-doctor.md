@@ -20,3 +20,9 @@ Escopo previsto para lote próprio (após resolver as 120 divergências pré-exi
 2. Corrigir `AGENTS.md`/`GEMINI.md` nos templates PT/EN.
 3. No `mcp-hub/` (`mcp-hub/src/` e `mcp-hub/dist/`), trocar caminho fixo por variável de ambiente / caminho relativo ao módulo com testes.
 4. Corrigir `mdd doctor` para não regravar o nome de usuário em `.gemini/c2f-infra-state.json`, ajustar utilitários/scripts remanescentes e zerar as exceções em `scripts/tests/check-public-paths.cjs`.
+
+## Situação após a Onda 11 (25/12/2026)
+
+Entregue (`REQ-154` / [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md), commits `93abebb` e `f54fa3b`). Nenhum arquivo rastreado traz o caminho com o nome de usuário, e a lista de exceções do verificador está vazia. Eram 109 arquivos e 4 skills, não 105 e 5. Aguarda a conferência dos clientes MCP e a homologação de Otávio ([REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md)).
+
+**Parte aberta:** os satélites ainda têm as skills antigas (Onda 12), e `setup-mcp-connectors.ps1`, `setup-mcp-connectors.sh` e `inject-mcp-connector.cjs` ainda regravam o caminho pessoal se forem executados.

@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Três fugas PowerShell fechadas, instaladores .ps1 funcionam a partir do pwsh 7 e verificador exige a trava. Revisão favorável; faltam CI e homologação."
+summary_short: "Três fugas PowerShell fechadas, instaladores .ps1 funcionam a partir do pwsh 7 e verificador exige a trava. Revisão favorável e CI verde; falta a homologação."
 request: "REQ-151"
 ---
 
@@ -21,12 +21,12 @@ request: "REQ-151"
 - [x] Fazer `scripts/tests/check-installers-memory.cjs` exigir presença do registro da trava nos kits protegidos.
 - [x] Validar testes (`check-pre-tool-guard.test.cjs` + `check-installers-memory.cjs` sob `pwsh 7` + mutação).
 - [x] Revisão independente favorável, com ressalvas ajustadas na rodada 2.
-- [ ] Node CI verde.
+- [x] Commit `701b150`, com Node CI verde: [Node CI 51797846667](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51797846667). A MDD Python não dispara para estes arquivos.
 - [ ] Homologação humana (Otávio).
 
 ## Rodada 1 · Executor A (25/12/2026)
 
-Base `4e4ecd6`. Sem commit, CI nem deploy.
+Base `4e4ecd6`. Publicado depois, em `701b150`. Sem deploy.
 
 ### Decisões
 
@@ -122,3 +122,15 @@ Mais 250 comandos aleatórios, com comentários, nos três motores: 0 divergênc
 ## Revisão independente · rodada 2 (25/12/2026)
 
 **Parecer favorável**, informado pela coordenação: 0 fugas e 0 falsos positivos em 3.966 comandos válidos com comentário `#` conferidos no PowerShell 5.1, e 0 divergência entre `.ps1` e `.sh` em 8.000.
+
+## CI publicada · 25/12/2026
+
+[Node CI 51797846667](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51797846667) verde em `701b150`, 11 de 11 jobs, na primeira execução.
+
+| Verificação na CI (aprovados / falhas / pulados) | Windows | Ubuntu |
+| --- | --- | --- |
+| Suíte da trava | 59 / 0 / 3 | 43 / 0 / 6 |
+| Instaladores, matriz | 56 / 0 / 0, em `ps1` e em `sh` | 56 / 0 / 0, em `sh` |
+| Instaladores, complementares | 94 / 0 / 0, em `ps1` e em `sh` | 94 / 0 / 0, em `sh` |
+
+Retorno: [REP-042](../../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md).
