@@ -205,8 +205,9 @@ function activate(context) {
             progressTitle: showProgress ? localizationManager_1.LocalizationManager.t('command.progressTitle', { label: name }) : undefined
         });
     };
+    const terminalCwd = () => workspaceLocator_1.WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     const runInTerminal = (command, ...options) => {
-        const cwd = workspaceLocator_1.WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+        const cwd = terminalCwd();
         if (cwd)
             startCommand({ command, cwd }, ...options);
     };
@@ -405,13 +406,16 @@ function activate(context) {
         treeProvider.collapseAll();
     }), 
     // Custom Actions Commands (Plug & Play!)
-    vscode.commands.registerCommand('conn2flow.custom.runTerminal', (cmd) => {
+    vscode.commands.registerCommand('conn2flow.custom.runTerminal', (cmd, impact) => {
         if (cmd) {
             if (!vscode.workspace.isTrusted) {
                 vscode.window.showWarningMessage(localizationManager_1.LocalizationManager.t('custom.trustRequired'));
                 return;
             }
-            runInTerminal(cmd, 'Conn2Flow Custom Action', 'destructive', customActionsManager_1.CustomActionsManager.getManifestPath());
+            const cwd = terminalCwd();
+            // O comando vem do repositório: é mostrado antes de rodar, mesmo quando declarado como leitura.
+            if (cwd)
+                startCommand({ command: cmd, cwd, form: true }, 'Conn2Flow Custom Action', (0, customActionsManager_1.customActionImpact)(impact), customActionsManager_1.CustomActionsManager.getManifestPath());
         }
     }), vscode.commands.registerCommand('conn2flow.custom.openFile', (filePath) => {
         if (filePath) {
@@ -515,7 +519,17 @@ function activate(context) {
     }), vscode.commands.registerCommand('conn2flow.docker.logsPhp', () => {
         logFollowManager_1.LogFollowManager.togglePhpLogs(refreshAll);
     }), vscode.commands.registerCommand('conn2flow.docker.truncatePhpLog', () => {
-        runInTerminal('docker exec conn2flow-app bash -c "truncate -s 0 /var/log/php_errors.log"', localizationManager_1.LocalizationManager.t('diagnostics.truncatePhp'), 'destructive', 'conn2flow-app:/var/log/php_errors.log');
+        const cwd = terminalCwd();
+        if (!cwd)
+            return;
+        const docker = (0, executableLocator_1.findExecutable)('docker');
+        if (!docker)
+            return void vscode.window.showErrorMessage(localizationManager_1.LocalizationManager.t('diagnostics.dockerMissing'));
+        const launcher = (0, executableLocator_1.findExecutable)('php') ?? (0, executableLocator_1.findExecutable)('powershell') ?? (0, executableLocator_1.findExecutable)('pwsh');
+        if (!launcher)
+            return void vscode.window.showErrorMessage(localizationManager_1.LocalizationManager.t('diagnostics.launcherMissing'));
+        const args = ['exec', 'conn2flow-app', 'truncate', '-s', '0', '/var/log/php_errors.log'];
+        startCommand({ command: `docker ${args.join(' ')}`, process: { file: docker, args, launcher }, cwd }, localizationManager_1.LocalizationManager.t('diagnostics.truncatePhp'), 'destructive', 'conn2flow-app:/var/log/php_errors.log');
     }), 
     // Manager & Core Commands
     vscode.commands.registerCommand('conn2flow.manager.updateAll', () => {

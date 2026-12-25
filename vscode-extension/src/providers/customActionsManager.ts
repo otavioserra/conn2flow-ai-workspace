@@ -1,11 +1,14 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
+import { CommandImpact } from './commandRunner';
 import { LocalizationManager } from './localizationManager';
 
 export interface CustomActionItem {
   label: string;
   command?: string;
+  /** `read` (ou `read-only`), `remote` ou `destructive`. Ausente ou desconhecido vale `destructive`. */
+  impact?: string;
   type?: 'terminal' | 'file';
   path?: string;
   icon?: string;
@@ -15,6 +18,12 @@ export interface CustomActionItem {
 export interface CustomActionsManifest {
   title?: string;
   actions: CustomActionItem[];
+}
+
+/** Só a ação declarada como leitura pode ser repetida pelo VS Code; na dúvida, vale a regra mais rígida. */
+export function customActionImpact(declared: unknown): CommandImpact {
+  if (declared === 'read' || declared === 'read-only') return 'read-only';
+  return declared === 'remote' ? 'remote' : 'destructive';
 }
 
 export class CustomActionsManager {
@@ -113,10 +122,19 @@ export class CustomActionsManager {
       title: '⚡ Ações Locais do Projeto',
       actions: [
         {
+          label: '📋 Listar Worktrees',
+          icon: 'list-unordered',
+          description: 'Só leitura: pode ser repetida pelo VS Code sem nova confirmação',
+          type: 'terminal',
+          impact: 'read',
+          command: 'git worktree list'
+        },
+        {
           label: '🌿 Sincronizar Todos os Worktrees',
           icon: 'git-branch',
           description: 'Atualiza o estado e variáveis de ambiente em múltiplos worktrees locais',
           type: 'terminal',
+          impact: 'destructive',
           command: 'powershell -NoProfile -Command "Write-Host \'Sincronizando worktrees locais...\' -ForegroundColor Cyan"'
         },
         {
@@ -124,6 +142,7 @@ export class CustomActionsManager {
           icon: 'trash',
           description: 'Remove arquivos temporários e caches de build',
           type: 'terminal',
+          impact: 'destructive',
           command: 'powershell -NoProfile -Command "Write-Host \'Limpando caches temporários...\' -ForegroundColor Green"'
         },
         {

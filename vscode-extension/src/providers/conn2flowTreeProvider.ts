@@ -260,7 +260,7 @@ export class Conn2FlowTreeProvider implements vscode.TreeDataProvider<Conn2FlowT
         action.icon || (action.type === 'file' ? 'file-code' : 'play'),
         `**${action.label}**\n\n${action.description || LocalizationManager.t('tooltip.custom.action')}`,
         undefined,
-        [action.type === 'file' ? action.path : action.command]
+        action.type === 'file' ? [action.path] : [action.command, action.impact]
       ));
       children.push(this.leaf('custom.edit', 'conn2flow.custom.editManifest', 'edit'));
       result.push(this.section('section.custom', 'custom', 'star', children));

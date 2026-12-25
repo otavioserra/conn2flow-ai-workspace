@@ -1,10 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CustomActionsManager = void 0;
+exports.customActionImpact = customActionImpact;
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
 const localizationManager_1 = require("./localizationManager");
+/** Só a ação declarada como leitura pode ser repetida pelo VS Code; na dúvida, vale a regra mais rígida. */
+function customActionImpact(declared) {
+    if (declared === 'read' || declared === 'read-only')
+        return 'read-only';
+    return declared === 'remote' ? 'remote' : 'destructive';
+}
 class CustomActionsManager {
     static watcher;
     static getManifestPath() {
@@ -83,10 +90,19 @@ class CustomActionsManager {
             title: '⚡ Ações Locais do Projeto',
             actions: [
                 {
+                    label: '📋 Listar Worktrees',
+                    icon: 'list-unordered',
+                    description: 'Só leitura: pode ser repetida pelo VS Code sem nova confirmação',
+                    type: 'terminal',
+                    impact: 'read',
+                    command: 'git worktree list'
+                },
+                {
                     label: '🌿 Sincronizar Todos os Worktrees',
                     icon: 'git-branch',
                     description: 'Atualiza o estado e variáveis de ambiente em múltiplos worktrees locais',
                     type: 'terminal',
+                    impact: 'destructive',
                     command: 'powershell -NoProfile -Command "Write-Host \'Sincronizando worktrees locais...\' -ForegroundColor Cyan"'
                 },
                 {
@@ -94,6 +110,7 @@ class CustomActionsManager {
                     icon: 'trash',
                     description: 'Remove arquivos temporários e caches de build',
                     type: 'terminal',
+                    impact: 'destructive',
                     command: 'powershell -NoProfile -Command "Write-Host \'Limpando caches temporários...\' -ForegroundColor Green"'
                 },
                 {

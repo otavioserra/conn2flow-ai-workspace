@@ -5,6 +5,7 @@ const childProcess = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { prepareShellSingleUse } = require('../out/providers/singleUse.js');
 
 /**
  * REQ-126: a trava recusa antes de o sistema receber o pedido. Os alvos são caminhos
@@ -26,7 +27,7 @@ test('todo arquivo de teste carrega a trava na primeira linha, e npm test a repe
 });
 
 test('PHP, shells, gh, ssh, Docker e o CLI do Core são recusados por qualquer função', () => {
-  for (const name of ['git', 'hub', 'mdd', 'launcher']) guard.permit(name);
+  for (const name of ['git', 'hub', 'mdd', 'launcher', 'shell']) guard.permit(name);
   for (const name of ['php.exe', 'bash.exe', 'sh', 'powershell.exe', 'pwsh', 'cmd.exe', 'wsl.exe', 'gh.exe', 'ssh.exe', 'docker.exe', 'c2f', 'release.sh', 'code.cmd', 'taskkill.exe']) {
     const file = missing(name);
     const options = { cwd: os.tmpdir() };
@@ -108,6 +109,30 @@ test('o lançador de execução única só passa com roteiro temporário e sem c
   for (const [label, [file, args]] of Object.entries(cases)) refuses(() => childProcess.spawnSync(file, args, { cwd }), label);
   refuses(() => childProcess.spawnSync(php, [launcher, good, 'x'], { cwd: __dirname }), 'fora do temporário');
   assert.equal(childProcess.spawnSync(php, [launcher, good, 'x'], { cwd }).error?.code, 'ENOENT', 'o caso permitido chega ao sistema');
+});
+
+test('shell só roda o comando previsto da suíte, em pasta temporária', () => {
+  assert.ok(guard.SHELLS.length > 0);
+  for (const { file, syntax, args } of guard.SHELLS) {
+    const command = guard.SHELL_COMMANDS[syntax];
+    for (const [line, cwd] of [['docker ps', os.tmpdir()], [`docker ps; ${command}`, os.tmpdir()], [`${command}; docker ps`, os.tmpdir()], [command, __dirname]]) {
+      refuses(() => childProcess.spawnSync(file, [...args, line], { cwd }), `${file} ${line}`);
+    }
+    refuses(() => childProcess.spawnSync(file, [command], { cwd: os.tmpdir() }), `${file} sem as opções`);
+    // A guarda de verdade passa pela trava; com qualquer trecho a mais, não.
+    const { commandLine, discard } = prepareShellSingleUse({ command, syntax, refusal: "recusa d'água" });
+    discard();
+    const separator = syntax === 'cmd' ? ' & ' : '; ';
+    const guarded = commandLine.slice(0, -command.length);
+    for (const line of [`${guarded}echo OUTRO-COMANDO${separator}${command}`, `echo OUTRO-COMANDO${separator}${commandLine}`, `${commandLine}${separator}echo OUTRO-COMANDO`,
+      commandLine.replace('exit 1', `echo OUTRO-COMANDO${separator}exit 1`)]) {
+      assert.notEqual(line, commandLine);
+      refuses(() => childProcess.spawnSync(file, [...args, line], { cwd: os.tmpdir() }), `${file} ${line}`);
+    }
+    // O bilhete já foi descartado: a linha legítima chega ao shell e é recusada por ele.
+    const allowed = childProcess.spawnSync(file, [...args, commandLine], { cwd: os.tmpdir(), windowsVerbatimArguments: syntax !== 'posix' });
+    assert.equal(allowed.status, 1, `${file} ${allowed.stderr}`);
+  }
 });
 
 test('o ambiente herdado pelos processos permitidos bloqueia PHP e transporte remoto', () => {

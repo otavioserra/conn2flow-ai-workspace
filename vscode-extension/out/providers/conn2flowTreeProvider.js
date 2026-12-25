@@ -191,7 +191,7 @@ class Conn2FlowTreeProvider {
         ];
         const custom = customActionsManager_1.CustomActionsManager.getActionsManifest();
         if (custom?.actions.length) {
-            const children = custom.actions.map(action => new Conn2FlowTreeItem(action.label, vscode.TreeItemCollapsibleState.None, action.type === 'file' ? 'conn2flow.custom.openFile' : 'conn2flow.custom.runTerminal', action.icon || (action.type === 'file' ? 'file-code' : 'play'), `**${action.label}**\n\n${action.description || localizationManager_1.LocalizationManager.t('tooltip.custom.action')}`, undefined, [action.type === 'file' ? action.path : action.command]));
+            const children = custom.actions.map(action => new Conn2FlowTreeItem(action.label, vscode.TreeItemCollapsibleState.None, action.type === 'file' ? 'conn2flow.custom.openFile' : 'conn2flow.custom.runTerminal', action.icon || (action.type === 'file' ? 'file-code' : 'play'), `**${action.label}**\n\n${action.description || localizationManager_1.LocalizationManager.t('tooltip.custom.action')}`, undefined, action.type === 'file' ? [action.path] : [action.command, action.impact]));
             children.push(this.leaf('custom.edit', 'conn2flow.custom.editManifest', 'edit'));
             result.push(this.section('section.custom', 'custom', 'star', children));
         }

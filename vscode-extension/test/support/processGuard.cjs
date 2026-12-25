@@ -3,8 +3,9 @@
  *
  * Todo teste carrega este arquivo na primeira linha, e `npm test` o repete por
  * `--require`. Nenhum processo é iniciado sem uma regra liberada por `permit`, e
- * nenhuma regra aceita shell, `gh`, `ssh`, Docker ou o CLI do Core. PHP e PowerShell só
- * passam pelo lançador de execução única, com roteiro em pasta temporária. Uma recusa
+ * nenhuma regra aceita `gh`, `ssh`, o Docker do operador ou o CLI do Core. PHP e PowerShell só
+ * passam pelo lançador de execução única, com roteiro em pasta temporária. Um shell só passa
+ * pela regra `shell`, com um comando que grava uma linha em pasta temporária. Uma recusa
  * faz o arquivo de teste falhar, mesmo que o código testado engula o erro.
  *
  * Evita acidente; não é sandbox contra código hostil. Um processo permitido (Git,
@@ -49,11 +50,38 @@ function temporaryTicket(program, ticket) {
   if (!same(fs.realpathSync.native(path.dirname(path.dirname(ticket))), root)) return false;
   if (!fs.existsSync(ticket)) return true;
   const { file, args } = JSON.parse(fs.readFileSync(ticket, 'utf8'));
+  // O papel do Docker é de um Node copiado para a pasta do teste, que roda o arquivo `exec` de lá.
+  if (/^docker(\.exe)?$/i.test(path.basename(file))) return path.isAbsolute(file) && inside(root, file) && args[0] === 'exec';
   const script = args.find(arg => /\.(php|ps1)$/.test(arg));
   return same(file, program) && !!script && path.isAbsolute(script) && inside(root, script) && !args.some(arg => /^-(r|c|command|encodedcommand)$/i.test(arg));
 }
 
+/** Únicos comandos que a suíte entrega a um shell, atrás da guarda de uso único ou sozinhos. */
+const SHELL_COMMANDS = { posix: 'echo feito >> runs.txt; exit 7', powershell: 'echo feito >> runs.txt; exit 7', cmd: 'echo feito >> runs.txt & exit 7' };
+const SYSTEM32 = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32');
+const SHELLS = (process.platform === 'win32' ? [
+  { file: path.join(SYSTEM32, 'cmd.exe'), syntax: 'cmd', args: ['/d', '/c'] },
+  { file: path.join(SYSTEM32, 'WindowsPowerShell', 'v1.0', 'powershell.exe'), syntax: 'powershell', args: ['-Command'] },
+  // O Git do PATH pode ser o de `cmd`, `bin` ou `mingw64/bin`.
+  ...(GIT ? ['..', '../..'].map(up => ({ file: path.join(path.dirname(GIT), up, 'bin', 'bash.exe'), syntax: 'posix', args: ['-c'] })) : [])
+] : ['/bin/sh', '/bin/bash', '/bin/zsh'].map(file => ({ file, syntax: 'posix', args: ['-c'] }))).filter(shell => fs.existsSync(shell.file));
+/** A guarda inteira de `prepareShellSingleUse`, do começo ao comando; só os textos entre aspas variam. */
+const POSIX_TEXT = String.raw`'(?:[^']|'\\'')*'`;
+const PS_TEXT = String.raw`'(?:[^'\u2018-\u201B]|['\u2018-\u201B]{2})*'`;
+const SHELL_GUARDS = {
+  posix: new RegExp(String.raw`^command mkdir ${POSIX_TEXT} 2>/dev/null \|\| \{ printf '%s\\n' ${POSIX_TEXT} >&2; exit 1; \}; command cat ${POSIX_TEXT}; $`),
+  powershell: new RegExp(String.raw`^try \{ \$null = New-Item -ItemType File -Path ${PS_TEXT} -ErrorAction Stop \} catch \{ Write-Host ${PS_TEXT}; exit 1 \}; Get-Content -LiteralPath ${PS_TEXT} -Encoding UTF8 \| Out-Host; $`),
+  cmd: /^\(\(type "[^"]*" >nul 2>&1 && md "[^"]*" 2>nul\) \|\| \(>&2 echo (?:[^&|<>()^]|\^.)*& exit 1\)\) & type "[^"]*" & $/
+};
+
 const RULES = {
+  shell: ({ file, args, cwd }) => {
+    const shell = SHELLS.find(item => same(item.file, file));
+    if (!shell || !cwd || !inside(os.tmpdir(), cwd) || args.length !== shell.args.length + 1) return false;
+    const line = args.at(-1);
+    const command = SHELL_COMMANDS[shell.syntax];
+    return shell.args.every((arg, index) => args[index] === arg) && (line === command || line.endsWith(command) && SHELL_GUARDS[shell.syntax].test(line.slice(0, -command.length)));
+  },
   /** `resources/run-once.*` da extensão, com PHP ou PowerShell e um roteiro do próprio teste. */
   launcher: ({ file, args, cwd }) => {
     const name = LAUNCHERS[path.basename(file).toLowerCase().replace(/\.exe$/, '')];
@@ -141,7 +169,7 @@ function install() {
   });
 
   return {
-    HUB_ARGS, GIT, refused,
+    HUB_ARGS, GIT, SHELLS, SHELL_COMMANDS, refused,
     permit: name => {
       if (!RULES[name]) throw new Error(`regra desconhecida: ${name}`);
       permitted.add(name);

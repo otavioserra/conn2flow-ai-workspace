@@ -4,7 +4,7 @@ import * as fs from 'fs';
 import { Conn2FlowTreeProvider } from './providers/conn2flowTreeProvider';
 import { ModesManager } from './providers/modesManager';
 import { ProjectsManager } from './providers/projectsManager';
-import { CustomActionsManager } from './providers/customActionsManager';
+import { customActionImpact, CustomActionsManager } from './providers/customActionsManager';
 import { LogFollowManager } from './providers/logFollowManager';
 import { AgentBridgeManager } from './providers/agentBridgeManager';
 import { SddViewModeManager } from './providers/sddViewModeManager';
@@ -236,7 +236,7 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push({ dispose: () => clearInterval(interval) });
 
   const startCommand = (
-    request: Pick<CommandRequest, 'command' | 'process' | 'cwd' | 'review'>,
+    request: Pick<CommandRequest, 'command' | 'process' | 'cwd' | 'review' | 'form'>,
     name = 'Conn2Flow',
     impact: CommandImpact = 'mutating',
     target?: string,
@@ -257,8 +257,10 @@ export function activate(context: vscode.ExtensionContext) {
 
   type CommandOptions = Parameters<typeof startCommand> extends [unknown, ...infer Rest] ? Rest : never;
 
+  const terminalCwd = () => WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+
   const runInTerminal = (command: string, ...options: CommandOptions) => {
-    const cwd = WorkspaceLocator.getCoreRoot() || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    const cwd = terminalCwd();
     if (cwd) startCommand({ command, cwd }, ...options);
   };
 
@@ -500,13 +502,15 @@ export function activate(context: vscode.ExtensionContext) {
     }),
 
     // Custom Actions Commands (Plug & Play!)
-    vscode.commands.registerCommand('conn2flow.custom.runTerminal', (cmd?: string) => {
+    vscode.commands.registerCommand('conn2flow.custom.runTerminal', (cmd?: string, impact?: string) => {
       if (cmd) {
         if (!vscode.workspace.isTrusted) {
           vscode.window.showWarningMessage(LocalizationManager.t('custom.trustRequired'));
           return;
         }
-        runInTerminal(cmd, 'Conn2Flow Custom Action', 'destructive', CustomActionsManager.getManifestPath());
+        const cwd = terminalCwd();
+        // O comando vem do repositório: é mostrado antes de rodar, mesmo quando declarado como leitura.
+        if (cwd) startCommand({ command: cmd, cwd, form: true }, 'Conn2Flow Custom Action', customActionImpact(impact), CustomActionsManager.getManifestPath());
       }
     }),
     vscode.commands.registerCommand('conn2flow.custom.openFile', (filePath?: string) => {
@@ -643,7 +647,14 @@ export function activate(context: vscode.ExtensionContext) {
       LogFollowManager.togglePhpLogs(refreshAll);
     }),
     vscode.commands.registerCommand('conn2flow.docker.truncatePhpLog', () => {
-      runInTerminal('docker exec conn2flow-app bash -c "truncate -s 0 /var/log/php_errors.log"', LocalizationManager.t('diagnostics.truncatePhp'), 'destructive', 'conn2flow-app:/var/log/php_errors.log');
+      const cwd = terminalCwd();
+      if (!cwd) return;
+      const docker = findExecutable('docker');
+      if (!docker) return void vscode.window.showErrorMessage(LocalizationManager.t('diagnostics.dockerMissing'));
+      const launcher = findExecutable('php') ?? findExecutable('powershell') ?? findExecutable('pwsh');
+      if (!launcher) return void vscode.window.showErrorMessage(LocalizationManager.t('diagnostics.launcherMissing'));
+      const args = ['exec', 'conn2flow-app', 'truncate', '-s', '0', '/var/log/php_errors.log'];
+      startCommand({ command: `docker ${args.join(' ')}`, process: { file: docker, args, launcher }, cwd }, LocalizationManager.t('diagnostics.truncatePhp'), 'destructive', 'conn2flow-app:/var/log/php_errors.log');
     }),
 
     // Manager & Core Commands

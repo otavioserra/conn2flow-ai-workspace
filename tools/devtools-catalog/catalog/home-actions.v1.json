@@ -77,7 +77,7 @@
           "view/title"
         ],
         "registeredAt": [
-          "src/extension.ts:492"
+          "src/extension.ts:494"
         ]
       },
       "evidence": "Repinta a árvore e a barra de status."
@@ -114,7 +114,7 @@
           "view/title"
         ],
         "registeredAt": [
-          "src/extension.ts:495"
+          "src/extension.ts:497"
         ]
       },
       "evidence": "Estado de expansão da TreeView."
@@ -151,7 +151,7 @@
           "view/title"
         ],
         "registeredAt": [
-          "src/extension.ts:498"
+          "src/extension.ts:500"
         ]
       },
       "evidence": "Estado de expansão da TreeView."
@@ -185,7 +185,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:530"
+          "src/extension.ts:534"
         ]
       },
       "evidence": "CustomActionsManager grava manifesto de exemplo."
@@ -221,7 +221,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:521"
+          "src/extension.ts:525"
         ]
       },
       "evidence": "Abre o manifesto no editor; sem manifesto, cria o exemplo."
@@ -255,7 +255,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:556"
+          "src/extension.ts:560"
         ]
       },
       "evidence": "QuickPick que pode elevar a autonomia; ModesManager grava CURRENT.md.",
@@ -290,7 +290,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:550"
+          "src/extension.ts:554"
         ]
       },
       "evidence": "ModesManager grava a topologia em CURRENT.md."
@@ -324,7 +324,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:553"
+          "src/extension.ts:557"
         ]
       },
       "evidence": "ModesManager grava a autonomia em CURRENT.md.",
@@ -359,7 +359,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:535"
+          "src/extension.ts:539"
         ]
       },
       "evidence": "Topologia dupla em CURRENT.md."
@@ -393,7 +393,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:538"
+          "src/extension.ts:542"
         ]
       },
       "evidence": "Topologia tríade em CURRENT.md."
@@ -427,7 +427,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:541"
+          "src/extension.ts:545"
         ]
       },
       "evidence": "Autonomia supervisionada em CURRENT.md."
@@ -461,7 +461,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:544"
+          "src/extension.ts:548"
         ]
       },
       "evidence": "Autonomia monitorada em CURRENT.md.",
@@ -496,7 +496,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:547"
+          "src/extension.ts:551"
         ]
       },
       "evidence": "Autonomia headless em CURRENT.md.",
@@ -533,7 +533,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:573"
+          "src/extension.ts:577"
         ]
       },
       "evidence": "SddScopeManager guarda o escopo no estado do workspace."
@@ -569,7 +569,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:581"
+          "src/extension.ts:585"
         ]
       },
       "evidence": "SddViewModeManager alterna código/preview."
@@ -605,7 +605,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:584"
+          "src/extension.ts:588"
         ]
       },
       "evidence": "GardeningManager alterna monitoramento."
@@ -640,7 +640,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:587"
+          "src/extension.ts:591"
         ]
       },
       "evidence": "Executa ai:prune-memories do Core. No Core conferido em 23/12/2026, o comando só mede a memória de execução e avisa se passou dos limites; a extensão o executa com impacto mutating.",
@@ -675,7 +675,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:590"
+          "src/extension.ts:594"
         ]
       },
       "evidence": "GardeningManager cria a requisição e, se o operador escolher na lista, insere o ponteiro no topo de CURRENT.md.",
@@ -709,7 +709,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:593"
+          "src/extension.ts:597"
         ]
       },
       "evidence": "Abre CURRENT.md do escopo ativo.",
@@ -743,7 +743,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:596"
+          "src/extension.ts:600"
         ]
       },
       "evidence": "Abre SPEC.md do escopo ativo.",
@@ -777,7 +777,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:599"
+          "src/extension.ts:603"
         ]
       },
       "evidence": "Abre o checklist de validação do escopo ativo.",
@@ -811,7 +811,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:602"
+          "src/extension.ts:606"
         ]
       },
       "evidence": "Lista human-requests.",
@@ -845,7 +845,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:605"
+          "src/extension.ts:609"
         ]
       },
       "evidence": "Lista implementation.",
@@ -879,7 +879,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:611"
+          "src/extension.ts:615"
         ]
       },
       "evidence": "Lista decisions.",
@@ -913,7 +913,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:614"
+          "src/extension.ts:618"
         ]
       },
       "evidence": "Lista handoffs.",
@@ -950,7 +950,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:619"
+          "src/extension.ts:623"
         ]
       },
       "evidence": "AgentBridgeManager inicia um agente no terminal.",
@@ -986,7 +986,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:622"
+          "src/extension.ts:626"
         ]
       },
       "evidence": "Copia o prompt do Executor (agentPromptPolicy) para a área de transferência."
@@ -1020,7 +1020,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:625"
+          "src/extension.ts:629"
         ]
       },
       "evidence": "Cria o handoff corrente se ausente e o abre."
@@ -1055,7 +1055,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:628"
+          "src/extension.ts:632"
         ]
       },
       "evidence": "AgentBridgeManager.notifyArchitect abre o handoff corrente, mostra a visão de controle de versão e um aviso local na barra de status.",
@@ -1092,7 +1092,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:631"
+          "src/extension.ts:635"
         ]
       },
       "evidence": "HubTaskWatcher liga/desliga observadores de arquivo; não consulta o Hub."
@@ -1126,7 +1126,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:636"
+          "src/extension.ts:640"
         ]
       },
       "evidence": "Lista contêineres; a extensão rotula como mutating por padrão.",
@@ -1162,7 +1162,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:639"
+          "src/extension.ts:643"
         ]
       },
       "evidence": "LogFollowManager segue log em terminal."
@@ -1197,7 +1197,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:642"
+          "src/extension.ts:646"
         ]
       },
       "evidence": "LogFollowManager segue log em terminal."
@@ -1232,7 +1232,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:645"
+          "src/extension.ts:649"
         ]
       },
       "evidence": "Trunca o log PHP do contêiner com impacto destructive."
@@ -1267,7 +1267,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:850"
+          "src/extension.ts:861"
         ]
       },
       "evidence": "Lê log da VM do alvo por terminal (read-only)."
@@ -1302,7 +1302,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:851"
+          "src/extension.ts:862"
         ]
       },
       "evidence": "Lê log da VM do alvo por terminal (read-only)."
@@ -1337,7 +1337,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:852"
+          "src/extension.ts:863"
         ]
       },
       "evidence": "Seletor que delega a vm.logsPhp ou vm.logsNginx."
@@ -1372,7 +1372,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:650"
+          "src/extension.ts:661"
         ]
       },
       "evidence": "Pipeline do sistema, exclusivo. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewCoreUpdate).",
@@ -1408,7 +1408,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:653"
+          "src/extension.ts:664"
         ]
       },
       "evidence": "Executa resources:sync do Core, exclusivo, impacto mutating: compila os recursos em Data.json e publica os assets em dist/ da máquina local, sem formulário."
@@ -1443,7 +1443,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:656"
+          "src/extension.ts:667"
         ]
       },
       "evidence": "Reconstrói CSS do projeto alvo no banco indicado pelo .env da pasta ou, em projeto SSH remoto sem esse .env, dentro do servidor. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewProjectCommand).",
@@ -1478,7 +1478,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:661"
+          "src/extension.ts:672"
         ]
       },
       "evidence": "Auditoria de CSS do alvo, impacto read-only. Em projeto SSH, a leitura roda dentro do servidor."
@@ -1512,7 +1512,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:668"
+          "src/extension.ts:679"
         ]
       },
       "evidence": "ProjectsManager grava o alvo em environment.json."
@@ -1546,7 +1546,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:699"
+          "src/extension.ts:710"
         ]
       },
       "evidence": "Deploy do alvo com impacto remote. O formulário mostra a pasta de origem e o endereço do site; destino desconhecido ou alterado é recusado (reviewProjectCommand).",
@@ -1582,7 +1582,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:704"
+          "src/extension.ts:715"
         ]
       },
       "evidence": "Envia o Core ao alvo; o destino depende do environment.json. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewProjectCommand).",
@@ -1618,7 +1618,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:709"
+          "src/extension.ts:720"
         ]
       },
       "evidence": "Sincronização avulsa de arquivos do alvo. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewProjectCommand).",
@@ -1653,7 +1653,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:714"
+          "src/extension.ts:725"
         ]
       },
       "evidence": "Deploy de projeto escolhido com impacto remote. O formulário mostra a pasta de origem e o endereço do site; destino desconhecido ou alterado é recusado (reviewProjectCommand).",
@@ -1689,7 +1689,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:720"
+          "src/extension.ts:731"
         ]
       },
       "evidence": "Update-all do alvo. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewProjectCommand). Avisa sobre o modo manutenção.",
@@ -1725,7 +1725,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:725"
+          "src/extension.ts:736"
         ]
       },
       "evidence": "Update-all de projeto escolhido. Formulário com origem e destino, caixa obrigatória e releitura do destino após a confirmação (reviewProjectCommand). Avisa sobre o modo manutenção.",
@@ -1762,7 +1762,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:681"
+          "src/extension.ts:692"
         ]
       },
       "evidence": "ProjectConflictsManager lista e resolve choques (projectConflictsPolicy). Recusa mais de um Core possível ou environment.json de outro Core.",
@@ -1800,7 +1800,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:684"
+          "src/extension.ts:695"
         ]
       },
       "evidence": "Editor isolado que grava environment.json ao salvar."
@@ -1834,7 +1834,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:687"
+          "src/extension.ts:698"
         ]
       },
       "evidence": "Remove o projeto do environment.json após modal.",
@@ -1872,7 +1872,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:693"
+          "src/extension.ts:704"
         ]
       },
       "evidence": "Editor isolado do projeto escolhido."
@@ -1906,7 +1906,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:731"
+          "src/extension.ts:742"
         ]
       },
       "evidence": "Cadastra projeto em environment.json."
@@ -1940,7 +1940,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:734"
+          "src/extension.ts:745"
         ]
       },
       "evidence": "Cria estrutura de projeto satélite."
@@ -1976,7 +1976,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:737"
+          "src/extension.ts:748"
         ]
       },
       "evidence": "Clona repositórios ausentes com o Git executado diretamente, em sequência e cancelável, após escolha na lista."
@@ -2010,7 +2010,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:859"
+          "src/extension.ts:870"
         ]
       },
       "evidence": "Deploy de outro projeto com impacto remote. O formulário mostra a pasta de origem e o endereço do site; destino desconhecido ou alterado é recusado (reviewProjectCommand).",
@@ -2045,7 +2045,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:865"
+          "src/extension.ts:876"
         ]
       },
       "evidence": "Mesmo handler de projects.scaffoldProject."
@@ -2079,7 +2079,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:868"
+          "src/extension.ts:879"
         ]
       },
       "evidence": "Mesmo handler de projects.addNew."
@@ -2115,7 +2115,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:871"
+          "src/extension.ts:882"
         ]
       },
       "evidence": "Mesmo handler de projects.cloneRepository."
@@ -2146,7 +2146,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:740"
+          "src/extension.ts:751"
         ]
       },
       "evidence": "Confere a presença de repositórios adjacentes."
@@ -2180,7 +2180,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:751"
+          "src/extension.ts:762"
         ]
       },
       "evidence": "Mescla o template do Core no environment.json ativo.",
@@ -2212,7 +2212,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:754"
+          "src/extension.ts:765"
         ]
       },
       "evidence": "Abre o template de environment do Core."
@@ -2245,7 +2245,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:757"
+          "src/extension.ts:768"
         ]
       },
       "evidence": "Abre o environment.json ativo.",
@@ -2281,7 +2281,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:762"
+          "src/extension.ts:773"
         ]
       },
       "evidence": "Executa ai:sync do Core. No Core conferido em 23/12/2026, o comando só lê as pastas de skills, valida os contratos e mostra uma tabela.",
@@ -2317,7 +2317,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:768"
+          "src/extension.ts:779"
         ]
       },
       "evidence": "Script com força distribui skills a todos os repositórios. Formulário com a matriz e cada repositório atingido, lidos do próprio script (reviewDistribution).",
@@ -2353,7 +2353,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:765"
+          "src/extension.ts:776"
         ]
       },
       "evidence": "Mesmo comando de ai.sync.",
@@ -2389,7 +2389,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:787"
+          "src/extension.ts:798"
         ]
       },
       "evidence": "Mesmo comando de ai.sync, que no Core conferido em 23/12/2026 só valida: aqui o rótulo corresponde.",
@@ -2421,7 +2421,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:790"
+          "src/extension.ts:801"
         ]
       },
       "evidence": "Abre o playbook multiagente localizado."
@@ -2452,7 +2452,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:793"
+          "src/extension.ts:804"
         ]
       },
       "evidence": "Abre o catálogo de skills localizado."
@@ -2483,7 +2483,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:796"
+          "src/extension.ts:807"
         ]
       },
       "evidence": "Abre AGENTS.md."
@@ -2514,7 +2514,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:799"
+          "src/extension.ts:810"
         ]
       },
       "evidence": "Abre GEMINI.md."
@@ -2545,7 +2545,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:804"
+          "src/extension.ts:815"
         ]
       },
       "evidence": "Guia do painel."
@@ -2576,7 +2576,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:837"
+          "src/extension.ts:848"
         ]
       },
       "evidence": "Busca entre documentos Markdown e abre o escolhido."
@@ -2607,7 +2607,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:807"
+          "src/extension.ts:818"
         ]
       },
       "evidence": "Índice da documentação."
@@ -2638,7 +2638,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:834"
+          "src/extension.ts:845"
         ]
       },
       "evidence": "Roteiro de evolução."
@@ -2669,7 +2669,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:816"
+          "src/extension.ts:827"
         ]
       },
       "evidence": "Guia rápido de CLI e MCP."
@@ -2700,7 +2700,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:819"
+          "src/extension.ts:830"
         ]
       },
       "evidence": "Mesmo destino de ai.openPlaybook."
@@ -2733,7 +2733,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:822"
+          "src/extension.ts:833"
         ]
       },
       "evidence": "Rótulo Tailwind, mas abre a arquitetura de agente duplo.",
@@ -2765,7 +2765,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:810"
+          "src/extension.ts:821"
         ]
       },
       "evidence": "Mesmo destino de docs.openDevToolsGuide."
@@ -2796,7 +2796,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:813"
+          "src/extension.ts:824"
         ]
       },
       "evidence": "Guia de publicação, somente PT-BR."
@@ -2827,7 +2827,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:825"
+          "src/extension.ts:836"
         ]
       },
       "evidence": "Arquitetura de agente duplo e tríade."
@@ -2860,7 +2860,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:828"
+          "src/extension.ts:839"
         ]
       },
       "evidence": "Rótulo Docker, mas abre o guia rápido de CLI e MCP.",
@@ -2894,7 +2894,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:831"
+          "src/extension.ts:842"
         ]
       },
       "evidence": "Rótulo Recursos e SQL, mas abre o catálogo de skills.",
@@ -2930,7 +2930,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:608"
+          "src/extension.ts:612"
         ]
       },
       "evidence": "BacklogManager navega e, após o Intake Gate modal, copia prompt de promoção.",
@@ -2967,7 +2967,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:874"
+          "src/extension.ts:885"
         ]
       },
       "evidence": "LocalizationManager altera o idioma da extensão."
@@ -3001,7 +3001,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:878"
+          "src/extension.ts:889"
         ]
       },
       "evidence": "Consulta a permissão do usuário no repositório GitHub (classifyViewerPermission)."
@@ -3037,7 +3037,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:881"
+          "src/extension.ts:892"
         ]
       },
       "evidence": "Prepara rascunho de release do Gestor (releasePolicy). O rascunho é salvo no estado do workspace antes de o formulário abrir.",
@@ -3074,7 +3074,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:884"
+          "src/extension.ts:895"
         ]
       },
       "evidence": "Prepara rascunho de release do instalador (releasePolicy). O rascunho é salvo no estado do workspace antes de o formulário abrir.",
@@ -3111,7 +3111,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:887"
+          "src/extension.ts:898"
         ]
       },
       "evidence": "Gate evaluateReleaseGate + modal final antes de publicar tag. Só segue no Core em que o rascunho foi preparado e recusa mensagem inválida.",
@@ -3148,7 +3148,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:890"
+          "src/extension.ts:901"
         ]
       },
       "evidence": "Gate evaluateReleaseGate + modal final antes de publicar tag. Só segue no Core em que o rascunho foi preparado e recusa mensagem inválida.",
@@ -3182,7 +3182,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:893"
+          "src/extension.ts:904"
         ]
       },
       "evidence": "Abre a página de Actions derivada do remoto (githubRepositoryUrl).",
@@ -3218,7 +3218,7 @@
         "enablementKeys": [],
         "surfaces": [],
         "registeredAt": [
-          "src/extension.ts:572"
+          "src/extension.ts:576"
         ]
       },
       "evidence": "MddConflictsManager resolve conflitos de skills com confirmação modal."
@@ -3937,14 +3937,14 @@
         "id": "conn2flow.custom.openFile",
         "internal": true,
         "at": [
-          "src/extension.ts:512"
+          "src/extension.ts:516"
         ]
       },
       {
         "id": "conn2flow.custom.runTerminal",
         "internal": true,
         "at": [
-          "src/extension.ts:503"
+          "src/extension.ts:505"
         ]
       }
     ],

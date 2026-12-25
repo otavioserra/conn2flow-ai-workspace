@@ -110,7 +110,7 @@ function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick 
     EventEmitter: class { constructor() { this.event = subscribe; } fire() {} dispose() {} },
     workspace: {
       workspaceFolders: folders.map(fsPath => ({ name: path.basename(fsPath), uri: { fsPath } })), isTrusted: trusted,
-      getConfiguration: section => ({ get: (key, fallback) => (section === 'terminal.integrated.defaultProfile' && terminal.profile ? terminal.profile : fallback), update: async () => {} }),
+      getConfiguration: section => ({ get: (key, fallback) => (section === 'terminal.integrated.defaultProfile' && terminal.profile ? terminal.profile : section === 'terminal.integrated' && /^automationProfile\./.test(key) ? terminal.automation : fallback), update: async () => {} }),
       onDidChangeConfiguration: subscribe, onDidSaveTextDocument: subscribe, onDidCloseTextDocument: subscribe,
       onDidGrantWorkspaceTrust: subscribe, onDidChangeWorkspaceFolders: subscribe,
       createFileSystemWatcher: () => ({ onDidCreate: subscribe, onDidChange: subscribe, onDidDelete: subscribe, dispose() {} })
@@ -145,7 +145,7 @@ function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick 
       }
     },
     commands: { registerCommand: (id, run) => { commands.set(id, run); return disposable; }, executeCommand: async () => undefined },
-    env: { language, clipboard: { writeText: async () => {} }, openExternal: async uri => { log.opened.push(uri); } },
+    env: { language, shell: terminal.shell ?? '', clipboard: { writeText: async () => {} }, openExternal: async uri => { log.opened.push(uri); } },
     extensions: { getExtension: () => undefined },
     Uri: { file: fsPath => ({ fsPath }), parse: text => text }, Disposable: { from: subscribe },
     ConfigurationTarget: { Global: 1, Workspace: 2 }, StatusBarAlignment: { Left: 1, Right: 2 },
@@ -190,14 +190,14 @@ function load({ folders, terminal = {}, exitCode = 0, acknowledged = true, pick 
   assert.deepEqual(log.processes, []);
   for (const key of ['errors', 'warnings', 'status', 'progress']) log[key].length = 0;
   return {
-    log, pending, fake,
+    log, pending, fake, context,
     text: (key, values) => from('localizationManager').LocalizationManager.t(key, values),
-    async start(id) {
-      await commands.get(`conn2flow.${id}`)();
+    async start(id, ...args) {
+      await commands.get(`conn2flow.${id}`)(...args);
       await new Promise(resolve => setImmediate(resolve));
     },
-    async run(id) {
-      await this.start(id);
+    async run(id, ...args) {
+      await this.start(id, ...args);
       return Promise.all(log.results);
     }
   };
@@ -1604,4 +1604,246 @@ test('release: a tarefa também é de uso único e não carrega os argumentos', 
   await ext.run('release.executeManager');
   assert.equal(ext.log.tasks.length, 1);
   assert.ok(ext.log.tasks[0].ticket);
+});
+/**
+ * REQ-161: uso único nas ações que passam por shell. O shell é o que o VS Code escolheria, com os
+ * argumentos que ele acrescenta, e o comando só grava uma linha em pasta temporária.
+ */
+const CUSTOM = 'custom.runTerminal';
+
+function startShell({ file, args }, { commandLine, options }) {
+  return new Promise((resolve, reject) => {
+    // Como no VS Code: no cmd e no PowerShell do Windows, a linha chega sem aspas extras.
+    const child = spawn(file, [...args, commandLine], { cwd: options.cwd, env: { ...process.env, [pathKey]: originalPath }, windowsVerbatimArguments: !file.endsWith('bash.exe') });
+    let text = '';
+    for (const stream of [child.stdout, child.stderr]) stream.setEncoding('utf8').on('data', chunk => { text += chunk; });
+    child.stdin.end();
+    child.on('error', reject).on('close', code => resolve({ code, text }));
+  });
+}
+
+/** Quantas vezes o comando rodou. O PowerShell 5.1 grava o arquivo em UTF-16. */
+const shellRuns = core => {
+  const file = path.join(core, 'runs.txt');
+  return fs.existsSync(file) ? fs.readFileSync(file).toString('latin1').replaceAll('\0', '').split('feito').length - 1 : 0;
+};
+const REFUSED_EN = /Command not executed\. The confirmation is valid for a single run and was already used, cancelled or expired/;
+
+for (const shell of guard.SHELLS) {
+  const command = guard.SHELL_COMMANDS[shell.syntax];
+  const terminal = { shell: shell.file };
+  const name = path.basename(shell.file);
+
+  test(`ação personalizada · ${name}: remote e destructive rodam uma vez por aceite`, async () => {
+    guard.permit('shell');
+    for (const impact of ['remote', 'destructive', undefined, 'mutating', 'READ', true]) {
+      const box = sandbox();
+      const outputs = [];
+      const ext = load({ folders: [box.core], terminal, language: 'en-US', launch: async execution => { const result = await startShell(shell, execution); outputs.push(result.text); return result; } });
+      const [result] = await ext.run(CUSTOM, command, impact);
+      const label = `${name} ${impact}`;
+      assert.deepEqual(result, { started: true, exitCode: 7, succeeded: false }, label);
+      assert.equal(shellRuns(box.core), 1, label);
+      assert.ok(outputs[0].includes(`> ${command}`), outputs[0]);
+      assert.doesNotMatch(outputs[0], REFUSED_EN);
+      const [{ execution, presentationOptions }] = ext.log.tasks;
+      // O shell, o perfil e os argumentos do operador ficam por conta do VS Code.
+      assert.deepEqual(execution.options, { cwd: box.core }, label);
+      assert.ok(execution.commandLine.endsWith(` ${command}`), 'o comando aceito chega como foi escrito');
+      assert.equal(presentationOptions.echo, false);
+      assert.equal(ext.log.forms[0].id, impact === 'remote' ? 'confirm-remote' : 'confirm-destructive', label);
+      assert.equal(ext.log.forms[0].fields[1].value, command);
+      for (let turn = 0; turn < 2; turn++) {
+        const again = await startShell(shell, execution);
+        assert.equal(again.code, 1, label);
+        assert.match(again.text, REFUSED_EN, label);
+      }
+      assert.equal(shellRuns(box.core), 1, label);
+    }
+  });
+
+  test(`ação personalizada · ${name}: simultânea, cancelada ou sem bilhete`, async () => {
+    guard.permit('shell');
+    const box = sandbox();
+    const twice = load({ folders: [box.core], terminal, hold: true });
+    await twice.start(CUSTOM, command, 'remote');
+    const [{ execution }] = twice.log.tasks;
+    const codes = (await Promise.all([1, 2, 3, 4, 5, 6].map(() => startShell(shell, execution)))).map(result => result.code);
+    assert.deepEqual(codes.sort(), [1, 1, 1, 1, 1, 7]);
+    assert.equal(shellRuns(box.core), 1);
+    twice.pending.shift()();
+    await Promise.all(twice.log.results);
+
+    const cancelled = load({ folders: [box.core], terminal, hold: true });
+    await cancelled.start(CUSTOM, command, 'destructive');
+    cancelled.pending.shift()();
+    await Promise.all(cancelled.log.results);
+    assert.equal((await startShell(shell, cancelled.log.tasks[0].execution)).code, 1);
+    assert.equal(shellRuns(box.core), 1);
+  });
+
+  test(`ação personalizada · ${name}: pasta temporária com aspas simples, retas e curvas`, async () => {
+    guard.permit('shell');
+    const box = sandbox();
+    const temporary = path.join(box.base, "d'água \u2018a\u2019 \u201Ab\u201B");
+    fs.mkdirSync(temporary);
+    const names = ['TMPDIR', 'TEMP', 'TMP'];
+    const before = names.map(key => process.env[key]);
+    const ext = load({ folders: [box.core], terminal, language: 'en-US', hold: true });
+    try {
+      for (const key of names) process.env[key] = temporary;
+      await ext.start(CUSTOM, command, 'destructive');
+    } finally {
+      names.forEach((key, index) => { if (before[index] === undefined) delete process.env[key]; else process.env[key] = before[index]; });
+    }
+    const [{ execution }] = ext.log.tasks;
+    assert.ok(fs.readdirSync(temporary)[0].startsWith('c2f-run-'), 'o bilhete está na pasta com aspas');
+    assert.equal((await startShell(shell, execution)).code, 7);
+    const again = await startShell(shell, execution);
+    assert.equal(again.code, 1);
+    assert.match(again.text, REFUSED_EN);
+    assert.equal(shellRuns(box.core), 1);
+    ext.pending.shift()();
+    await Promise.all(ext.log.results);
+  });
+
+  test(`ação personalizada · ${name}: leitura continua repetível`, async () => {
+    guard.permit('shell');
+    for (const impact of ['read', 'read-only']) {
+      const box = sandbox();
+      const ext = load({ folders: [box.core], terminal, launch: execution => startShell(shell, execution) });
+      await ext.run(CUSTOM, command, impact);
+      const [{ execution, presentationOptions }] = ext.log.tasks;
+      assert.deepEqual([execution.commandLine, execution.options, presentationOptions.echo], [command, { cwd: box.core }, true]);
+      // O comando do repositório continua mostrado antes da primeira execução.
+      assert.deepEqual(ext.log.forms.map(form => [form.id, form.fields[1].value]), [['confirm-read-only', command]]);
+      for (let turn = 0; turn < 2; turn++) assert.equal((await startShell(shell, execution)).code, 7);
+      assert.equal(shellRuns(box.core), 3);
+    }
+  });
+}
+
+test('ação personalizada: o painel passa a classificação do manifesto e cancelar não inicia nada', async () => {
+  const box = sandbox();
+  write(path.join(box.core, '.c2f', 'actions.json'), JSON.stringify({ actions: [{ label: 'Ler', command: 'x', impact: 'read' }, { label: 'Outra', command: 'y' }, { label: 'Guia', type: 'file', path: 'README.md' }] }));
+  const ext = load({ folders: [box.core], terminal: { shell: '/bin/bash' }, acknowledged: false });
+  const { Conn2FlowTreeProvider } = require(path.join(OUT, 'providers', 'conn2flowTreeProvider.js'));
+  const roots = await new Conn2FlowTreeProvider(ext.context).getChildren();
+  const all = [];
+  const visit = items => items.forEach(item => { all.push(item); visit(item.children ?? []); });
+  visit(roots);
+  const args = all.map(item => item.command).filter(item => /custom\.(runTerminal|openFile)/.test(item?.command)).map(item => item.arguments);
+  assert.deepEqual(args, [['x', 'read'], ['y', undefined], ['README.md']]);
+  for (const impact of ['read', 'remote', 'destructive']) await ext.run(CUSTOM, 'x', impact);
+  assertNothingStarted(ext.log);
+});
+
+test('ação personalizada: a sintaxe segue o shell das tarefas do VS Code', async () => {
+  const cases = [
+    [{ shell: 'C:\\Windows\\System32\\cmd.exe' }, /^\(\(type "/],
+    [{ shell: 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' }, /^try \{ \$null = New-Item/],
+    [{ shell: 'C:\\Program Files\\Git\\bin\\bash.exe' }, /^command mkdir .*\|\| \{/],
+    [{ shell: '/usr/bin/zsh' }, /^command mkdir .*\|\| \{/],
+    [{ shell: '/usr/bin/fish' }, /^command mkdir .*; or begin; /],
+    // O perfil de automação vence o perfil padrão, como no próprio VS Code.
+    [{ shell: '/bin/bash', automation: { path: '${env:windir}\\System32\\cmd.exe' } }, /^\(\(type "/],
+    [{ shell: '/bin/bash', automation: null }, /^command mkdir /]
+  ];
+  for (const [terminal, expected] of cases) {
+    const ext = load({ folders: [sandbox().core], terminal });
+    await ext.run(CUSTOM, 'x', 'destructive');
+    assert.match(ext.log.tasks[0].execution.commandLine, expected, JSON.stringify(terminal));
+  }
+  // Sem sintaxe conhecida, só a leitura começa.
+  for (const shell of ['', '/usr/bin/nu', 'C:\\Windows\\System32\\wsl.exe', 'C:\\Windows\\System32\\bash.exe']) {
+    const ext = load({ folders: [sandbox().core], terminal: { shell } });
+    const [result] = await ext.run(CUSTOM, 'x', 'destructive');
+    assert.deepEqual(result, { started: false, succeeded: false }, shell);
+    assertNothingStarted(ext.log, shell);
+    assert.deepEqual(ext.log.errors, [ext.text('command.shellUnsupported', { shell })]);
+    await ext.run(CUSTOM, 'x', 'read');
+    assert.equal(ext.log.tasks[0].execution.commandLine, 'x');
+  }
+});
+
+test('ação personalizada: sem conseguir criar o bilhete, nada começa', async t => {
+  const ext = load({ folders: [sandbox().core], terminal: { shell: '/bin/bash' } });
+  const failure = t.mock.method(fs, 'mkdtempSync', () => { throw new Error('disco cheio'); });
+  await ext.run(CUSTOM, 'x', 'destructive');
+  failure.mock.restore();
+  assertNothingStarted(ext.log);
+  assert.deepEqual(ext.log.errors, ['Error: disco cheio']);
+});
+
+test('ação personalizada: o bilhete de shell não usado vence em 60 segundos', t => {
+  const { prepareShellSingleUse } = require(path.join(OUT, 'providers', 'singleUse.js'));
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { commandLine, discard } = prepareShellSingleUse({ command: 'x', syntax: 'posix', refusal: 'r' });
+  const ticket = /command cat '([^']+)'/.exec(commandLine)[1];
+  t.mock.timers.tick(59999);
+  assert.ok(fs.existsSync(ticket));
+  t.mock.timers.tick(1);
+  assert.equal(fs.existsSync(path.dirname(ticket)), false);
+  discard();
+});
+
+/** Um `docker` de mentira: o Node com outro nome, que roda o arquivo `exec` da pasta da tarefa. */
+function fakeDocker(box) {
+  const docker = path.join(box.base, 'Program Files', 'php', `docker${EXE}`);
+  fs.mkdirSync(path.dirname(docker), { recursive: true });
+  try { fs.linkSync(process.execPath, docker); } catch { fs.copyFileSync(process.execPath, docker); }
+  write(path.join(box.core, 'exec'), `require('fs').appendFileSync(__dirname + '/runs.txt', JSON.stringify(process.argv.slice(2)) + '\\n'); process.exit(7);\n`);
+  const record = path.join(box.core, 'runs.txt');
+  return { docker, runs: () => (fs.existsSync(record) ? fs.readFileSync(record, 'utf8').trim().split('\n').map(line => JSON.parse(line)) : []) };
+}
+
+const TRUNCATE = 'docker.truncatePhpLog';
+
+for (const [name, folder, available] of [['PHP', PHP && path.dirname(PHP), !!PHP], ['PowerShell', POWERSHELL && path.dirname(POWERSHELL), WINDOWS]]) {
+  test(`esvaziar o log do PHP · lançador ${name}: docker direto, uma vez por aceite`, { skip: !available && `${name} ausente` }, async () => {
+    guard.permit('launcher');
+    const box = sandbox({ php: false, powershell: false });
+    const { docker, runs } = fakeDocker(box);
+    // Depois das pastas do teste: `/usr/bin` costuma ter o Docker de verdade.
+    process.env[pathKey] = [process.env[pathKey], folder].join(path.delimiter);
+    const ext = load({ folders: [box.satellite], terminal: { shell: '/usr/bin/nu' }, launch: start });
+    const [result] = await ext.run(TRUNCATE);
+    const [task] = ext.log.tasks;
+    assert.equal(task.launched.commandLine, undefined, 'comando entregue a um shell');
+    assert.deepEqual([task.execution.file, task.execution.args], [docker, ['exec', 'conn2flow-app', 'truncate', '-s', '0', '/var/log/php_errors.log']]);
+    assert.equal(ext.log.forms[0].id, 'confirm-destructive');
+    assert.equal(ext.log.forms[0].fields[1].value, 'docker exec conn2flow-app truncate -s 0 /var/log/php_errors.log');
+    assert.deepEqual(result, { started: true, exitCode: 7, succeeded: false });
+    assert.deepEqual(runs(), [['conn2flow-app', 'truncate', '-s', '0', '/var/log/php_errors.log']]);
+    for (let turn = 0; turn < 2; turn++) {
+      const again = await start(task.launched);
+      assert.equal(again.code, 1);
+      // A saída do PowerShell 5.1 fora de um terminal não é UTF-8: os acentos não são conferidos.
+      assert.match(again.text, /Comando n.+o executado\. O aceite vale para uma .+nica execu.+o e j.+ foi usado, cancelado ou expirou/);
+    }
+    assert.equal(runs().length, 1);
+  });
+}
+
+test('esvaziar o log do PHP: sem docker ou sem lançador, nada começa', async () => {
+  for (const [options, key] of [[{}, 'diagnostics.dockerMissing'], [{ php: false, powershell: false, docker: true }, 'diagnostics.launcherMissing']]) {
+    const box = sandbox(options);
+    if (options.docker) write(path.join(box.base, 'Program Files', 'php', `docker${EXE}`));
+    const ext = load({ folders: [box.satellite] });
+    await ext.run(TRUNCATE);
+    assertNothingStarted(ext.log, key);
+    assert.deepEqual([ext.log.errors, ext.log.forms], [[ext.text(key)], []]);
+    if (key === 'diagnostics.launcherMissing') assert.match(ext.log.errors[0], /PHP nem o PowerShell/);
+  }
+});
+
+test('manifesto de exemplo: mostra a classificação das ações de terminal', async () => {
+  const box = sandbox();
+  const ext = load({ folders: [box.core] });
+  Object.assign(ext.fake.workspace, { openTextDocument: async () => ({}) });
+  Object.assign(ext.fake.window, { showTextDocument: async () => {} });
+  await ext.run('custom.initManifest');
+  const { actions } = JSON.parse(fs.readFileSync(path.join(box.core, '.c2f', 'actions.json'), 'utf8'));
+  assert.deepEqual(actions.map(action => action.impact), ['read', 'destructive', 'destructive', undefined]);
+  assert.equal(actions.at(-1).type, 'file');
 });

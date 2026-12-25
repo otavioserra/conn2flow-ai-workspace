@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { LocalizationManager } from './localizationManager';
 import { ActionFormPanel } from './actionFormPanel';
-import { prepareSingleUse } from './singleUse';
+import { prepareShellSingleUse, prepareSingleUse, shellSyntax } from './singleUse';
 
 export type CommandImpact = 'read-only' | 'local' | 'mutating' | 'remote' | 'destructive';
 
@@ -27,12 +27,20 @@ export interface CommandRequest {
   /** Texto do comando. Só é executado em shell quando `process` está ausente. */
   command: string;
   /** Execução direta, sem shell: cada argumento chega ao programa como foi escrito. */
-  process?: { file: string; args: readonly string[]; env?: Record<string, string> };
+  process?: {
+    file: string;
+    args: readonly string[];
+    env?: Record<string, string>;
+    /** PHP ou PowerShell que roda o lançador de uso único, quando `file` não é um deles. */
+    launcher?: string;
+  };
   cwd: string;
   label: string;
   impact: CommandImpact;
   target?: string;
   confirm?: boolean;
+  /** Mostra o formulário com o comando seja qual for o impacto. Não torna a tarefa de uso único. */
+  form?: boolean;
   confirmationSatisfied?: boolean;
   exclusive?: boolean;
   notifySuccess?: boolean;
@@ -98,6 +106,16 @@ export async function confirmReview(request: Confirmable & Required<Pick<Command
   return review;
 }
 
+/**
+ * O shell em que o VS Code roda tarefas: o perfil de automação, quando configurado, ou o
+ * perfil padrão do terminal (`vscode.env.shell`).
+ */
+function taskShell(): string {
+  const platform = process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'osx' : 'linux';
+  const profile = vscode.workspace.getConfiguration('terminal.integrated').get<{ path?: unknown } | null>(`automationProfile.${platform}`);
+  return typeof profile?.path === 'string' ? profile.path : vscode.env.shell;
+}
+
 export class CommandRunner {
   private exclusiveActive = false;
 
@@ -112,7 +130,8 @@ export class CommandRunner {
       return { started: false, succeeded: false };
     }
 
-    const formRequired = request.impact === 'remote' || request.impact === 'destructive';
+    const singleUse = !!request.review || request.impact === 'remote' || request.impact === 'destructive';
+    const formRequired = request.form || request.impact === 'remote' || request.impact === 'destructive';
     let environment: CommandReview['environment'];
     if (request.review || ((request.confirm || formRequired) && !request.confirmationSatisfied)) {
       if (request.review) {
@@ -147,7 +166,7 @@ export class CommandRunner {
     }
 
     // O que passou por conferência vale para uma execução: repetir a tarefa no VS Code não a refaz.
-    const execute = () => this.executeTask(request, !!request.review || formRequired, environment);
+    const execute = () => this.executeTask(request, singleUse, environment);
     try {
       if (request.progressTitle) {
         return await vscode.window.withProgress(
@@ -173,21 +192,36 @@ export class CommandRunner {
   }
 
   private async executeTask(request: CommandRequest, singleUse: boolean, environment: CommandReview['environment']): Promise<CommandResult> {
-    let once: ReturnType<typeof prepareSingleUse> | undefined;
+    let direct: { file: string; args: readonly string[] } | undefined = request.process;
+    let commandLine = request.command;
+    let once: { discard: () => void } | undefined;
     try {
-      once = singleUse && request.process ? prepareSingleUse({ ...request.process, command: request.command, environment, refusal: LocalizationManager.t('command.alreadyUsed') }) : undefined;
+      const refusal = LocalizationManager.t('command.alreadyUsed');
+      if (singleUse && request.process) {
+        once = direct = prepareSingleUse({ ...request.process, command: request.command, environment, refusal });
+      } else if (singleUse) {
+        const shell = taskShell();
+        const syntax = shellSyntax(shell);
+        // Sem saber a sintaxe, não há como impedir a repetição: o comando não começa.
+        if (!syntax) {
+          vscode.window.showErrorMessage(LocalizationManager.t('command.shellUnsupported', { shell }));
+          return { started: false, succeeded: false };
+        }
+        const prepared = prepareShellSingleUse({ command: request.command, syntax, refusal });
+        commandLine = prepared.commandLine;
+        once = prepared;
+      }
     } catch (error) {
       vscode.window.showErrorMessage(String(error));
       return { started: false, succeeded: false };
     }
-    const direct = once ?? request.process;
     const definition: vscode.TaskDefinition = {
       type: 'conn2flow',
       impact: request.impact
     };
     const execution = direct
       ? new vscode.ProcessExecution(direct.file, [...direct.args], { cwd: request.cwd, env: request.process?.env })
-      : new vscode.ShellExecution(request.command, { cwd: request.cwd });
+      : new vscode.ShellExecution(commandLine, { cwd: request.cwd });
     const task = new vscode.Task(
       definition,
       vscode.TaskScope.Workspace,
@@ -199,7 +233,7 @@ export class CommandRunner {
       reveal: vscode.TaskRevealKind.Always,
       panel: vscode.TaskPanelKind.Dedicated,
       focus: true,
-      // Na execução única, quem mostra o comando aceito é o próprio lançador.
+      // Na execução única, quem mostra o comando aceito é o lançador ou a linha do shell.
       echo: !once,
       clear: false,
       showReuseMessage: true

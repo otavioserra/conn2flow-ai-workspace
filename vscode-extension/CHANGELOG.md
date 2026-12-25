@@ -1,5 +1,18 @@
 # Conn2Flow Tools changelog
 
+## Unreleased
+
+- Clearing the PHP log and the project actions of `.c2f/actions.json` also run only once per confirmation: "Rerun Task" gets the same refusal as the other commands. The actions still run in the shell chosen in VS Code. If that shell is not bash, zsh, sh, ksh, dash, fish, PowerShell or cmd, the action does not start and the panel explains why.
+- Project actions accept `"impact"`: `"read"`, `"remote"` or `"destructive"`. A `"read"` action can still be repeated with "Rerun Task". Without the field, or with any other value, the action counts as destructive, as before. Every action still shows its command before the first run.
+- Clearing the PHP log calls Docker directly, without a shell. It needs PHP or PowerShell on this computer to enforce the single run.
+- The sample `.c2f/actions.json` now shows the `"impact"` field.
+- Known limits of the single run in shell actions:
+  - Existing actions without `"impact"` count as destructive, so "Rerun Task" no longer repeats them until they declare `"impact": "read"`. In an unknown shell, such as `nu` or `wsl.exe`, `"remote"` and `"destructive"` actions do not start.
+  - A confirmation that was never used expires after 60 seconds only while VS Code is open. If VS Code closes earlier, that confirmation still allows one run.
+  - In cmd, quotes are handled differently. A command written with an extra pair of quotes, such as `""C:\...\node.exe" -p "1+1""`, stops working. The natural form, `"C:\...\node.exe" -p "1+1"`, now works.
+  - The protection is written for the shell that VS Code reports. If the line ran in a different shell, some combinations would not block the repetition: the cmd protection in Git Bash, and the bash or fish protection in cmd when the command has `&` or `||`. No real way to reach this is known.
+  - The action is refused on the first run if the path of the temporary folder has `%NAME%` (cmd) or two spaces in a row (PowerShell).
+
 ## 1.2.6 — 2026-12-24
 
 - Remote targets now work with the Core that requires `--confirmar-remoto`. In deploy, project update, project sync, Core sync and CSS rebuild, every project without `"local": true` (the boolean) shows its identifier, the destination and the warning. The panel adds the flag only after you accept that form, and only to that run. Nothing is remembered: the next run asks again, and cancelling runs nothing.
