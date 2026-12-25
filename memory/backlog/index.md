@@ -50,7 +50,8 @@
 | FEAT-047 | Instaladores .ps1 abertos pelo PowerShell 7 e conferência da presença da trava | O instalador .ps1 pode falhar quando aberto pelo pwsh 7, e o verificador não acusa a falta da trava PreToolUse inteira. | [source](<FEAT-047-instaladores-ps1-pelo-pwsh7-e-presenca-da-trava.md>) | APPROVED |
 | FEAT-048 | Uso único também nas ações do painel que passam por shell | Esvaziar o log do PHP no Docker e as ações personalizadas ainda podem ser repetidas pelo VS Code sem novo aceite. | [source](<FEAT-048-uso-unico-nas-acoes-por-shell-do-painel.md>) | ICEBOX |
 | FEAT-049 | Retirar do Hub a dependência @modelcontextprotocol/sdk, sem uso | O mcp-hub declara o SDK do MCP, mas não o importa; retirá-lo reduz as dependências e os alertas de segurança. | [source](<FEAT-049-retirar-sdk-mcp-sem-uso-do-hub.md>) | ICEBOX |
-| FEAT-050 | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Revisar os commits locais 45e02b0 e 6df8390 na matriz de skills (c2f-environment-configuration e c2f-global-variables) e propagar oficialmente aos satélites. | [source](<FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md>) | PROPOSED |
+| FEAT-050 | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Revisar os commits locais 45e02b0 e 6df8390 na matriz de skills (c2f-environment-configuration e c2f-global-variables) e propagar oficialmente aos satélites. | [source](<FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md>) | APPROVED |
+| FEAT-051 | Sanitizar scripts setup-mcp-connectors e omitir link de raw/inbox no mdd index | Corrigir setup-mcp-connectors.{ps1,sh}/inject-mcp-connector.cjs (que gravam caminho pessoal) e evitar link quebrado de memory/index.md para memory/raw/inbox/index.md. | [source](<FEAT-051-sanitizar-setup-mcp-connectors-e-link-raw-inbox.md>) | ICEBOX |
 
 ## Directories
 

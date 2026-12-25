@@ -11,7 +11,8 @@ FEAT-038, 044, 045 e 047 foram entregues na [Onda 11](../human-requests/onda-11-
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [FEAT-050](FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md) | Governança / Skills | `PROPOSED` | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Programada para a Onda 12 junto com o rollout consolidado aos satélites (`DEC-010`) | 2026-12-25 |
+| [FEAT-050](FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md) | Governança / Skills | `APPROVED` | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Promovida na Onda 12 (`REQ-155` + `REQ-157` / `BATCH-157` + `BATCH-159`) | 2026-12-25 |
+| [FEAT-051](FEAT-051-sanitizar-setup-mcp-connectors-e-link-raw-inbox.md) | Ferramental / Higiene | `ICEBOX` | Sanitizar scripts `setup-mcp-connectors` e omitir link de `raw/inbox` no `mdd index` | Baixa prioridade ([REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md) §2.5 e §2.7) | 2026-12-25 |
 | [FEAT-035](FEAT-035-retencao-avisos-git-notice-mcp-hub.md) | Feature | `ICEBOX` | Retenção de avisos encerrados no canal `git_notice` do `mcp-hub` | Desenhar retenção segura antes do uso contínuo do canal | 2026-12-23 |
 | [FEAT-048](FEAT-048-uso-unico-nas-acoes-por-shell-do-painel.md) | Extensão VS Code | `ICEBOX` | Uso único também nas ações do painel que passam por shell | Tratar no próximo lote do painel ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
 | [FEAT-049](FEAT-049-retirar-sdk-mcp-sem-uso-do-hub.md) | Hub / Segurança | `ICEBOX` | Retirar do Hub a dependência `@modelcontextprotocol/sdk`, sem uso | Prioridade baixa ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |

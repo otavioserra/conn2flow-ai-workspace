@@ -1,7 +1,7 @@
 ---
 id: "FEAT-050"
 title: "Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy)"
-status: "PROPOSED"
+status: "APPROVED"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

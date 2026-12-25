@@ -1,17 +1,24 @@
 # Requisição Atual
 
+## Onda 12 · Auditoria `FEAT-050`, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites
+
+* **Status**: aprovada via [DEC-011](../decisions/DECISION-LOG.md) em 25/12/2026, pronta para acionamento do Arquiteto de Execução (base `aeab0c7`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace` (Etapa 1 na matriz) + satélites elegíveis com árvore limpa na `main` (Etapa 2, commit e push seletivos autorizados em `DEC-011`). Regras no [guia da Onda 12](onda-12-rollout-satelites-feat050-kits-en/README.md).
+
+| Etapa | Requisição | Lote | Frente |
+| --- | --- | --- | --- |
+| 1 | [REQ-155](onda-12-rollout-satelites-feat050-kits-en/req-155.md) | [BATCH-157](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-157.md) | Auditoria `FEAT-050` (PayPal/trava deploy) e `scripts-e-caminhos-msys.md` na matriz |
+| 1 | [REQ-156](onda-12-rollout-satelites-feat050-kits-en/req-156.md) | [BATCH-158](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-158.md) | Kits privados EN 50/50, `AGENTS.md`/`GEMINI.md` EN e `public-facts.cjs` |
+| 2 | [REQ-157](onda-12-rollout-satelites-feat050-kits-en/req-157.md) | [BATCH-159](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-159.md) | Rollout oficial consolidado de skills (`FEAT-050` + `FEAT-044`) aos satélites |
+| 2 | [REQ-158](onda-12-rollout-satelites-feat050-kits-en/req-158.md) | [BATCH-160](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-160.md) | Rollout oficial da trava (`FEAT-040`) e regras `.claude/rules` (`FEAT-026`) aos satélites |
+
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 12 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-043` + aviso no celular).
+
 ## Onda 11 · encerrada tecnicamente em 25/12/2026
 
-Trava em PowerShell, fonte única dos guias, índice da inbox e sanitização de caminhos, só na matriz. Aprovada na [DEC-010](../decisions/DECISION-LOG.md). Último commit de código: `f54fa3b`. Resultado, CIs, decisões e roteiro manual: [REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md). Aguarda homologação de Otávio.
-
-| Requisição | Lote | Frente |
-| --- | --- | --- |
-| [REQ-151](onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) | [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) | Trava em PowerShell e instaladores no PowerShell 7 (`FEAT-047`) |
-| [REQ-152](onda-11-trava-fonte-unica-inbox-sanitizacao/req-152.md) | [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) | Fonte única de skills e versões (`FEAT-044`) |
-| [REQ-153](onda-11-trava-fonte-unica-inbox-sanitizacao/req-153.md) | [BATCH-155](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) | Índice da inbox contra leitura cortada (`FEAT-045`) |
-| [REQ-154](onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) | [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) | Sanitização de caminhos (`FEAT-038`) |
-
-**Próxima ação (Master):** responder às decisões do REP-042, seção 2, e abrir a Onda 12, já reservada na DEC-010 para levar aos satélites o `FEAT-050`, o `FEAT-040`, o `FEAT-026` e os kits e skills atualizados. Nenhuma requisição está aberta para execução.
+[REQ-151](onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) a [REQ-154](onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) / `BATCH-153` a `BATCH-156` publicadas em `aeab0c7`, com Node CI 11/11, MDD Python 4/4 e [REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md). Aguarda homologação de Otávio.
 
 ## Onda 10 · encerrada tecnicamente em 24/12/2026
 

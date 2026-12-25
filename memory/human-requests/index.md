@@ -28,6 +28,7 @@
 - [melhorias-p0](<melhorias-p0/index.md>)
 - [onda-10-painel-hub-hooks-windows-ci](<onda-10-painel-hub-hooks-windows-ci/index.md>)
 - [onda-11-trava-fonte-unica-inbox-sanitizacao](<onda-11-trava-fonte-unica-inbox-sanitizacao/index.md>)
+- [onda-12-rollout-satelites-feat050-kits-en](<onda-12-rollout-satelites-feat050-kits-en/index.md>)
 - [onda-2212](<onda-2212/index.md>)
 - [onda-2212-r2](<onda-2212-r2/index.md>)
 - [onda-2212-r3](<onda-2212-r3/index.md>)
