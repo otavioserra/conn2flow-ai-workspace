@@ -1,7 +1,7 @@
 ---
 id: "FEAT-044"
 title: "Fonte única para kits, satélites, contagens e versões"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

@@ -1,7 +1,7 @@
 ---
 id: "FEAT-047"
 title: "Instaladores .ps1 abertos pelo PowerShell 7 e conferência da presença da trava"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-24"
 author: "execution-architect"
 target_repo: "conn2flow-ai-workspace"

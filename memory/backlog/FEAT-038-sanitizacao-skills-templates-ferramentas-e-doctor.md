@@ -1,7 +1,7 @@
 ---
 id: "FEAT-038"
 title: "Sanitização de caminhos em skills, templates, mcp-hub, scripts e mdd doctor"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

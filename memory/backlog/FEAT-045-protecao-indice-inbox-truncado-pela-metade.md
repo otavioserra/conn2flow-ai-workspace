@@ -1,7 +1,7 @@
 ---
 id: "FEAT-045"
 title: "Blindagem contra leitura truncada (pela metade) do índice da inbox"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-23"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

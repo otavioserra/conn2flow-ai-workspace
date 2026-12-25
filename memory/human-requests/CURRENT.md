@@ -1,17 +1,24 @@
 # Requisição Atual
 
+## Onda 11 · Trava PowerShell & `FEAT-047`, Fonte Única (`FEAT-044`), Inbox Atômica (`FEAT-045`) e Sanitização (`FEAT-038`)
+
+* **Status**: aprovada via [DEC-010](../decisions/DECISION-LOG.md) em 25/12/2026, pronta para acionamento do Arquiteto de Execução (base `4e4ecd6`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B (apenas matriz; rollout aos satélites + `FEAT-050` reservados para a Onda 12). Regras no [guia da Onda 11](onda-11-trava-fonte-unica-inbox-sanitizacao/README.md).
+
+| Etapa | Requisição | Lote | Frente |
+| --- | --- | --- | --- |
+| 1 | [REQ-151](onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) | [BATCH-153](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) | Trava PowerShell (3 fugas) e `FEAT-047` (`pwsh 7` + presença da trava) |
+| 1 | [REQ-152](onda-11-trava-fonte-unica-inbox-sanitizacao/req-152.md) | [BATCH-154](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) | Fonte única para kits, contagens e versões na matriz (`FEAT-044`) |
+| 1 | [REQ-153](onda-11-trava-fonte-unica-inbox-sanitizacao/req-153.md) | [BATCH-155](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) | Blindagem contra leitura truncada da inbox (`FEAT-045`) |
+| 2 | [REQ-154](onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) | [BATCH-156](../implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) | Sanitização de skills, templates, `mcp-hub`, scripts e `mdd doctor` (`FEAT-038`) |
+
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 11 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-042`).
+
 ## Onda 10 · encerrada tecnicamente em 24/12/2026
 
-Painel `1.2.6` (`FEAT-046`), segurança do Hub, trava no Windows e verificadores na CI. Aprovada na [DEC-009](../decisions/DECISION-LOG.md). Resultado, CIs, decisões e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Aguarda homologação de Otávio.
-
-| Requisição | Lote | Frente |
-| --- | --- | --- |
-| [REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) | [BATCH-149](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-149.md) | Painel VS Code `v1.2.6` |
-| [REQ-148](onda-10-painel-hub-hooks-windows-ci/req-148.md) | [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-150.md) | Segurança e avisos do `mcp-hub` |
-| [REQ-149](onda-10-painel-hub-hooks-windows-ci/req-149.md) | [BATCH-151](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-151.md) | Trava em PowerShell e `.agents/` nos instaladores |
-| [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) | [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md) | Verificadores na CI e higiene de memória |
-
-**Próxima ação (Master):** responder às decisões do REP-041, seção 2, e definir a Onda 11, já prevista na DEC-009 para os satélites, `FEAT-044`, `FEAT-038` e `FEAT-045`. Nenhuma requisição está aberta para execução.
+[REQ-147](onda-10-painel-hub-hooks-windows-ci/req-147.md) a [REQ-150](onda-10-painel-hub-hooks-windows-ci/req-150.md) / `BATCH-149` a `BATCH-152` publicadas em `4e4ecd6`, com Node CI 11/11, MDD Python 4/4 e [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Aguarda homologação de Otávio.
 
 ## Onda 9 · encerrada tecnicamente em 24/12/2026
 

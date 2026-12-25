@@ -1,5 +1,12 @@
 # Batch Index
 
+## Onda 11 · Trava PowerShell & `FEAT-047`, Fonte Única (`FEAT-044`), Inbox Atômica (`FEAT-045`) e Sanitização (`FEAT-038`) (aprovada via `DEC-010`, pronta para execução) · [Guia](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/README.md)
+
+- [BATCH-153](onda-11-trava-fonte-unica-inbox-sanitizacao/batch-153.md) · [REQ-151](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/req-151.md) · Trava PowerShell (3 fugas) e `FEAT-047` (`pwsh 7` + presença da trava). `planned`.
+- [BATCH-154](onda-11-trava-fonte-unica-inbox-sanitizacao/batch-154.md) · [REQ-152](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/req-152.md) · Fonte única para kits, contagens e versões na matriz (`FEAT-044`). `planned`.
+- [BATCH-155](onda-11-trava-fonte-unica-inbox-sanitizacao/batch-155.md) · [REQ-153](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/req-153.md) · Blindagem contra leitura truncada da inbox (`FEAT-045`). `planned`.
+- [BATCH-156](onda-11-trava-fonte-unica-inbox-sanitizacao/batch-156.md) · [REQ-154](../human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/req-154.md) · Sanitização de skills, templates, `mcp-hub`, scripts e `mdd doctor` (`FEAT-038`, Etapa 2). `planned`.
+
 ## Onda 10 · Painel VS Code `1.2.6` (`FEAT-046`), Segurança do Hub, Trava Windows/Instaladores e Verificadores na CI (encerrada tecnicamente) · [Guia](../human-requests/onda-10-painel-hub-hooks-windows-ci/README.md)
 
 **Fechamento técnico · 24/12.** Aprovada na [DEC-009](../decisions/DECISION-LOG.md). [Node CI 51683662405](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51683662405) verde em `b90cb76` e [MDD Python 51682787419](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51682787419) verde em `7f59e8a`. Decisões e roteiro manual: [REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md). Homologação de Otávio pendente.

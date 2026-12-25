@@ -43,6 +43,7 @@
 | [human-requests/kanban](<human-requests/kanban/README.md>) | Kanban — human-requests |
 | [human-requests/melhorias-p0](<human-requests/melhorias-p0/README.md>) | Onda 5 · Melhorias P0 (Segurança do Painel, Concorrência do Client e Higiene Git) |
 | [human-requests/onda-10-painel-hub-hooks-windows-ci](<human-requests/onda-10-painel-hub-hooks-windows-ci/README.md>) | Onda 10 · Painel VS Code 1.2.6 (FEAT-046), Segurança do Hub, Trava Windows/Instaladores e Verificadores na CI |
+| [human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao](<human-requests/onda-11-trava-fonte-unica-inbox-sanitizacao/README.md>) | Onda 11 · Trava PowerShell &amp; FEAT-047, Fonte Única (FEAT-044), Inbox Atômica (FEAT-045) e Sanitização (FEAT-038) |
 | [human-requests/onda-2212](<human-requests/onda-2212/README.md>) | Infraestrutura dos agentes · onda de 22/12/2026 |
 | [human-requests/onda-2212-r2](<human-requests/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · painel, índices e instruções |
 | [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
@@ -58,6 +59,7 @@
 | [implementation/kanban](<implementation/kanban/README.md>) | Kanban — implementation |
 | [implementation/melhorias-p0](<implementation/melhorias-p0/README.md>) | Lotes da Onda 5 · Melhorias P0 |
 | [implementation/onda-10-painel-hub-hooks-windows-ci](<implementation/onda-10-painel-hub-hooks-windows-ci/README.md>) | Lotes da Onda 10 |
+| [implementation/onda-11-trava-fonte-unica-inbox-sanitizacao](<implementation/onda-11-trava-fonte-unica-inbox-sanitizacao/README.md>) | Lotes da Onda 11 |
 | [implementation/onda-2212](<implementation/onda-2212/README.md>) | Execução da onda de 22/12/2026 |
 | [implementation/onda-2212-r2](<implementation/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · evidências |
 | [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |

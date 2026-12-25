@@ -11,10 +11,14 @@ O FEAT-046 foi entregue na [Onda 10](../human-requests/onda-10-painel-hub-hooks-
 
 | ID | Tipo | Status | Título | Próxima ação | Atualizado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [FEAT-044](FEAT-044-fonte-unica-kits-satelites-e-documentacao.md) | Governança / Skills / Documentação | `ICEBOX` | Fonte única para kits, satélites, contagens e versões | README e CHANGELOG corrigidos na Onda 8 (`REQ-142` / `BATCH-144`); `docs/` e contagem de skills conferidos na CI desde a Onda 10 (`REQ-150`), com os limites do [BATCH-152](../implementation/onda-10-painel-hub-hooks-windows-ci/batch-152.md); gerador, kits e satélites na Onda 11 | 2026-12-24 |
-| [FEAT-045](FEAT-045-protecao-indice-inbox-truncado-pela-metade.md) | Ferramental / Concorrência | `ICEBOX` | Blindagem contra leitura truncada (pela metade) do índice da inbox | Tratar escrita atômica/validação estrutural na próxima onda junto com paridade do Core ([REP-037](../reports/REP-037-onda-7-blindagem-ci-vsix.md) §2.3) | 2026-12-23 |
-| [FEAT-038](FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md) | Feature | `ICEBOX` | Sanitização de caminhos em skills, templates, `mcp-hub`, scripts e `mdd doctor` | Tratar em lote próprio de skills/templates após alinhar divergências dos satélites | 2026-12-23 |
+| [FEAT-050](FEAT-050-sincronizar-skills-fim-paypal-global-e-trava-deploy.md) | Governança / Skills | `PROPOSED` | Validar e sincronizar skills atualizadas (fim do PayPal global e trava remota de deploy) | Programada para a Onda 12 junto com o rollout consolidado aos satélites (`DEC-010`) | 2026-12-25 |
+| [FEAT-047](FEAT-047-instaladores-ps1-pelo-pwsh7-e-presenca-da-trava.md) | Ferramental / Instaladores | `APPROVED` | Instaladores `.ps1` abertos pelo PowerShell 7 e conferência da presença da trava | Promovida na Onda 11 (`REQ-151` / `BATCH-153`) | 2026-12-25 |
+| [FEAT-044](FEAT-044-fonte-unica-kits-satelites-e-documentacao.md) | Governança / Skills / Documentação | `APPROVED` | Fonte única para kits, satélites, contagens e versões | Parte de matriz promovida na Onda 11 (`REQ-152` / `BATCH-154`); satélites na Onda 12 | 2026-12-25 |
+| [FEAT-045](FEAT-045-protecao-indice-inbox-truncado-pela-metade.md) | Ferramental / Concorrência | `APPROVED` | Blindagem contra leitura truncada (pela metade) do índice da inbox | Promovida na Onda 11 (`REQ-153` / `BATCH-155`) | 2026-12-25 |
+| [FEAT-038](FEAT-038-sanitizacao-skills-templates-ferramentas-e-doctor.md) | Feature | `APPROVED` | Sanitização de caminhos em skills, templates, `mcp-hub`, scripts e `mdd doctor` | Promovida na Onda 11 (`REQ-154` / `BATCH-156`, Etapa 2) | 2026-12-25 |
 | [FEAT-035](FEAT-035-retencao-avisos-git-notice-mcp-hub.md) | Feature | `ICEBOX` | Retenção de avisos encerrados no canal `git_notice` do `mcp-hub` | Desenhar retenção segura antes do uso contínuo do canal | 2026-12-23 |
+| [FEAT-048](FEAT-048-uso-unico-nas-acoes-por-shell-do-painel.md) | Extensão VS Code | `ICEBOX` | Uso único também nas ações do painel que passam por shell | Tratar no próximo lote do painel ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
+| [FEAT-049](FEAT-049-retirar-sdk-mcp-sem-uso-do-hub.md) | Hub / Segurança | `ICEBOX` | Retirar do Hub a dependência `@modelcontextprotocol/sdk`, sem uso | Prioridade baixa ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
 
 ## (b) Entregues, aguardando homologação
 
@@ -91,9 +95,6 @@ Não são arquitetura. Voltam à fila (a) por escolha do Master.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [FEAT-008](FEAT-008-persistent-action-loading-and-progress-feedback.md) | Usabilidade / UX | `ICEBOX` | Feedback Visual Contínuo e Barra de Progresso em Ações Longas | Integrar aos novos pipelines | 2026-09-14 |
 | [FEAT-023](FEAT-023-ferramentas-oficiais-reinventadas-a-cada-lote.md) | Ferramental / Skills | `ICEBOX` | Ferramentas oficiais: allowlist WASM, suíte LF e harness Playwright | Aguardar BL-084 do Core | 2026-12-14 |
-| [FEAT-047](FEAT-047-instaladores-ps1-pelo-pwsh7-e-presenca-da-trava.md) | Ferramental / Instaladores | `ICEBOX` | Instaladores `.ps1` abertos pelo PowerShell 7 e conferência da presença da trava | Recomendada antes da propagação aos satélites ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
-| [FEAT-048](FEAT-048-uso-unico-nas-acoes-por-shell-do-painel.md) | Extensão VS Code | `ICEBOX` | Uso único também nas ações do painel que passam por shell | Tratar no próximo lote do painel ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
-| [FEAT-049](FEAT-049-retirar-sdk-mcp-sem-uso-do-hub.md) | Hub / Segurança | `ICEBOX` | Retirar do Hub a dependência `@modelcontextprotocol/sdk`, sem uso | Prioridade baixa ([REP-041](../reports/REP-041-onda-10-painel-hub-hooks-windows-ci.md)) | 2026-12-24 |
 | [FEAT-031](FEAT-031-higiene-satelites-auditoria-e-padronizacao-gatilho.md) | Governança / Skills / Higiene | `ICEBOX` | Higiene pós-REQ-116: gatilho multilingual-skills, audit/rollout, templates mdd-coordinator e referências legadas nos satélites | Aguardar próxima varredura na matriz | 2026-12-17 |
 
 ---
