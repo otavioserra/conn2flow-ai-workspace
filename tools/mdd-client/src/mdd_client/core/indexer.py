@@ -9,6 +9,7 @@ can be repaired with index(), without loss of document content.
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from collections.abc import Callable
@@ -22,6 +23,7 @@ from . import receipts
 FIELDS = ("id", "title", "status", "date", "author", "target_repo", "summary_short", "summary_medium")
 INFRA = {"index.md", "readme.md", "current.md", "batch-index.md", "decision-log.md", "validation-checklist.md"}
 HEADER = re.compile(r"\A(?:\ufeff)?---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.S)
+FENCE = re.compile(r"\s*(>[\s>]*)?(`{3,}|~{3,})(.*)$")
 KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*):[ \t]*(.*)$")
 
 
@@ -110,13 +112,30 @@ def parse(content: str) -> tuple[dict[str, str], str, bool, list[str]]:
     return meta, content[match.end():], True, errors
 
 
+def _without_code(body: str) -> str:
+    """The body without the contents of fenced blocks, whose ``status: str`` is code, not metadata."""
+    kept = []
+    fence = None
+    for line in body.splitlines():
+        mark = FENCE.match(line)
+        if fence is None:
+            kept.append(line)
+            if mark and not (mark[2][0] == "`" and "`" in mark[3]):  # ```x``` on one line is inline code.
+                fence = mark
+        elif (mark and bool(mark[1]) == bool(fence[1]) and mark[2][0] == fence[2][0]
+              and len(mark[2]) >= len(fence[2]) and not mark[3].strip()):
+            kept.append(line)
+            fence = None
+    return "\n".join(kept)
+
+
 def metadata(path: Path, repo: Path, content: str | None = None) -> dict[str, str]:
     content = content if content is not None else path.read_bytes().decode("utf-8")
     parsed, body, _, _ = parse(content)
     heading = re.search(r"^# +(.+)$", body, re.M)
     title = heading[1].strip() if heading else path.stem
     identity = re.match(r"([A-Za-z][A-Za-z0-9_-]*-\d+)\b", title)
-    status = re.search(r"^\s*(?:[*-]\s*)?(?:\*\*)?Status(?:\*\*)?\s*:\s*(.+)$", body, re.M | re.I)
+    status = re.search(r"^\s*(?:>\s*)*(?:[*-]\s*)?(?:\*\*)?Status(?:\*\*)?\s*:\s*(.+)$", _without_code(body), re.M | re.I)
     paragraph = []
     in_code = False
     for line in body.splitlines():
@@ -198,6 +217,31 @@ def resolve(repo: Path, target: str, directory: bool = False) -> Path:
     return matches[0]
 
 
+def published(repo: Path, directory: Path) -> Callable[[Path], bool]:
+    """Whether an index of ``directory`` may link a document below memory/raw/.
+
+    Local evidence and the inbox stay outside Git without being ignored, so the
+    test is being tracked (``git add`` is enough). Without Git, outside a
+    repository or before memory/ has any tracked file, everything is listed.
+    """
+    memory = repo.resolve() / "memory"
+    raw = memory / "raw"
+    folder = directory.resolve()
+    if folder != memory and not folder.is_relative_to(raw):
+        return lambda path: True
+    # An inherited GIT_DIR (from a hook, for example) would answer for another repository.
+    env = {key: value for key, value in os.environ.items() if key not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"}}
+    try:
+        result = subprocess.run(["git", "-C", str(memory), "ls-files", "-z"], capture_output=True, env=env,
+                                stdin=subprocess.DEVNULL, timeout=30, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return lambda path: True
+    tracked = {memory / name for name in result.stdout.decode("utf-8", "surrogateescape").split("\0") if name}
+    if result.returncode or not tracked:
+        return lambda path: True
+    return lambda path: not path.resolve().is_relative_to(raw) or path.resolve() in tracked
+
+
 def _cell(value: str) -> str:
     return " ".join(value.split()).replace("&", "&amp;").replace("|", "&#124;").replace("<", "&lt;").replace(">", "&gt;").replace("[", "&#91;").replace("]", "&#93;")
 
@@ -207,16 +251,17 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
         return _render_receipts(repo, directory, _read(contained(repo, directory / "index.md")))
     rows = [f"# Index — {directory.name}", "", "| ID | Title | Executive summary | Relative link | Status |", "| --- | --- | --- | --- | --- |"]
     overrides = overrides or {}
+    linkable = published(repo, directory)
     children = []
     for path in sorted(directory.iterdir(), key=lambda p: p.name.encode("utf-8")):
         if path.name.startswith("."):
             continue
         contained(repo, path)
         if path.is_dir():
-            if (path / "index.md").is_file():
+            if (path / "index.md").is_file() and linkable(path / "index.md"):
                 contained(repo, path / "index.md")
                 children.append(f"- [{_cell(path.name)}](<{quote(path.name, safe='-._~')}/index.md>)")
-        elif path.suffix.lower() == ".md" and path.name.lower() not in INFRA:
+        elif path.suffix.lower() == ".md" and path.name.lower() not in INFRA and linkable(path):
             meta = metadata(path, repo, overrides.get(path))
             link = quote(path.name, safe="-._~")
             rows.append(f"| {_cell(meta['id'])} | {_cell(meta['title'])} | {_cell(meta['summary_short'])} | [source](<{link}>) | {_cell(meta['status'])} |")
@@ -231,7 +276,7 @@ def render(repo: Path, directory: Path, overrides: dict[Path, str] | None = None
             folder = Path(current)
             if folder == directory:
                 continue
-            document = next((folder / name for name in ("README.md", "index.md") if name in names), None)
+            document = next((folder / name for name in ("README.md", "index.md") if name in names and linkable(folder / name)), None)
             if document:
                 contained(repo, document)
                 relative = document.relative_to(directory).as_posix()

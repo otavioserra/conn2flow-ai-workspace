@@ -14,6 +14,7 @@ param()
 $ErrorActionPreference = 'Stop'
 
 # Determine absolute path to mcp-hub entry point
+# Absolute on purpose: the injector stores it as a portable path in the versioned workspace configs (REQ-162).
 $workspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $mcpHubEntry = Join-Path $workspaceRoot 'mcp-hub\dist\index.js'
 $injectorScript = Join-Path $PSScriptRoot 'inject-mcp-connector.cjs'
@@ -38,21 +39,30 @@ Write-Host ""
 Write-Host "MCP Hub Entry Point: $mcpHubEntry" -ForegroundColor White
 Write-Host ""
 
+# $ErrorActionPreference does not cover native commands: stop here instead of announcing success.
+function Add-Connector([string]$Name, [string]$ConfigPath) {
+    node $injectorScript $Name $ConfigPath $mcpHubEntry
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[MCP Setup Failed] $Name was not configured. Fix the problem above and run again." -ForegroundColor Red
+        exit 1
+    }
+}
+
 # 1. Claude Desktop (Windows)
 $claudeConfig = Join-Path $env:APPDATA 'Claude\claude_desktop_config.json'
-node $injectorScript "Claude Desktop" $claudeConfig $mcpHubEntry
+Add-Connector "Claude Desktop" $claudeConfig
 
 # 2. Cursor (Workspace level)
 $cursorConfig = Join-Path $workspaceRoot '.cursor\mcp.json'
-node $injectorScript "Cursor (Workspace)" $cursorConfig $mcpHubEntry
+Add-Connector "Cursor (Workspace)" $cursorConfig
 
 # 3. VS Code Native MCP & Copilot (Workspace level)
 $vscodeConfig = Join-Path $workspaceRoot '.vscode\mcp.json'
-node $injectorScript "VS Code" $vscodeConfig $mcpHubEntry
+Add-Connector "VS Code" $vscodeConfig
 
 # 4. Google Antigravity / Gemini (Workspace level)
 $agentsConfig = Join-Path $workspaceRoot '.agents\mcp_config.json'
-node $injectorScript "Google Antigravity (.agents)" $agentsConfig $mcpHubEntry
+Add-Connector "Google Antigravity (.agents)" $agentsConfig
 
 Write-Host ""
 Write-Host "[MCP Setup Complete] Conn2Flow Hub connectors registered successfully!" -ForegroundColor Green

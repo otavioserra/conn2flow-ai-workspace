@@ -64,14 +64,17 @@ def update_index(root: Path, directory: Path) -> None:
         "| ID | Title | Executive summary | Relative link | Status |",
         "| --- | --- | --- | --- | --- |",
     ]
+    linkable = indexer.published(root, directory)
     for item in sorted(directory.iterdir()):
         if item.name.startswith(".") or item.name == "index.md":
             continue
         contained(root, item)
         if item.is_dir():
-            if not (item / "index.md").exists():
+            if not (item / "index.md").exists() or not linkable(item / "index.md"):
                 continue
             link = f"{item.name}/index.md"
+        elif not linkable(item):
+            continue
         else:
             link = item.name
         label = item.stem.replace("|", " ").replace("[", "").replace("]", "")

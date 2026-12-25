@@ -7,6 +7,7 @@ set -e
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 WORKSPACE_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
+# Absolute on purpose: the injector stores it as a portable path in the versioned workspace configs (REQ-162).
 MCP_ENTRY="$WORKSPACE_ROOT/mcp-hub/dist/index.js"
 INJECTOR="$SCRIPT_DIR/inject-mcp-connector.cjs"
 

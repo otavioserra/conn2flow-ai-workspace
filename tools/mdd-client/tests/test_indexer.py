@@ -332,3 +332,32 @@ def test_line_separator_encoding_parity_and_yaml_roundtrip(pair):
         php(pair[1], "memory:set", "req-003", f"--summary_medium={value}")
     after = compare(pair, "memory/human-requests/req-003.md")
     assert yaml.safe_load(indexer.HEADER.match(after)[1])["summary_medium"] == value
+
+
+CODE = "class Reply:\n    status: str  # Always \"queued\"\n"
+
+
+@pytest.mark.parametrize("body, expected", [
+    (f"> **Status**: ✅ Approved\n> **Version**: 1.0.0\n\n```python\n{CODE}```\n", "✅ Approved"),
+    (f"```python\n{CODE}```\n\n> **Status**: Approved\n", "Approved"),
+    (f"~~~\n{CODE}~~~\n\nStatus: DONE\n", "DONE"),
+    (f"> > - Status: `NESTED`\n\n```\n{CODE}```\n", "NESTED"),
+    (f"```python\n{CODE}```\n", "indexed"),
+    (f"~~~python\n{CODE}~~~\n", "indexed"),
+    (f"````\n```\n{CODE}```\nstatus: x\n````\n", "indexed"),  # A shorter fence does not close the block.
+    (f"~~~\n```\n{CODE}~~~\n\nStatus: DONE\n", "DONE"),
+    ("> ```\n> status: str\n> ```\n", "indexed"),
+    ("```\n> ```\nstatus: str\n```\n", "indexed"),
+    (f"```python\n{CODE}", "indexed"),  # Never closed.
+    ("```inline```\nStatus: DONE\n", "DONE"),
+    ("Only prose about the status of things.\n", "indexed"),
+    ("* **Status**: `IN-PROGRESS`\n", "IN-PROGRESS"),
+])
+def test_status_ignores_code_and_accepts_quotes(tmp_path, body, expected):
+    path = tmp_path / "memory/04-data-models.md"
+    assert indexer.metadata(path, tmp_path, f"# SPEC-04: Data Models\n\n{body}")["status"] == expected
+    archived = tmp_path / "memory/archive/04-data-models.md"
+    if expected == "indexed":
+        assert indexer.metadata(archived, tmp_path, f"# Old\n\n{body}")["status"] == "archived"
+    front = f"---\nstatus: FRONT\n---\n# SPEC-04\n\n{body}"
+    assert indexer.metadata(path, tmp_path, front)["status"] == "FRONT"
