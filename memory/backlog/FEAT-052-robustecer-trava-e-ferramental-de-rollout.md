@@ -1,7 +1,7 @@
 ---
 id: "FEAT-052"
 title: "Robustecer a trava de Git e as ferramentas de rollout"
-status: "PROPOSED"
+status: "APPROVED"
 date: "2026-12-25"
 author: "execution-architect"
 target_repo: "conn2flow-ai-workspace"

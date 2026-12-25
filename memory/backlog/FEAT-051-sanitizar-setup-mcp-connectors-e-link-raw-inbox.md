@@ -1,7 +1,7 @@
 ---
 id: "FEAT-051"
 title: "Sanitizar scripts setup-mcp-connectors e omitir link de raw/inbox no mdd index"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-25"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

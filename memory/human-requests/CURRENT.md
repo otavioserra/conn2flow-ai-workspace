@@ -1,14 +1,24 @@
 # Requisição Atual
 
+## Onda 13 · Fechamento Final da Infraestrutura (`FEAT-052`, `FEAT-053` P1–2, `FEAT-048`, `FEAT-049`, `FEAT-051`)
+
+* **Status**: aprovada via [DEC-012](../decisions/DECISION-LOG.md) em 25/12/2026, pronta para acionamento do Arquiteto de Execução (base `559bcc4`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace` + `conn2flow-app`/`conn2flow-nexus` (se limpos na `main`, commit e push autorizados em `DEC-012`; não tocar nos outros 7 satélites pulados). Regras no [guia da Onda 13](onda-13-fechamento-infra-rollout-painel-hub/README.md).
+
+| Requisição | Lote | Frente |
+| --- | --- | --- |
+| [REQ-159](onda-13-fechamento-infra-rollout-painel-hub/req-159.md) | [BATCH-161](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-161.md) | Trava em subpasta e ferramentas de rollout (`FEAT-052`) |
+| [REQ-160](onda-13-fechamento-infra-rollout-painel-hub/req-160.md) | [BATCH-162](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-162.md) | Kits na matriz + Opção A em `conn2flow-app` e `conn2flow-nexus` (`FEAT-053` P1–2) |
+| [REQ-161](onda-13-fechamento-infra-rollout-painel-hub/req-161.md) | [BATCH-163](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-163.md) | Uso único nas ações por shell do painel VS Code (`FEAT-048`) |
+| [REQ-162](onda-13-fechamento-infra-rollout-painel-hub/req-162.md) | [BATCH-164](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-164.md) | Hub sem SDK (`FEAT-049`), `setup-mcp-connectors` e `mdd index` (`FEAT-051`) |
+
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 13 (Fase 0 + 4 frentes + revisão independente + CIs verdes + `REP-044` + aviso no celular).
+
 ## Onda 12 · encerrada tecnicamente em 25/12/2026
 
-[REQ-155](onda-12-rollout-satelites-feat050-kits-en/req-155.md) a [REQ-158](onda-12-rollout-satelites-feat050-kits-en/req-158.md) / `BATCH-157` a `BATCH-160`, com CIs verdes na matriz e [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md). Regras no [guia da Onda 12](onda-12-rollout-satelites-feat050-kits-en/README.md).
-
-- **Feito:** skills da `FEAT-050` corrigidas, 14 kits com 50 skills, e skills e trava de Git publicadas em `conn2flow-app` e `conn2flow-nexus`.
-- **Parcial:** as regras `.claude/rules` dos dois satélites não foram trocadas; a decisão é de Otávio.
-- **Pulados por trabalho em andamento:** os outros sete satélites, que precisam de nova rodada ([FEAT-053](../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)).
-
-**Próxima ação:** o Master confirma as decisões do REP-043 e escolhe a próxima onda. Aguarda homologação de Otávio.
+[REQ-155](onda-12-rollout-satelites-feat050-kits-en/req-155.md) a [REQ-158](onda-12-rollout-satelites-feat050-kits-en/req-158.md) / `BATCH-157` a `BATCH-160` publicadas em `559bcc4`, com Node CI 11/11, MDD Python 4/4 e [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md). Aguarda homologação de Otávio.
 
 ## Onda 11 · encerrada tecnicamente em 25/12/2026
 

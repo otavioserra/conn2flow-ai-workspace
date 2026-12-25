@@ -1,7 +1,7 @@
 ---
 id: "FEAT-049"
 title: "Retirar do Hub a dependência @modelcontextprotocol/sdk, sem uso"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-24"
 author: "execution-architect"
 target_repo: "conn2flow-ai-workspace"

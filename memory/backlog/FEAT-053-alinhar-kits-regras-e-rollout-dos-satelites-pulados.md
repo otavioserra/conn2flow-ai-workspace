@@ -1,7 +1,7 @@
 ---
 id: "FEAT-053"
 title: "Alinhar documentos dos kits, regras dos satélites e rollout dos sete satélites pulados"
-status: "PROPOSED"
+status: "APPROVED"
 date: "2026-12-25"
 author: "execution-architect"
 target_repo: "conn2flow-ai-workspace"

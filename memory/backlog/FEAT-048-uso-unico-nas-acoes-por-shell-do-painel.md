@@ -1,7 +1,7 @@
 ---
 id: "FEAT-048"
 title: "Uso único também nas ações do painel que passam por shell"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-24"
 author: "execution-architect"
 target_repo: "conn2flow-ai-workspace"
