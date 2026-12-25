@@ -27,3 +27,10 @@ Origem: Onda 10, [BATCH-150](../implementation/onda-10-painel-hub-hooks-windows-
 
 - [ ] Hub e hook funcionam sem o SDK, em Windows, Ubuntu e Docker.
 - [ ] `npm audit` com 0 vulnerabilidades e `dist/` sem diferença.
+
+## Situação após a Onda 13 (25/12/2026)
+
+- **Feito:** SDK retirado do Hub, com 0 vulnerabilidades e `dist/` em dia (`REQ-162` / [BATCH-164](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-164.md)).
+- **Correção da premissa:** "sem uso" valia para o Hub, mas não para `scripts/mcp/verify-devtools.cjs`, que usava o SDK instalado por ele e deixou de funcionar. O Master decide o destino dessa sonda.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

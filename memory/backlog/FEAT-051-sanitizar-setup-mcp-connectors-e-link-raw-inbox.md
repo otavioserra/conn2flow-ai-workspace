@@ -21,3 +21,10 @@ Origem: Onda 11, [REP-042](../reports/REP-042-onda-11-trava-fonte-unica-inbox-sa
 
 - [ ] `scripts/setup-mcp-connectors.ps1`, `scripts/setup-mcp-connectors.sh` e `scripts/inject-mcp-connector.cjs` geram caminhos portáteis sem nome de usuário.
 - [ ] `mdd index` não gera link quebrado em `memory/index.md` para diretórios ignorados/fora do Git em `memory/raw/`.
+
+## Situação após a Onda 13 (25/12/2026)
+
+- **Feito:** os conectores gravam caminhos portáteis, e `mdd index` só cria link em `memory/raw/` para o que está no Git (`REQ-162` / [BATCH-164](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-164.md)). Os scripts de conectores podem voltar a ser usados.
+- **Aberto:** conferir as configurações nos clientes reais. O Claude Desktop continua com caminho absoluto, fora do Git.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

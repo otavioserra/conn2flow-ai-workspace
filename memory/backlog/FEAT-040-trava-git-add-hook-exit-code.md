@@ -45,3 +45,9 @@ Lacuna do Gemini CLI no Windows corrigida na matriz e nos kits, e `.agents/hooks
 ## Situação após a Onda 12 (25/12/2026)
 
 Trava publicada em `conn2flow-app` e `conn2flow-nexus` (`REQ-158` / [BATCH-160](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-160.md)). Continuam abertos: sete satélites pulados ([FEAT-053](FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md)), bloqueio em subpasta no Gemini CLI e no Antigravity ([FEAT-052](FEAT-052-robustecer-trava-e-ferramental-de-rollout.md)), prova em sessão real e homologação de Otávio ([REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-kits-en.md)).
+
+## Situação após a Onda 13 (25/12/2026)
+
+A trava passou a valer quando o hook é executado em subpasta (`REQ-159`). O Claude Code e o Gemini CLI não carregam o hook se forem abertos em subpasta; a orientação é abrir na raiz. Continuam abertos os satélites e a prova em sessão real.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

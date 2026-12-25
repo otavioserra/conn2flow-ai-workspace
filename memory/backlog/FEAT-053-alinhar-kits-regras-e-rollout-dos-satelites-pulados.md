@@ -34,3 +34,12 @@ Levar skills, trava e regras a `conn2flow`, `conn2flow-site`, `lumix`, `transfor
 - [ ] Kits EN sem arquivos em português, catálogo atual e nenhum link para arquivo ausente.
 - [ ] Regras e `CLAUDE.md` dos dois satélites sem contradição nem comando aposentado.
 - [ ] Sete satélites atualizados pelo fluxo oficial, com commit e push autorizados.
+
+## Situação após a Onda 13 (25/12/2026)
+
+- **Feito, Parte 1:** regra única de `project:update-all` nos kits e nas skills, tradução EN e `AGENTS.md` do Codex (`REQ-160` / [BATCH-162](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-162.md)).
+- **Feito, Parte 2:** Opção A da [DEC-012](../decisions/DECISION-LOG.md) em `conn2flow-app` (`0afc9ad`) e `conn2flow-nexus` (`0ef0d76`).
+- **Aberto na Parte 1:** a redação antiga continua em arquivos da raiz, à espera da decisão de Otávio.
+- **Aberta, Parte 3:** os sete satélites. Antes dela, decidir qual `.claude/rules/sdd.md` é a canônica. As seis skills corrigidas e a linha nova da trava faltam também em `conn2flow-app` e `conn2flow-nexus`.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

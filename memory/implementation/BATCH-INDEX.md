@@ -1,11 +1,13 @@
 # Batch Index
 
-## Onda 13 · Fechamento Final da Infraestrutura (`FEAT-052`, `FEAT-053` P1–2, `FEAT-048`, `FEAT-049`, `FEAT-051`) (aprovada via `DEC-012`, pronta para execução) · [Guia](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/README.md)
+## Onda 13 · Fechamento Final da Infraestrutura (`FEAT-052`, `FEAT-053` P1–2, `FEAT-048`, `FEAT-049`, `FEAT-051`) (encerrada tecnicamente) · [Guia](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/README.md)
 
-- [BATCH-161](onda-13-fechamento-infra-rollout-painel-hub/batch-161.md) · [REQ-159](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-159.md) · Trava em subpasta e ferramentas de rollout (`FEAT-052`). `planned`.
-- [BATCH-162](onda-13-fechamento-infra-rollout-painel-hub/batch-162.md) · [REQ-160](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-160.md) · Kits na matriz + Opção A em `conn2flow-app` e `conn2flow-nexus` (`FEAT-053` P1–2). `planned`.
-- [BATCH-163](onda-13-fechamento-infra-rollout-painel-hub/batch-163.md) · [REQ-161](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-161.md) · Uso único nas ações por shell do painel VS Code (`FEAT-048`). `planned`.
-- [BATCH-164](onda-13-fechamento-infra-rollout-painel-hub/batch-164.md) · [REQ-162](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-162.md) · Hub sem SDK (`FEAT-049`), `setup-mcp-connectors` e `mdd index` (`FEAT-051`). `planned`.
+**Fechamento técnico · 25/12.** Aprovada na [DEC-012](../decisions/DECISION-LOG.md). [Node CI 51841481371](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51841481371) e [MDD Python 51841481381](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51841481381) verdes em `f731bb5`. Commits, decisões e roteiro manual: [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md). Homologação de Otávio pendente.
+
+- [BATCH-161](onda-13-fechamento-infra-rollout-painel-hub/batch-161.md) · [REQ-159](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-159.md) · Trava em subpasta e ferramentas de rollout (`FEAT-052`). Favorável com ressalvas. **Limite:** não cobre o cliente aberto em subpasta. Falta a prova em sessão real.
+- [BATCH-162](onda-13-fechamento-infra-rollout-painel-hub/batch-162.md) · [REQ-160](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-160.md) · Kits alinhados e Opção A em `conn2flow-app` (`0afc9ad`) e `conn2flow-nexus` (`0ef0d76`) (`FEAT-053` P1–2). Favorável com ressalvas. **Aberto:** redação antiga de `project:update-all` na raiz.
+- [BATCH-163](onda-13-fechamento-infra-rollout-painel-hub/batch-163.md) · [REQ-161](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-161.md) · Uso único nas ações por shell do painel e na limpeza do log do PHP (`FEAT-048`). Favorável com ressalvas. Sem pacote novo; falta a janela real.
+- [BATCH-164](onda-13-fechamento-infra-rollout-painel-hub/batch-164.md) · [REQ-162](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/req-162.md) · Hub sem SDK (`FEAT-049`), conectores portáteis e `mdd index` sem link quebrado (`FEAT-051`). Favorável com ressalvas. Falta abrir os clientes MCP.
 
 ## Onda 12 · Auditoria `FEAT-050`, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites (encerrada tecnicamente) · [Guia](../human-requests/onda-12-rollout-satelites-feat050-kits-en/README.md)
 

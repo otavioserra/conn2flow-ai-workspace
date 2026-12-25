@@ -1,5 +1,16 @@
 # Validation Checklist
 
+## Onda 13 · 25/12/2026 · encerrada tecnicamente
+
+Provas locais, em Windows/Ubuntu, no formato aprovados/falhas/pulados. CIs na seção 7 do [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md).
+
+- [x] [BATCH-161](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-161.md) · Favorável com ressalvas. Trava 53/0/1 e 47/0/7; instalador 13/0/0 nos dois; rollout 8/0/0 nos dois; 13 de 13 mutações acusadas. **Parcial:** não cobre o cliente aberto em subpasta. Sem sessão real. Homologação de Otávio pendente.
+- [x] [BATCH-162](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-162.md) · Favorável com ressalvas. Skills: 600 iguais, 350 traduzidas, 0 divergentes. `check-public-paths --root` com saída 0 nos dois satélites, que não têm CI. **Parcial:** redação antiga de `project:update-all` na raiz. Homologação de Otávio pendente.
+- [x] [BATCH-163](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-163.md) · Favorável com ressalvas. Extensão 451/0/3 e 442/0/8; 7 de 7 mutações acusadas. Sem janela real nem `docker` real. Homologação de Otávio pendente.
+- [x] [BATCH-164](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-164.md) · Favorável com ressalvas. Hub 285/0/3 e 283/0/5; `npm audit` com 0; `pytest` 1385/0/1 (96,75%) e 1383/0/3 (96,62%). Ubuntu e Docker do Hub sem repetição pelo revisor. Clientes MCP não abertos. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md).
+
 ## Onda 12 · 25/12/2026 · encerrada tecnicamente
 
 - [x] [BATCH-157](../implementation/onda-12-rollout-satelites-feat050-kits-en/batch-157.md) · Reprovada com ressalvas na rodada 1, favorável na 2. [Node CI 51818734844](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734844) e [MDD Python 51818734743](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51818734743) verdes em `5e824b7`. Homologação de Otávio pendente.

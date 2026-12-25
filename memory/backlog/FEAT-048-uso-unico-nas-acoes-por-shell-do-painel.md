@@ -31,3 +31,11 @@ O comportamento é anterior à Onda 10.
 - [ ] Repetir a tarefa dessas ações é recusado, com a mesma mensagem dos demais comandos.
 - [ ] Ações de leitura continuam repetíveis.
 - [ ] Testes com comando inofensivo, em Windows e Ubuntu.
+
+## Situação após a Onda 13 (25/12/2026)
+
+- **Feito:** ações personalizadas `remote` e `destructive` e a limpeza do log do PHP rodam uma vez por aceite (`REQ-161` / [BATCH-163](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-163.md)).
+- **A confirmar:** o campo `impact`, com `destructive` como padrão, e a recusa em shell desconhecido.
+- **Aberto:** prova em janela real do VS Code e pacote novo da extensão.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

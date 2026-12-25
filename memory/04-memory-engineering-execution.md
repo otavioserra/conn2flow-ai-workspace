@@ -278,7 +278,7 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Arquivo em troca no Windows:** `resolve()` pode devolver a cópia apagada, fora do projeto. Conferir pela pasta do arquivo.
 - **Regras da inbox são gêmeas** em `mdd-client` e `mdd-hub`, sem código comum: mudar as duas; um teste reprova a diferença.
 - **`check-public-paths.cjs` não tem mais exceções** e lê também o índice do Git: com só parte das correções preparada, reprova. Preparar tudo, conferir e então fazer cada commit com `git commit -- <caminhos>`.
-- **Não rodar `setup-mcp-connectors` nem `inject-mcp-connector.cjs`:** regravam o caminho pessoal nas configurações MCP do repositório.
+- **Não rodar `setup-mcp-connectors` nem `inject-mcp-connector.cjs`:** regravam o caminho pessoal nas configurações MCP do repositório. *Superado pela REQ-162: agora gravam caminhos portáteis.*
 
 ## 25/12/2026 · REQ-155 a REQ-158 · Arquiteto de Execução
 
@@ -287,3 +287,12 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Trava em satélite:** `install-pre-tool-guard.ps1 -TargetRepoPath <raiz> -DryRun` antes da instalação. Não usar `-Force` do kit Claude: apaga `permissions.deny`.
 - **Barras invertidas:** somem em `bash.exe -c` iniciado por programa do Windows; `<<'EOF'` as preserva.
 - **A matriz é pública:** de satélite privado, registrar só a situação genérica, sem branch, `HEAD` nem contagem.
+
+## 25/12/2026 · REQ-159 a REQ-162 · Arquiteto de Execução
+
+- Trava e rollout (`FEAT-052`), kits e memórias de `conn2flow-app` e `conn2flow-nexus` (`FEAT-053` P1–2), uso único no painel (`FEAT-048`), Hub sem SDK (`FEAT-049`) e conectores e índice (`FEAT-051`); homologação pendente. Retorno em [REP-044](reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md).
+- **Trava só com o cliente aberto na raiz:** Claude Code e Gemini CLI não carregam o hook quando abertos em subpasta. O teste do script em subpasta não prova esse caso. `.agents/hooks.json` e `.gemini/hooks.json` são gêmeos: mudar os dois.
+- **Substitui as proibições da Onda 12:** `--apply` agora exige `--repos` e recusa satélite sujo, e o `-Force` do kit Claude preserva `permissions.deny`. O do kit privado ainda apaga. Trava antiga: `install-pre-tool-guard.ps1 -UpdateGuard`.
+- **Aceite de uso único em shell:** marcar com criação exclusiva (`mkdir`, `New-Item`). Com `mv`, dois disparos simultâneos passaram no Git Bash.
+- **Dependência "sem uso":** procurar também em `scripts/`. `verify-devtools.cjs` usava o SDK de `mcp-hub/node_modules/`.
+- **Código da extensão mudou sem versão nova:** o `.vsix` existente fica defasado. Testar com `code --extensionDevelopmentPath`.

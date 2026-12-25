@@ -27,3 +27,11 @@ Origem: Onda 12, [REP-043](../reports/REP-043-onda-12-rollout-satelites-feat050-
 - [ ] `--apply` exige `--repos` e mantém o fim de linha do repositório.
 - [ ] `sync-skills.cjs --help` mostra a ajuda e não lê satélites.
 - [ ] Há um caminho oficial para atualizar uma trava antiga sem perder personalização.
+
+## Situação após a Onda 13 (25/12/2026)
+
+- **Feito:** os cinco problemas, com testes em Windows e Ubuntu (`REQ-159` / [BATCH-161](../implementation/onda-13-fechamento-infra-rollout-painel-hub/batch-161.md)).
+- **Limite:** a trava cobre o hook executado em subpasta, não o cliente aberto nela. O Claude Code e o Gemini CLI não carregam o hook nesse caso. A orientação é abrir na raiz.
+- **Aberto:** prova em sessão real. A linha nova da trava ainda não foi a nenhum satélite.
+
+Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).

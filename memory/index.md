@@ -85,7 +85,6 @@
 | [raw/active/batch-116/a](<raw/active/batch-116/a/README.md>) | BATCH-116 · Frente A · Shell (mecanismo de memória única) |
 | [raw/active/batch-116/b](<raw/active/batch-116/b/README.md>) | BATCH-116 · Frente B · PowerShell (memória única nos sete instaladores) |
 | [raw/active/batch-116/c](<raw/active/batch-116/c/README.md>) | BATCH-116 · Frente C · Evidências finais (regressão e instruções) |
-| [raw/inbox](<raw/inbox/index.md>) | Review inbox |
 | [reports](<reports/index.md>) | Index — reports |
 | [sessions](<sessions/README.md>) | Sessões Compartilhadas da Tríade SDD (memory/sessions/) |
 | [validation](<validation/index.md>) | Index — validation |

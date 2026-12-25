@@ -33,6 +33,7 @@
 | REP-041 | Onda 10 · Painel 1.2.6, segurança do Hub, trava no Windows e verificadores na CI | Painel 1.2.6 com aceite de uso único, Hub sem vulnerabilidades conhecidas, trava correta no Windows e dois verificadores na CI. | [source](<REP-041-onda-10-painel-hub-hooks-windows-ci.md>) | ready-for-review |
 | REP-042 | Onda 11 · Trava em PowerShell, fonte única dos guias, inbox protegida e sanitização de caminhos | Trava com mais três bloqueios em PowerShell, guias com fonte única, inbox protegida contra leitura cortada e nome de usuário fora dos arquivos do Git. | [source](<REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md>) | ready-for-review |
 | REP-043 | Onda 12 · FEAT-050, kits EN completos e rollout de skills e trava aos satélites | Skills corrigidas, 14 kits com 50 skills e dois satélites com skills e trava. Regras .claude/rules parciais e sete satélites pulados. | [source](<REP-043-onda-12-rollout-satelites-feat050-kits-en.md>) | ready-for-review |
+| REP-044 | Onda 13 · Trava em subpasta, kits alinhados, uso único no painel e Hub sem SDK | FEAT-048, 049, 051 e 052 e FEAT-053 Partes 1 e 2 entregues, com limites. Faltam a regra da raiz, os sete satélites e a homologação. | [source](<REP-044-onda-13-fechamento-infra-rollout-painel-hub.md>) | ready-for-review |
 
 ## Directories
 
