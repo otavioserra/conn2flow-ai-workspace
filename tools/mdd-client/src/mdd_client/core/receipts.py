@@ -13,7 +13,9 @@ from pathlib import Path
 from urllib.parse import quote, unquote_to_bytes
 
 ATTEMPTS, PAUSE = 100, 0.05  # Of indexer.write_index, as in the Hub: five seconds of pauses, plus each reading of the folder.
-GRACE = 40  # Readings, PAUSE apart, that an empty index is given before it counts as empty: two seconds.
+GRACE = 40  # Readings, PAUSE apart, that an empty or incomplete index is given before it counts as it is: two seconds.
+PARTIAL = ("may be incomplete: it looked cut and did not change for two seconds. "
+           "Check the end of the notes; if nothing is missing, ignore this warning")
 TITLE = "# Review inbox"
 SAFE = re.compile(r"[\w.~-]+")  # Same characters stay literal in a label and in a bare link target.
 HEADING = re.compile(r" {0,3}#{1,6}(?:[ \t]|\r?\n|$)")
@@ -45,29 +47,89 @@ def applies(repo: Path, directory: Path) -> bool:
 
 def blank(current: bytes | None) -> bool:
     """Whether the index exists without any text: nobody wrote it, or another program has just emptied it to save it."""
-    return current is not None and not current.strip(b"\xef\xbb\xbf \t\r\n")
+    return current is not None and not current.decode("utf-8", "replace").replace("\ufeff", "").strip()
+
+
+def incomplete(current: bytes, names: list[str]) -> bool:
+    """Whether the text may be the first part of an index that another program is still saving.
+
+    There is no closing mark in the format, so these are signs, not proof: a last line
+    without its end; front matter, region, table, code or comment that opens and does not
+    close; front matter or a title of the generic table with nothing below; or a generated
+    list that ends the file while several receipts in the folder are missing from it.
+    When in doubt the answer is yes: a useless wait costs less than a lost note.
+    """
+    text = current.decode("utf-8", "replace").removeprefix("\ufeff")
+    if not text.endswith("\n"):
+        return True
+    front = re.match(r"---\r?\n.*?\r?\n---\r?\n", text, re.S)
+    lines = [line.rstrip() for line in text[front.end() if front else 0:].split("\n")[:-1]]
+    filled = [line for line in lines if line]
+    if not filled or filled[-1].lower() == GENERIC_TITLE:
+        return bool(names)
+    if not front and lines[0] == "---" and "---" not in lines[1:] and re.match(r"[\w-]+:(?:\s|$)|$", "".join(filled[1:2])):
+        return True  # Without a key below, it is a horizontal rule.
+    hidden = _opaque([*lines, "probe"])
+    marks = [line for line, inside in zip(lines, hidden, strict=False) if not inside and line in (START, END)]
+    if hidden[-1] or (marks and marks[-1] == START) or lines[-1] == TABLE[0]:
+        return True
+    if filled[-1] != TITLE and _generated(filled[-1]) is None:
+        return False
+    missing = [name for name in names if _entry(name) not in text and f"({name})" not in text]
+    if filled[-1] == TITLE:
+        return len(missing) > 2  # The list of an empty folder looks the same.
+    return len(missing) > 1 or not (missing or lines[-1])  # A blank line below a full list announces notes.
+
+
+def mend(text: str, names: list[str]) -> str:
+    """Drop a last line that is only the beginning of the title or of an entry: the folder gives both back.
+
+    An entry needs its ``](``: less than that may be a note that somebody began.
+    """
+    above, _, last = text.rpartition("\n")
+    whole = [_entry(name) for name in names] if above else [TITLE]
+    cut = "](" in last if above else len(last) > 2
+    return text.removesuffix(last) if cut and any(line.startswith(last) for line in whole) else text
+
+
+def doubt(text: str, kept: str) -> str:
+    """The warning about an index accepted as it is, with the only text that ``mend`` left out."""
+    return PARTIAL + (f". The cut line {text[len(kept):]!r} was left out, because the list has it" if text != kept else "")
 
 
 class Settling:
-    """Tells an empty index from one that another program is still saving, across consecutive readings.
+    """Tells a finished index from one that another program is still saving, across consecutive readings.
 
-    Many programs empty the file and write it again. Read in between, the handwritten
-    text looks absent. So an empty index only counts after GRACE + 1 readings in a row,
-    and the text that returns only counts when two readings agree: it may be half written.
+    Many programs empty the file and write it again, some of them in parts. Read in
+    between, the handwritten text looks absent. So an empty index only counts after
+    GRACE + 1 readings in a row, and the text that returns only counts when two readings
+    agree. A text that looks ``incomplete``, or is only the beginning of what an earlier
+    reading saw, counts after GRACE + 1 equal readings: ``partial`` then says so.
     """
 
     def __init__(self) -> None:
-        self.blanks, self.busy = 0, False
+        self.blanks, self.halves, self.busy, self.partial = 0, 0, False, False
         self.last: bytes | None = None
+        self.whole = b""  # The last text that was not a beginning.
 
-    def settled(self, current: bytes | None) -> bool:
+    def settled(self, current: bytes | None, names: list[str]) -> bool:
         previous, self.last = self.last, current
+        self.partial = False
         if blank(current):
-            self.blanks, self.busy = self.blanks + 1, True
+            self.blanks, self.halves, self.busy = self.blanks + 1, 0, True
             return self.blanks > GRACE
         self.blanks = 0
+        if current and (incomplete(current, names) or (current != self.whole and self.whole.startswith(current))):
+            self.halves, self.busy = self.halves + 1 if current == previous else 1, True
+            self.partial = self.halves > GRACE
+            return self.partial
+        self.halves, self.whole = 0, current or b""
         self.busy = self.busy and current != previous
         return not self.busy
+
+    def replaced(self, data: bytes) -> None:
+        """Our own writing may be shorter: a receipt that left is not a beginning."""
+        self.whole = data
 
 
 def receipts(directory: Path) -> list[Path]:

@@ -247,6 +247,10 @@ def _read(path: Path) -> bytes | None:
         return None
 
 
+def _names(directory: Path) -> list[str]:
+    return [path.name for path in receipts.receipts(directory)]
+
+
 def read_settled(path: Path) -> bytes | None:
     """The inbox index once it is neither empty nor half written, for who changes it outside ``write_index``."""
     state, cause = receipts.Settling(), None
@@ -255,7 +259,9 @@ def read_settled(path: Path) -> bytes | None:
             time.sleep(receipts.PAUSE)
         try:
             current = _read(path)
-            if state.settled(current):
+            if state.settled(current, _names(path.parent)):
+                if state.partial:
+                    print(f"[INDEX-WARNING] {path} {receipts.PARTIAL}.", file=sys.stderr)
                 return current
             cause = Changed(f"{path} is still being saved by another program")
         except PermissionError as exc:
@@ -276,11 +282,11 @@ def write_index(repo: Path, directory: Path, text: str | None = None,
                 revise: Callable[[str], str] | None = None) -> None:
     """Write an index, rendered now unless ``text`` is given.
 
-    The receipts index is shared with the Hub and with editors, which do not take
-    memory/.mdd.lock. It ignores ``text`` and follows ``mdd_hub.receipts.update``:
+    The receipts index is shared with the Hub, which takes the same lock, and with editors, which do not take
+    memory/.mdd.lock; the caller holds it. It ignores ``text`` and follows ``mdd_hub.receipts.update``:
     written only from the bytes just read, until it matches the folder. ``journal``
     receives what each of those writes replaced; ``revise`` is applied to the text of
-    every reading. An empty index may be another program saving it: see
+    every reading. An empty or incomplete index may be another program saving it: see
     receipts.Settling. A few hundred microseconds remain
     between the check and the replacement: an edit saved right there is lost silently.
     Unlike the Hub, an index that keeps changing is a warning: an error would make
@@ -297,22 +303,36 @@ def write_index(repo: Path, directory: Path, text: str | None = None,
             time.sleep(receipts.PAUSE)
         try:
             current = seen = _read(contained(repo, target))
-            if not state.settled(current):
+            names = _names(directory)
+            settled = state.settled(current, names)
+            if not settled and (revise or not state.halves):
                 raise Changed(f"{target} is empty or still being saved by another program")
             if revise and current is not None:
                 seen = revise(current.decode("utf-8")).encode("utf-8")
             unrevised = seen != current
+            text = kept = "" if seen is None else seen.decode("utf-8")
+            if state.partial:
+                kept = receipts.mend(text, names)
+                seen = kept.encode("utf-8")
             data = _render_receipts(repo, directory, seen).encode("utf-8")
-            if data == current:
-                return
-            write(repo, target, data, lambda seen=current: _read(target) == seen)
+            if data == current or (state.halves and data.rstrip() == current.rstrip()):
+                return  # Nothing to list, so nothing to lose if the rest is still coming.
+            if not settled:
+                raise Changed(f"{target} is incomplete or still being saved by another program")
+            write(repo, target, data, lambda seen=current: _read(target) == seen, tries=1)
+            state.replaced(data)
             if journal is not None:
                 journal.append((target, current, data))
             if receipts.blank(current):
                 print(f"[INDEX-WARNING] {target} stayed empty and was rebuilt from the receipts; "
                       "if it had notes, restore them.", file=sys.stderr)
+            elif state.partial:
+                print(f"[INDEX-WARNING] {target} {receipts.doubt(text, kept)}.", file=sys.stderr)
             cause, unrevised = None, False
         except UnicodeDecodeError as exc:
+            if not settled:  # The cut may be in the middle of a character.
+                cause = Changed(f"{target} is still being saved by another program")
+                continue
             raise ValueError(f"{target} is not UTF-8 and was left untouched; save it as UTF-8") from exc
         except (Changed, PermissionError) as exc:  # Windows denies access while another process holds the file.
             cause = exc
@@ -348,7 +368,7 @@ def set_metadata(repo: Path, target: str, updates: dict[str, str]) -> Path:
         raise ValueError("Supply valid metadata fields")
     with lock(repo):
         path = resolve(repo, target)
-        shared = receipts.applies(repo, path.parent)  # Only the inbox has writers that take no lock.
+        shared = receipts.applies(repo, path.parent)  # Only there people write too, without the lock.
         before = (read_settled(path) if shared and path.name == "index.md" else None) or path.read_bytes()
         content = before.decode("utf-8")
         parsed, body, has, errors = parse(content)
