@@ -455,6 +455,120 @@ def feedback_triage(
     typer.echo(json.dumps(result, ensure_ascii=False) if as_json else f"{result['id']}: {result['verdict']} ({result['path']})")
 
 
+learn_app = typer.Typer(no_args_is_help=True, help="Learnings and supervised local skills of this project (ARCH-021).")
+app.add_typer(learn_app, name="learn")
+PROJECT = typer.Option(Path("."), "--path", help="Project root")
+AS_JSON = typer.Option(False, "--json")
+
+
+def _learned(data: dict | list, as_json: bool, text: str) -> None:
+    typer.echo(json.dumps(data, ensure_ascii=False) if as_json else text)
+
+
+@learn_app.command("record")
+@guarded
+def learn_record(
+    kind: str = typer.Option(..., help="fact|learning|reusable_procedure"), title: str = typer.Option(...),
+    problem: str = typer.Option(..., help="What went wrong and why"),
+    reproduction: str = typer.Option(..., help="Minimal reproduction"),
+    cost: str = typer.Option(..., help="Observed cost (time, retries, rework)"),
+    solution: str = typer.Option(..., help="Tested solution"), evidence: str = typer.Option(..., help="Sanitized evidence"),
+    req: str = typer.Option(..., "--req"), batch: str = typer.Option(..., "--batch"),
+    theme: str = typer.Option("", help="Short theme that groups recurrences (default: from the title)"),
+    author: str = "executor", path: Path = PROJECT, as_json: bool = AS_JSON,
+):
+    """Store one sanitized LRN-XXX learning; secrets and personal paths are refused."""
+    from . import local_skills
+
+    data = local_skills.record(path, dict(kind=kind, title=title, problem=problem, reproduction=reproduction, cost=cost,
+                                          solution=solution, evidence=evidence, request=req, batch=batch, theme=theme, author=author))
+    _learned(data, as_json, f"{data['id']}: {data['path']}")
+
+
+@learn_app.command("list")
+@guarded
+def learn_list(kind: str | None = None, status: str | None = None,
+               proposals: bool = typer.Option(False, "--proposals", help="List the skill proposals instead"),
+               path: Path = PROJECT, as_json: bool = AS_JSON):
+    """List learnings, or skill proposals with --proposals."""
+    from . import local_skills
+
+    rows = local_skills.list_learnings(path, kind=kind, status=status, proposals=proposals)
+    _learned(rows, as_json, "\n".join(f"{row['id']} [{row['status']}] {row.get('title') or row.get('name')}" for row in rows)
+             or "Nothing recorded")
+
+
+@learn_app.command("propose-skill")
+@guarded
+def learn_propose(
+    learning: str = typer.Argument(..., metavar="LRN-XXX"),
+    slug: str | None = typer.Option(None, help="Skill name without the project prefix (default: theme of the learning)"),
+    prefix: str | None = typer.Option(None, help="Project prefix (default: project folder name)"),
+    skill: str | None = typer.Option(None, "--skill", help="Update this local skill"),
+    new: bool = typer.Option(False, "--new", help="Create even though a similar local skill exists"),
+    trigger: str | None = typer.Option(None, help="Default: problem of the learning"),
+    limits: str | None = typer.Option(None, help="Required for a new skill"),
+    procedure: str | None = typer.Option(None, help="Default: solution of the learning"),
+    positive_test: str | None = typer.Option(None, "--positive-test", help="Default: reproduction of the learning"),
+    counterexample: str | None = typer.Option(None, help="Required for a new skill"),
+    description: str | None = None, author: str = "curator", path: Path = PROJECT, as_json: bool = AS_JSON,
+):
+    """Propose creating or updating a local skill. The proposal stays pending until approve."""
+    from . import local_skills
+
+    data = local_skills.propose(path, learning, slug=slug, prefix=prefix, skill=skill, new=new, description=description,
+                                author=author, trigger=trigger, limits=limits, procedure=procedure,
+                                positive_test=positive_test, counterexample=counterexample)
+    _learned(data, as_json, f"{data['id']}: {data['action']} {data['skill']} ({data['status']}, not active) {data['path']}")
+
+
+@learn_app.command("approve")
+@guarded
+def learn_approve(proposal: str = typer.Argument(..., metavar="SKP-XXX|SKILL"),
+                  approved_by: str = typer.Option(..., "--approved-by", help="Who reviewed the proposal (declared, not verified)"),
+                  path: Path = PROJECT, as_json: bool = AS_JSON):
+    """Activate a reviewed proposal in .gemini/skills/, keeping the previous version for rollback.
+
+    --approved-by is a declarative record: the approval gate is the process of the project, not this command.
+    """
+    from . import local_skills
+
+    data = local_skills.approve(path, proposal, approved_by=approved_by)
+    _learned(data, as_json, f"{data['skill']}: active at {data['path']} ({data['id']})\nNext step: {data['next_step']}")
+
+
+@learn_app.command("rollback")
+@guarded
+def learn_rollback(skill: str, reason: str = typer.Option(...), path: Path = PROJECT, as_json: bool = AS_JSON):
+    """Undo the last approval of a local skill; what leaves is kept as a snapshot."""
+    from . import local_skills
+
+    data = local_skills.rollback(path, skill, reason=reason)
+    notice = f"\n{data['notice']}" if data["notice"] else ""
+    _learned(data, as_json, f"{skill}: {data['status']}. pending_mirrors: {', '.join(data['pending_mirrors']) or 'none'}{notice}"
+                            f"\nNext step: {data['next_step'] or 'none'}")
+
+
+@learn_app.command("promote-check")
+@guarded
+def learn_promote_check(
+    target: str = typer.Argument(..., metavar="LRN-XXX|SKILL"),
+    target_skill: str = typer.Option("c2f-persona-curator", "--target-skill", help="Canonical skill that would receive it"),
+    persona: str = "curator", severity: str = "low",
+    private_term: list[str] | None = typer.Option(None, "--private-term", help="Client or project name to refuse. Repeat for more"),
+    path: Path = PROJECT, as_json: bool = AS_JSON,
+):
+    """Refuse private data (exit 1) or write a local FB-XXX draft. It never submits nor publishes."""
+    from . import local_skills
+
+    data = local_skills.promote_check(path, target, target_skill=target_skill, persona=persona, severity=severity,
+                                      private_terms=private_term or ())
+    found = "; ".join(f"{item['field']}: {item['type']}" for item in data["findings"])
+    _learned(data, as_json, f"{data['source']}: {data['status']} {data['draft'] or found}\n{data['notice']}")
+    if data["findings"]:
+        raise typer.Exit(1)
+
+
 @app.command("eval")
 @guarded
 def skill_eval(

@@ -198,17 +198,8 @@ def _index_db(root: Path, path: Path, text: str) -> bool:
     return True
 
 
-def submit(root: Path | None, data: dict, *, github: bool = False, github_repo: str | None = None,
-           runner: Runner | None = None, today: str | None = None, force_ready: bool = False) -> dict:
-    """Validate, allocate the next FB ID under the MDD lock, write, index and optionally open an Issue.
-
-    Anti-bloat quarantine (ARCH-018 Phase 4): ``high`` severity is born ``READY``; ``medium``/``low``
-    are born in ``QUARANTINE`` on the first ``(skill, kind)`` occurrence. An occurrence is one
-    ``(repo, batch)`` origin (a record without a batch counts alone), so repeats inside one batch do
-    not self-promote. From the second distinct origin (or with ``force_ready``) the record is
-    ``READY`` and auto-quarantined siblings in the inbox are promoted. Curator verdicts
-    (``status: TRIAGED``) are never touched.
-    """
+def _prepare(data: dict, default_repo: str, today: str | None) -> tuple[dict, str]:
+    """Validated metadata and proposal text of one record, still without ID."""
     scope = _choice("scope", data.get("scope") or "global", SCOPES)
     summary = " ".join(str(data.get("summary") or "").split())
     evidence = str(data.get("evidence") or "").strip()
@@ -220,13 +211,36 @@ def submit(root: Path | None, data: dict, *, github: bool = False, github_repo: 
     meta = {
         "id": "", "title": "", "status": PENDING, "verdict": PENDING, "date": today or datetime.now(UTC).date().isoformat(),
         "author": _choice("persona", data.get("persona"), PERSONAS), "target_repo": "",
-        "repo": str(data.get("repo") or (root.name if root else Path.cwd().name)).strip(),
+        "repo": str(data.get("repo") or default_repo).strip(),
         "request": str(data.get("request") or "").strip(), "batch": str(data.get("batch") or "").strip(),
         "persona": data.get("persona"), "skill": skill, "kind": _choice("kind", data.get("kind"), KINDS),
         "severity": _choice("severity", data.get("severity"), SEVERITIES), "scope": scope,
         "evidence": evidence, "summary_short": summary[:140], "github_issue": "",
     }
     proposal = str(data.get("proposal") or "").strip()
+    return meta, proposal
+
+
+def draft(data: dict, *, today: str | None = None) -> str:
+    """An ``FB-XXX`` document for human review: same validation, but no ID, inbox, matrix or GitHub."""
+    meta, proposal = _prepare(data, "", today)
+    meta.update(id="FB-XXX", title=f"FB-XXX — {meta['summary_short']}", status="DRAFT")
+    return _document(meta, proposal)
+
+
+def submit(root: Path | None, data: dict, *, github: bool = False, github_repo: str | None = None,
+           runner: Runner | None = None, today: str | None = None, force_ready: bool = False) -> dict:
+    """Validate, allocate the next FB ID under the MDD lock, write, index and optionally open an Issue.
+
+    Anti-bloat quarantine (ARCH-018 Phase 4): ``high`` severity is born ``READY``; ``medium``/``low``
+    are born in ``QUARANTINE`` on the first ``(skill, kind)`` occurrence. An occurrence is one
+    ``(repo, batch)`` origin (a record without a batch counts alone), so repeats inside one batch do
+    not self-promote. From the second distinct origin (or with ``force_ready``) the record is
+    ``READY`` and auto-quarantined siblings in the inbox are promoted. Curator verdicts
+    (``status: TRIAGED``) are never touched.
+    """
+    meta, proposal = _prepare(data, root.name if root else Path.cwd().name, today)
+    summary, skill = " ".join(str(data["summary"]).split()), meta["skill"]
     if root is None and not github:
         raise ValueError("No matrix inbox available: pass --matrix, set MDD_MATRIX or use --github")
     result: dict = {"id": None, "path": None, "index": None, "database": False, "github_issue": None,
