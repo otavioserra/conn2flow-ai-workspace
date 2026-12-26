@@ -1,6 +1,6 @@
 # Conn2Flow Tools changelog
 
-## Unreleased
+## 1.2.7 — 2026-12-26
 
 - Clearing the PHP log and the project actions of `.c2f/actions.json` also run only once per confirmation: "Rerun Task" gets the same refusal as the other commands. The actions still run in the shell chosen in VS Code. If that shell is not bash, zsh, sh, ksh, dash, fish, PowerShell or cmd, the action does not start and the panel explains why.
 - Project actions accept `"impact"`: `"read"`, `"remote"` or `"destructive"`. A `"read"` action can still be repeated with "Rerun Task". Without the field, or with any other value, the action counts as destructive, as before. Every action still shows its command before the first run.

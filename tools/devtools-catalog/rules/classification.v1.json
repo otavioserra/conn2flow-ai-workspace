@@ -1,9 +1,9 @@
 {
-  "rulesVersion": "1.3.0",
-  "reviewedFor": "1.2.6",
+  "rulesVersion": "1.4.0",
+  "reviewedFor": "1.2.7",
   "expectedCommandCount": 101,
   "internalCommands": {
-    "conn2flow.custom.runTerminal": "Registrado sem declaração: executa linha arbitrária do manifesto de ações customizadas (impacto destructive). Nunca catalogar como ação portátil.",
+    "conn2flow.custom.runTerminal": "Registrado sem declaração: executa linha arbitrária do manifesto de ações customizadas, com o impacto declarado nele (read, remote ou destructive); ausente ou desconhecido vale destructive. Nunca catalogar como ação portátil.",
     "conn2flow.custom.openFile": "Registrado sem declaração: abre arquivo recebido por argumento das ações customizadas."
   },
   "profiles": {
@@ -62,7 +62,7 @@
     "conn2flow.docker.status": { "area": "docker", "profile": "process", "effect": "read", "mechanism": "container", "extensionConfirms": "none", "evidence": "Lista contêineres; a extensão rotula como mutating por padrão.", "notes": "Ambiente Docker legado/opcional." },
     "conn2flow.docker.logsApache": { "area": "docker", "profile": "terminalRead", "mechanism": "container", "extensionConfirms": "none", "evidence": "LogFollowManager segue log em terminal." },
     "conn2flow.docker.logsPhp": { "area": "docker", "profile": "terminalRead", "mechanism": "container", "extensionConfirms": "none", "evidence": "LogFollowManager segue log em terminal." },
-    "conn2flow.docker.truncatePhpLog": { "area": "docker", "profile": "process", "mechanism": "container", "destructive": true, "extensionConfirms": "impact-form", "evidence": "Trunca o log PHP do contêiner com impacto destructive." },
+    "conn2flow.docker.truncatePhpLog": { "area": "docker", "profile": "process", "mechanism": "container", "destructive": true, "extensionConfirms": "impact-form", "evidence": "Trunca o log PHP do contêiner com impacto destructive. Executa o Docker diretamente, sem shell, e exige PHP ou PowerShell para o lançador de uso único.", "notes": "O aceite vale para uma execução: repetir a tarefa no VS Code não executa o comando de novo." },
 
     "conn2flow.vm.logsPhp": { "area": "vm", "profile": "terminalRead", "mechanism": "ssh-read", "extensionConfirms": "none", "evidence": "Lê log da VM do alvo por terminal (read-only)." },
     "conn2flow.vm.logsNginx": { "area": "vm", "profile": "terminalRead", "mechanism": "ssh-read", "extensionConfirms": "none", "evidence": "Lê log da VM do alvo por terminal (read-only)." },

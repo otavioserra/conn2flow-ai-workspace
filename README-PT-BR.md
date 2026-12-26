@@ -8,7 +8,7 @@
 
 Projetos longos com IA perdem contexto entre sessões. **Memory-Driven Development (MDD)** mantém especificações, decisões, evidências de execução e procedimentos reutilizáveis no Git para que o próximo agente retome o trabalho por um índice pequeno e fontes verificadas.
 
-**MDD é a base do Conn2Flow.** A estrutura de arquivos segue convenções do Spec-Driven Development (SDD). A memória persistente conecta especificações, decisões, execução e validação entre sessões. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.6 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
+**MDD é a base do Conn2Flow.** A estrutura de arquivos segue convenções do Spec-Driven Development (SDD). A memória persistente conecta especificações, decisões, execução e validação entre sessões. O workspace oferece o MDD Client para memória local, o MDD Hub Python para relatórios e monitoramento de documentação e a extensão Conn2Flow Tools v1.2.7 para VS Code. As skills gerais servem a qualquer projeto, e as específicas dão suporte ao ecossistema PHP e de recursos do Conn2Flow.
 
 ## Como as partes se conectam
 
@@ -51,7 +51,7 @@ Aprendizados verificados ficam em [`memory/learnings/`](memory/learnings/index.m
    npx @vscode/vsce package --no-dependencies
    ```
 
-   Os comandos compilam a extensão e criam `vscode-extension/conn2flow-tools-1.2.6.vsix` sem mudar a versão. Não use `npm run package` neste passo, porque ele sobe a versão antes de empacotar. No VS Code, abra **Extensões**, escolha **Instalar do VSIX...** no menu `...`, selecione esse arquivo e recarregue a janela. O [guia do painel](docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md) descreve a configuração e os controles.
+   Os comandos compilam a extensão e criam `vscode-extension/conn2flow-tools-1.2.7.vsix` sem mudar a versão. Não use `npm run package` neste passo, porque ele sobe a versão antes de empacotar. No VS Code, abra **Extensões**, escolha **Instalar do VSIX...** no menu `...`, selecione esse arquivo e recarregue a janela. O [guia do painel](docs/pt-br/GUIA-PAINEL-DEV-TOOLS-VSCODE.md) descreve a configuração e os controles.
 3. **Abra a requisição e ative a persona.** Leia `memory/human-requests/CURRENT.md` quando disponível e o `index.md` da área. Selecione escopo, topologia e autonomia, invoque a persona pelo nome da skill e registre as verificações antes da revisão.
 
 ## Mantenha as skills do projeto atualizadas

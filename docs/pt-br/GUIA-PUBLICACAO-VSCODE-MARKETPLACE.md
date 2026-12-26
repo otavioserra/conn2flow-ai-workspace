@@ -15,7 +15,7 @@ sources:
 
 ## Metadados do pacote
 
-O [manifesto](../../vscode-extension/package.json) declara a versão 1.2.6, o publisher `conn2flow` e a licença MIT. O pacote `.vsix` não é versionado no Git, e este repositório não tem release no GitHub com ele. Gere o arquivo a partir do seu clone.
+O [manifesto](../../vscode-extension/package.json) declara a versão 1.2.7, o publisher `conn2flow` e a licença MIT. O pacote `.vsix` não é versionado no Git, e este repositório não tem release no GitHub com ele. Gere o arquivo a partir do seu clone.
 
 ## Prepare e verifique localmente
 
@@ -34,7 +34,7 @@ O dry run informa o próximo patch sem escrever. Leia o [script de bump](../../v
 Com manifesto e lockfile na mesma versão, rode em `vscode-extension/`:
 
 ```sh
-npx @vscode/vsce package --out conn2flow-tools-1.2.6.vsix
+npx @vscode/vsce package --out conn2flow-tools-1.2.7.vsix
 ```
 
 `vscode:prepublish` compila a extensão. `npm run package` incrementa o patch antes de empacotar, então use esse script quando quiser outro incremento de patch.

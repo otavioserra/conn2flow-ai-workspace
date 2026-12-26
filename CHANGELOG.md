@@ -1,5 +1,13 @@
 # Conn2Flow AI Workspace changelog
 
+## 1.2.7 — 2026-12-26
+
+VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.
+
+- Clearing the PHP log and the project actions of `.c2f/actions.json` also run only once per confirmation.
+- Project actions accept `"impact"`: `"read"`, `"remote"` or `"destructive"`. Only `"read"` actions can be repeated with "Rerun Task". Without the field, an action counts as destructive.
+- The [extension changelog](vscode-extension/CHANGELOG.md) lists the other changes and the known limits.
+
 ## Workspace tools — 2026-12-25
 
 - The Brazilian Portuguese private project kits for Claude and Copilot now include all 50 canonical skills. Nine were missing, among them the Architect and Executor personas.

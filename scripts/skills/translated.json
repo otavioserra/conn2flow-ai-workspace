@@ -126,9 +126,9 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-architect": {
-      "source_sha256": "02a5830f6b5b4ea77430a4959cb49c23ef504162f35d339731a5cddb1766e07b",
-      "translated_at": "2026-12-25",
-      "translator": "executor-req154"
+      "source_sha256": "8c6fd5ebaf0b0b5b4fc1c3cc990ec7bb335c10ff75f10ba24a2707340c766969",
+      "translated_at": "2026-12-26",
+      "translator": "executor-req163"
     },
     "c2f-persona-curator": {
       "source_sha256": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
@@ -246,9 +246,9 @@
       "translator": "executor-req154"
     },
     "c2f-persona-execution-architect": {
-      "source_sha256": "1948990f962936bebe14860d5f6ea539420a7b502d28a1a5c383dc894dc8a4ce",
-      "translated_at": "2026-12-24",
-      "translator": "mdd-agent"
+      "source_sha256": "c21c0461f7c3fa8537da5c4a6324d2d796e9ef12685b3090b4ebc18bede9c826",
+      "translated_at": "2026-12-26",
+      "translator": "executor-req163"
     }
   }
 }

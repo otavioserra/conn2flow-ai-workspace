@@ -15,7 +15,7 @@ sources:
 
 ## Package metadata
 
-The [manifest](../../vscode-extension/package.json) declares version 1.2.6, publisher `conn2flow` and the MIT license. The `.vsix` package is not stored in Git and this repository has no GitHub release with it, so you build the file from your clone.
+The [manifest](../../vscode-extension/package.json) declares version 1.2.7, publisher `conn2flow` and the MIT license. The `.vsix` package is not stored in Git and this repository has no GitHub release with it, so you build the file from your clone.
 
 ## Prepare and verify locally
 
@@ -34,7 +34,7 @@ The dry run reports the next patch without writing. Read the [bump script](../..
 For a release whose manifest and lockfile already match, run from `vscode-extension/`:
 
 ```sh
-npx @vscode/vsce package --out conn2flow-tools-1.2.6.vsix
+npx @vscode/vsce package --out conn2flow-tools-1.2.7.vsix
 ```
 
 `vscode:prepublish` compiles the extension. `npm run package` increments the patch before packaging, so use it only when you intend another patch bump.

@@ -18,7 +18,7 @@
 
 ## 5. Eliminação do Estado Híbrido Pós-Deploy
 - Mudanças de HTML/classes/CSS/fontes de compilação exigem CSS derivado correspondente. Backend sem essas mudanças não exige rebuild de Tailwind; documentação/skills/testes/memória usam apenas checks locais, sem deploy. Respeite o pipeline aplicável e as flags realmente suportadas.
-- `manager:update-all` e `project:update-all` (este somente na exceção de lote misto Core + projeto) já executam a regeneração do CSS derivado (`css:rebuild`) como etapa própria, exceto com `--skip-css`. `project:deploy` não chama `css:rebuild`: o `update-resource-data.sh` compila o Tailwind por recurso antes de empacotar. Não rode `css:rebuild` por rotina após esses comandos; use-o para reparar o derivado de um projeto, tipo ou recurso específico (`--project`, `--tipo`, `--id`).
+- `manager:update-all` e `project:update-all` (este somente quando o lote altera o Core e precisa do Lab de um projeto) já executam a regeneração do CSS derivado (`css:rebuild`) como etapa própria, exceto com `--skip-css`. `project:deploy` não chama `css:rebuild`: o `update-resource-data.sh` compila o Tailwind por recurso antes de empacotar. Não rode `css:rebuild` por rotina após esses comandos; use-o para reparar o derivado de um projeto, tipo ou recurso específico (`--project`, `--tipo`, `--id`).
 
 ## 6. Gestão de Memórias de Engenharia
 - Respeite os tetos canônicos de memória: poda proibida abaixo de 50 KB / 200 linhas, alerta nesse patamar, teto mandatório em 75 KB / 300 linhas e alvo pós-poda de ~25 KB com 20 a 25 tarefas recentes.
@@ -26,7 +26,7 @@
 
 ## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` é proibido na rotina de projeto; permitido exclusivamente em lote que altera Core e projeto simultaneamente.
+- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all` (com `--skip-css` na Categoria A). `./c2f project:update-all <id>` é proibido na rotina pura de projeto; permitido quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto `local: true` (lote misto Core + projeto ou lote só de Core validado contra Lab de projeto, com `--skip-css` na Categoria A).
 - Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
 - Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.

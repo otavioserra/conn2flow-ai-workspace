@@ -20,4 +20,4 @@ Start with the framework and triad, then choose a tool guide. The two language t
 
 ## Verified sources and availability
 
-The source checkout includes MDD Client, the Python MDD Hub and the TypeScript MCP Hub. Conn2Flow Tools v1.2.6 includes MDD Hub & Skills Control. See the [changelog](../../CHANGELOG.md) for this release.
+The source checkout includes MDD Client, the Python MDD Hub and the TypeScript MCP Hub. Conn2Flow Tools v1.2.7 includes MDD Hub & Skills Control. See the [changelog](../../CHANGELOG.md) for this release.

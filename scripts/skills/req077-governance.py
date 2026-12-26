@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 POLICY = """
 ## REQ-077 — Pipeline, worktrees e preservação (DEC-136)
 
-- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all`. `./c2f project:update-all <id>` é proibido na rotina de projeto; permitido exclusivamente em lote que altera Core e projeto simultaneamente.
+- Projeto: `./c2f project:deploy <id>` é o padrão (95% dos casos). Core: `./c2f manager:update-all` (com `--skip-css` na Categoria A). `./c2f project:update-all <id>` é proibido na rotina pura de projeto; permitido quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto `local: true` (lote misto Core + projeto ou lote só de Core validado contra Lab de projeto, com `--skip-css` na Categoria A).
 - Antes de deploy, confira `git branch --show-current` e `git status --short` na origem; não publique trabalho alheio/inacabado. Confira o destino e sua autorização. Categoria B (skills/documentação/testes/memória): somente checks locais, sem deploy. Execução sequencial, foreground, logs e locks continuam obrigatórios.
 - Worktrees por conveniência são proibidas. Só criar com concorrência multi-agente comprovada no mesmo repositório; em dúvida, consultar o humano antes. Registre raiz original, caminho temporário e concorrência na requisição e lote. Ao concluir/homologar, audite trabalho único, integração na main e junctions, então `git worktree remove <caminho>` e `git worktree prune`. Nunca use força para destruir trabalho não integrado; preserve e reporte impedimentos.
 - DEC-136: manter por padrão; nada é removido (arquivo, `status='D'`, `DELETE`) sem confirmação explícita do operador humano. Retirada vira choque pendente; `--confirmar-retirada` só quando pedido pelo operador. Fonte incompleta não autoriza retirada.
@@ -40,7 +40,7 @@ for p in dict.fromkeys(paths):
     # The eight-stage pipeline is retained explicitly as a mixed-batch exception below.
     if p.parent.name == 'c2f-project-pipeline-and-tasks':
         text = replace(text, '### Pipeline Completo para Projetos (Categoria C / 8 etapas; ver Regra #8):', '### Pipeline padrão para projetos (95% dos casos):', 1)
-        text = replace(text, 'Consulte a sequência completa e atual de oito etapas na Regra #8; a Categoria A aplica `--skip-css` nas etapas pertinentes, sem alterar as demais.', 'O deploy publica o projeto via `deploy-project-v2.sh`. Não atribua a ele as oito etapas de `project:update-all` nem a flag `--skip-css`, que o wrapper de deploy não repassa. A Regra #8 descreve somente a exceção mista Core + projeto.', 1)
+        text = replace(text, 'Consulte a sequência completa e atual de oito etapas na Regra #8; a Categoria A aplica `--skip-css` nas etapas pertinentes, sem alterar as demais.', 'O deploy publica o projeto via `deploy-project-v2.sh`. Não atribua a ele as oito etapas de `project:update-all` nem a flag `--skip-css`, que o wrapper de deploy não repassa. A Regra #8 cobre os lotes com alterações do Core que precisam de validação no Lab de um projeto.', 1)
         text = replace(text, 'Use uma worktree limpa (`scripts/git/create-agent-worktree`), com `dev-environment/data/environment.json` copiado.', 'Preserve a origem e coordene os agentes; uma worktree só é admitida com concorrência comprovada, registro e consulta humana em caso de dúvida.', 1)
         text = replace(text, '**Retirada por dono**: o que o dono deixa de entregar recebe `status=\'D\'` (ou é apagado, se a tabela não tem `status`). O que volta a ser entregue é reativado pelo manifesto de retirados.', '**Retirada por dono (DEC-136)**: o que o dono deixa de entregar vira choque `retirado`, mantido até confirmação humana. Com retirada confirmada, tabelas sem `status` sofrem DELETE físico e exigem dump para recuperação.', 1)
     # Replace routine recommendations, leaving bare command inventories and exception descriptions intact.
@@ -50,8 +50,8 @@ for p in dict.fromkeys(paths):
         text = text.replace('project:update-all <', 'project:deploy <').replace('project:update-all conn2flow-site-local', 'project:deploy conn2flow-site-local')
         text = text.replace('ou c2f project:update-all)', 'ou c2f project:deploy <id>)')
     if p.parent.name == 'c2f-project-pipeline-and-tasks':
-        text = text.replace('| 🗃️ Projects - Update All → ID | `c2f project:deploy <id>` |', '| 🗃️ Projects - Update All → ID (somente lote misto) | `c2f project:update-all <id>` |')
-        text = text.replace('## 🧭 Regra #8: O pipeline de projeto tem 8 etapas (correção da contagem)', '## 🧭 Regra #8: Exceção mista Core + projeto — `project:update-all <id>` (8 etapas)')
+        text = text.replace('| 🗃️ Projects - Update All → ID | `c2f project:deploy <id>` |', '| 🗃️ Projects - Update All → ID (alterações do Core no Lab de projeto) | `c2f project:update-all <id>` |')
+        text = text.replace('## 🧭 Regra #8: O pipeline de projeto tem 8 etapas (correção da contagem)', '## 🧭 Regra #8: Alterações do Core no Lab de um projeto — `project:update-all <id>` (8 etapas)')
     if p.parent.name in {'c2f-project-pipeline-and-tasks', 'c2f-executor-agent', 'c2f-resources-system'}:
         # Remove the old out-of-manifest shortcut from routine proportionality instructions.
         text = re.sub(r'Para mudanças exclusivamente de Core/banco:.*?Build completo de Tailwind é proibido nesta categoria\.', 'Para Core isolado, use o pipeline do sistema. Build completo de Tailwind é proibido nesta categoria.', text)
@@ -67,7 +67,7 @@ for p in dict.fromkeys(paths):
         if p.suffix == '.json' and p.name == 'c2f_executor.json':
             import json
             obj = json.loads(text)
-            obj['system_prompt'] = obj['system_prompt'].replace('sdd/human-requests/', 'memory/human-requests/') + ' Projeto: project:deploy <id>; project:update-all apenas para lote misto Core + projeto. Worktree somente sob concorrência comprovada; em dúvida consulte o humano; remova/prune ao fechar após auditoria. DEC-136: nada sai sem confirmação humana.'
+            obj['system_prompt'] = obj['system_prompt'].replace('sdd/human-requests/', 'memory/human-requests/') + ' Projeto: project:deploy <id>; project:update-all é proibido na rotina pura de projeto e permitido somente quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto local: true. Worktree somente sob concorrência comprovada; em dúvida consulte o humano; remova/prune ao fechar após auditoria. DEC-136: nada sai sem confirmação humana.'
             text = json.dumps(obj, ensure_ascii=False, indent=2) + '\n'
         if text != original:
             write(p, text)

@@ -7,7 +7,7 @@ Ao atuar no diretório de recursos (`resources/` ou `gestor/resources/`), você 
    - O runtime do Conn2Flow serve HTML e CSS exclusivamente do **BANCO DE DADOS** SQL (`gestor.php:2782`).
    - O diretório `resources/` é a **semente de compilação de autoria** — arquivos em disco NÃO chegam ao visitante até que o pipeline oficial seja executado:
      * Para o sistema: `./c2f manager:update-all` (4 etapas com `css:rebuild`)
-     * Para projetos: `./c2f project:update-all <id>` (6 etapas com `css:rebuild`)
+     * Para projetos: `./c2f project:deploy <id>` (pipeline padrão do projeto). `./c2f project:update-all <id>` é proibido na rotina pura de projeto; permitido quando o lote altera o Core e precisa sincronizá-lo/validá-lo no Lab de um projeto `local: true` (lote misto Core + projeto ou lote só de Core validado contra Lab de projeto, com `--skip-css` na Categoria A).
 2. **Os 11 Tipos Canônicos de Recursos**:
    - Todo recurso reside sob `<idioma>/<tipo>/<id>/<id>.html` e `<id>.json`.
    - Proibido arquivos soltos `.html`, `.css` ou `.md` fora da taxonomia oficial (`c2f-html-css-pages-and-components`).

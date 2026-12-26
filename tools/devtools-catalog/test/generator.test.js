@@ -45,9 +45,9 @@ const DOC = 'conn2flow.docs.openIndex';
 const DEPLOY = 'conn2flow.projects.deployTarget';
 const RELEASE = 'conn2flow.release.manager';
 
-test('extensão real 1.2.6: 101 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
+test('extensão real 1.2.7: 101 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
   const { catalog, blocking, forbidden } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
-  assert.equal(catalog.version, '1.2.6');
+  assert.equal(catalog.version, '1.2.7');
   assert.equal(catalog.actions.length, 101);
   assert.equal(new Set(catalog.actions.map(a => a.id)).size, 101);
   assert.deepEqual(blocking, []);
@@ -330,7 +330,7 @@ test('rodada 2: leitura de dados, interface do VS Code e adaptação futura', { 
   assert.equal(catalog.summary.available, 15);
   assert.deepEqual(catalog.summary.byReuseBasis, { 'data-read': 19, 'editor-ui': 16, 'future-adapter': 66 });
   assert.deepEqual(catalog.summary.byEffect, { local: 45, read: 41, remote: 7, unknown: 8 });
-  assert.equal(catalog.source.rulesVersion, '1.3.0');
+  assert.equal(catalog.source.rulesVersion, '1.4.0');
 });
 
 test('validador rejeita disponível sem equivalente de leitura de dados', () => {

@@ -1,6 +1,6 @@
 # Políticas independentes de `vscode` — análise REQ-111
 
-Leitura estática da extensão `vscode-extension` 1.2.6. Os 20 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As cinco políticas abaixo receberam revisão manual.
+Leitura estática da extensão `vscode-extension` 1.2.7. Os 20 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As cinco políticas abaixo receberam revisão manual.
 
 | Política | Imports em runtime | Reuso | O que reaproveitar | Cuidados |
 | --- | --- | --- | --- | --- |

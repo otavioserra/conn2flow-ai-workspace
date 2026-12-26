@@ -20,4 +20,4 @@ Comece pelo framework e pela tríade, depois escolha um guia de ferramenta. As d
 
 ## Fontes verificadas e disponibilidade
 
-O checkout inclui MDD Client, MDD Hub Python e MCP Hub TypeScript. A extensão Conn2Flow Tools v1.2.6 inclui MDD Hub & Skills Control. Consulte o [changelog](../../CHANGELOG.md) desta versão.
+O checkout inclui MDD Client, MDD Hub Python e MCP Hub TypeScript. A extensão Conn2Flow Tools v1.2.7 inclui MDD Hub & Skills Control. Consulte o [changelog](../../CHANGELOG.md) desta versão.

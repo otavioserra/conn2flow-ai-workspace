@@ -6,7 +6,7 @@
 | 01-GENERAL-MEMORY | Memory Mechanics &amp; Lifecycle | MDD (Memory Driven Development) organiza memória persistente em quatro camadas. Uma especificação continua normativa;... | [source](<01-general-memory.md>) | indexed |
 | 02-POLICY | MDD Policy — Governance, Folders &amp; Agent SLAs | Vigência: 2026-10-09, REQ-067 / BATCH-069. Nomes novos de pastas e arquivos estruturais em inglês; conteúdo pode ser ... | [source](<02-policy.md>) | indexed |
 | 03-MEMORY-ENGINEERING-CHIEF | Engineering Memory - Chief | Atualizado em 2026-12-23 com autorização expressa de Otávio: | [source](<03-memory-engineering-chief.md>) | indexed |
-| 04-MEMORY-ENGINEERING-EXECUTION | Engineering Memory - Execution | O executor registrou 45 testes do quadro e 263 do cliente, 95% de cobertura. O alerta external_link_not_followed está... | [source](<04-memory-engineering-execution.md>) | indexed |
+| 04-MEMORY-ENGINEERING-EXECUTION | Engineering Memory - Execution | Contexto operacional recente do workspace, com o registro mais novo no fim. Regras estáveis vivem em skills sob demanda. | [source](<04-memory-engineering-execution.md>) | indexed |
 | PENDENCIAS-HUMANAS | Pendências humanas do conn2flow-ai-workspace | Fila única do que depende de Otávio: homologações e decisões, para conferir em janeiro de 2027. | [source](<PENDENCIAS-HUMANAS.md>) | waiting-human-check |
 | SPEC | SPEC.md: Especificação Normativa dos Kits e Instaladores | Este documento reúne a especificação técnica e de arquitetura dos templates e scripts contidos no repositório `conn2f... | [source](<SPEC.md>) | indexed |
 
