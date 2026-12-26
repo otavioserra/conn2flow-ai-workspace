@@ -558,7 +558,11 @@ def learn_promote_check(
     private_term: list[str] | None = typer.Option(None, "--private-term", help="Client or project name to refuse. Repeat for more"),
     path: Path = PROJECT, as_json: bool = AS_JSON,
 ):
-    """Refuse private data (exit 1) or write a local FB-XXX draft. It never submits nor publishes."""
+    """Refuse private data (exit 1) or write a local FB-XXX draft. It never submits nor publishes.
+
+    CLEAN is not a guarantee: the check only knows patterns, and a person must read the draft. For example, a domain outside
+    a URL with an uncommon ending (minhaloja.pizza, cliente.delivery) or one that looks like code (cliente.name) passes.
+    """
     from . import local_skills
 
     data = local_skills.promote_check(path, target, target_skill=target_skill, persona=persona, severity=severity,
@@ -573,14 +577,53 @@ def learn_promote_check(
 @guarded
 def skill_eval(
     matrix: Path | None = typer.Option(None, help="Matrix root (default: MDD_MATRIX or this workspace)"),
-    skill: str | None = typer.Option(None, "--skill", help="Only the scenarios of one skill"),
+    skill: str | None = typer.Option(None, "--skill", help="Only the scenarios of one skill, or one local skill with --local"),
     provider: str = typer.Option("deterministic", "--provider", help="Evaluation provider (offline default: deterministic)"),
     scenarios: Path | None = typer.Option(None, "--scenarios", help="Scenario directory (default: tools/mdd-client/evals/skills)"),
+    local: bool = typer.Option(False, "--local", help="Evaluate the active local skills of a project instead of the canonical ones"),
+    path: Path | None = typer.Option(None, "--path", help="With --local: project root (default: current folder)"),
+    isolated_from: list[Path] | None = typer.Option(
+        None, "--isolated-from", help="With --local: another project, where no skill may appear. Repeat for more"),
     as_json: bool = typer.Option(False, "--json"),
 ):
-    """Run skill regression evals; exit 1 on EVAL-FAIL."""
+    """Run skill regression evals; exit 1 on EVAL-FAIL.
+
+    With --local, read the skills with scope: local in <path>/.gemini/skills. Each needs its five sections, a free name, at
+    most 200 lines, equal copies in the installed clients and the expected activations. EVAL-EMPTY (exit 0): none exists.
+
+    A skill activates for a case when at least 2 different terms of one item of its Gatilho appear in it (words of 3 or
+    more characters, ignoring case, accents, a final s and connecting words; a one-term item needs that term).
+
+    reincidencia_evitada: cases of its Teste positivo for which it activates in every installed client.
+
+    ativacoes_indevidas: cases of its Contraexemplo for which it activates, plus its positive cases for which a copy
+    activates in an --isolated-from project. A project without client folders has nothing to examine and adds no case.
+
+    A case with fewer than 2 terms (N/A, a comment) fails and is not counted. A trigger item with fewer than 2 is a warning.
+
+    linhas: lines of SKILL.md, its context cost.
+
+    NOT measured: the behaviour of a real agent, how each client chooses skills, whether the solution is right, time saved.
+    """
     from . import skill_eval as evals
 
+    if local:
+        if matrix or scenarios or provider != "deterministic":
+            raise ValueError("--local does not take --matrix, --scenarios or --provider")
+        if hasattr(sys.stdout, "reconfigure"):  # A name outside the code page of the console is escaped, not fatal.
+            sys.stdout.reconfigure(errors="backslashreplace")
+        data = evals.run_local(path or Path("."), skill=skill, isolated_from=isolated_from or ())
+        lines = [f"{row['skill']}: {row['status']} " + " ".join(f"{key}={value}" for key, value in row["metrics"].items())
+                 + "".join(f"\n  - {failure}" for failure in row["failures"])
+                 + "".join(f"\n  - warning: {warning}" for warning in row["warnings"]) for row in data["results"]]
+        lines += [f"Copy without source: {copy}" for copy in data["orphans"]]
+        lines += [f"Without scope: local, not evaluated: {name}" for name in data["without_scope"]]
+        typer.echo(json.dumps(data) if as_json else "\n".join([*lines, data["status"]]))
+        if data["status"] == "EVAL-FAIL":
+            raise typer.Exit(1)
+        return
+    if path or isolated_from:
+        raise ValueError("--path and --isolated-from need --local")
     data = evals.run(find_matrix(matrix), skill=skill, provider=provider, scenarios_dir=scenarios)
     if as_json:
         typer.echo(json.dumps(data, ensure_ascii=False))

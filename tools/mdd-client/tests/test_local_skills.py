@@ -347,21 +347,28 @@ def test_rollback_only_depends_on_the_source(project):
     assert mirror.exists()
 
 
-def fail_on(monkeypatch, call, when):
-    """The first matching call is denied, as Windows does while an editor holds the file."""
-    real, pending = getattr(local_skills, call), [True]
+def fail_on(monkeypatch, call, when, nth=1):
+    """The nth matching call is denied, as Windows does while an editor holds the file."""
+    real, seen = getattr(local_skills, call), []
 
     def denied(*args, **kwargs):
-        if pending and when(*args):
-            pending.clear()
-            raise PermissionError("held")
+        if when(*args):
+            seen.append(True)
+            if len(seen) == nth:
+                raise PermissionError("held")
         return real(*args, **kwargs)
 
     monkeypatch.setattr(local_skills, call, denied)
 
 
+def last_rollback(root, proposal):
+    history = json.loads((root / "memory/learnings/skill-snapshots" / SKILL / "history.json").read_text(encoding="utf-8"))
+    return next(entry["rollback"] for entry in history if entry["proposal"] == proposal)
+
+
 @pytest.mark.parametrize("step", ["skill", "history.json"])
 def test_an_interrupted_rollback_is_finished_by_the_next_try(project, monkeypatch, step):
+    nth = 1 if step == "skill" else 2  # The history is written before the source changes and again at the end.
     activate(project)
     first = source(project).read_bytes()
     record(project, solution="Outra solução.")
@@ -369,22 +376,55 @@ def test_an_interrupted_rollback_is_finished_by_the_next_try(project, monkeypatc
     approve(project, SKILL)
     second = source(project).read_bytes()
     target = source(project) if step == "skill" else project / "memory/learnings/skill-snapshots" / SKILL / step
-    fail_on(monkeypatch, "write", lambda root, path, *_: path == target)
+    fail_on(monkeypatch, "write", lambda root, path, *_: path == target, nth)
     with pytest.raises(PermissionError):
         local_skills.rollback(project, SKILL, reason="teste")
     assert source(project).read_bytes() == (second if step == "skill" else first)
+    assert last_rollback(project, "SKP-002")["in_progress"] is True
     undone = local_skills.rollback(project, SKILL, reason="teste")
     assert (undone["status"], undone["proposal"], source(project).read_bytes()) == ("restored", "SKP-002", first)
+    # The version that left is the second one, even when the source had already been replaced.
+    assert (project / undone["snapshot"]).read_bytes() == second
+    assert last_rollback(project, "SKP-002") == {"date": last_rollback(project, "SKP-002")["date"], "reason": "teste",
+                                                 "retired": local_skills._sha(second)}
 
     if step == "skill":
         fail_on(monkeypatch, "insist", lambda *_: True)
     else:
-        fail_on(monkeypatch, "write", lambda root, path, *_: path == target)
+        fail_on(monkeypatch, "write", lambda root, path, *_: path == target, nth)
     with pytest.raises(PermissionError):
         local_skills.rollback(project, SKILL, reason="teste")
     assert source(project).exists() is (step == "skill")
     undone = local_skills.rollback(project, SKILL, reason="teste")
     assert (undone["status"], undone["proposal"], source(project).exists()) == ("deactivated", "SKP-001", False)
+    assert (project / undone["snapshot"]).read_bytes() == first and last_rollback(project, "SKP-001")["retired"]
+    with pytest.raises(ValueError, match="No approval"):
+        local_skills.rollback(project, SKILL, reason="teste")
+
+
+def test_a_resumed_rollback_keeps_an_edit_made_meanwhile(project, monkeypatch):
+    activate(project)
+    fail_on(monkeypatch, "insist", lambda *_: True)
+    with pytest.raises(PermissionError):
+        local_skills.rollback(project, SKILL, reason="teste")
+    edited = source(project).read_bytes() + b"- manual\n"
+    source(project).write_bytes(edited)
+    undone = local_skills.rollback(project, SKILL, reason="teste")
+    assert (project / undone["snapshot"]).read_bytes() == edited
+
+
+def test_an_approval_retried_after_an_interrupted_rollback_does_not_stand_twice(project, monkeypatch):
+    record(project)
+    proposal = project / propose(project)["path"]
+    fail_on(monkeypatch, "write", lambda root, path, *_: path == proposal, 1)
+    with pytest.raises(PermissionError):
+        approve(project)
+    monkeypatch.undo()
+    fail_on(monkeypatch, "write", lambda root, path, *_: path == proposal, 1)
+    with pytest.raises(PermissionError):
+        local_skills.rollback(project, SKILL, reason="teste")
+    assert approve(project)["revision"] == 1
+    assert local_skills.rollback(project, SKILL, reason="teste")["status"] == "deactivated"
     with pytest.raises(ValueError, match="No approval"):
         local_skills.rollback(project, SKILL, reason="teste")
 
@@ -549,6 +589,13 @@ def test_promote_check_writes_a_draft_and_nothing_else(project, monkeypatch):
     ("https://painel.cliente-real.com.br/x", "private domain"), ("host cliente-real.com.br fora", "private domain"),
     ("http://intranet/x", "private domain"), ("ana@example.com", "email"), ("servidor 10.1.2.3", "IP address"),
     ("em loja.cliente.xyz hoje", "private domain"), ("painel.cliente.digital", "private domain"), ("lojá.com", "private domain"),
+    ("cliente.xyz", "private domain"), ("cliente.app fora", "private domain"), ("cliente.com.br", "private domain"),
+    ("Cliente.IO", "private domain"), ("cliente.xn--p1ai", "private domain"), ("https://cliente.name/x", "private domain"),
+    ("srv.cliente.interno", "private domain"),
+    ("https://github.com/cliente-real/repo-privado", "private repository"), ("em github.com/cliente-real/repo", "private repository"),
+    ("https://www.github.com/cliente-real", "private repository"), ("ssh://github.com:22/cliente-real/repo", "private repository"),
+    ("https://api.github.com/repos/cliente-real/repo", "private repository"),
+    ("https://github.com/actions-cliente/repo", "private repository"),
     (SEP * 2 + "srv" + SEP + "share", "network share"), ("ssh deploy@servidor", "user@host"), ("fd12:3456::1", "IP address"),
     ("http://[2001:db8::7]:80/", "IP address"), ("CPF 123.456.789-09", "CPF"), ("cpf 12345678909", "CPF"),
     ("(11) 98765-4321", "phone"), ("+55 11 3456-7890", "phone"), ("11987654321", "phone"), ("11 3456-7890", "phone"),
@@ -575,6 +622,16 @@ def test_public_text_is_not_a_private_finding(project):
                              "às 12:30:45 de 2026-12-26, json.dumps(x), os.path, actions/checkout@v7, typer@0.12, id 12345678901, ::1, "
                              "2025-2026 e C:/<usuario>/x")
     assert local_skills.promote_check(project, "LRN-001")["status"] == "CLEAN"
+
+
+@pytest.mark.parametrize("value", [
+    "requests.get", "response.status", "pytest.raises", "pathlib.Path", "Object.keys", "fs.readFileSync", "array.length",
+    "core.autocrlf", "user.name", "user.id", "user.email", "https://github.com/actions/checkout", "api.github.com",
+    "github.com", "https://github.com/", "https://github.com/<dono>/<repo>", "https://api.github.com/repos/Actions/checkout",
+    "minhaloja.pizza", "cliente.delivery", "cliente.name"])  # The last three are the accepted limits of the check.
+def test_code_references_are_not_private_domains(project, value):
+    record(project, evidence=f"Falhou em {value} e em `{value}`.")
+    assert local_skills.promote_check(project, "LRN-001")["findings"] == []
 
 
 def test_cli_runs_the_whole_cycle(project):

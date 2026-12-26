@@ -93,6 +93,16 @@ FILE_ENDINGS = frozenset(
     "env txt csv tsv log sql sqlite db sh bash bat cmd ps vbs exe dll so png jpg jpeg gif webp ico bmp pdf doc docx xls xlsx "
     "ppt pptx zip tar gz tgz rar lock vue java kt go rs rb cpp cs swift vsix snapshot bak tmp map min tpl dist example sample "
     "invalid woff ttf eot mov avi wav ogg webm blend ipynb gradle properties".split())
+# With only two labels, requests.get and pathlib.Path look like hosts: these endings tell them apart. The endings that are
+# also everyday attributes (id, name, email, host, is, as, top, data) stay out; in a URL or a longer name any ending counts.
+HOST_ENDINGS = frozenset(
+    "com org net edu gov mil biz info pro mobi asia eu lat rio br pt us uk ca mx ar cl co pe uy bo ec ve de fr es it nl be ch at "
+    "pl se dk fi ie cz hu ro gr ru ua tr il ae in jp cn kr hk tw sg th vn ph au nz za ao mz cv me tv fm cc ws gg to sh ly xyz "
+    "digital app dev io ai cloud tech online site website web store shop loja page link live blog news media agency studio design "
+    "art marketing consulting solutions services systems software company business group global world space club vip life work "
+    "network center academy school education university health clinic care dental fitness bank finance money capital insurance "
+    "legal law adv travel tours restaurant cafe bar beer food house homes land realty rent auto cars energy eco green zone one "
+    "team community social events photo photos video games fun ltd inc llc".split()) - FILE_ENDINGS
 CODE_ROOTS = frozenset("os sys self this cls json re path np pd window document console process module exports math".split())
 USER_HOST = re.compile(r"[\w.+-]+@" + _VERSION + r"[^\W_][\w-]*(?![\w.-]*\.\w)")
 UNC = re.compile(r"(?<![\w:\\])\\{2,}[\w.$-]+\\+[\w.$-]+")
@@ -102,7 +112,10 @@ PHONE = re.compile(
     r"(?<![\w.-])(?:\+55[\s.-]?\(?\d{2}\)?[\s.-]?\d{4,5}|(?:55[\s.-]?)?(?:\(\d{2}\)[\s.-]?9?\d{4}|\d{2}[\s.-]?9\d{4}|"
     r"\d{2}[\s.-]\d{4}(?=-)))[\s.-]?\d{4}(?![\w-])")
 PUBLIC_HOSTS = ("localhost", "example.com", "example.org", "example.net", "python.org", "pypi.org", "nodejs.org",
-                "npmjs.com", "php.net", "mozilla.org", "w3.org", "yaml.org", "json-schema.org", "tailwindcss.com")
+                "npmjs.com", "github.com", "php.net", "mozilla.org", "w3.org", "yaml.org", "json-schema.org", "tailwindcss.com")
+# The host is public, but a path in it names whose repository it is: only these owners are not a finding.
+REPOSITORY = re.compile(r"(?<![\w-])github\.com(?::\d+)?[/:]+(?:(?:repos|orgs|users)/+)?([\w-][\w.-]*)(?:/+[\w.-]+)?", re.I)
+PUBLIC_OWNERS = frozenset(("actions", "github", "cli", "python", "nodejs", "microsoft", "astral-sh", "pytest-dev"))
 # Folder names too common to identify a project, and the ones already public.
 GENERIC_NAMES = {"project", "projeto", "app", "site", "web", "api", "test", "demo", "repo", "workspace",
                  "conn2flow", "conn2flow-ai-workspace"}
@@ -148,7 +161,8 @@ def _cpf(text: str) -> bool:
 
 def _bare_hosts(text: str) -> list[str]:
     labels = [(host, host.casefold().split(".")) for host in BARE_HOST.findall(text)]
-    return [host for host, parts in labels if parts[-1] not in FILE_ENDINGS and parts[0] not in CODE_ROOTS]
+    return [host for host, parts in labels if parts[-1] not in FILE_ENDINGS and parts[0] not in CODE_ROOTS
+            and (len(parts) > 2 or parts[-1] in HOST_ENDINGS or parts[-1].startswith("xn--"))]
 
 
 def _private(fields: Mapping[str, str]) -> list[dict[str, str]]:
@@ -161,6 +175,8 @@ def _private(fields: Mapping[str, str]) -> list[dict[str, str]]:
                 ("email", EMAIL.findall(value)),
                 ("user@host", USER_HOST.findall(value)),
                 ("private domain", [host for host in hosts if not _public(host) and not ADDRESS.fullmatch(host)]),
+                ("private repository", [match[0] for match in REPOSITORY.finditer(value)
+                                        if match[1].casefold() not in PUBLIC_OWNERS]),
                 ("IP address", [ip for ip in ADDRESS.findall(value) if ip not in ("127.0.0.1", "0.0.0.0")]),
                 ("IP address", [ip for ip in IPV6.findall(value) if _ipv6(ip)]),
                 ("network share", UNC.findall(value)),
@@ -367,8 +383,8 @@ def _check_name(root: Path, name: str) -> None:
             raise ValueError(f"{kit}/skills/{name} already exists without scope: local and was left untouched")
 
 
-def _local_skills(root: Path) -> dict[str, bytes]:
-    base = root / SKILLS
+def _local_skills(root: Path, skills: Path = SKILLS) -> dict[str, bytes]:
+    base = root / skills
     folders = sorted(base.iterdir()) if base.is_dir() else []
     found = {folder.name: raw for folder in folders if not is_link(folder) and (raw := _load(folder / "SKILL.md")) is not None}
     return {name: raw for name, raw in found.items() if parse(_text(raw))[0].get("scope") == "local"}
@@ -547,6 +563,11 @@ def _history(root: Path, name: str) -> list[dict]:
     return json.loads(raw) if raw else []
 
 
+def _stands(entry: Mapping) -> bool:
+    """An approval stands until its rollback finishes."""
+    return not entry["rollback"] or bool(entry["rollback"].get("in_progress"))
+
+
 def _save_history(root: Path, name: str, history: list[dict]) -> None:
     folder = root / SNAPSHOTS / name
     write(root, folder / "history.json", json.dumps(history, ensure_ascii=False, indent=2) + "\n")
@@ -601,7 +622,7 @@ def approve(path: Path, proposal: str, *, approved_by: str, today: str | None = 
         current = _load(source)
         # An activation interrupted halfway left its entry in the history: this one takes its place.
         identity, history = meta["proposal_id"], _history(root, name)
-        begun = [entry for entry in history if entry["proposal"] == identity and not entry["rollback"]]
+        begun = [entry for entry in history if entry["proposal"] == identity and _stands(entry)]
         done = bool(begun) and _sha(current) == begun[-1]["after"]
         if not done and _sha(current) != meta.get("proposal_base_sha256", ""):
             raise ValueError(f"{name} changed after {identity} was written; run propose-skill again")
@@ -639,15 +660,19 @@ def rollback(path: Path, skill: str, *, reason: str, today: str | None = None) -
         if current is not None and parse(_text(current))[0].get("scope") != "local":
             raise ValueError(f"{SKILLS.as_posix()}/{skill} is without scope: local and was left untouched")
         history = _history(root, skill)
-        standing = [entry for entry in history if not entry["rollback"]]
+        standing = [entry for entry in history if _stands(entry)]
         if not standing:
             raise ValueError(f"No approval to roll back: {skill}")
         entry = standing[-1]
         previous = _load(_snapshot(root, skill, entry["before"])) if entry["before"] else None
         if _sha(previous) != entry["before"]:
             raise ValueError(f"The snapshot of {skill} is missing or was changed; nothing was rolled back")
-        # The history is marked last: after a failure the same approval still stands and the next try finishes it.
-        retired = _keep(root, skill, current)
+        # What leaves is recorded before the source changes: after a failure the same approval still stands, and the
+        # next try finishes it without taking the restored version for the one that left.
+        begun = entry["rollback"]
+        retired = begun["retired"] if begun and _sha(current) == entry["before"] else _keep(root, skill, current)
+        entry["rollback"] = {"date": _today(today), "reason": " ".join(reason.split()), "retired": retired, "in_progress": True}
+        _save_history(root, skill, history)
         if previous is not None:
             write(root, source, previous)
         elif current is not None:
@@ -659,7 +684,7 @@ def rollback(path: Path, skill: str, *, reason: str, today: str | None = None) -
             if meta.get("proposal_id") == entry["proposal"]:
                 write(root, file, _fields(text, {"proposal_status": ROLLED_BACK}))
                 _reindex(root, file.parent)
-        entry["rollback"] = {"date": _today(today), "reason": " ".join(reason.split()), "retired": retired}
+        del entry["rollback"]["in_progress"]
         _save_history(root, skill, history)
         mirrors = _mirrors(root, skill)
         orphans = previous is None and bool(mirrors)
@@ -677,7 +702,9 @@ def promote_check(path: Path, target: str, *, target_skill: str = "c2f-persona-c
                   severity: str = "low", private_terms: Sequence[str] = (), today: str | None = None) -> dict:
     """Look for private data in a learning or active local skill; clean content becomes a local FB draft.
 
-    The draft is a file for a person to read and submit. This function never submits it.
+    The draft is a file for a person to read and submit. This function never submits it, and CLEAN is not a guarantee:
+    the check only knows patterns. Accepted limits: a loose two-label domain whose ending is not in ``HOST_ENDINGS``
+    (minhaloja.pizza, cliente.delivery) or is an everyday attribute (cliente.name) passes, because it looks like code.
     """
     root = _root(path)
     with lock(root):
