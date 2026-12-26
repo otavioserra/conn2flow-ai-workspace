@@ -56,6 +56,13 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 A lista vem do `status` de cada lote. São os 61 anteriores e os 4 da Onda 15. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
 
+### Onda 16
+
+- [ ] [BATCH-172](implementation/onda-16-skills-locais-aprendizado-continuo/batch-172.md) / REQ-170 · Usar `mdd learn` num projeto de teste: registrar, propor, aprovar, atualizar e reverter · passos 2, 3, 5 e 6 do [REP-047](reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md) · tema 8
+- [ ] [BATCH-173](implementation/onda-16-skills-locais-aprendizado-continuo/batch-173.md) / REQ-171 · Conferir o espelhamento nos clientes, o aviso de cópia órfã, a retirada por nome e o `--help` do indexador · passos 1, 3, 6 e 7 do [REP-047](reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md) · tema 8
+- [ ] [BATCH-174](implementation/onda-16-skills-locais-aprendizado-continuo/batch-174.md) / REQ-172 · Rodar `mdd eval --local` e testar a skill local com um agente em sessão nova · passo 4 do [REP-047](reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md) · tema 8
+- [ ] [BATCH-175](implementation/onda-16-skills-locais-aprendizado-continuo/batch-175.md) / REQ-173 · Ler os trechos novos das três personas · passo 8 do [REP-047](reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md) · tema 8
+
 ### Onda 15
 
 - [ ] [BATCH-168](implementation/onda-15-kanban-visual-mdd-vscode/batch-168.md) / REQ-166 · Conferir o prompt de um clique por estágio do lote · passos 3 e 4 do [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md) · tema 8

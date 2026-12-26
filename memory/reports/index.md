@@ -36,6 +36,7 @@
 | REP-044 | Onda 13 · Trava em subpasta, kits alinhados, uso único no painel e Hub sem SDK | FEAT-048, 049, 051 e 052 e FEAT-053 Partes 1 e 2 entregues, com limites. Faltam a regra da raiz, os sete satélites e a homologação. | [source](<REP-044-onda-13-fechamento-infra-rollout-painel-hub.md>) | ready-for-review |
 | REP-045 | Onda 14 · Raiz alinhada, pendências por tema, extensão 1.2.7 e rollout em dois satélites | REQ-163 a 165 executadas e revisadas. Skills e trava chegaram a conn2flow-app e conn2flow-nexus; sete satélites foram pulados. Falta homologar. | [source](<REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md>) | ready-for-review |
 | REP-046 | Onda 15 · Quadro Kanban Visual MDD na extensão VS Code 1.3.0 | REQ-166 a 169 executadas e revisadas. Quadro Kanban somente leitura na extensão 1.3.0, com CIs verdes. Falta homologar. | [source](<REP-046-onda-15-kanban-visual-mdd-vscode.md>) | ready-for-review |
+| REP-047 | Onda 16 · Aprendizado contínuo e skills locais dos projetos | Ciclo mdd learn, sync de skills locais, mdd eval local e personas publicados, com CIs verdes. Falta homologar. | [source](<REP-047-onda-16-skills-locais-aprendizado-continuo.md>) | ready-for-review |
 
 ## Directories
 

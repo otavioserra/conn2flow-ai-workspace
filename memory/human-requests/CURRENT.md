@@ -1,20 +1,10 @@
 # Requisição Atual
 
-## Onda 16 · Aprendizado Contínuo e Skills Locais dos Projetos (`ARCH-021`)
+Não há onda em execução. A próxima depende do Arquiteto Master, a partir das decisões pedidas no [REP-047](../reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md), seção 2.
 
-* **Status**: aprovada via [DEC-015](../decisions/DECISION-LOG.md) em 26/12/2026, pronta para acionamento do Arquiteto de Execução (base `175219c`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B (somente matriz). Regras no [guia da Onda 16](onda-16-skills-locais-aprendizado-continuo/README.md).
+## Onda 16 · encerrada tecnicamente em 26/12/2026
 
-| Etapa | Requisição | Lote | Frente |
-| --- | --- | --- | --- |
-| 1 | [REQ-170](onda-16-skills-locais-aprendizado-continuo/req-170.md) | [BATCH-172](../implementation/onda-16-skills-locais-aprendizado-continuo/batch-172.md) | CLI `mdd learn` e ciclo supervisionado de skills locais (`ARCH-021`) |
-| 1 | [REQ-171](onda-16-skills-locais-aprendizado-continuo/req-171.md) | [BATCH-173](../implementation/onda-16-skills-locais-aprendizado-continuo/batch-173.md) | Proteção de skills locais no sync/rollout e `--help` de `generate-skills-index.cjs` |
-| 1 | [REQ-173](onda-16-skills-locais-aprendizado-continuo/req-173.md) | [BATCH-175](../implementation/onda-16-skills-locais-aprendizado-continuo/batch-175.md) | Governança `ARCH-021` nas personas canônicas e gatilho CI `req077-governance.py` |
-| 2 | [REQ-172](onda-16-skills-locais-aprendizado-continuo/req-172.md) | [BATCH-174](../implementation/onda-16-skills-locais-aprendizado-continuo/batch-174.md) | `mdd eval` para skills locais e prova E2E de valor (`ARCH-021`) |
-
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 16 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-047` + espelho em `por-tema/08` + aviso no celular).
+[REQ-170](onda-16-skills-locais-aprendizado-continuo/req-170.md) a [REQ-173](onda-16-skills-locais-aprendizado-continuo/req-173.md) / `BATCH-172` a `BATCH-175` publicadas em `14b989f`, com Node CI 11/11, MDD Python 4/4 e [REP-047](../reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md). Aguarda homologação de Otávio.
 
 ## Onda 15 · encerrada tecnicamente em 26/12/2026
 

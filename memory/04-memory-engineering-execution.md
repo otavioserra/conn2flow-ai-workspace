@@ -208,3 +208,16 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **`*.vsix` não é versionado** (`.gitignore`); o pacote fica só no disco.
 - **`check-public-paths.cjs` só lê arquivos rastreados:** rodar depois do stage.
 - **`generate-skills-index.cjs` grava mesmo com `--help`.**
+
+## 26/12/2026 · REQ-170 a REQ-173 · Onda 16, skills locais
+- Etapa 1 em `b223b0f`: `mdd learn`, sync de skills locais e personas. Etapa 2 em `14b989f`: `mdd eval --local` e prova E2E do ARCH-021. CIs verdes nas duas. Homologação pendente. Retorno em [REP-047](reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md).
+- **Skill local:** editar só a fonte `.gemini/skills/<projeto>-<slug>/`; o sync sobrescreve a cópia do cliente. Depois de `approve` ou `rollback`, rodar `sync-skills.cjs --local-skills --target <projeto> --apply`.
+- **`rollback` que desativa a skill não a tira dos outros clientes:** o sync acusa a órfã e sai com 1. Retirar com `--confirmar-retirada <skill>`.
+- **`mdd learn approve` não verifica quem aprova:** `--approved-by` é declaração. O portão é a autonomia do projeto.
+- **`promote-check` limpo não prova ausência de dado privado:** ler o rascunho antes de enviar.
+- **`mdd eval --local` compara palavras:** `reincidencia_evitada` conta casos positivos em que a skill é acionada em todos os clientes, não erros evitados. O E2E não usa modelo de IA.
+- **Verificador novo:** testar também entrada vazia (`-`, `N/A`) e a falha que ele deve acusar; o contraexemplo vazio passava, e o isolamento só era testado no caso limpo.
+- **JSON de CLI no Windows:** emitir ASCII, para não depender da codificação do console.
+- **Operação em dois arquivos (histórico e fonte):** registrar a intenção antes da troca e testar a falha em cada gravação; a repetição precisa terminar o que começou.
+- **`generate-skills-index.cjs --help` não grava mais** (superado o aviso da Onda 15).
+- **Teste Node novo em `scripts/tests/`:** precisa de passo próprio em `node-ci.yml` e de folga no `timeout-minutes` do job.

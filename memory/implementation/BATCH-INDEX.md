@@ -1,11 +1,13 @@
 # Batch Index
 
-## Onda 16 · Aprendizado Contínuo e Skills Locais dos Projetos (`ARCH-021`) (aprovada via `DEC-015`, pronta para execução) · [Guia](../human-requests/onda-16-skills-locais-aprendizado-continuo/README.md)
+## Onda 16 · Aprendizado Contínuo e Skills Locais dos Projetos (`ARCH-021`) (encerrada tecnicamente) · [Guia](../human-requests/onda-16-skills-locais-aprendizado-continuo/README.md)
 
-- [BATCH-172](onda-16-skills-locais-aprendizado-continuo/batch-172.md) · [REQ-170](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-170.md) · CLI `mdd learn` e ciclo supervisionado de skills locais (`ARCH-021`). `planned`.
-- [BATCH-173](onda-16-skills-locais-aprendizado-continuo/batch-173.md) · [REQ-171](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-171.md) · Proteção de skills locais no sync/rollout e `--help` de `generate-skills-index.cjs`. `planned`.
-- [BATCH-174](onda-16-skills-locais-aprendizado-continuo/batch-174.md) · [REQ-172](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-172.md) · `mdd eval` para skills locais e prova E2E de valor (`ARCH-021`, Etapa 2). `planned`.
-- [BATCH-175](onda-16-skills-locais-aprendizado-continuo/batch-175.md) · [REQ-173](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-173.md) · Governança `ARCH-021` nas personas canônicas e gatilho CI `req077-governance.py`. `planned`.
+**Fechamento técnico · 26/12.** Aprovada na [DEC-015](../decisions/DECISION-LOG.md). [Node CI 52015155919](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/52015155919) e [MDD Python 52015155937](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/52015155937) verdes em `14b989f`. Commits, limites e roteiro manual: [REP-047](../reports/REP-047-onda-16-skills-locais-aprendizado-continuo.md). Homologação de Otávio pendente.
+
+- [BATCH-172](onda-16-skills-locais-aprendizado-continuo/batch-172.md) · [REQ-170](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-170.md) · CLI `mdd learn` e ciclo supervisionado de skills locais (`ARCH-021`). Favorável após correções. Commit `e7c8061`. Falta a homologação.
+- [BATCH-173](onda-16-skills-locais-aprendizado-continuo/batch-173.md) · [REQ-171](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-171.md) · Proteção de skills locais no sync/rollout e `--help` de `generate-skills-index.cjs`. Favorável após correções. Commit `8580f22`. Falta a homologação.
+- [BATCH-174](onda-16-skills-locais-aprendizado-continuo/batch-174.md) · [REQ-172](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-172.md) · `mdd eval` para skills locais e prova E2E de valor (`ARCH-021`, Etapa 2). Favorável após correções. Commit `14b989f`. Falta a homologação, com um agente real em sessão nova.
+- [BATCH-175](onda-16-skills-locais-aprendizado-continuo/batch-175.md) · [REQ-173](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-173.md) · Governança `ARCH-021` nas personas canônicas e gatilho CI `req077-governance.py`. Favorável após correções. Commit `b223b0f`. Falta a homologação.
 
 ## Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code `v1.3.0` (`ARCH-020` / `ARCH-023`) (encerrada tecnicamente) · [Guia](../human-requests/onda-15-kanban-visual-mdd-vscode/README.md)
 
