@@ -1,7 +1,7 @@
 ---
 id: "ARCH-021"
 title: "Aprendizado contínuo e skills locais dos projetos"
-status: "ICEBOX"
+status: "APPROVED"
 date: "2026-12-14"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"

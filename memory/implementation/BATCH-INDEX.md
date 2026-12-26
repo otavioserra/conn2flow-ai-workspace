@@ -1,5 +1,12 @@
 # Batch Index
 
+## Onda 16 · Aprendizado Contínuo e Skills Locais dos Projetos (`ARCH-021`) (aprovada via `DEC-015`, pronta para execução) · [Guia](../human-requests/onda-16-skills-locais-aprendizado-continuo/README.md)
+
+- [BATCH-172](onda-16-skills-locais-aprendizado-continuo/batch-172.md) · [REQ-170](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-170.md) · CLI `mdd learn` e ciclo supervisionado de skills locais (`ARCH-021`). `planned`.
+- [BATCH-173](onda-16-skills-locais-aprendizado-continuo/batch-173.md) · [REQ-171](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-171.md) · Proteção de skills locais no sync/rollout e `--help` de `generate-skills-index.cjs`. `planned`.
+- [BATCH-174](onda-16-skills-locais-aprendizado-continuo/batch-174.md) · [REQ-172](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-172.md) · `mdd eval` para skills locais e prova E2E de valor (`ARCH-021`, Etapa 2). `planned`.
+- [BATCH-175](onda-16-skills-locais-aprendizado-continuo/batch-175.md) · [REQ-173](../human-requests/onda-16-skills-locais-aprendizado-continuo/req-173.md) · Governança `ARCH-021` nas personas canônicas e gatilho CI `req077-governance.py`. `planned`.
+
 ## Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code `v1.3.0` (`ARCH-020` / `ARCH-023`) (encerrada tecnicamente) · [Guia](../human-requests/onda-15-kanban-visual-mdd-vscode/README.md)
 
 **Fechamento técnico · 26/12.** Aprovada na [DEC-014](../decisions/DECISION-LOG.md). [Node CI 51994754356](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754356) e [MDD Python 51994754280](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754280) verdes em `5244bb4`. Commits, limites e roteiro manual: [REP-046](../reports/REP-046-onda-15-kanban-visual-mdd-vscode.md). Homologação de Otávio pendente.
