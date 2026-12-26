@@ -14,6 +14,10 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 ## Decisões
 
+**Onda 15:** as pendências novas estão no tema 8 da pasta única. A linha abaixo continua aberta porque só Otávio a marca.
+
+- [ ] Decidir, com o Master, os pontos da Onda 15 ([REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md), seção 2).
+
 **Onda 14:** as pendências novas estão no tema 8 da pasta única, `conn2flow-site/memory/human-pending/por-tema/08-ferramentas-workspace-home.md`. A [DEC-013](decisions/DECISION-LOG.md) já responde aos três primeiros itens da Onda 13 abaixo, e a REQ-163 aplicou a regra na raiz e gerou o pacote 1.2.7, que substitui a instalação da 1.2.6. As linhas continuam abertas porque só Otávio as marca.
 
 - [ ] Instalar a extensão 1.2.7 e recarregar as janelas do VS Code ([REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md), seção 7, passo 2).
@@ -48,9 +52,16 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
 - [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
 
-## Homologações: 61 lotes em 26/12/2026, após a Onda 14
+## Homologações: 65 lotes em 26/12/2026, após a Onda 15
 
-A lista vem do `status` de cada lote. São os 58 anteriores e os 3 da Onda 14. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+A lista vem do `status` de cada lote. São os 61 anteriores e os 4 da Onda 15. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 15
+
+- [ ] [BATCH-168](implementation/onda-15-kanban-visual-mdd-vscode/batch-168.md) / REQ-166 · Conferir o prompt de um clique por estágio do lote · passos 3 e 4 do [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md) · tema 8
+- [ ] [BATCH-169](implementation/onda-15-kanban-visual-mdd-vscode/batch-169.md) / REQ-167 · Homologar pelo uso o envelope de leitura `board-v1` · passo 3 do [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md) · tema 8
+- [ ] [BATCH-170](implementation/onda-15-kanban-visual-mdd-vscode/batch-170.md) / REQ-168 · Conferir o destino local nas três skills e a trava de `req077-governance.py` · passos 1 e 5 do [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md) · tema 8
+- [ ] [BATCH-171](implementation/onda-15-kanban-visual-mdd-vscode/batch-171.md) / REQ-169 · Instalar a extensão 1.3.0 e usar o Quadro Kanban MDD · passos 2 e 3 do [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md) · tema 8
 
 ### Onda 14
 

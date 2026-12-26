@@ -1,20 +1,14 @@
 # Requisição Atual
 
-## Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code `v1.3.0` (`ARCH-020` / `ARCH-023`)
+## Onda 15 · encerrada tecnicamente em 26/12/2026
 
-* **Status**: aprovada via [DEC-014](../decisions/DECISION-LOG.md) em 26/12/2026, pronta para acionamento do Arquiteto de Execução (base `7fe3709`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B (somente matriz; Onda 16 reservada para `ARCH-021`). Regras no [guia da Onda 15](onda-15-kanban-visual-mdd-vscode/README.md).
+[REQ-166](onda-15-kanban-visual-mdd-vscode/req-166.md) a [REQ-169](onda-15-kanban-visual-mdd-vscode/req-169.md) / `BATCH-168` a `BATCH-171`, aprovadas na [DEC-014](../decisions/DECISION-LOG.md). Matriz publicada em `5244bb4`, com [Node CI 51994754356](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754356) 11/11, [MDD Python 51994754280](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754280) 4/4 e [REP-046](../reports/REP-046-onda-15-kanban-visual-mdd-vscode.md). Regras no [guia da Onda 15](onda-15-kanban-visual-mdd-vscode/README.md).
 
-| Etapa | Requisição | Lote | Frente |
-| --- | --- | --- | --- |
-| 1 | [REQ-166](onda-15-kanban-visual-mdd-vscode/req-166.md) | [BATCH-168](../implementation/onda-15-kanban-visual-mdd-vscode/batch-168.md) | Camada `board-v1`, política pura Kanban (`kanbanBoardPolicy.ts`) e prompt 1-clique |
-| 1 | [REQ-167](onda-15-kanban-visual-mdd-vscode/req-167.md) | [BATCH-169](../implementation/onda-15-kanban-visual-mdd-vscode/batch-169.md) | Envelope comum de leitura `board-v1` no `mdd-client` e `mcp-hub` |
-| 1 | [REQ-168](onda-15-kanban-visual-mdd-vscode/req-168.md) | [BATCH-170](../implementation/onda-15-kanban-visual-mdd-vscode/batch-170.md) | 3 micro-ajustes do `REP-045` §2 nas skills e em `req077-governance.py` |
-| 2 | [REQ-169](onda-15-kanban-visual-mdd-vscode/req-169.md) | [BATCH-171](../implementation/onda-15-kanban-visual-mdd-vscode/batch-171.md) | Webview interativa do Quadro Kanban MDD e Release VSIX `v1.3.0` |
+- **Feito:** Quadro Kanban MDD somente leitura na extensão 1.3.0, política pura reutilizável, envelope de leitura `board-v1` no `mdd-client` e no Hub, e os três micro-ajustes do REP-045.
+- **Limite:** o painel não foi aberto no VS Code real; o pacote 1.3.0 não é versionado; os satélites não receberam as skills.
+- **Para o Master:** decisões no REP-046, seção 2.
 
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 15 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-046` + espelho em `por-tema/08` + aviso no celular).
+**Próxima ação:** o Master responde aos pontos do REP-046 e escolhe a próxima onda. Aguarda homologação de Otávio.
 
 ## Onda 14 · encerrada tecnicamente em 26/12/2026
 

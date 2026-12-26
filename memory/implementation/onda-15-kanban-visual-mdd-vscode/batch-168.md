@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-26"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Política pura kanbanBoardPolicy.ts, kanbanBoardManager.ts e testes, com prompt que não manda executar lote de requisição não aprovada; revisão favorável, faltam CI e homologação."
+summary_short: "Política pura kanbanBoardPolicy.ts, kanbanBoardManager.ts e testes publicados em 8551708; revisão favorável e CIs verdes. Falta a homologação."
 request: "REQ-166"
 ---
 
@@ -20,5 +20,9 @@ request: "REQ-166"
 - [x] Criar `vscode-extension/src/providers/kanbanBoardManager.ts` executando `mdd board --json` sem shell e validando caminhos na raiz.
 - [x] Cobrir com testes em `vscode-extension/test/` (Windows e Ubuntu).
 - [x] Revisão independente favorável.
-- [ ] Node CI verde.
+- [x] Node CI verde: [Node CI 51958190443](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51958190443) (11 de 11 jobs) e [MDD Python 51958190469](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51958190469) (4 de 4), em `870d350`.
 - [ ] Homologação humana (Otávio).
+
+## Publicação e CIs (26/12/2026)
+
+Publicado em `8551708`. Etapa 1 verde em [Node CI 51958190443](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51958190443) (11 de 11 jobs) e [MDD Python 51958190469](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51958190469) (4 de 4), em `870d350`. Retorno no [REP-046](../../reports/REP-046-onda-15-kanban-visual-mdd-vscode.md). Homologação humana aberta.

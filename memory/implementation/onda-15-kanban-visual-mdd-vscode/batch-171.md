@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-26"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Webview Kanban MDD somente leitura, comando conn2flow.mdd.openKanbanBoard na árvore do MDD Hub, i18n PT-BR/EN e extensão 1.3.0 com VSIX; revisão favorável, faltam CI e homologação."
+summary_short: "Webview Kanban MDD somente leitura e extensão 1.3.0 publicadas em 5244bb4; revisão favorável e CIs verdes. Falta a homologação."
 request: "REQ-169"
 ---
 
@@ -21,7 +21,7 @@ request: "REQ-169"
 - [x] Cobrir Webview, CSP e validação de mensagens em `vscode-extension/test/`.
 - [x] Atualizar para `v1.3.0`, empacotar `vscode-extension/conn2flow-tools-1.3.0.vsix`, alinhar `tools/devtools-catalog/` e rodar `public-facts.cjs --write`.
 - [x] Revisão independente favorável.
-- [ ] Node CI 11/11 + MDD Python 4/4 verdes.
+- [x] Node CI 11/11 + MDD Python 4/4 verdes: [Node CI 51994754356](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754356) (11 de 11 jobs) e [MDD Python 51994754280](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754280) (4 de 4), em `5244bb4`.
 - [ ] Homologação humana visual (Otávio).
 
 ## Recibo do Executor A (26/12/2026)
@@ -70,5 +70,9 @@ O `check-install-pre-tool-guard.test` rodou antes da rodada 2, que não mudou na
 - **conn2flow-home, pendência humana:** `desktop/dev-console/src/js/contratos.js` tem `VERSAO_EXTENSAO_ESPERADA = '1.2.4'`. Ao importar o catálogo 1.3.0, o Home passa de 15 para 0 ações disponíveis até essa versão ser atualizada. O Home não foi alterado nesta onda. O teste de compatibilidade do catálogo passou a exigir esse bloqueio quando as versões diferem.
 - A revisão `reviewedFor: 1.3.0` do catálogo foi feita por agente e aguarda a conferência de Otávio.
 - O pacote não foi instalado nem aberto numa janela do VS Code. Os temas claro e escuro foram simulados no navegador.
-- O Ubuntu não foi testado aqui; fica para a CI.
+- O Ubuntu não foi testado localmente; a Node CI o cobriu, com os testes do Kanban executados e nenhum deles pulado.
 - `check-public-paths.cjs` só lê arquivos do Git. Repetir depois de preparar os arquivos novos.
+
+## Publicação e CIs (26/12/2026)
+
+Publicado em `5244bb4` (45 arquivos), com [Node CI 51994754356](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754356) (11 de 11 jobs) e [MDD Python 51994754280](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51994754280) (4 de 4) verdes. Extensão: 510/0/4 no Windows e 503/0/7 no Ubuntu. Retorno no [REP-046](../../reports/REP-046-onda-15-kanban-visual-mdd-vscode.md). Homologação humana aberta.

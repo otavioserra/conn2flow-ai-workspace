@@ -200,3 +200,11 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Rollout em satélite pede dois commits:** `rollout-satellites.cjs` e `install-pre-tool-guard.ps1` recusam árvore suja. Publicar a trava, depois as skills.
 - **`req077-governance.py` é migração única:** não executar de novo, porque corromperia a regra atual.
 - **`por-tema/` não está no Git do `conn2flow-site`:** `git status` não mostra edição nos arquivos dela. Comparar com uma cópia.
+
+## 26/12/2026 · REQ-166 a REQ-169 · Fechamento da Onda 15
+- Matriz em `5244bb4`, com CIs verdes: Quadro Kanban MDD somente leitura e extensão 1.3.0. Homologação pendente. Retorno em [REP-046](reports/REP-046-onda-15-kanban-visual-mdd-vscode.md).
+- **`*Policy.ts` novo:** regenerar `tools/devtools-catalog` na mesma etapa, senão a Node CI reprova.
+- **Node 22 via `npx`:** o shim quebra `check-pre-tool-guard` e `check-mcp-connectors`; usar o `node.exe` 22 direto.
+- **`*.vsix` não é versionado** (`.gitignore`); o pacote fica só no disco.
+- **`check-public-paths.cjs` só lê arquivos rastreados:** rodar depois do stage.
+- **`generate-skills-index.cjs` grava mesmo com `--help`.**
