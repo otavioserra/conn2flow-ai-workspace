@@ -1,5 +1,5 @@
 'use strict';
-// REQ-159 · instalador do kit Claude com -Force, sync-skills.cjs --help e rollout-satellites.cjs --apply.
+// REQ-159 · instalador do kit Claude com -Force, sync-skills.cjs --help, rollout-satellites.cjs --apply e trava de req077-governance.py (REQ-168).
 // Uso: node --test scripts/tests/check-rollout-tools.test.cjs
 // Só usa pastas temporárias: matriz reduzida, satélites e remotos são criados aqui, sem rede.
 const test = require('node:test');
@@ -196,4 +196,25 @@ test('rollout --apply publica só o alvo citado e mantém o fim de linha do repo
   assert.match(git(app.remote, 'diff', '--numstat', before, 'main', '--', '.claude/skills/mdd-workflow/SKILL.md'), /^0\t[1-3]\t/);
   assert.equal(git(app.dir, 'worktree', 'list').trim().split('\n').length, 1, 'sobrou worktree');
   assert.equal(git(app.dir, 'status', '--porcelain'), '', 'checkout alterado');
+});
+
+// ---------------------------------------------------------------- req077-governance.py
+test('req077-governance.py não altera nada sem a flag explícita', () => {
+  const python = ['python3', 'python'].find((cmd) => spawnSync(cmd, ['-c', 'print(1)'], { env, encoding: 'utf8' }).stdout?.trim() === '1');
+  assert.ok(python, 'Python ausente');
+  // O script usa a própria pasta para achar a raiz: a cópia só alcança esta área temporária.
+  const dir = path.join(tmp, 'req077'), script = 'scripts/skills/req077-governance.py';
+  const files = ['AGENTS.md', 'GEMINI.md', 'CLAUDE.md', 'memory/02-policy.md', 'memory/process/STARTER-PROMPTS.md'];
+  put(dir, script, fs.readFileSync(path.join(ROOT, script)));
+  for (const f of files) put(dir, f, 'original\n');
+  const run = (...args) => exec(python, [path.join(dir, script), ...args]);
+  const changed = () => files.filter((f) => fs.readFileSync(path.join(dir, f), 'utf8') !== 'original\n');
+  for (const args of [[], ['--help'], ['--reexecutar'], ['--reexecutar-migracao-historica', 'x']]) {
+    const res = run(...args);
+    assert.equal(res.status, 2, `${args}: ${res.stderr}`); assert.equal(res.stdout, '');
+    assert.match(res.stderr, /já foi cumprida[\s\S]*--reexecutar-migracao-historica/); assert.deepEqual(changed(), [], `${args}`);
+  }
+  // Com a flag, a migração roda: prova que os arquivos acima só ficaram intactos por causa da trava.
+  run('--reexecutar-migracao-historica');
+  assert.deepEqual(changed(), files);
 });

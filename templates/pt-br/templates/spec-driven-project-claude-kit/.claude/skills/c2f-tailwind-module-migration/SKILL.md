@@ -38,7 +38,7 @@ user-invocable: false
 - Pipeline de projeto: uma rodada de `project:deploy <id>`; confira assets minificados na entrega. `project:update-all` só quando o lote altera o Core (misto ou só de Core) e precisa ser validado no Lab de um projeto `local: true`.
 - Validação mínima: teste PHP de contrato (variante x original, metadados, HTML sem `class="ui `), Vitest se mexer em JS, roteiro Playwright no Lab (sem asset do Fomantic no documento principal — `request.frame() === page.mainFrame()` —, salvar sem 403, 390 px sem rolagem, nenhum `.ui.modal` visível solto) e o mesmo módulo Fomantic de controle sem mudança.
 - Lab compartilhado: trave com `mkdir ~/OneDrive/Documentos/GIT/.c2f-lab-lock`, sem aspas no caminho (falhou = outro agente usando; espere), faça `git merge origin/main` na sua branch antes do `project:deploy conn2flow-site-local` (rode 2 vezes quando mudar JS) e do roteiro, e libere com `rmdir` ao terminar.
-- Pendência humana vai para `conn2flow-site/memory/PENDENCIAS-HUMANAS.md`, item do roteiro único da req-219.
+- Pendência humana vai para o arquivo do tema em `conn2flow-site/memory/human-pending/por-tema/`, com a origem `REQ/BATCH`. Em projeto isolado, sem o repositório `conn2flow-site` vizinho, o destino canônico é `memory/PENDENCIAS-HUMANAS.md` do próprio projeto.
 
 ## Escopo main e inicialização tardia por hooks (BL-028)
 

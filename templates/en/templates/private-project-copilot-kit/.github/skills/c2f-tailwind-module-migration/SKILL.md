@@ -38,7 +38,7 @@ user-invocable: false
 - project Pipeline: a round of `project:deploy <id>`; check assets mined on delivery. `project:update-all` only when the batch changes Core (mixed or Core-only) and must be validated in the Lab of a project with `local: true`.
 - Minimum validation: PHP contract test (original x variable, metadata, HTML without `class="ui `), Vitest move on JS, Playwright script on Lab (without Fomantic asset in the main document — `request.frame() === page.mainFrame()` —, save without 403, 390 px without scrolling, no visible `.ui.modal` loose) and the same Fomantic control module without change.
 - Shared Lab: lock it with `mkdir ~/OneDrive/Documentos/GIT/.c2f-lab-lock`, with no quotes around the path (failed = another agent is using it; wait), run `git merge origin/main` in your branch before `project:deploy conn2flow-site-local` (run it twice when changing JS) and before the test script, and release the lock with `rmdir` when done.
-- Human pendency goes to `conn2flow-site/memory/PENDENCIAS-HUMANAS.md`, item of the unique script of the req-219.
+- Human pending items go to the theme file in `conn2flow-site/memory/human-pending/por-tema/`, with their `REQ/BATCH` origin. In an isolated project, without a neighboring `conn2flow-site` repository, the canonical destination is the project's own `memory/PENDENCIAS-HUMANAS.md`.
 
 ## Main scope and late boot by hooks (BL-028)
 

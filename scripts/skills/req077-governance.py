@@ -1,6 +1,22 @@
-"""Apply the approved REQ-077 instruction migration, preserving file newlines."""
+"""AVISO: migração única e histórica da REQ-077, já cumprida. NÃO EXECUTE DE NOVO.
+
+Rodar outra vez reescreve instruções, kits e skills canônicas e corrompe a regra vigente de
+`project:update-all`. O arquivo fica só como registro (DEC-136). Sem a flag
+`--reexecutar-migracao-historica`, o script sai com código 2 e não altera nada (REQ-168).
+
+Apply the approved REQ-077 instruction migration, preserving file newlines.
+"""
 from pathlib import Path
 import re
+import sys
+
+RERUN_FLAG = '--reexecutar-migracao-historica'
+if sys.argv[1:] != [RERUN_FLAG]:
+    sys.stderr.reconfigure(encoding='utf-8')
+    print('ERRO: a migração da REQ-077 é única e já foi cumprida; nada foi alterado.\n'
+          'Reexecutar corrompe a regra vigente de project:update-all nas instruções e skills.\n'
+          f'Se a reexecução for mesmo intencional e autorizada, use {RERUN_FLAG}.', file=sys.stderr)
+    sys.exit(2)
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = """
