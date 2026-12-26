@@ -1,5 +1,12 @@
 # Batch Index
 
+## Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code `v1.3.0` (`ARCH-020` / `ARCH-023`) (aprovada via `DEC-014`, pronta para execução) · [Guia](../human-requests/onda-15-kanban-visual-mdd-vscode/README.md)
+
+- [BATCH-168](onda-15-kanban-visual-mdd-vscode/batch-168.md) · [REQ-166](../human-requests/onda-15-kanban-visual-mdd-vscode/req-166.md) · Camada `board-v1`, política pura Kanban (`kanbanBoardPolicy.ts`) e prompt 1-clique. `planned`.
+- [BATCH-169](onda-15-kanban-visual-mdd-vscode/batch-169.md) · [REQ-167](../human-requests/onda-15-kanban-visual-mdd-vscode/req-167.md) · Envelope comum de leitura `board-v1` no `mdd-client` e `mcp-hub`. `planned`.
+- [BATCH-170](onda-15-kanban-visual-mdd-vscode/batch-170.md) · [REQ-168](../human-requests/onda-15-kanban-visual-mdd-vscode/req-168.md) · 3 micro-ajustes do `REP-045` §2 nas skills e em `req077-governance.py`. `planned`.
+- [BATCH-171](onda-15-kanban-visual-mdd-vscode/batch-171.md) · [REQ-169](../human-requests/onda-15-kanban-visual-mdd-vscode/req-169.md) · Webview interativa do Quadro Kanban MDD e Release VSIX `v1.3.0` (Etapa 2). `planned`.
+
 ## Onda 14 · Alinhamento Final da Matriz (`por-tema/`, VSIX `1.2.7`, poda `04`) e Rollout dos Satélites (`FEAT-053` P3) (encerrada tecnicamente) · [Guia](../human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/README.md)
 
 **Fechamento técnico · 26/12.** Aprovada na [DEC-013](../decisions/DECISION-LOG.md). [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) e [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) verdes em `0fbf546`. Commits, limites e roteiro manual: [REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md). Homologação de Otávio pendente.

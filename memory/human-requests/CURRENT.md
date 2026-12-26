@@ -1,14 +1,24 @@
 # Requisição Atual
 
+## Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code `v1.3.0` (`ARCH-020` / `ARCH-023`)
+
+* **Status**: aprovada via [DEC-014](../decisions/DECISION-LOG.md) em 26/12/2026, pronta para acionamento do Arquiteto de Execução (base `7fe3709`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace`, `main`, categoria B (somente matriz; Onda 16 reservada para `ARCH-021`). Regras no [guia da Onda 15](onda-15-kanban-visual-mdd-vscode/README.md).
+
+| Etapa | Requisição | Lote | Frente |
+| --- | --- | --- | --- |
+| 1 | [REQ-166](onda-15-kanban-visual-mdd-vscode/req-166.md) | [BATCH-168](../implementation/onda-15-kanban-visual-mdd-vscode/batch-168.md) | Camada `board-v1`, política pura Kanban (`kanbanBoardPolicy.ts`) e prompt 1-clique |
+| 1 | [REQ-167](onda-15-kanban-visual-mdd-vscode/req-167.md) | [BATCH-169](../implementation/onda-15-kanban-visual-mdd-vscode/batch-169.md) | Envelope comum de leitura `board-v1` no `mdd-client` e `mcp-hub` |
+| 1 | [REQ-168](onda-15-kanban-visual-mdd-vscode/req-168.md) | [BATCH-170](../implementation/onda-15-kanban-visual-mdd-vscode/batch-170.md) | 3 micro-ajustes do `REP-045` §2 nas skills e em `req077-governance.py` |
+| 2 | [REQ-169](onda-15-kanban-visual-mdd-vscode/req-169.md) | [BATCH-171](../implementation/onda-15-kanban-visual-mdd-vscode/batch-171.md) | Webview interativa do Quadro Kanban MDD e Release VSIX `v1.3.0` |
+
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 15 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-046` + espelho em `por-tema/08` + aviso no celular).
+
 ## Onda 14 · encerrada tecnicamente em 26/12/2026
 
-[REQ-163](onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) a [REQ-165](onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) / `BATCH-165` a `BATCH-167`, aprovadas na [DEC-013](../decisions/DECISION-LOG.md). Matriz publicada em `0fbf546`, com [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) 11/11, [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) 4/4 e [REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md). Regras no [guia da Onda 14](onda-14-rollout-satelites-por-tema-e-fechamento/README.md).
-
-- **Feito:** regra única de `project:update-all` na raiz, pendências por tema nas skills de arquiteto, poda da memória `04`, pacote 1.2.7 da extensão, e skills e trava em `conn2flow-app` (`1e9a363`) e `conn2flow-nexus` (`68ad22e`).
-- **Limite:** sete satélites pulados intactos, por estarem fora da `main` ou com alterações locais. O rollout neles continua aberto ([FEAT-053](../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md), Parte 3).
-- **Para o Master:** três pontos de governança no REP-045, seção 2.
-
-**Próxima ação:** o Master responde aos pontos do REP-045 e escolhe a próxima onda. Aguarda homologação de Otávio.
+[REQ-163](onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) a [REQ-165](onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) / `BATCH-165` a `BATCH-167` publicadas em `7fe3709`, com Node CI 11/11, MDD Python 4/4 e [REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md). Aguarda homologação de Otávio.
 
 ## Onda 13 · encerrada tecnicamente em 25/12/2026
 

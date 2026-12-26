@@ -47,6 +47,7 @@
 | [human-requests/onda-12-rollout-satelites-feat050-kits-en](<human-requests/onda-12-rollout-satelites-feat050-kits-en/README.md>) | Onda 12 · Auditoria FEAT-050, Kits EN 50/50 e Rollout Oficial Consolidado aos Satélites |
 | [human-requests/onda-13-fechamento-infra-rollout-painel-hub](<human-requests/onda-13-fechamento-infra-rollout-painel-hub/README.md>) | Onda 13 · Fechamento Final da Infraestrutura (FEAT-052, FEAT-053 Partes 1–2, FEAT-048, FEAT-049 e FEAT-051) |
 | [human-requests/onda-14-rollout-satelites-por-tema-e-fechamento](<human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/README.md>) | Onda 14 · Alinhamento Final da Matriz (por-tema, VSIX 1.2.7, poda 04) e Rollout dos Satélites (FEAT-053 P3) |
+| [human-requests/onda-15-kanban-visual-mdd-vscode](<human-requests/onda-15-kanban-visual-mdd-vscode/README.md>) | Onda 15 · Quadro Kanban Visual MDD na Extensão VS Code v1.3.0 (ARCH-020 / ARCH-023) |
 | [human-requests/onda-2212](<human-requests/onda-2212/README.md>) | Infraestrutura dos agentes · onda de 22/12/2026 |
 | [human-requests/onda-2212-r2](<human-requests/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · painel, índices e instruções |
 | [human-requests/onda-2212-r3](<human-requests/onda-2212-r3/README.md>) | Terceira onda de 22/12 · preservação da memória e operação do painel |
@@ -66,6 +67,7 @@
 | [implementation/onda-12-rollout-satelites-feat050-kits-en](<implementation/onda-12-rollout-satelites-feat050-kits-en/README.md>) | Lotes da Onda 12 |
 | [implementation/onda-13-fechamento-infra-rollout-painel-hub](<implementation/onda-13-fechamento-infra-rollout-painel-hub/README.md>) | Lotes da Onda 13 |
 | [implementation/onda-14-rollout-satelites-por-tema-e-fechamento](<implementation/onda-14-rollout-satelites-por-tema-e-fechamento/README.md>) | Lotes da Onda 14 |
+| [implementation/onda-15-kanban-visual-mdd-vscode](<implementation/onda-15-kanban-visual-mdd-vscode/README.md>) | Lotes da Onda 15 |
 | [implementation/onda-2212](<implementation/onda-2212/README.md>) | Execução da onda de 22/12/2026 |
 | [implementation/onda-2212-r2](<implementation/onda-2212-r2/README.md>) | Segunda onda de 22/12/2026 · evidências |
 | [implementation/onda-2212-r3](<implementation/onda-2212-r3/README.md>) | Evidências da terceira onda de 22/12 |
