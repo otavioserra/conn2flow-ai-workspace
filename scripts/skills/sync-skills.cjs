@@ -8,8 +8,15 @@
 //   ... --repos conn2flow,conn2flow-site                     limita os satélites
 //   ... --target PATH                                       só os cinco kits de um cliente
 //   ... --target PATH --existing-kits                       só skills de kits já presentes
+//   node scripts/skills/sync-skills.cjs --local-skills --target PROJETO [--apply]
+//                                                            espelha as skills locais do projeto nos clientes dele
+//   ... --local-skills --target PROJETO --apply --confirmar-retirada a,b
+//                                                            também retira dos clientes as cópias órfãs (sem fonte) citadas
 //
-// Nunca apaga nada e nunca toca em skill que não existe na matriz (skill local de um satélite).
+// Sem --confirmar-retirada (DEC-136), nunca apaga nada; o que o espelhamento retira ou sobrescreve fica copiado em
+// PROJETO/memory/learnings/skill-mirror-backups/<skill>/<cliente>/<hash>/. Nunca toca em skill que não existe na matriz (skill local de um satélite).
+// Skill com `scope: local` e nome reservado (c2f-*, canônico ou alias antigo) é colisão: o comando falha antes
+// de gravar qualquer arquivo (ARCH-021 / REQ-171).
 // Traduções registradas por idioma/skill em translated.json nunca são sobrescritas.
 // A auditoria compara source_sha256 com a matriz e emite warnings não bloqueantes.
 // Após revisão: --update-translation-hash <skill> <idioma> [--translator nome].
@@ -34,11 +41,23 @@ Audita ou propaga as skills canônicas (.gemini/skills). Sem --apply, só lê e 
   --repos a,b                  limita os satélites
   --target PASTA               só os cinco kits de um cliente
   --existing-kits              com --target: só os kits que já têm skills
+  --local-skills               com --target: espelha as skills com "scope: local" de
+                               PASTA/.gemini/skills nos clientes do mesmo projeto que já
+                               têm a pasta skills; sem --apply, só confere. Cópia local sem
+                               fonte em .gemini/skills (órfã) é mantida, listada e sai com 1.
+                               O conteúdo sobrescrito num cliente é guardado antes em
+                               PASTA/memory/learnings/skill-mirror-backups.
+                               Aceita apenas --target, --apply, --report e a opção abaixo
+  --confirmar-retirada a,b     com --local-skills --apply: retira dos clientes só as cópias
+                               órfãs citadas, depois de guardá-las na mesma pasta de cópias
   --new-files-lf               grava em LF o arquivo que ainda não existe no destino
   --report ARQUIVO.json        grava o relatório
   --update-translation-hash <skill> <idioma> [--translator nome]
                                registra a revisão de uma tradução
   -h, --help                   mostra esta ajuda e sai
+
+Uma skill com "scope: local" não pode usar nome c2f-* nem de skill canônica: a colisão
+encerra o comando com erro, sem gravar nada.
 
 Saída: 0 sem divergência, 1 com divergência ou erro.`);
   process.exit(0);
@@ -47,7 +66,7 @@ const valor = (nome) => { const i = args.indexOf(nome); return i === -1 ? null :
 const apply = args.includes('--apply');
 const todas = args.includes('--all');
 const hashUpdate = args.indexOf('--update-translation-hash');
-const comValor = new Set(['--report', '--repos', '--target', '--translator']);
+const comValor = new Set(['--report', '--repos', '--target', '--translator', '--confirmar-retirada']);
 const nomes = args.filter((a, i) => !a.startsWith('--') && !comValor.has(args[i - 1]));
 const repos = (valor('--repos') || 'conn2flow-ai-workspace,conn2flow,conn2flow-site,lumix,conn2flow-nexus,conn2flow-app,transformamp,conn2flow-home,conn2flow-mkt').split(',').filter(Boolean);
 const kits = ['.gemini', '.claude', '.cursor', '.codex', '.github'];
@@ -82,6 +101,25 @@ const canonDir = path.join(root, '.gemini/skills');
 const canonical = new Map(fs.readdirSync(canonDir, { withFileTypes: true })
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(canonDir, e.name, 'SKILL.md')))
   .map((e) => [e.name, fs.readFileSync(path.join(canonDir, e.name, 'SKILL.md'))]));
+
+// ARCH-021 / REQ-171: skill local do projeto = `scope: local` no frontmatter. Sem a marca, o que não existe na matriz também é preservado.
+const frontmatter = (arquivo) => (ler(arquivo)?.toString('utf8').match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || '';
+const campo = (yaml, nome) => (yaml.match(new RegExp(`^${nome}:[ \\t]*(["']?)([^"'#\\r\\n]*?)\\1[ \\t]*(?:#.*)?\\r?$`, 'm')) || [])[2] || '';
+const ehLocal = (arquivo) => campo(frontmatter(arquivo), 'scope').toLowerCase() === 'local';
+// Minúsculas: no Windows e no macOS, C2F-X e c2f-x são a mesma pasta.
+const reservados = new Set([...canonical.keys(), ...Object.keys(renamedSkills)]);
+const reservado = (nome) => nome.toLowerCase().startsWith('c2f-') || reservados.has(nome.toLowerCase());
+const pastas = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
+if (args.includes('--confirmar-retirada') && !(apply && args.includes('--local-skills'))) throw new Error('--confirmar-retirada exige --local-skills e --apply');
+function recusarColisoes(dirs) {
+  const colisoes = dirs.flatMap((dir) => pastas(dir).map((nome) => ({ nome, arquivo: path.join(dir, nome, 'SKILL.md') })))
+    .filter(({ nome, arquivo }) => ehLocal(arquivo) && (reservado(nome) || reservado(campo(frontmatter(arquivo), 'name'))));
+  if (colisoes.length) {
+    throw new Error(`Colisão: skill local com nome reservado às canônicas (c2f-* ou nome da matriz); renomeie com o prefixo do projeto. Nada foi gravado: ${
+      colisoes.map(({ nome, arquivo }) => `${nome} (${arquivo})`).join(', ')}`);
+  }
+}
+for (const nome of canonical.keys()) if (ehLocal(path.join(canonDir, nome, 'SKILL.md'))) throw new Error(`Skill local no catálogo da matriz; ela pertence só ao projeto: ${nome}`);
 if (canonical.size !== EXPECTED_SKILLS) throw new Error(`O catálogo canônico deve conter exatamente ${EXPECTED_SKILLS} skills`);
 
 // <skill>/subskills/**: on-demand recipes that travel with their parent skill.
@@ -120,7 +158,7 @@ for (const item of translationDrift) console.error(translations.message(item));
 
 const selecionadas = todas ? [...canonical.keys()] : nomes;
 for (const nome of selecionadas) if (!canonical.has(nome)) throw new Error(`Skill inexistente na matriz: ${nome}`);
-if (apply && !selecionadas.length) throw new Error('--apply precisa de nomes de skill ou de --all');
+if (apply && !selecionadas.length && !args.includes('--local-skills')) throw new Error('--apply precisa de nomes de skill ou de --all');
 
 const alvos = [];
 const target = valor('--target') ? path.resolve(valor('--target')) : null;
@@ -145,6 +183,107 @@ function validateTarget(destination) {
     node = parent;
   }
 }
+// ARCH-021 / REQ-171: a fonte versionada é <projeto>/.gemini/skills; os destinos são só os outros kits do mesmo projeto.
+if (args.includes('--local-skills')) {
+  const aceitas = new Set(['--local-skills', '--target', '--apply', '--report', '--confirmar-retirada']);
+  const extras = [...nomes, ...args.filter((a) => a.startsWith('--') && !aceitas.has(a))];
+  if (extras.length) throw new Error(`--local-skills não aceita: ${extras.join(', ')}`);
+  if (!target || valor('--target').startsWith('--') || !fs.existsSync(target)) throw new Error('--local-skills exige --target com a pasta de um projeto existente');
+  const naMatriz = path.relative(fs.realpathSync(root), fs.realpathSync(target));
+  if (!naMatriz || (naMatriz.split(path.sep)[0] !== '..' && !path.isAbsolute(naMatriz))) throw new Error('--local-skills não roda na matriz nem nos templates: skill local pertence só ao projeto');
+  const pasta = (kit) => path.join(target, kit, 'skills');
+  for (const kit of kits) validateTarget(pasta(kit));
+  recusarColisoes(kits.map(pasta));
+  const fonte = pasta('.gemini');
+  const skills = pastas(fonte).filter((nome) => ehLocal(path.join(fonte, nome, 'SKILL.md')));
+  const outros = kits.filter((kit) => kit !== '.gemini');
+  const clientes = outros.filter((kit) => fs.existsSync(pasta(kit)));
+  const pendentes = [];
+  for (const kit of clientes) for (const nome of pastas(pasta(kit))) {
+    if (ehLocal(path.join(pasta(kit), nome, 'SKILL.md')) && fs.existsSync(path.join(fonte, nome, 'SKILL.md')) && !skills.includes(nome)) {
+      throw new Error(`Divergência: a cópia em ${kit}/skills tem "scope: local", mas a fonte em .gemini/skills não tem, e por isso não é espelhada; corrija a marca na fonte. Nada foi gravado: ${nome}`);
+    }
+  }
+  // Confere todos os destinos antes da primeira gravação.
+  for (const nome of skills) for (const kit of clientes) {
+    const destino = path.join(pasta(kit), nome);
+    validateTarget(destino);
+    if (fs.existsSync(destino) && !ehLocal(path.join(destino, 'SKILL.md'))) throw new Error(`Já existe em ${kit}/skills uma skill sem "scope: local" com o nome da skill local; nada foi gravado: ${nome}`);
+    for (const rel of listFiles(path.join(fonte, nome), nome)) {
+      const arquivo = path.join(pasta(kit), ...rel.split('/'));
+      validateTarget(arquivo);
+      const bytes = fs.readFileSync(path.join(fonte, ...rel.split('/')));
+      const atual = ler(arquivo);
+      if (!atual?.equals(bytes)) pendentes.push({ arquivo, bytes, onde: `${kit}/skills/${rel}`, kit, nome, rel, sobrescreve: atual !== null });
+    }
+  }
+  // Órfã: cópia local num cliente sem SKILL.md na fonte, como depois de `mdd learn rollback`.
+  const orfas = clientes.flatMap((kit) => pastas(pasta(kit))
+    .filter((nome) => ehLocal(path.join(pasta(kit), nome, 'SKILL.md')) && !fs.existsSync(path.join(fonte, nome, 'SKILL.md')))
+    .map((skill) => ({ cliente: kit, skill })));
+  const citadas = new Set();
+  if (args.includes('--confirmar-retirada')) {
+    const lista = valor('--confirmar-retirada');
+    for (const nome of (lista && !lista.startsWith('--') ? lista : '').split(',').map((n) => n.trim()).filter(Boolean)) citadas.add(nome);
+    if (!citadas.size) throw new Error('--confirmar-retirada exige os nomes das skills órfãs, separados por vírgula');
+    const estranhas = [...citadas].filter((nome) => !orfas.some(({ skill }) => skill === nome));
+    if (estranhas.length) throw new Error(`--confirmar-retirada só aceita cópia órfã; nada foi gravado. Não são órfãs: ${estranhas.join(', ')}`);
+  }
+  const retirar = orfas.filter(({ skill }) => citadas.has(skill));
+  if (retirar.length && !fs.existsSync(fonte)) throw new Error('Retirada recusada: o projeto não tem a pasta .gemini/skills, e fonte ausente não prova que a skill foi desativada; nada foi gravado');
+  // listFiles recusa vínculos: a retirada nunca segue um junction para fora do projeto.
+  for (const item of retirar) {
+    validateTarget(path.join(pasta(item.cliente), item.skill));
+    item.rels = listFiles(path.join(pasta(item.cliente), item.skill), item.skill);
+  }
+  // Guarda os bytes que vão sair, numa pasta nomeada pelo conteúdo: a mesma versão não gera segunda cópia. Falha aqui interrompe tudo antes de qualquer mudança nos clientes.
+  const guardar = (kit, nome, rels) => {
+    const arquivos = rels.map((rel) => [rel.split('/').slice(1).join('/'), fs.readFileSync(path.join(pasta(kit), ...rel.split('/')))]);
+    const hash = sha256(Buffer.concat(arquivos.flatMap(([rel, bytes]) => [Buffer.from(`${rel}\0${bytes.length}\0`), bytes]))).slice(0, 16);
+    const relativo = ['memory/learnings/skill-mirror-backups', nome, kit.slice(1), hash].join('/');
+    const copia = path.join(target, ...relativo.split('/'));
+    const integra = (dir) => arquivos.every(([rel, bytes]) => ler(path.join(dir, ...rel.split('/')))?.equals(bytes));
+    validateTarget(copia);
+    if (!fs.existsSync(copia)) {
+      // Grava ao lado e renomeia: uma interrupção não deixa cópia incompleta com o nome definitivo.
+      const parcial = `${copia}.parcial-${process.pid}`;
+      for (const [rel, bytes] of arquivos) {
+        const arquivo = path.join(parcial, ...rel.split('/'));
+        fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+        fs.writeFileSync(arquivo, bytes);
+      }
+      fs.renameSync(parcial, copia);
+    }
+    if (!integra(copia)) throw new Error(`Cópia de segurança diferente do original; nada foi alterado nos clientes: ${relativo}`);
+    return relativo;
+  };
+  const sobrescritos = apply ? pendentes.filter((p) => p.sobrescreve) : [];
+  const avisos = [];
+  for (const kit of clientes) for (const nome of skills) {
+    const saem = sobrescritos.filter((p) => p.kit === kit && p.nome === nome);
+    if (saem.length) avisos.push(`[SKILL-LOCAL-SOBRESCRITA] Conteúdo diferente da fonte foi substituído em ${saem.map(({ onde }) => onde).join(', ')}. Cópia do anterior: ${guardar(kit, nome, saem.map(({ rel }) => rel))}`);
+  }
+  const retirados = retirar.map(({ cliente, skill, rels }) => ({ cliente, skill, copia: guardar(cliente, skill, rels) }));
+  if (apply) for (const { arquivo, bytes } of pendentes) {
+    fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+    fs.writeFileSync(arquivo, bytes);
+  }
+  for (const { cliente, skill } of retirar) fs.rmSync(path.join(pasta(cliente), skill), { recursive: true });
+  for (const aviso of avisos) console.error(aviso);
+  const orfaos = orfas.filter((item) => !retirar.includes(item));
+  if (orfaos.length) {
+    console.error(`[SKILL-LOCAL-ORFA] Cópia de skill local sem fonte em .gemini/skills, ainda visível no cliente: ${orfaos.map(({ cliente, skill }) => `${cliente}/skills/${skill}`).join(', ')}. ` +
+      `Essas cópias foram mantidas. Para retirar (com cópia de segurança): --local-skills --target PROJETO --apply --confirmar-retirada ${[...new Set(orfaos.map(({ skill }) => skill))].join(',')}. Para manter a skill, ponha-a em .gemini/skills.`);
+  }
+  const lista = pendentes.map(({ onde }) => onde);
+  const resultado = { status: (apply || !lista.length) && !orfaos.length ? 'PASS' : 'FAIL', modo: apply ? 'local-skills apply' : 'local-skills audit',
+    skills, clientes, escritos: apply ? lista : [], criados: apply ? pendentes.filter((p) => !p.sobrescreve).map(({ onde }) => onde) : [],
+    sobrescritos: sobrescritos.map(({ onde }) => onde), pendentes: apply ? [] : lista, orfaos, retirados,
+    kits_sem_pasta_skills: outros.filter((kit) => !clientes.includes(kit) && fs.existsSync(path.join(target, kit))) };
+  if (valor('--report')) fs.writeFileSync(path.resolve(valor('--report')), `${JSON.stringify(resultado, null, 2)}\n`);
+  console.log(JSON.stringify(resultado));
+  process.exit(resultado.status === 'PASS' ? 0 : 1);
+}
 // Explicit client destination: never propagate to unrelated satellites or templates.
 if (target) {
   // Validate every destination before writing any kit.
@@ -156,6 +295,7 @@ if (target) {
       for (const file of subskillPaths(path.join(target, kit, 'skills'), nome)) validateTarget(file);
     }
   }
+  recusarColisoes(kits.map((kit) => path.join(target, kit, 'skills')));
   for (const kit of kits) {
     const skills = path.join(target, kit, 'skills');
     if (existingKits && !fs.existsSync(skills)) continue;
@@ -182,6 +322,8 @@ for (const idioma of target ? [] : fs.readdirSync(path.join(root, 'templates'), 
     }
   }
 }
+
+if (!target) recusarColisoes(alvos.map((alvo) => alvo.skills));
 
 // Skills locais de cada alvo: ficam fora da propagação e são conferidas ao fim.
 // REQ-075/REQ-088: migrate only the named aliases (renamedSkills); preserve complete directories.

@@ -3,11 +3,23 @@
 //   node scripts/skills/generate-skills-index.cjs           writes the index
 //   node scripts/skills/generate-skills-index.cjs --check   exit 1 on encoding errors or a stale index; writes nothing
 //   node scripts/skills/generate-skills-index.cjs --budget-report [--text]   OVER/NEAR Skill Budget report; writes nothing
+//   node scripts/skills/generate-skills-index.cjs --help    prints the usage and exits 0; reads and writes nothing
 //
 // Output depends only on the files in .gemini/skills and on scripts/skills/translated.json:
 // no timestamps, LF line endings, sorted entries. Line counts ignore CRLF/LF differences.
 const fs = require('node:fs');
 const path = require('node:path');
+
+// Before any read or write: --help used to regenerate the index (REP-046 §2.3).
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`Usage: node scripts/skills/generate-skills-index.cjs [option]
+
+  (no option)                  writes .gemini/skills/index.md
+  --check                      exits 1 on encoding errors or a stale index; writes nothing
+  --budget-report [--text]     Skill Budget report, in JSON or text; writes nothing
+  -h, --help                   shows this help and exits`);
+  process.exit(0);
+}
 
 const root = path.resolve(__dirname, '../..');
 const skillsDir = path.join(root, '.gemini/skills');
