@@ -126,19 +126,19 @@
       "translator": "mdd-agent"
     },
     "c2f-persona-architect": {
-      "source_sha256": "458092407102e68722969f29d06eba65945a720e34a3d0c9ff10c78063cb0e09",
+      "source_sha256": "1addebdeab247d4ecff8173c190eb40d3d2a8fed57251ddfdcac102c89d420e0",
       "translated_at": "2026-12-26",
-      "translator": "executor-req168"
+      "translator": "mdd-agent"
     },
     "c2f-persona-curator": {
-      "source_sha256": "40c93e64e16e20a0ead86d895643f76a2c98ce7d77c028c4e7f96bcd64871f00",
-      "translated_at": "2026-11-24",
+      "source_sha256": "abecef962d818c8337e21ae37edfad0c017b8554af639f455a0335ad5b5b8cbc",
+      "translated_at": "2026-12-26",
       "translator": "mdd-agent"
     },
     "c2f-persona-executor": {
-      "source_sha256": "aef3ded70c9cd19aaf81640eaec89be01f7b2da633b415e4824ef2302080a615",
-      "translated_at": "2026-12-22",
-      "translator": "executor-req122"
+      "source_sha256": "bbd10407f74916433b14a64b50bc2f98ac4fb0f8dc7320975ff51cddcda11d1c",
+      "translated_at": "2026-12-26",
+      "translator": "mdd-agent"
     },
     "c2f-persona-optimizer": {
       "source_sha256": "c9b1821a51a122825788119fa9f279885c2cadf7e6c391eeb4b734eee7f0d9cc",

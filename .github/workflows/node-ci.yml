@@ -33,6 +33,7 @@ on:
       - 'scripts/inject-mcp-connector.cjs'
       # Conferidos por check-rollout-tools; o sync-skills também por validate-public-docs.
       - 'scripts/skills/*.cjs'
+      - 'scripts/skills/req077-governance.py'
       - 'scripts/skills/translated.json'
       - 'memory/00-baseline-architecture.md'
       - 'memory/01-general-memory.md'
@@ -75,6 +76,7 @@ on:
       - 'scripts/inject-mcp-connector.cjs'
       # Conferidos por check-rollout-tools; o sync-skills também por validate-public-docs.
       - 'scripts/skills/*.cjs'
+      - 'scripts/skills/req077-governance.py'
       - 'scripts/skills/translated.json'
       - 'memory/00-baseline-architecture.md'
       - 'memory/01-general-memory.md'
@@ -179,8 +181,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    # Os arquivos de teste têm limites de 4, 8, 8, 8, 4 e 4 minutos; o job precisa durar mais que a soma.
-    timeout-minutes: 40
+    # Os arquivos de teste têm limites de 4, 8, 8, 8, 4, 4 e 4 minutos; o job precisa durar mais que a soma.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -200,6 +202,9 @@ jobs:
       # Instalador do kit Claude com -Force, sync-skills --help e rollout-satellites --apply.
       - if: ${{ !cancelled() }}
         run: node --test --test-timeout=480000 scripts/tests/check-rollout-tools.test.cjs
+      # Skills locais no sync e no rollout, e generate-skills-index --help (REQ-171).
+      - if: ${{ !cancelled() }}
+        run: node --test --test-timeout=240000 scripts/tests/check-local-skills.test.cjs
       # O catálogo não tem dependências: dispensa npm ci. Se `check` falhar porque a extensão mudou,
       # revise as regras e rode `npm run generate` em tools/devtools-catalog.
       - if: ${{ !cancelled() }}

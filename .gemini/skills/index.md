@@ -10,10 +10,10 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 | Skill | Lines | Bytes | Budget | State | Invocable | Subskills | Translations |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 131 | 15599 | 200 | OK | yes | — | en 2026-12-26 |
-| [`c2f-persona-curator`](c2f-persona-curator/SKILL.md) | 69 | 6127 | 200 | OK | yes | — | en 2026-11-24 |
+| [`c2f-persona-architect`](c2f-persona-architect/SKILL.md) | 133 | 16241 | 200 | OK | yes | — | en 2026-12-26 |
+| [`c2f-persona-curator`](c2f-persona-curator/SKILL.md) | 72 | 7776 | 200 | OK | yes | — | en 2026-12-26 |
 | [`c2f-persona-execution-architect`](c2f-persona-execution-architect/SKILL.md) | 97 | 9021 | 200 | OK | yes | — | en 2026-12-26 |
-| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 162 | 20136 | 200 | NEAR | yes | [concurrent-main.md](c2f-persona-executor/subskills/concurrent-main.md) (11)<br>[friction-report.md](c2f-persona-executor/subskills/friction-report.md) (13)<br>[public-writing.md](c2f-persona-executor/subskills/public-writing.md) (11) | en 2026-12-22 |
+| [`c2f-persona-executor`](c2f-persona-executor/SKILL.md) | 163 | 20486 | 200 | NEAR | yes | [concurrent-main.md](c2f-persona-executor/subskills/concurrent-main.md) (11)<br>[friction-report.md](c2f-persona-executor/subskills/friction-report.md) (13)<br>[public-writing.md](c2f-persona-executor/subskills/public-writing.md) (11) | en 2026-12-26 |
 | [`c2f-persona-optimizer`](c2f-persona-optimizer/SKILL.md) | 52 | 4249 | 200 | OK | yes | — | en 2026-11-24 |
 | [`c2f-persona-reviewer`](c2f-persona-reviewer/SKILL.md) | 104 | 8848 | 200 | OK | yes | — | en 2026-12-24 |
 
@@ -73,4 +73,4 @@ Skill Budget (suggested review ceiling in lines): persona 200, core 300, governa
 
 ## Budget attention
 
-- `c2f-persona-executor`: 162/200 lines (NEAR)
+- `c2f-persona-executor`: 163/200 lines (NEAR)
