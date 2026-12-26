@@ -194,3 +194,9 @@ Doutrina FEAT-030 aplicada na skill `c2f-persona-execution-architect` (PT, EN e 
 - **Node 22 no Git Bash:** pôr a pasta do pacote `node` do npx no PATH não basta, porque o arquivo sem extensão não é executável, e o `node` 24 continua valendo. Usar uma pasta só com o `node.exe` e conferir com `node -v`. Para o `npx`, chamar `npx-cli.js` com esse `node`.
 - **O `.vsix` não é reproduzível:** empacotar de novo muda o SHA-256. Registrar o do último pacote e comparar o conteúdo, não o hash.
 - **Poda desta memória:** conta também o alerta de 200 linhas; os registros agora vêm sem linha em branco junto ao título.
+
+## 26/12/2026 · REQ-163 a REQ-165 · Fechamento da Onda 14
+- Matriz em `0fbf546`, com CIs verdes; skills e trava em `conn2flow-app` (`1e9a363`) e `conn2flow-nexus` (`68ad22e`). Sete satélites pulados, homologação pendente. Retorno em [REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md).
+- **Rollout em satélite pede dois commits:** `rollout-satellites.cjs` e `install-pre-tool-guard.ps1` recusam árvore suja. Publicar a trava, depois as skills.
+- **`req077-governance.py` é migração única:** não executar de novo, porque corromperia a regra atual.
+- **`por-tema/` não está no Git do `conn2flow-site`:** `git status` não mostra edição nos arquivos dela. Comparar com uma cópia.

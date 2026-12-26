@@ -2,7 +2,7 @@
 id: "PENDENCIAS-HUMANAS"
 title: "Pendências humanas do conn2flow-ai-workspace"
 status: "waiting-human-check"
-date: "2026-12-25"
+date: "2026-12-26"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
 summary_short: "Fila única do que depende de Otávio: homologações e decisões, para conferir em janeiro de 2027."
@@ -14,6 +14,12 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 
 ## Decisões
 
+**Onda 14:** as pendências novas estão no tema 8 da pasta única, `conn2flow-site/memory/human-pending/por-tema/08-ferramentas-workspace-home.md`. A [DEC-013](decisions/DECISION-LOG.md) já responde aos três primeiros itens da Onda 13 abaixo, e a REQ-163 aplicou a regra na raiz e gerou o pacote 1.2.7, que substitui a instalação da 1.2.6. As linhas continuam abertas porque só Otávio as marca.
+
+- [ ] Instalar a extensão 1.2.7 e recarregar as janelas do VS Code ([REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md), seção 7, passo 2).
+- [ ] Decidir, com o Master, os três pontos de governança da Onda 14 ([REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md), seção 2).
+- [ ] Refazer o rollout nos sete satélites pulados, cada um quando estiver limpo na `main` ([REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md), seção 1).
+- [ ] Versionar a pasta `por-tema/` no `conn2flow-site`: hoje ela só existe no computador de Otávio ([REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md), seção 4).
 - [ ] Decidir se a regra única de `project:update-all` vai também para os arquivos da raiz que ainda trazem a redação antiga. Recomendado: sim ([REP-044](reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md), seção 2, decisão 1).
 - [ ] Confirmar o campo `impact` das ações personalizadas, com `destructive` como padrão, e a recusa em shell desconhecido ([REP-044](reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md), seção 2, decisão 2).
 - [ ] Decidir, com o Master: cobrir ou não o cliente aberto em subpasta, o destino de `scripts/mcp/verify-devtools.cjs`, o pacote novo da extensão e qual `.claude/rules/sdd.md` é a canônica ([REP-044](reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md), seção 2, decisões 3 e 5 a 7).
@@ -42,9 +48,15 @@ Fila do que só Otávio pode fazer. Em 23/12/2026 ele decidiu continuar as ondas
 - [x] Atualização da [memória do Chefe](03-memory-engineering-chief.md): autorizada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na abertura da Onda 9.
 - [x] Blocos de `completions/` e `memory/raw/` que saem do Git: retirada de 384 arquivos confirmada em 24/12/2026 ([DEC-008](decisions/DECISION-LOG.md)) e feita na REQ-143. O inventário está no [REP-038](reports/REP-038-inventario-completions-e-memory-raw.md).
 
-## Homologações: 58 lotes em 25/12/2026, após a Onda 13
+## Homologações: 61 lotes em 26/12/2026, após a Onda 14
 
-A lista vem do `status` de cada lote. São os 54 anteriores e os 4 da Onda 13. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+A lista vem do `status` de cada lote. São os 58 anteriores e os 3 da Onda 14. A [DEC-006](decisions/DECISION-LOG.md) registra a homologação das REQ-130 a 132 pelo uso, mas os lotes 132 a 134 ainda não refletem isso; conferir antes de repetir o teste.
+
+### Onda 14
+
+- [ ] [BATCH-165](implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md) / REQ-163 · Instalar a extensão 1.2.7 e conferir a regra da raiz, a regra por tema e a poda da memória `04` · passos 1, 2 e 5 do [REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md) · tema 8
+- [ ] [BATCH-166](implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md) / REQ-164 · Ver a trava recusar `git add -A` em `conn2flow-app` e `conn2flow-nexus` · passo 3 do [REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md) · tema 8
+- [ ] [BATCH-167](implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-167.md) / REQ-165 · Conferir as pendências das Ondas 13 e 14 no arquivo do tema 8 · passo 4 do [REP-045](reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md) · tema 8
 
 ### Onda 13
 

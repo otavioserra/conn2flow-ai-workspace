@@ -43,3 +43,11 @@ Levar skills, trava e regras a `conn2flow`, `conn2flow-site`, `lumix`, `transfor
 - **Aberta, Parte 3:** os sete satélites. Antes dela, decidir qual `.claude/rules/sdd.md` é a canônica. As seis skills corrigidas e a linha nova da trava faltam também em `conn2flow-app` e `conn2flow-nexus`.
 
 Aguarda homologação de Otávio ([REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md)).
+
+## Situação após a Onda 14 (26/12/2026)
+
+- **Feito, Parte 1:** regra única também nos arquivos da raiz (`REQ-163` / [BATCH-165](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md)).
+- **Feito:** skills e trava atuais em `conn2flow-app` (`1e9a363`) e `conn2flow-nexus` (`68ad22e`) (`REQ-164` / [BATCH-166](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md)).
+- **Aberta, Parte 3:** os sete satélites foram pulados de novo, por estarem fora da `main` ou com alterações locais. A versão canônica de `.claude/rules/sdd.md` foi decidida na [DEC-013](../decisions/DECISION-LOG.md): a completa.
+
+Aguarda homologação de Otávio ([REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md)).

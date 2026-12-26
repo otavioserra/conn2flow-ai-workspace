@@ -1,19 +1,14 @@
 # Requisição Atual
 
-## Onda 14 · Alinhamento Final da Matriz (`por-tema/`, VSIX `1.2.7`, poda `04`) e Rollout dos Satélites (`FEAT-053` P3)
+## Onda 14 · encerrada tecnicamente em 26/12/2026
 
-* **Status**: aprovada via [DEC-013](../decisions/DECISION-LOG.md) em 26/12/2026, pronta para acionamento do Arquiteto de Execução (base `cb099ad`).
-* **Topologia de Agentes**: `dupla` (com Revisor Independente)
-* **Nível de Autonomia**: `autonomo_monitorado`
-* **Escopo**: `conn2flow-ai-workspace` (Etapa 1) + satélites limpos na `main` (Etapa 2, commit e push seletivos autorizados em `DEC-013`). Regras no [guia da Onda 14](onda-14-rollout-satelites-por-tema-e-fechamento/README.md).
+[REQ-163](onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) a [REQ-165](onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) / `BATCH-165` a `BATCH-167`, aprovadas na [DEC-013](../decisions/DECISION-LOG.md). Matriz publicada em `0fbf546`, com [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) 11/11, [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) 4/4 e [REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md). Regras no [guia da Onda 14](onda-14-rollout-satelites-por-tema-e-fechamento/README.md).
 
-| Etapa | Requisição | Lote | Frente |
-| --- | --- | --- | --- |
-| 1 | [REQ-163](onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) | [BATCH-165](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md) | Regra `project:update-all` na raiz, `por-tema/` nas skills, poda `04` e VSIX `v1.2.7` |
-| 2 | [REQ-164](onda-14-rollout-satelites-por-tema-e-fechamento/req-164.md) | [BATCH-166](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md) | Rollout oficial nos satélites privados + `conn2flow-app`/`conn2flow-nexus` (`FEAT-053` P3, bloco A) |
-| 2 | [REQ-165](onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) | [BATCH-167](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-167.md) | Rollout nos centrais elegíveis (`conn2flow`, `site`, `home`) + registro em `por-tema/08` (`FEAT-053` P3, bloco B) |
+- **Feito:** regra única de `project:update-all` na raiz, pendências por tema nas skills de arquiteto, poda da memória `04`, pacote 1.2.7 da extensão, e skills e trava em `conn2flow-app` (`1e9a363`) e `conn2flow-nexus` (`68ad22e`).
+- **Limite:** sete satélites pulados intactos, por estarem fora da `main` ou com alterações locais. O rollout neles continua aberto ([FEAT-053](../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md), Parte 3).
+- **Para o Master:** três pontos de governança no REP-045, seção 2.
 
-**Próxima ação:** disparar o Arquiteto de Execução da Onda 14 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-045` + aviso no celular).
+**Próxima ação:** o Master responde aos pontos do REP-045 e escolhe a próxima onda. Aguarda homologação de Otávio.
 
 ## Onda 13 · encerrada tecnicamente em 25/12/2026
 
@@ -46,7 +41,7 @@ Fila única: [PENDENCIAS-HUMANAS.md](../PENDENCIAS-HUMANAS.md). Ela não bloquei
 
 ## Histórico
 
-Ondas de 21/12 a 25/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
+Ondas de 21/12 a 26/12 encerradas tecnicamente. Não reabrir: aguardam homologação na fila humana.
 
 - [CURRENT.md integral até 24/12/2026](archive/original/CURRENT-f9a7e1505689.md)
 - [Requisições](index.md) e [arquivo](archive/index.md)

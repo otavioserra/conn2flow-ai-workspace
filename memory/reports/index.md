@@ -34,6 +34,7 @@
 | REP-042 | Onda 11 · Trava em PowerShell, fonte única dos guias, inbox protegida e sanitização de caminhos | Trava com mais três bloqueios em PowerShell, guias com fonte única, inbox protegida contra leitura cortada e nome de usuário fora dos arquivos do Git. | [source](<REP-042-onda-11-trava-fonte-unica-inbox-sanitizacao.md>) | ready-for-review |
 | REP-043 | Onda 12 · FEAT-050, kits EN completos e rollout de skills e trava aos satélites | Skills corrigidas, 14 kits com 50 skills e dois satélites com skills e trava. Regras .claude/rules parciais e sete satélites pulados. | [source](<REP-043-onda-12-rollout-satelites-feat050-kits-en.md>) | ready-for-review |
 | REP-044 | Onda 13 · Trava em subpasta, kits alinhados, uso único no painel e Hub sem SDK | FEAT-048, 049, 051 e 052 e FEAT-053 Partes 1 e 2 entregues, com limites. Faltam a regra da raiz, os sete satélites e a homologação. | [source](<REP-044-onda-13-fechamento-infra-rollout-painel-hub.md>) | ready-for-review |
+| REP-045 | Onda 14 · Raiz alinhada, pendências por tema, extensão 1.2.7 e rollout em dois satélites | REQ-163 a 165 executadas e revisadas. Skills e trava chegaram a conn2flow-app e conn2flow-nexus; sete satélites foram pulados. Falta homologar. | [source](<REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md>) | ready-for-review |
 
 ## Directories
 

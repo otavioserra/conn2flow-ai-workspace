@@ -5,7 +5,7 @@ status: "ready-for-review"
 date: "2026-12-26"
 author: "architect"
 target_repo: "conn2flow-ai-workspace"
-summary_short: "Regra da raiz, por-tema nas skills, poda da memória 04 e VSIX 1.2.7 executados; faltam revisão, CI e homologação."
+summary_short: "Regra da raiz, por-tema nas skills, poda da memória 04 e VSIX 1.2.7 publicados em 0fbf546, com revisão favorável com ressalvas e CIs verdes. Falta a homologação."
 request: "REQ-163"
 ---
 
@@ -20,7 +20,7 @@ request: "REQ-163"
 - [x] Registrar governança `por-tema/` nas skills `c2f-persona-architect` e `c2f-persona-execution-architect` (PT/EN, `OVER: 0`, `mdd eval`, `sync-skills.cjs` na matriz).
 - [x] Podar `memory/04-memory-engineering-execution.md` (~25 KB, preservando 20–25 tarefas recentes e cópia arquivada).
 - [x] Empacotar `vscode-extension/conn2flow-tools-1.2.7.vsix` e atualizar guias via `public-facts.cjs --write`.
-- [ ] Revisão independente favorável e CIs verdes na matriz.
+- [x] Revisão independente favorável com ressalvas e CIs verdes na matriz: commit `0fbf546`; [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) (11 de 11 jobs) e [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) (4 de 4).
 - [ ] Homologação humana (Otávio).
 
 ## Recibo do Executor A (26/12/2026)
@@ -62,3 +62,14 @@ Base `22fbc4f`, branch `main`. Categoria B, sem deploy, sem commit e sem tocar e
 - `check-public-paths.cjs` só lê arquivos do Git. Repetir depois de preparar os dois arquivos novos de `memory/raw/archive/`.
 - O `mdd index` só lista arquivo de `memory/raw/` que já está no Git. As linhas novas dos índices de `original/` e `compacted/` foram geradas pelo próprio `mdd index` numa cópia descartável. Se ele rodar aqui antes de os arquivos serem preparados, elas somem.
 - `memory/raw/archive/` e `tools/` disparam as CIs.
+
+## Revisão independente e publicação (26/12/2026)
+
+**Parecer: favorável com ressalvas, sem impedimento.** Publicado em `0fbf546` (70 arquivos), com [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) e [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) verdes. A CI cobriu o Ubuntu.
+
+- **Corrigido no mesmo commit:** a pendência do BATCH-063 na memória `04`.
+- **Desvios aceitos:** seis arquivos de `tools/devtools-catalog` e o `CHANGELOG.md` da raiz, exigidos pela Node CI e pelo `public-facts.cjs`.
+- **Encaminhado ao Arquiteto Master, sem mudança nesta onda:**
+  - a linha 41 de `c2f-tailwind-module-migration` ainda aponta a fila antiga de pendências;
+  - a regra por tema não prevê projeto sem `conn2flow-site`;
+  - `scripts/skills/req077-governance.py` é uma migração única: executá-lo de novo corromperia a regra nova.

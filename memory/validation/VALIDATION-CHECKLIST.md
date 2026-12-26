@@ -1,5 +1,15 @@
 # Validation Checklist
 
+## Onda 14 · 26/12/2026 · encerrada tecnicamente
+
+Provas locais no Windows, no formato aprovados/falhas/pulados; o Ubuntu foi coberto pela CI. [Node CI 51945824933](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824933) e [MDD Python 51945824922](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51945824922) verdes em `0fbf546`.
+
+- [x] [BATCH-165](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md) · Favorável com ressalvas. Extensão 451/0/3; Hub 288/0/0; `pytest` 1385/0/1 (96,75%); skills com 600 iguais, 350 traduzidas e 0 divergentes. Pacote 1.2.7 não instalado. Homologação de Otávio pendente.
+- [x] [BATCH-166](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md) · Favorável. 250 skills iguais e 0 divergentes em cada um dos dois satélites, que não têm CI; trava simulada 16/16 pelo executor e 48/48 pelo revisor. Quatro pulados. Sem sessão real. Homologação de Otávio pendente.
+- [x] [BATCH-167](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-167.md) · Favorável com ressalvas, corrigidas. **Parcial:** os três centrais pulados, sem rollout nem `ai:sync`. Homologação de Otávio pendente.
+
+Resumo e roteiro manual: [REP-045](../reports/REP-045-onda-14-rollout-satelites-por-tema-e-fechamento.md).
+
 ## Onda 13 · 25/12/2026 · encerrada tecnicamente
 
 Provas locais, em Windows/Ubuntu, no formato aprovados/falhas/pulados. CIs na seção 7 do [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md).
