@@ -1,5 +1,12 @@
 # Conn2Flow AI Workspace changelog
 
+## 1.3.0 — 2026-12-26
+
+VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.
+
+- New read-only **MDD Kanban Board** with the backlog, requests and batches of the open MDD projects in six columns. It filters by project, text and alerts, opens the document of each card and copies a prompt that matches its stage.
+- The [extension changelog](vscode-extension/CHANGELOG.md) lists the details.
+
 ## 1.2.7 — 2026-12-26
 
 VS Code extension. This version has no GitHub release yet; the [README](README.md) explains how to build the package.

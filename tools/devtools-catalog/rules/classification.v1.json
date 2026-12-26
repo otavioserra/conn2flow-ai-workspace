@@ -1,7 +1,7 @@
 {
-  "rulesVersion": "1.4.0",
-  "reviewedFor": "1.2.7",
-  "expectedCommandCount": 101,
+  "rulesVersion": "1.5.0",
+  "reviewedFor": "1.3.0",
+  "expectedCommandCount": 102,
   "internalCommands": {
     "conn2flow.custom.runTerminal": "Registrado sem declaração: executa linha arbitrária do manifesto de ações customizadas, com o impacto declarado nele (read, remote ou destructive); ausente ou desconhecido vale destructive. Nunca catalogar como ação portátil.",
     "conn2flow.custom.openFile": "Registrado sem declaração: abre arquivo recebido por argumento das ações customizadas."
@@ -50,6 +50,7 @@
     "conn2flow.sdd.browseHandoffs": { "area": "mdd", "profile": "browse", "extensionConfirms": "none", "evidence": "Lista handoffs.", "reuseBasis": "future-adapter", "notes": "Escopo SDD/MDD resolvido pelo SddScopeManager a partir do workspaceState do editor; o Home precisa receber o escopo explicitamente." },
     "conn2flow.sdd.browseBacklog": { "area": "mdd", "profile": "browse", "effect": "local", "editorRequired": true, "mechanism": "clipboard", "extensionConfirms": "intake-modal", "evidence": "BacklogManager navega e, após o Intake Gate modal, copia prompt de promoção.", "notes": "Promoção continua exclusiva do humano.", "reuseBasis": "future-adapter" },
     "conn2flow.mdd.syncConflicts": { "area": "mdd", "profile": "fileWrite", "editorRequired": true, "mechanism": "webview", "extensionConfirms": "modal", "evidence": "MddConflictsManager resolve conflitos de skills com confirmação modal." },
+    "conn2flow.mdd.openKanbanBoard": { "area": "mdd", "profile": "browse", "effect": "local", "editorRequired": true, "mechanism": "webview", "extensionConfirms": "none", "evidence": "KanbanBoardPanel lê o contrato mdd-board/v1 dos escopos prontos pelo mdd-client e mostra o quadro em uma Webview. Não grava em memory/; o botão Copiar Prompt escreve na área de transferência.", "notes": "O efeito local é só a área de transferência. O Home pode reaproveitar kanbanBoardPolicy com um adaptador próprio, que precisa receber as raízes dos projetos explicitamente.", "reuseBasis": "future-adapter" },
     "conn2flow.mdd.initProject": { "area": "mdd", "profile": "fileWrite", "editorRequired": true, "mechanism": "mdd-cli", "extensionConfirms": "trust-gate", "confirmation": true, "evidence": "MddBootstrapManager exige Workspace Trust, recusa projeto só com a pasta legada sdd e inicializa a estrutura MDD.", "notes": "Workspace Trust não é confirmação; o consumidor deve confirmar." },
 
     "conn2flow.bridge.launchClaudeGoal": { "area": "bridge", "profile": "process", "effect": "unknown", "editorRequired": true, "mechanism": "agent-terminal", "certainty": "low", "extensionConfirms": "none", "evidence": "AgentBridgeManager inicia um agente no terminal.", "notes": "Efeito do agente iniciado é indeterminado." },

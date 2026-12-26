@@ -45,11 +45,11 @@ const DOC = 'conn2flow.docs.openIndex';
 const DEPLOY = 'conn2flow.projects.deployTarget';
 const RELEASE = 'conn2flow.release.manager';
 
-test('extensão real 1.2.7: 101 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
+test('extensão real 1.3.0: 102 comandos cobertos, sem bloqueios', { skip: !hasRealExtension }, () => {
   const { catalog, blocking, forbidden } = buildCatalog({ extensionDir: REAL_EXTENSION, rules: RULES });
-  assert.equal(catalog.version, '1.2.7');
-  assert.equal(catalog.actions.length, 101);
-  assert.equal(new Set(catalog.actions.map(a => a.id)).size, 101);
+  assert.equal(catalog.version, '1.3.0');
+  assert.equal(catalog.actions.length, 102);
+  assert.equal(new Set(catalog.actions.map(a => a.id)).size, 102);
   assert.deepEqual(blocking, []);
   assert.deepEqual(forbidden, []);
   assert.deepEqual(catalog.diagnostics.unclassified, []);
@@ -180,20 +180,20 @@ test('políticas independentes de vscode', { skip: !hasRealExtension }, () => {
 });
 
 test('mudança de versão: regras desatualizadas tornam tudo indisponível', () => {
-  const dir = fakeExtension({ version: '1.3.0', commands: [{ id: DOC }, { id: DEPLOY }] });
+  const dir = fakeExtension({ version: '99.0.0', commands: [{ id: DOC }, { id: DEPLOY }] });
   const { catalog, blocking } = buildCatalog({ extensionDir: dir, rules: RULES });
-  assert.equal(catalog.version, '1.3.0');
+  assert.equal(catalog.version, '99.0.0');
   assert.equal(catalog.diagnostics.rulesVersionMismatch, true);
   assert.equal(catalog.diagnostics.expectedCount, null);
   assert.ok(catalog.actions.every(a => !a.available && a.unavailableBecause.includes('rules-version-mismatch')));
   assert.ok(blocking.some(p => p.includes('outra versão')));
-  assert.equal(catalog.diagnostics.staleRules.length, 99);
+  assert.equal(catalog.diagnostics.staleRules.length, 100);
 });
 
 test('contagem divergente da esperada é sinalizada', () => {
   const dir = fakeExtension({ commands: [{ id: DOC }, { id: DEPLOY }] });
   const implicit = buildCatalog({ extensionDir: dir, rules: RULES });
-  assert.equal(implicit.catalog.diagnostics.expectedCount, 101);
+  assert.equal(implicit.catalog.diagnostics.expectedCount, 102);
   assert.equal(implicit.catalog.diagnostics.countDivergence, true);
   const explicit = buildCatalog({ extensionDir: dir, rules: RULES, expectedCount: 2 });
   assert.equal(explicit.catalog.diagnostics.countDivergence, false);
@@ -271,7 +271,7 @@ test('CLI: --check, --strict e erro de entrada', () => {
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--check'])), 0, 'CRLF do checkout no Windows');
   fs.appendFileSync(out, ' ');
   assert.equal(silence(() => main(['--extension', dir, '--out', out, '--expected-count', '1', '--check'])), 1);
-  assert.equal(silence(() => main(['--extension', dir, '--out', out, '--strict'])), 1, 'contagem 101 esperada diverge');
+  assert.equal(silence(() => main(['--extension', dir, '--out', out, '--strict'])), 1, 'contagem 102 esperada diverge');
   assert.equal(silence(() => main(['--extension', tempDir(), '--out', out])), 2);
   assert.equal(silence(() => main(['--opcao-invalida'])), 2);
 });
@@ -328,9 +328,9 @@ test('rodada 2: leitura de dados, interface do VS Code e adaptação futura', { 
     'conn2flow.projects.checkRepositories', 'conn2flow.projects.openTemplate'
   ]);
   assert.equal(catalog.summary.available, 15);
-  assert.deepEqual(catalog.summary.byReuseBasis, { 'data-read': 19, 'editor-ui': 16, 'future-adapter': 66 });
-  assert.deepEqual(catalog.summary.byEffect, { local: 45, read: 41, remote: 7, unknown: 8 });
-  assert.equal(catalog.source.rulesVersion, '1.4.0');
+  assert.deepEqual(catalog.summary.byReuseBasis, { 'data-read': 19, 'editor-ui': 16, 'future-adapter': 67 });
+  assert.deepEqual(catalog.summary.byEffect, { local: 46, read: 41, remote: 7, unknown: 8 });
+  assert.equal(catalog.source.rulesVersion, '1.5.0');
 });
 
 test('validador rejeita disponível sem equivalente de leitura de dados', () => {
@@ -346,13 +346,19 @@ test('validador rejeita disponível sem equivalente de leitura de dados', () => 
 
 test('compatibilidade com o leitor da Frente F (somente leitura)', { skip: !fs.existsSync(FRONT_F_READER) && 'exige o repositório vizinho conn2flow-home, ausente em clone limpo' }, async () => {
   const { pathToFileURL } = require('node:url');
-  const { lerCatalogoAcoes } = await import(pathToFileURL(FRONT_F_READER).href);
+  const { lerCatalogoAcoes, VERSAO_EXTENSAO_ESPERADA } = await import(pathToFileURL(FRONT_F_READER).href);
+  // O leitor fica em outro repositório e só aceita a versão menor para a qual foi preparado. Fora dela,
+  // precisa mostrar as ações sem liberar nenhuma e dizer o motivo.
+  const { version } = JSON.parse(fs.readFileSync(COMMITTED, 'utf8'));
+  const minor = value => value.split('.').slice(0, 2).join('.');
+  const prepared = minor(version) === minor(VERSAO_EXTENSAO_ESPERADA);
+  const notices = prepared ? [] : [`Catálogo da versão ${version}; a estação foi preparada para ${VERSAO_EXTENSAO_ESPERADA}.`];
   const minimal = fs.readFileSync(path.join(ROOT, 'examples', 'home-actions.minimal.json'), 'utf8');
   const fromMinimal = lerCatalogoAcoes(minimal);
-  assert.deepEqual([fromMinimal.ok, fromMinimal.avisos], [true, []]);
+  assert.deepEqual([fromMinimal.ok, fromMinimal.avisos], [true, notices]);
   const committed = lerCatalogoAcoes(fs.readFileSync(COMMITTED, 'utf8'));
-  assert.deepEqual([committed.ok, committed.avisos, committed.acoes.length], [true, [], 101]);
-  assert.equal(committed.acoes.filter(a => a.disponivel).length, 15);
+  assert.deepEqual([committed.ok, committed.avisos, committed.acoes.length], [true, notices, 102]);
+  assert.equal(committed.acoes.filter(a => a.disponivel).length, prepared ? 15 : 0);
   assert.ok(committed.acoes.every(a => a.autorizada === false));
   const release = committed.acoes.find(a => a.id === RELEASE);
   assert.deepEqual(release, { ...fromMinimal.acoes[0], label: release.label });

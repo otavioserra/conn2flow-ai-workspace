@@ -30,6 +30,7 @@ const projectConflictsManager_1 = require("./providers/projectConflictsManager")
 const mddConflictsManager_1 = require("./providers/mddConflictsManager");
 const mddHubManager_1 = require("./providers/mddHubManager");
 const mddHubTreeProvider_1 = require("./providers/mddHubTreeProvider");
+const kanbanBoardPanel_1 = require("./providers/kanbanBoardPanel");
 const mddBootstrapManager_1 = require("./providers/mddBootstrapManager");
 const mddRemoteSyncManager_1 = require("./providers/mddRemoteSyncManager");
 const mddRemoteSyncPolicy_1 = require("./mddRemoteSyncPolicy");
@@ -85,7 +86,7 @@ function activate(context) {
         vscode.window.setStatusBarMessage(localizationManager_1.LocalizationManager.t('mddHub.githubToggled', {
             state, count: String(mddHubManager_1.MddHubManager.getFeedback().length)
         }), 5000);
-    }), vscode.commands.registerCommand('conn2flow.mdd.initProject', async () => {
+    }), vscode.commands.registerCommand('conn2flow.mdd.openKanbanBoard', () => kanbanBoardPanel_1.KanbanBoardPanel.show()), vscode.commands.registerCommand('conn2flow.mdd.initProject', async () => {
         if (await mddBootstrapManager_1.MddBootstrapManager.initializeProject()) {
             refreshAll();
             await mddHubTreeProvider.refresh();
@@ -120,6 +121,9 @@ function activate(context) {
     context.subscriptions.push(projectsManager_1.ProjectsManager.onTargetProjectChanged(() => updateStatusBar()), vscode.workspace.onDidChangeConfiguration(event => {
         if (event.affectsConfiguration('conn2flow.projects.activeId'))
             updateStatusBar();
+        // Registrado depois do LocalizationManager: o idioma novo já está em vigor aqui.
+        if (event.affectsConfiguration('conn2flow.language'))
+            kanbanBoardPanel_1.KanbanBoardPanel.repaint();
         if (event.affectsConfiguration('conn2flow.projectDomain'))
             refreshAll();
     }));

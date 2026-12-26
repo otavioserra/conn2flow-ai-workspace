@@ -262,7 +262,15 @@ test('lote com requisição não aprovada nunca gera prompt de execução', () =
     assert.match(policy.buildCardPrompt(item, context, 'en'), /Do not execute the batch/);
   }
   const orphan = policy.buildCardPrompt(linked({ column: 'APPROVED', links: { request: null } }), context);
-  assert.match(orphan, /^Ative c2f-persona-architect [\s\S]*Nenhuma requisição vinculada a este lote foi encontrada\. /);
+  assert.match(orphan, /^Ative c2f-persona-architect [\s\S]*Nenhuma requisição vinculada a este lote foi encontrada\. Localize ou proponha a requisição do lote\. Não execute o lote/);
+  assert.doesNotMatch(orphan, /divergência|persona-executor/);
+  assert.match(orphan, /parta de batch-168\.md\.$/);
+  const orphanEn = policy.buildCardPrompt(linked({ column: 'IN_PROGRESS', links: { request: null } }), context, 'en');
+  assert.match(orphanEn, /No request linked to this batch was found\. Locate or propose the request for this batch\. Do not execute the batch/);
+  assert.doesNotMatch(orphanEn, /diverge/);
+  // Com requisição vinculada e não aprovada, o texto continua pedindo a apuração da divergência.
+  const unapproved = linked({ column: 'APPROVED', links: { request: request('REQ-166', 'human-requests/onda/req-166.md', 'DRAFT', 'DISCOVERY') } });
+  assert.match(policy.buildCardPrompt(unapproved, context), /Apure a divergência entre o lote e a requisição/);
 });
 
 test('requisição aprovada, em execução ou concluída libera o prompt de execução do lote', () => {

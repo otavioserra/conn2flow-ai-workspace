@@ -115,6 +115,7 @@
   "command.conn2flow.release.executeInstaller": "Execute Gestor Installer Release",
   "command.conn2flow.release.openActions": "Open GitHub Actions",
   "view.mddExplorer": "MDD Explorer",
+  "command.conn2flow.mdd.openKanbanBoard": "Open MDD Kanban Board",
   "command.conn2flow.mdd.syncConflicts": "MDD Skill Conflicts",
   "config.mddExecutable.description": "MDD executable path. Empty discovers the matrix virtual environment, then mdd on PATH. Execution requires Workspace Trust.",
   "command.conn2flow.mddHub.refresh": "Refresh MDD Hub Status",

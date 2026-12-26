@@ -1,5 +1,15 @@
 # Conn2Flow Tools changelog
 
+## 1.3.0 — 2026-12-26
+
+- New **MDD Kanban Board**, opened from **MDD Hub & Skills Control** or from the Command Palette. It shows the backlog, requests and batches of the open MDD projects in six columns: Discovery, Ready, Approved, In progress, Review and homologation, and Done. Each card has its ID, title, original status and alerts.
+- Filter the board by project, by text or by alerts. "Only with governance alerts" keeps the four alerts about homologation. The other option also includes informational alerts, such as external links that were not checked.
+- Selecting a card opens its document. **Copy Prompt** copies a prompt with the persona, repository, branch, request and batch that match the stage of the card.
+- The board is read-only. It never changes a status or records a homologation.
+- Items with an unrecognized status appear in a separate strip instead of being placed in a column. The board also says when the read was partial, when the installed `mdd` does not report it, and which projects or items were left out.
+- When a read fails, the board shows the reason and keeps the last successful read on screen.
+- The board needs a trusted workspace and an `mdd-client` with the `mdd board` command.
+
 ## 1.2.7 — 2026-12-26
 
 - Clearing the PHP log and the project actions of `.c2f/actions.json` also run only once per confirmation: "Rerun Task" gets the same refusal as the other commands. The actions still run in the shell chosen in VS Code. If that shell is not bash, zsh, sh, ksh, dash, fish, PowerShell or cmd, the action does not start and the panel explains why.

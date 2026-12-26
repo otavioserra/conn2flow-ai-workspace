@@ -122,7 +122,7 @@ test('vários projetos: cada card abre na sua raiz, e raiz inválida ou repetida
   const bare = path.join(base, 'sem-memoria');
   fs.mkdirSync(bare);
   state.scopes.push(scope(beta), scope(bare, 'missing'), scope(root));
-  assert.deepEqual(KanbanBoardManager.getAvailableRoots(), [root, beta]);
+  assert.deepEqual(KanbanBoardManager.getKnownRoots(), [root, beta, bare]);
 
   const result = await KanbanBoardManager.load([root, beta, bare, root + path.sep]);
   assert.deepEqual(state.calls[0].args, ['board', '--json', '--path', root, '--path', beta]);

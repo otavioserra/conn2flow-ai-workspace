@@ -27,6 +27,7 @@ import { MddConflictsManager } from './providers/mddConflictsManager';
 import { MddHubManager } from './providers/mddHubManager';
 import { MddHubTreeItem, MddHubTreeProvider } from './providers/mddHubTreeProvider';
 import { MddServerId } from './mddHubPolicy';
+import { KanbanBoardPanel } from './providers/kanbanBoardPanel';
 import { MddBootstrapManager } from './providers/mddBootstrapManager';
 import { MddRemoteSyncManager } from './providers/mddRemoteSyncManager';
 import { REMOTE_SKILLS_COMMAND } from './mddRemoteSyncPolicy';
@@ -103,6 +104,7 @@ export function activate(context: vscode.ExtensionContext) {
         state, count: String(MddHubManager.getFeedback().length)
       }), 5000);
     }),
+    vscode.commands.registerCommand('conn2flow.mdd.openKanbanBoard', () => KanbanBoardPanel.show()),
     vscode.commands.registerCommand('conn2flow.mdd.initProject', async () => {
       if (await MddBootstrapManager.initializeProject()) {
         refreshAll();
@@ -145,6 +147,8 @@ export function activate(context: vscode.ExtensionContext) {
     ProjectsManager.onTargetProjectChanged(() => updateStatusBar()),
     vscode.workspace.onDidChangeConfiguration(event => {
       if (event.affectsConfiguration('conn2flow.projects.activeId')) updateStatusBar();
+      // Registrado depois do LocalizationManager: o idioma novo já está em vigor aqui.
+      if (event.affectsConfiguration('conn2flow.language')) KanbanBoardPanel.repaint();
       if (event.affectsConfiguration('conn2flow.projectDomain')) refreshAll();
     })
   );

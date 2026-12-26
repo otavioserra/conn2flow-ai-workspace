@@ -115,6 +115,7 @@
   "command.conn2flow.release.executeInstaller": "▶️ Executar Release do Gestor Instalador",
   "command.conn2flow.release.openActions": "🐙 Abrir GitHub Actions",
   "view.mddExplorer": "MDD Explorer",
+  "command.conn2flow.mdd.openKanbanBoard": "Abrir Quadro Kanban MDD",
   "command.conn2flow.mdd.syncConflicts": "Choques de Skills MDD",
   "config.mddExecutable.description": "Caminho do executável MDD. Vazio descobre o ambiente virtual da matriz e depois mdd no PATH. Execução exige Workspace Trust.",
   "command.conn2flow.mddHub.refresh": "Atualizar estado do MDD Hub",

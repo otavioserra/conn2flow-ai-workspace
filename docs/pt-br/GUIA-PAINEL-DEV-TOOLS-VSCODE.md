@@ -109,5 +109,6 @@ HubTaskWatcher observa tasks/*.json e completions/*.json e exibe estado de despa
 1. Instale o MDD Client. Configure `conn2flow.mddExecutable` com o caminho absoluto do executável se o VS Code não encontrar `mdd` no PATH.
 2. Na pasta `mcp-hub/`, rode `npm ci` e `npm run build`. A aba inicia o `conn2flow-hub` TypeScript do checkout da matriz e o gerencia junto com o daemon do MDD Client.
 3. Expanda **Servidores** para conferir o status e usar **Iniciar**, **Parar** ou **Reiniciar**. Expanda **Feedback de Skills** para abrir itens da inbox, incluir issues do GitHub e triar itens elegíveis com uma justificativa.
+4. Selecione **Abrir Quadro Kanban MDD** no alto da aba ou execute o comando de mesmo nome na Paleta de Comandos. O quadro mostra backlog, requisições e lotes em seis colunas. Selecione um card para abrir o documento dele ou use **Copiar Prompt** para copiar um prompt adequado ao estágio. O quadro é somente leitura: nunca muda um status nem registra homologação. Exige Workspace Trust e um MDD Client com o comando `mdd board`.
 
 As operações de feedback usam o CLI do Client. O [guia de CLI e MCP](GUIA-RAPIDO-CLI-E-MCP.md) descreve os conectores e o [guia de empacotamento](GUIA-PUBLICACAO-VSCODE-MARKETPLACE.md) explica a instalação do VSIX local.

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MddHubTreeProvider = exports.MddHubTreeItem = void 0;
 const vscode = require("vscode");
 const mddHubPolicy_1 = require("../mddHubPolicy");
+const kanbanBoardPanel_1 = require("./kanbanBoardPanel");
 const localizationManager_1 = require("./localizationManager");
 const mddHubManager_1 = require("./mddHubManager");
 const mddRemoteSyncPolicy_1 = require("../mddRemoteSyncPolicy");
@@ -45,7 +46,16 @@ class MddHubTreeProvider {
     getChildren(element) {
         if (element)
             return element.children;
-        return [this.serversSection(), this.remoteSkillsItem(), this.feedbackSection()];
+        return [this.kanbanItem(), this.serversSection(), this.remoteSkillsItem(), this.feedbackSection()];
+    }
+    kanbanItem() {
+        const title = localizationManager_1.LocalizationManager.t('kanban.openAction');
+        const item = new MddHubTreeItem(title, 'message', vscode.TreeItemCollapsibleState.None);
+        item.id = 'mddHub.kanban';
+        item.iconPath = new vscode.ThemeIcon('project');
+        item.tooltip = localizationManager_1.LocalizationManager.t('tooltip.kanban.open');
+        item.command = { command: kanbanBoardPanel_1.KANBAN_COMMAND, title };
+        return item;
     }
     remoteSkillsItem() {
         const count = this.pendingUpdates();

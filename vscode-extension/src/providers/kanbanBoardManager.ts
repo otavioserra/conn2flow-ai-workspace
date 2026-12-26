@@ -129,10 +129,15 @@ export class KanbanBoardManager {
     return scope.state === 'ready' ? resolveBoardRoot(scope.root) : undefined;
   }
 
-  /** Raízes de todos os escopos prontos, com a ativa primeiro, para um quadro de vários projetos. */
-  public static getAvailableRoots(): string[] {
-    const scopes = SddScopeManager.getAvailableScopes().filter(scope => scope.state === 'ready').map(scope => resolveBoardRoot(scope.root));
-    return this.uniqueRoots([this.getActiveRoot(), ...scopes]);
+  /**
+   * Raízes dos projetos conhecidos, com a ativa primeiro. As que não têm `memory/` pronta também vêm:
+   * `load` as devolve em `skippedRoots`, para o quadro dizer o que ficou de fora. O Core é listado
+   * mesmo sem ser um projeto do operador, então só conta quando está pronto ou é o escopo ativo.
+   */
+  public static getKnownRoots(): string[] {
+    const active = SddScopeManager.getCurrentScope();
+    const scopes = SddScopeManager.getAvailableScopes().filter(scope => scope.state === 'ready' || scope.id !== 'core');
+    return this.uniqueRoots([active, ...scopes].map(scope => resolveBoardRoot(scope.root) ?? scope.root));
   }
 
   /** Última leitura bem-sucedida. Uma falha posterior não a apaga. */

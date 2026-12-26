@@ -1,6 +1,6 @@
 # Políticas independentes de `vscode` — análise REQ-111
 
-Leitura estática da extensão `vscode-extension` 1.2.7. Os 21 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As seis políticas abaixo receberam revisão manual.
+Leitura estática da extensão `vscode-extension` 1.3.0. Os 21 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As seis políticas abaixo receberam revisão manual.
 
 | Política | Imports em runtime | Reuso | O que reaproveitar | Cuidados |
 | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ Leitura estática da extensão `vscode-extension` 1.2.7. Os 21 módulos `src/*Po
 | `agentPromptPolicy` | `path`, `memoryScopePolicy` | portable | `buildAgentPromptIdentity`, `resolvePromptModeKeys`, `findOrphanPlaceholders` | Importa o tipo `TranslationKey` e, desde a 1.2.5, o nome da pasta de memória de `memoryScopePolicy`: leve os dois módulos juntos. Os textos traduzidos ficam no catálogo de localização da extensão. |
 | `memoryScopePolicy` | `fs`, `path`, `url` | adaptable | `inspectMemoryState`, `resolveActiveRequest`, `listMarkdownFiles` | Lê o disco e não grava. A raiz do projeto precisa chegar por parâmetro. |
 | `hubTaskWatcherPolicy` | nenhum | portable | `evaluateTaskEvent`, `evaluateCompletionEvent`, `parseHubPayload` | Avalia a **observação de arquivos**, não o contrato do Hub. Ver abaixo. |
-| `kanbanBoardPolicy` | nenhum | portable | `parseBoard`, `projectBoard`, `filterCards`, `buildCardPrompt`, `isSafeArtifactPath`, `describeBoardError` | Projeção pura do `mdd-board/v1` para o Kanban somente leitura: não lê disco nem executa processo. `isSafeArtifactPath` confere só o texto do caminho; o host ainda precisa conferir o caminho real no disco. `buildCardPrompt` só monta texto e não autoriza execução. |
+| `kanbanBoardPolicy` | nenhum | portable | `parseBoard`, `projectBoard`, `filterCards`, `cardSearchText`, `buildCardPrompt`, `isSafeArtifactPath`, `describeBoardError` | Projeção pura do `mdd-board/v1` para o Kanban somente leitura: não lê disco nem executa processo. `isSafeArtifactPath` confere só o texto do caminho; o host ainda precisa conferir o caminho real no disco. `buildCardPrompt` só monta texto e não autoriza execução. |
 
 ## Observação de arquivos × contrato real do Hub
 
@@ -54,7 +54,7 @@ Limites desta análise: a reprodução do glob assume que `**` aceita zero pasta
 
 - Rodada 2: `bridge.notifyArchitect` deixou de ser candidata. O comando abre `CURRENT-HANDOFF.md`, executa `workbench.view.scm` e mostra `agents.reviewReady` na barra de status. Não envia mensagem ao Master. Ler o handoff fora do editor não equivale ao comando, por isso ele ficou `editor-ui` e indisponível. Pelo mesmo critério, as aberturas e navegações por escopo (`sdd.openCurrent`, `openSpec`, `openChecklist` e os quatro `browse*`) e `release.openActions` ficaram `future-adapter`: o escopo vem do `workspaceState` do editor, e o endereço de Actions depende do remoto do Git e do navegador externo. O critério está no [README](../README.md#critério-de-reuso-rodada-2).
 
-- Há 103 registros para 101 declarações. Os dois a mais são internos e não declarados: `conn2flow.custom.runTerminal` executa a linha do manifesto com impacto `destructive`, e `conn2flow.custom.openFile` abre arquivos.
+- Há 104 registros para 102 declarações. Os dois a mais são internos e não declarados: `conn2flow.custom.runTerminal` executa a linha do manifesto com impacto `destructive`, e `conn2flow.custom.openFile` abre arquivos.
 - Três comandos têm destino divergente do rótulo: `docs.openTailwindGuide`, `docs.openDockerGuide` e `docs.openResourcesGuide`. Ficam com `certainty: low` e indisponíveis.
 - `ai.sync`, `ai.syncSkills` e `ai.validateSkills` executam o mesmo `ai:sync` do Core. No Core conferido em 23/12/2026 ele só lê as skills, valida os contratos e mostra uma tabela: quem diverge do comportamento é o rótulo de sincronizar, não o de validar.
 - `sdd.runGardening` executa `ai:prune-memories`, que no mesmo Core só mede a memória e avisa. O rótulo fala em executar a poda, mas nada é podado.

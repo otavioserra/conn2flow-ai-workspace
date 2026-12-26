@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { canTriage, describeFeedback, describeFeedbackMetadata, describeServerStatus, feedbackLabel, FeedbackRecord, groupFeedback, MddServerId, serverContextValue } from '../mddHubPolicy';
+import { KANBAN_COMMAND } from './kanbanBoardPanel';
 import { LocalizationManager } from './localizationManager';
 import { MDD_SERVER_IDS, MddHubManager } from './mddHubManager';
 import { REMOTE_SKILLS_COMMAND } from '../mddRemoteSyncPolicy';
@@ -45,7 +46,17 @@ export class MddHubTreeProvider implements vscode.TreeDataProvider<MddHubTreeIte
 
   getChildren(element?: MddHubTreeItem): MddHubTreeItem[] {
     if (element) return element.children;
-    return [this.serversSection(), this.remoteSkillsItem(), this.feedbackSection()];
+    return [this.kanbanItem(), this.serversSection(), this.remoteSkillsItem(), this.feedbackSection()];
+  }
+
+  private kanbanItem(): MddHubTreeItem {
+    const title = LocalizationManager.t('kanban.openAction');
+    const item = new MddHubTreeItem(title, 'message', vscode.TreeItemCollapsibleState.None);
+    item.id = 'mddHub.kanban';
+    item.iconPath = new vscode.ThemeIcon('project');
+    item.tooltip = LocalizationManager.t('tooltip.kanban.open');
+    item.command = { command: KANBAN_COMMAND, title };
+    return item;
   }
 
   private remoteSkillsItem(): MddHubTreeItem {

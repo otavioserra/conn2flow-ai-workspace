@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GOVERNANCE_ALERTS = exports.PENDING_COLUMN = exports.KANBAN_COLUMNS = exports.BOARD_SCHEMA = void 0;
+exports.foldSearchText = exports.GOVERNANCE_ALERTS = exports.PENDING_COLUMN = exports.KANBAN_COLUMNS = exports.BOARD_SCHEMA = void 0;
 exports.parseBoard = parseBoard;
 exports.compareCards = compareCards;
+exports.cardSearchText = cardSearchText;
 exports.matchesFilter = matchesFilter;
 exports.filterCards = filterCards;
 exports.projectBoard = projectBoard;
@@ -144,7 +145,13 @@ function compareCards(a, b) {
     return compareText(a.projectId, b.projectId) || compareText(left.prefix, right.prefix) ||
         right.number - left.number || compareText(right.suffix, left.suffix) || compareText(a.cardId, b.cardId);
 }
-const fold = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** Autocontida: a Webview do quadro recebe o texto desta função para filtrar igual ao host. */
+const foldSearchText = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+exports.foldSearchText = foldSearchText;
+/** Texto pesquisável do card. Os IDs vinculados entram para que "REQ-166" encontre o card do BATCH-168. */
+function cardSearchText(card) {
+    return (0, exports.foldSearchText)([card.artifactId, card.requestId, ...card.batchIds, card.title, card.summary].filter(Boolean).join('\n'));
+}
 function matchesFilter(card, filter = {}) {
     if (filter.projects?.length && !filter.projects.includes(card.projectId))
         return false;
@@ -154,11 +161,10 @@ function matchesFilter(card, filter = {}) {
         return false;
     if (filter.onlyGovernanceAlerts && !card.alerts.some(alert => alert.governance))
         return false;
-    const terms = fold(filter.text || '').split(/\s+/).filter(Boolean);
+    const terms = (0, exports.foldSearchText)(filter.text || '').split(/\s+/).filter(Boolean);
     if (!terms.length)
         return true;
-    // Os IDs vinculados entram para que "REQ-166" encontre o card do BATCH-168.
-    const haystack = fold([card.artifactId, card.requestId, ...card.batchIds, card.title, card.summary].filter(Boolean).join('\n'));
+    const haystack = cardSearchText(card);
     return terms.every(term => haystack.includes(term));
 }
 function filterCards(cards, filter = {}) {
@@ -224,7 +230,7 @@ function resolveStage(card) {
     // O status do lote não autoriza execução: sem requisição aprovada, o caso volta ao Arquiteto.
     const execution = card.column === 'APPROVED' || card.column === 'IN_PROGRESS';
     if (execution && card.kind === 'batch' && !APPROVED_REQUEST.includes(card.requestColumn))
-        return 'unapproved';
+        return card.requestId ? 'unapproved' : 'unlinked';
     switch (card.column) {
         case 'APPROVED': return 'execute';
         case 'IN_PROGRESS': return 'resume';
@@ -237,6 +243,7 @@ const STAGE_SKILL = {
     intake: 'c2f-persona-architect',
     approval: 'c2f-persona-architect',
     unapproved: 'c2f-persona-architect',
+    unlinked: 'c2f-persona-architect',
     execute: 'c2f-persona-executor',
     resume: 'c2f-persona-executor',
     review: 'c2f-persona-reviewer',
@@ -244,7 +251,7 @@ const STAGE_SKILL = {
     pending: 'c2f-persona-architect'
 };
 /** Estágios sem escopo aprovado a cumprir: o prompt manda partir do documento, não executá-lo. */
-const START_FROM = ['intake', 'unapproved', 'done', 'pending'];
+const START_FROM = ['intake', 'unapproved', 'unlinked', 'done', 'pending'];
 function resolvePromptSkill(card) {
     return STAGE_SKILL[resolveStage(card)];
 }
@@ -264,6 +271,7 @@ const PROMPT_TEXT = {
             intake: 'Avalie o item e proponha a requisição. Não implemente a partir do backlog: a promoção exige aprovação humana explícita.',
             approval: 'Prepare a requisição para aprovação. Não inicie a execução antes da aprovação humana explícita.',
             unapproved: 'Apure a divergência entre o lote e a requisição. Não execute o lote: a execução exige aprovação humana explícita da requisição.',
+            unlinked: 'Localize ou proponha a requisição do lote. Não execute o lote: a execução exige aprovação humana explícita da requisição.',
             execute: 'Execute o menor slice aprovado e registre as evidências no lote. A homologação é exclusivamente humana.',
             resume: 'Retome a execução do ponto registrado no lote e resolva as pendências. A homologação é exclusivamente humana.',
             review: 'Faça a revisão independente e registre o parecer. Não registre homologação: ela é exclusivamente humana.',
@@ -288,6 +296,7 @@ const PROMPT_TEXT = {
             intake: 'Assess the item and propose the request. Do not implement from the backlog: promotion requires explicit human approval.',
             approval: 'Prepare the request for approval. Do not start execution before explicit human approval.',
             unapproved: 'Establish why the batch and the request diverge. Do not execute the batch: execution requires explicit human approval of the request.',
+            unlinked: 'Locate or propose the request for this batch. Do not execute the batch: execution requires explicit human approval of the request.',
             execute: 'Implement the smallest approved slice and record the evidence in the batch. Homologation is exclusively human.',
             resume: 'Resume execution from the point recorded in the batch and resolve what is pending. Homologation is exclusively human.',
             review: 'Carry out the independent review and record your findings. Do not record homologation: it is exclusively human.',
@@ -317,13 +326,14 @@ function buildCardPrompt(card, context, locale = 'pt-BR') {
     };
     const target = document ? document.split(/[\\/]/).pop() : 'CURRENT.md';
     const codes = [...new Set(card.alerts.map(alert => alert.code))].filter(code => code !== 'external_link_not_followed');
-    const request = card.requestId ? copy.requestState(inline(card.requestId), inline(card.requestStatus || '') || '-') : copy.noRequest;
+    const requestNote = stage === 'unapproved' ? `${copy.requestState(inline(card.requestId || ''), inline(card.requestStatus || '') || '-')} `
+        : stage === 'unlinked' ? `${copy.noRequest} ` : '';
     return [
         copy.activate(STAGE_SKILL[stage], inline(context.repository), inline(context.root), known('branch', copy.unknownBranch)),
         copy.read(files.join(copy.and), ids.map(id => inline(id)).join(' / ')),
         copy.modes(known('topology', copy.undeclared), known('autonomy', copy.undeclared)),
         copy.subject(inline(card.title) || inline(card.artifactId), inline(card.rawStatus) || '-'),
-        (stage === 'unapproved' ? `${request} ` : '') + copy.stage[stage] + (codes.length ? ` ${copy.alerts(codes.map(inline).join(', '))}` : ''),
+        requestNote + copy.stage[stage] + (codes.length ? ` ${copy.alerts(codes.map(inline).join(', '))}` : ''),
         (START_FROM.includes(stage) ? copy.startFrom : copy.start)(target)
     ].join('\n');
 }
