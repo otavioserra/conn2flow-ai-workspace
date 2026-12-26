@@ -1,5 +1,11 @@
 # Batch Index
 
+## Onda 14 · Alinhamento Final da Matriz (`por-tema/`, VSIX `1.2.7`, poda `04`) e Rollout dos Satélites (`FEAT-053` P3) (aprovada via `DEC-013`, pronta para execução) · [Guia](../human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/README.md)
+
+- [BATCH-165](onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md) · [REQ-163](../human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) · Regra `project:update-all` na raiz, governança `por-tema/` nas skills, poda da memória `04` e VSIX `v1.2.7`. `planned`.
+- [BATCH-166](onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md) · [REQ-164](../human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/req-164.md) · Rollout oficial nos satélites privados e `conn2flow-app`/`conn2flow-nexus` (`FEAT-053` P3, bloco A). `planned`.
+- [BATCH-167](onda-14-rollout-satelites-por-tema-e-fechamento/batch-167.md) · [REQ-165](../human-requests/onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) · Rollout nos centrais elegíveis (`conn2flow`, `conn2flow-site`, `conn2flow-home`) e espelho `por-tema/08` (`FEAT-053` P3, bloco B). `planned`.
+
 ## Onda 13 · Fechamento Final da Infraestrutura (`FEAT-052`, `FEAT-053` P1–2, `FEAT-048`, `FEAT-049`, `FEAT-051`) (encerrada tecnicamente) · [Guia](../human-requests/onda-13-fechamento-infra-rollout-painel-hub/README.md)
 
 **Fechamento técnico · 25/12.** Aprovada na [DEC-012](../decisions/DECISION-LOG.md). [Node CI 51841481371](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51841481371) e [MDD Python 51841481381](https://github.com/otavioserra/conn2flow-ai-workspace/actions/runs/51841481381) verdes em `f731bb5`. Commits, decisões e roteiro manual: [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md). Homologação de Otávio pendente.

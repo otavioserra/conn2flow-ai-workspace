@@ -1,14 +1,23 @@
 # Requisição Atual
 
+## Onda 14 · Alinhamento Final da Matriz (`por-tema/`, VSIX `1.2.7`, poda `04`) e Rollout dos Satélites (`FEAT-053` P3)
+
+* **Status**: aprovada via [DEC-013](../decisions/DECISION-LOG.md) em 26/12/2026, pronta para acionamento do Arquiteto de Execução (base `cb099ad`).
+* **Topologia de Agentes**: `dupla` (com Revisor Independente)
+* **Nível de Autonomia**: `autonomo_monitorado`
+* **Escopo**: `conn2flow-ai-workspace` (Etapa 1) + satélites limpos na `main` (Etapa 2, commit e push seletivos autorizados em `DEC-013`). Regras no [guia da Onda 14](onda-14-rollout-satelites-por-tema-e-fechamento/README.md).
+
+| Etapa | Requisição | Lote | Frente |
+| --- | --- | --- | --- |
+| 1 | [REQ-163](onda-14-rollout-satelites-por-tema-e-fechamento/req-163.md) | [BATCH-165](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-165.md) | Regra `project:update-all` na raiz, `por-tema/` nas skills, poda `04` e VSIX `v1.2.7` |
+| 2 | [REQ-164](onda-14-rollout-satelites-por-tema-e-fechamento/req-164.md) | [BATCH-166](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-166.md) | Rollout oficial nos satélites privados + `conn2flow-app`/`conn2flow-nexus` (`FEAT-053` P3, bloco A) |
+| 2 | [REQ-165](onda-14-rollout-satelites-por-tema-e-fechamento/req-165.md) | [BATCH-167](../implementation/onda-14-rollout-satelites-por-tema-e-fechamento/batch-167.md) | Rollout nos centrais elegíveis (`conn2flow`, `site`, `home`) + registro em `por-tema/08` (`FEAT-053` P3, bloco B) |
+
+**Próxima ação:** disparar o Arquiteto de Execução da Onda 14 (Fase 0 + Etapa 1 + Etapa 2 + revisão independente + CIs verdes + `REP-045` + aviso no celular).
+
 ## Onda 13 · encerrada tecnicamente em 25/12/2026
 
-[REQ-159](onda-13-fechamento-infra-rollout-painel-hub/req-159.md) a [REQ-162](onda-13-fechamento-infra-rollout-painel-hub/req-162.md) / `BATCH-161` a `BATCH-164` publicadas em `f731bb5`, com Node CI 11/11, MDD Python 4/4 e [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md). Regras no [guia da Onda 13](onda-13-fechamento-infra-rollout-painel-hub/README.md).
-
-- **Feito:** trava de Git e ferramentas de rollout (`FEAT-052`), kits alinhados e memórias e regras novas em `conn2flow-app` e `conn2flow-nexus` (`FEAT-053`, Partes 1 e 2), uso único no painel (`FEAT-048`), Hub sem SDK (`FEAT-049`) e conectores e índice (`FEAT-051`).
-- **Limite:** a trava não vale no Claude Code nem no Gemini CLI abertos em subpasta. Abrir o cliente na raiz.
-- **Aberto:** a regra antiga de `project:update-all` em arquivos da raiz, à espera de Otávio, e os outros sete satélites ([FEAT-053](../backlog/FEAT-053-alinhar-kits-regras-e-rollout-dos-satelites-pulados.md), Parte 3).
-
-**Próxima ação:** Otávio e o Master respondem às decisões do REP-044, e o Master escolhe a próxima onda. Aguarda homologação de Otávio.
+[REQ-159](onda-13-fechamento-infra-rollout-painel-hub/req-159.md) a [REQ-162](onda-13-fechamento-infra-rollout-painel-hub/req-162.md) / `BATCH-161` a `BATCH-164` publicadas em `cb099ad`, com Node CI 11/11, MDD Python 4/4 e [REP-044](../reports/REP-044-onda-13-fechamento-infra-rollout-painel-hub.md). Aguarda homologação de Otávio.
 
 ## Onda 12 · encerrada tecnicamente em 25/12/2026
 
