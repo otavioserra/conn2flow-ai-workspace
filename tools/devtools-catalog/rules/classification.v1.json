@@ -141,6 +141,7 @@
     "projectConflictsPolicy": { "reuse": "adaptable", "notes": "Depende de fs/path só em resolveMddExecutable. Parsers e montagem de argumentos do CLI são puros; montar argumentos não autoriza executá-los." },
     "agentPromptPolicy": { "reuse": "portable", "notes": "Identidade do prompt e placeholders órfãos. Desde a 1.2.5 importa de memoryScopePolicy só o nome da pasta de memória; levar os dois módulos juntos." },
     "memoryScopePolicy": { "reuse": "adaptable", "notes": "Resolve a pasta de memória e a requisição ativa. Lê o disco (fs) e não grava; depende da raiz do projeto recebida por parâmetro." },
-    "hubTaskWatcherPolicy": { "reuse": "portable", "notes": "Avalia eventos observados em arquivos; não é o contrato do Hub. Ver docs/POLITICAS.md." }
+    "hubTaskWatcherPolicy": { "reuse": "portable", "notes": "Avalia eventos observados em arquivos; não é o contrato do Hub. Ver docs/POLITICAS.md." },
+    "kanbanBoardPolicy": { "reuse": "portable", "notes": "Projeção pura do mdd-board/v1 para o Kanban somente leitura: sem nenhum import, não lê disco nem executa processo." }
   }
 }

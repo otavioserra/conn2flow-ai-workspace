@@ -3667,6 +3667,30 @@
       "notes": "Avalia eventos observados em arquivos; não é o contrato do Hub. Ver docs/POLITICAS.md."
     },
     {
+      "module": "kanbanBoardPolicy",
+      "file": "src/kanbanBoardPolicy.ts",
+      "vscodeFree": true,
+      "runtimeImports": [],
+      "exports": [
+        "BOARD_SCHEMA",
+        "GOVERNANCE_ALERTS",
+        "KANBAN_COLUMNS",
+        "PENDING_COLUMN",
+        "buildCardPrompt",
+        "compareCards",
+        "describeBoardError",
+        "filterCards",
+        "isSafeArtifactPath",
+        "matchesFilter",
+        "parseBoard",
+        "parsePromptMetadata",
+        "projectBoard",
+        "resolvePromptSkill"
+      ],
+      "reuse": "portable",
+      "notes": "Projeção pura do mdd-board/v1 para o Kanban somente leitura: sem nenhum import, não lê disco nem executa processo."
+    },
+    {
       "module": "markdownPreviewPolicy",
       "file": "src/markdownPreviewPolicy.ts",
       "vscodeFree": true,

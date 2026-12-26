@@ -1,6 +1,6 @@
 # Políticas independentes de `vscode` — análise REQ-111
 
-Leitura estática da extensão `vscode-extension` 1.2.7. Os 20 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As cinco políticas abaixo receberam revisão manual.
+Leitura estática da extensão `vscode-extension` 1.2.7. Os 21 módulos `src/*Policy.ts` não importam `vscode` em tempo de execução. O catálogo lista cada um em `policies[]` com as importações e os exports. As seis políticas abaixo receberam revisão manual.
 
 | Política | Imports em runtime | Reuso | O que reaproveitar | Cuidados |
 | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Leitura estática da extensão `vscode-extension` 1.2.7. Os 20 módulos `src/*Po
 | `agentPromptPolicy` | `path`, `memoryScopePolicy` | portable | `buildAgentPromptIdentity`, `resolvePromptModeKeys`, `findOrphanPlaceholders` | Importa o tipo `TranslationKey` e, desde a 1.2.5, o nome da pasta de memória de `memoryScopePolicy`: leve os dois módulos juntos. Os textos traduzidos ficam no catálogo de localização da extensão. |
 | `memoryScopePolicy` | `fs`, `path`, `url` | adaptable | `inspectMemoryState`, `resolveActiveRequest`, `listMarkdownFiles` | Lê o disco e não grava. A raiz do projeto precisa chegar por parâmetro. |
 | `hubTaskWatcherPolicy` | nenhum | portable | `evaluateTaskEvent`, `evaluateCompletionEvent`, `parseHubPayload` | Avalia a **observação de arquivos**, não o contrato do Hub. Ver abaixo. |
+| `kanbanBoardPolicy` | nenhum | portable | `parseBoard`, `projectBoard`, `filterCards`, `buildCardPrompt`, `isSafeArtifactPath`, `describeBoardError` | Projeção pura do `mdd-board/v1` para o Kanban somente leitura: não lê disco nem executa processo. `isSafeArtifactPath` confere só o texto do caminho; o host ainda precisa conferir o caminho real no disco. `buildCardPrompt` só monta texto e não autoriza execução. |
 
 ## Observação de arquivos × contrato real do Hub
 
