@@ -6,6 +6,7 @@ date or on the live Hub queue.
 
 import hashlib
 import json
+import os
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -329,7 +330,8 @@ def test_schema_example_and_determinism():
         if isinstance(value, dict):
             return {k: stable(v) for k, v in value.items() if k != "sha256"}
         return [stable(v) for v in value] if isinstance(value, list) else value
-    assert stable(example) == stable(data)
+    # example.json is the v1 sample from before the read envelope: every old field keeps its value.
+    assert stable(example) == stable(_without_envelope(data))
 
 
 def test_cli_board(tmp_path):
@@ -500,3 +502,127 @@ def test_composite_ids_in_two_roots_do_not_collide():
     # Mixed with a project without composite IDs, names stay plain.
     mixed = build_board([FIXTURES / "home", FIXTURES / "alpha"], now=NOW)
     assert [p["id"] for p in mixed["projects"]] == ["home", "alpha"]
+
+
+# REQ-167 / BATCH-169: common read envelope, additive to v1.
+
+SCHEMA = json.loads((CONTRACT / "schema.json").read_text(encoding="utf-8"))
+
+
+def _without_envelope(data):
+    """The payload as it was before REQ-167."""
+    old = {k: v for k, v in data.items() if k not in ("read_status", "warnings")}
+    return old | {"projects": [{k: v for k, v in p.items() if k != "root"} for p in data["projects"]]}
+
+
+def _copy(tmp_path, name="alpha"):
+    shutil.copytree(FIXTURES / name, tmp_path / name)
+    return tmp_path / name
+
+
+def test_envelope_of_a_complete_read_and_its_governance_alerts():
+    data = build_board([FIXTURES / "alpha", FIXTURES / "gamma"], now=NOW)
+    jsonschema.validate(data, SCHEMA)
+    assert data["read_status"] == "complete" and data["warnings"] == []
+    codes = {code for card in data["cards"] for code in _codes(card)}
+    assert {"agent_homologation_rejected", "homologation_negated_in_text", "ambiguous_homologation_attribution",
+            "review_status_without_decision"} <= codes
+    assert all(card["homologation_evidence"] for card in data["cards"] if card["column"] == "DONE")
+
+
+def test_root_names_the_path_argument_and_never_the_absolute_path():
+    alpha, beta = FIXTURES / "alpha", FIXTURES / "beta"
+    data = build_board([alpha, alpha, beta], now=NOW)  # A repeated root is read once.
+    assert [(p["name"], p["root"]) for p in data["projects"]] == [
+        ("alpha", {"path_index": 0, "memory_dir": "memory"}), ("beta", {"path_index": 2, "memory_dir": "memory"})]
+    card = data["cards"][0]
+    assert (alpha / data["projects"][0]["root"]["memory_dir"] / card["source"]["path"]).is_file()
+    assert str(FIXTURES.resolve()) not in json.dumps(data, ensure_ascii=False).replace("\\\\", "\\")
+
+
+def test_envelope_is_optional_in_the_schema():
+    added = {"read_status", "warnings"}
+    assert added <= set(SCHEMA["properties"]) and not added & set(SCHEMA["required"])
+    assert "root" not in SCHEMA["$defs"]["project"]["required"]
+    data = build_board([FIXTURES / "alpha", FIXTURES / "beta"], now=NOW)
+    jsonschema.validate(_without_envelope(data), SCHEMA)
+
+
+def test_degraded_read_keeps_the_board_and_reports_each_loss(tmp_path, monkeypatch):
+    repo = _copy(tmp_path)
+    complete = build_board([repo], now=NOW)
+    batches = repo / "memory/implementation"
+    (batches / "batch-900.md").write_bytes(b"# \xff\xfe\n")
+    (batches / "batch-901.md").write_text("# BATCH-901\n", encoding="utf-8")
+    (batches / "batch-902.md").write_text(
+        '---\nid: "BATCH-902"\nid: "BATCH-902"\nstatus: "planned"\n---\n# BATCH-902\n', encoding="utf-8")
+    read = Path.read_bytes
+
+    def denied(path):
+        if path.name == "batch-901.md":
+            raise PermissionError(13, "denied", str(path))
+        return read(path)
+    monkeypatch.setattr(Path, "read_bytes", denied)
+    data = build_board([repo], now=NOW)
+    jsonschema.validate(data, SCHEMA)
+    assert data["read_status"] == "partial"
+    assert [(w["project_id"], w["severity"], w["code"], w["path"], w["detail"]) for w in data["warnings"]] == [
+        ("alpha", "failure", "unreadable_document", "implementation/batch-900.md", "encoding"),
+        ("alpha", "failure", "unreadable_document", "implementation/batch-901.md", "io"),
+        ("alpha", "warning", "frontmatter_errors", "implementation/batch-902.md", "Duplicate field: id")]
+    # The project alerts of v1 say the same, for consumers that only know them.
+    assert [(a["code"], a["detail"]) for a in data["projects"][0]["alerts"]] == [
+        (w["code"], w["path"]) for w in data["warnings"]]
+    assert [c for c in data["cards"] if c["id"] != "BATCH-902"] == complete["cards"]
+
+
+@pytest.mark.parametrize("cause,detail", [(None, "encoding"), (PermissionError(13, "denied"), "io")])
+def test_unreadable_current_is_partial_and_never_homologates(tmp_path, monkeypatch, cause, detail):
+    repo = _copy(tmp_path, "gamma")
+    current = repo / "memory/human-requests/CURRENT.md"
+    if cause is None:
+        current.write_bytes(current.read_bytes() + b"\xff\n")
+    else:
+        read = Path.read_bytes
+
+        def denied(path):
+            if path.name == "CURRENT.md":
+                raise cause
+            return read(path)
+        monkeypatch.setattr(Path, "read_bytes", denied)
+    data = build_board([repo], now=NOW)
+    jsonschema.validate(data, SCHEMA)
+    assert data["read_status"] == "partial" and data["warnings"][0]["detail"] == detail
+    # BATCH-208 had its only evidence in CURRENT: without the registry it waits, it is not DONE.
+    assert _cards(data)["BATCH-208"]["column"] == "REVIEW_HOMOLOGATION"
+    assert _cards(data)["BATCH-208"]["reason"] == "homologation_evidence_missing"
+
+
+def test_unlistable_folder_is_reported_only_when_the_board_reads_it(tmp_path, monkeypatch):
+    repo = _copy(tmp_path)
+    (repo / "memory/raw").mkdir()
+    scandir = os.scandir
+
+    def denied(path):
+        if Path(path).name in ("human-reviews", "raw"):
+            raise PermissionError(13, "denied", str(path))
+        return scandir(path)
+    monkeypatch.setattr(os, "scandir", denied)
+    data = build_board([repo], now=NOW)
+    jsonschema.validate(data, SCHEMA)
+    assert data["read_status"] == "partial" and data["warnings"] == [
+        {"project_id": "alpha", "severity": "failure", "code": "unreadable_directory", "path": "human-reviews",
+         "detail": "io"}]
+
+
+def test_cli_declares_a_partial_read(tmp_path):
+    repo = _copy(tmp_path)
+    (repo / "memory/implementation/batch-900.md").write_bytes(b"\xff\n")
+    runner = CliRunner()
+    result = runner.invoke(app, ["board", "--path", str(repo), "--json"])
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.output)
+    jsonschema.validate(data, SCHEMA)
+    assert data["read_status"] == "partial"
+    table = runner.invoke(app, ["board", "--path", str(repo)])
+    assert table.exit_code == 0 and "Partial read" in table.output and "batch-900.md" in table.output.replace("\n", "")

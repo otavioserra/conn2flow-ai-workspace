@@ -70,6 +70,9 @@ const ARG_KEYS = new Set([
 ]);
 const MAX_PROJECTS_PER_QUERY = 20;
 const MAX_CURSOR_LENGTH = 512;
+/** Read warnings repeat on every page: at most this many, and at most a quarter of the byte limit. */
+const MAX_WARNINGS_PER_RESPONSE = 100;
+const WARNINGS_BUDGET_SHARE = 0.25;
 class BoardQueryError extends Error {
     code;
     constructor(code, message) {
@@ -316,6 +319,9 @@ function validateArgs(raw) {
         include_archive: args.include_archive
     };
 }
+function isAlertList(value) {
+    return Array.isArray(value) && value.every((alert) => alert && typeof alert === 'object' && typeof alert.code === 'string');
+}
 function validateBoard(board, expectedProjects) {
     if (!board || typeof board !== 'object' || Array.isArray(board)) {
         throw new BoardQueryError('invalid_board_output', 'board output is not an object');
@@ -330,7 +336,35 @@ function validateBoard(board, expectedProjects) {
     if (doc.projects.length !== expectedProjects || doc.projects.some((p) => !p || typeof p.id !== 'string')) {
         throw new BoardQueryError('invalid_board_output', 'board projects do not match the requested projects');
     }
+    // Alerts are governance data: a board that lost them, or that invents a column, is refused
+    // instead of being shown as a clean card.
+    const columns = [...exports.BOARD_COLUMNS, null];
+    if (doc.projects.some((p) => !isAlertList(p.alerts))
+        || doc.cards.some((c) => !c || typeof c !== 'object' || !isAlertList(c.alerts) || !columns.includes(c.column))) {
+        throw new BoardQueryError('invalid_board_output', 'board alerts or columns do not match the v1 contract');
+    }
+    // Optional v1 envelope (REQ-167): an older client does not send it; a broken one is refused.
+    if (('read_status' in doc && !['complete', 'partial'].includes(doc.read_status))
+        || ('warnings' in doc && !(Array.isArray(doc.warnings) && doc.warnings.every((w) => w && typeof w.code === 'string')))) {
+        throw new BoardQueryError('invalid_board_output', 'board read envelope does not match the v1 contract');
+    }
     return doc;
+}
+/** Failures (content missing from the board) first; the order of the client is kept within each group. */
+function failuresFirst(warnings) {
+    return [...warnings.filter((w) => w.severity === 'failure'), ...warnings.filter((w) => w.severity !== 'failure')];
+}
+/** How many leading warnings fit in the share of the response reserved for them. */
+function warningsThatFit(warnings, maxBytes) {
+    let bytes = 0;
+    let count = 0;
+    for (const warning of warnings.slice(0, MAX_WARNINGS_PER_RESPONSE)) {
+        bytes += Buffer.byteLength(JSON.stringify(warning), 'utf8') + 1;
+        if (bytes > maxBytes)
+            break;
+        count += 1;
+    }
+    return count;
 }
 function createBoardQuery(config) {
     const resolved = resolveBoardQueryConfig(config);
@@ -378,7 +412,8 @@ function createBoardQuery(config) {
             // generated_at, excluded and orphans stay out, so two reads that differ only in those
             // keep the cursor valid.
             const snapshot = sha256(canonicalJson([
-                board.projects.map((p) => [p.id, p.revision ?? null, p.documents ?? null, p.alerts ?? null]),
+                board.projects.map((p) => [p.id, p.revision ?? null, p.documents ?? null, p.alerts]),
+                board.warnings ?? null,
                 cards
             ])).slice(0, 32);
             if (cursor && cursor.s !== snapshot) {
@@ -392,7 +427,8 @@ function createBoardQuery(config) {
                 totals[card.column ?? 'PENDING'] += 1;
             const redact = buildRedactor(roots);
             const project = (card) => Object.fromEntries(fields.filter((f) => f in card).map((f) => [f, card[f]]));
-            const build = (count) => {
+            const warnings = failuresFirst(board.warnings ?? []);
+            const build = (count, shownWarnings) => {
                 const page = cards.slice(offset, offset + count).map(project);
                 const next = offset + page.length < cards.length
                     ? encodeCursor({ v: 1, q: queryHash, s: snapshot, o: offset + page.length })
@@ -411,8 +447,14 @@ function createBoardQuery(config) {
                         board_project_id: p.id,
                         revision: p.revision ?? null,
                         documents: p.documents ?? null,
-                        alerts: Array.isArray(p.alerts) ? p.alerts : []
+                        alerts: p.alerts,
+                        root: p.root ?? null
                     })),
+                    // null = the client did not say whether the read was complete; never assume it was.
+                    read_status: board.read_status ?? null,
+                    warnings: warnings.slice(0, shownWarnings),
+                    warnings_total: warnings.length,
+                    warnings_truncated: shownWarnings < warnings.length,
                     totals,
                     total_cards: cards.length,
                     page: { offset, limit, returned: page.length, next_cursor: next },
@@ -423,13 +465,20 @@ function createBoardQuery(config) {
                 return { result, bytes: Buffer.byteLength(JSON.stringify(result), 'utf8') };
             };
             let count = Math.min(limit, cards.length - offset);
-            let built = build(count);
-            while (built.bytes > resolved.maxResponseBytes && count > 1) {
-                count = Math.max(1, Math.floor(count / 2));
-                built = build(count);
+            let shownWarnings = warningsThatFit(warnings, resolved.maxResponseBytes * WARNINGS_BUDGET_SHARE);
+            let built = build(count, shownWarnings);
+            while (built.bytes > resolved.maxResponseBytes && (count > 1 || shownWarnings > 0)) {
+                if (count > 1)
+                    count = Math.floor(count / 2);
+                else
+                    shownWarnings = Math.floor(shownWarnings / 2);
+                built = build(count, shownWarnings);
             }
             if (built.bytes > resolved.maxResponseBytes) {
-                throw new BoardQueryError('response_too_large', 'a single card exceeds the response limit; request fewer fields');
+                // No warning is left at this point: either the card or the fixed part of the response is too big.
+                throw new BoardQueryError('response_too_large', build(0, 0).bytes > resolved.maxResponseBytes
+                    ? 'the projects and their alerts exceed the response limit; query fewer projects'
+                    : 'a single card exceeds the response limit; request fewer fields');
             }
             return built.result;
         }

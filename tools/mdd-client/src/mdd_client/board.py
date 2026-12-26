@@ -178,6 +178,11 @@ def classify(kind: str, raw: str, has_status: bool = True) -> tuple[str | None, 
     return column, key, "status_alias", alerts
 
 
+def _warning(project_id: str, severity: str, code: str, path: str, detail: str) -> dict:
+    """One envelope entry: ``failure`` = content missing from the board, ``warning`` = read with loss."""
+    return {"project_id": project_id, "severity": severity, "code": code, "path": path, "detail": detail}
+
+
 def _alert(code: str, detail: str | None = None) -> dict:
     return {"code": code, "detail": detail} if detail else {"code": code}
 
@@ -462,6 +467,7 @@ class _Project:
         self.memory = repo / "memory"
         self.id = project_id
         self.alerts: list = []
+        self.warnings: list = []
         self.docs: list[Doc] = []
         self.by_path: dict[str, Doc] = {}
         self.external: dict[str, list] = {}
@@ -470,9 +476,20 @@ class _Project:
         self.registry_ambiguous: set[str] = set()
         self.ignored = 0
 
+    def _unreadable(self, rel: str, cause: str) -> None:
+        self.alerts.append(_alert("unreadable_document", rel))
+        self.warnings.append(_warning(self.id, "failure", "unreadable_document", rel, cause))
+
     def load(self) -> None:
         memory = self.memory.resolve()
-        for path in indexer._walk(self.repo):
+
+        def skipped(error: OSError) -> None:
+            # A folder that cannot be listed hides every document in it: the board says so.
+            folder = Path(os.path.relpath(error.filename, self.memory)).as_posix()
+            if folder == "." or folder.split("/", 1)[0] in KINDS:
+                self.warnings.append(_warning(self.id, "failure", "unreadable_directory", folder, "io"))
+
+        for path in indexer._walk(self.repo, onerror=skipped):
             rel = path.relative_to(memory) if path.is_relative_to(memory) else path.resolve().relative_to(memory)
             if len(rel.parts) < 2 or rel.parts[0] not in KINDS:
                 continue
@@ -485,19 +502,26 @@ class _Project:
                         self.alerts.append(_alert("ambiguous_homologation_attribution",
                                                   " ".join(sorted(ambiguous, key=_natural))))
                 except UnicodeDecodeError:
-                    self.alerts.append(_alert("unreadable_document", rel.as_posix()))
+                    self._unreadable(rel.as_posix(), "encoding")
+                except OSError:
+                    self._unreadable(rel.as_posix(), "io")
                 continue
             if rel.name.lower() in indexer.INFRA:
                 continue
-            data = path.read_bytes()
             try:
+                data = path.read_bytes()
                 content = data.decode("utf-8")
             except UnicodeDecodeError:
-                self.alerts.append(_alert("unreadable_document", rel.as_posix()))
+                self._unreadable(rel.as_posix(), "encoding")
+                continue
+            except OSError:  # Locked, denied or removed since the listing: the other cards still count.
+                self._unreadable(rel.as_posix(), "io")
                 continue
             fields, body, _, errors = indexer.parse(content)
             if errors:
                 self.alerts.append(_alert("frontmatter_errors", rel.as_posix()))
+                self.warnings.append(_warning(self.id, "warning", "frontmatter_errors", rel.as_posix(),
+                                              _clean("; ".join(dict.fromkeys(errors)))))
             meta = indexer.metadata(path, self.repo, content)
             kind = KINDS[rel.parts[0]]
             if not artifact_id(meta["id"].upper(), kind):
@@ -553,10 +577,10 @@ def build_board(paths: list[Path], include_archive: bool = False, now: datetime 
     names: dict[str, int] = {}
     for repo in repos:
         names[repo.name.casefold()] = names.get(repo.name.casefold(), 0) + 1
-    projects, cards, excluded, orphans = [], [], [], []
+    projects, cards, excluded, orphans, warnings = [], [], [], [], []
     archived_skipped = 0
     seen: set[str] = set()
-    for repo in repos:
+    for path_index, repo in enumerate(repos):
         if str(repo).casefold() in seen:
             continue
         seen.add(str(repo).casefold())
@@ -572,9 +596,12 @@ def build_board(paths: list[Path], include_archive: bool = False, now: datetime 
         excluded += result["excluded"]
         orphans += result["orphans"]
         archived_skipped += result["archived_skipped"]
+        warnings += project.warnings
         projects.append({"id": project_id, "name": repo.name, "revision": _revision(repo),
                          "documents": len(project.docs), "ignored": project.ignored,
-                         "alerts": project.alerts})
+                         "alerts": project.alerts,
+                         # The caller knows the absolute root; the payload only says which one it was.
+                         "root": {"path_index": path_index, "memory_dir": "memory"}})
     order = {column: n for n, column in enumerate(COLUMNS)}
     cards.sort(key=lambda c: (c["project_id"], order.get(c["column"], len(COLUMNS)), _natural(c["id"]), c["kind"]))
     excluded.sort(key=lambda e: (e["project_id"], e["kind"], _natural(e["id"])))
@@ -585,7 +612,9 @@ def build_board(paths: list[Path], include_archive: bool = False, now: datetime 
     moment = (now or datetime.now(UTC)).astimezone(UTC).replace(microsecond=0)
     return {"schema": SCHEMA, "generated_at": moment.isoformat().replace("+00:00", "Z"), "read_only": True,
             "columns": list(COLUMNS), "projects": projects, "cards": cards, "excluded": excluded,
-            "orphans": orphans, "totals": totals}
+            "orphans": orphans, "totals": totals,
+            "read_status": "partial" if any(w["severity"] == "failure" for w in warnings) else "complete",
+            "warnings": warnings}
 
 
 def _primary(docs: list[Doc]) -> Doc:

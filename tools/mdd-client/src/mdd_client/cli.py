@@ -192,6 +192,9 @@ def board(
                       ", ".join(alert["code"] for alert in card["alerts"]))
     console.print(table)
     console.print(" · ".join(f"{name}: {data['totals'][name]}" for name in (*COLUMNS, "PENDING")), markup=False)
+    if data["read_status"] == "partial":
+        missing = [f"{w['project_id']}:{w['path']}" for w in data["warnings"] if w["severity"] == "failure"]
+        console.print(f"Partial read, not on the board: {', '.join(missing)}", markup=False)
 
 
 @meta_app.command("get")

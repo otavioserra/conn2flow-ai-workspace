@@ -168,8 +168,9 @@ def _memory(repo: Path) -> Path:
     return target
 
 
-def _walk(repo: Path):
-    for directory, children, names in os.walk(_memory(repo), followlinks=False):
+def _walk(repo: Path, onerror: Callable[[OSError], None] | None = None):
+    """Markdown files of memory/; ``onerror`` hears the folders that os.walk skips in silence."""
+    for directory, children, names in os.walk(_memory(repo), onerror=onerror, followlinks=False):
         children[:] = sorted(c for c in children if not c.startswith(".") and not is_link(Path(directory) / c))
         for name in sorted(names):
             if name.lower().endswith(".md"):

@@ -295,16 +295,30 @@ Chamada: `{ "organization": "conn2flow", "projects": ["workspace"], "columns": [
   organização. Uma chave desconhecida e um projeto de outra organização recebem o mesmo erro,
   `project_not_authorized`, sem chamar o transporte. Argumentos fora do schema (`path`, `root`, `command`…) são recusados.
 - **Resposta `mdd-board-query/v1`.** Inclui `source_schema`, `read_only`, `snapshot`, `projects[]` (chave,
-  revisão e alertas, nunca a raiz), `totals` filtrados (com `PENDING`), `total_cards`, `page`
+  revisão, alertas e `root`, nunca o caminho absoluto), `read_status`, `warnings`, `warnings_total`, `warnings_truncated`, `totals` filtrados (com `PENDING`), `total_cards`, `page`
   (`offset`, `limit`, `returned`, `next_cursor`), `cards` e `privacy_redactions`. `card_id` sempre vem; os
   campos padrão são `card_id, project_id, kind, id, title, column, raw_status, alerts`.
+- **Completude da leitura (REQ-167).** A tool repassa do `mdd board` os campos opcionais `read_status`
+  (`complete` ou `partial`; `partial` quando há aviso com `severity: failure`), `warnings[]` (`project_id`,
+  `severity` `failure`|`warning`, `code` `unreadable_document`|`unreadable_directory`|`frontmatter_errors`,
+  `path` relativo a `memory/`, `detail` de até 160 caracteres) e `projects[].root` (`path_index`,
+  `memory_dir`). `warnings[].project_id` é o `board_project_id`, e os avisos não são filtrados por `columns`
+  ou `kinds`. Com um cliente antigo, voltam `read_status: null`, `warnings: []` e `root: null`: nunca
+  presuma leitura completa. Detalhes no [contrato board-v1](../tools/mdd-client/contracts/board-v1/README.md).
+- **Limite de avisos.** `warnings` se repete em todas as páginas e por isso é limitado: até 100 itens e até um
+  quarto de `maxResponseBytes`. As falhas (`failure`) vêm primeiro e cada grupo mantém a ordem do cliente.
+  `warnings_total` é a quantidade lida e `warnings_truncated` indica que a lista foi cortada; os dois existem só na
+  resposta do Hub. O corte não altera `read_status`. A lista integral está em `mdd board --json`.
 - **Paginação.** `next_cursor` é opaco e fica preso à consulta e ao `snapshot`. O `snapshot` cobre o conteúdo
   integral dos cards selecionados, em JSON com chaves ordenadas, além da revisão, documentos e alertas dos
-  projetos. Assim, uma mudança de vínculo ou de alerta derivado de outro documento também invalida o cursor,
-  mesmo sem mudança de HEAD, coluna ou documento principal. `generated_at`, `excluded` e `orphans` ficam de fora:
+  projetos e dos `warnings`. Assim, uma mudança de vínculo ou de alerta derivado de outro documento também
+  invalida o cursor, mesmo sem mudança de HEAD, coluna ou documento principal. A lista de `warnings` entra
+  inteira, inclusive o que o limite acima corta da resposta: um aviso novo entre duas páginas resulta em
+  `stale_cursor`. `generated_at`, `excluded` e `orphans` ficam de fora:
   duas leituras que diferem apenas neles mantêm o cursor. Se o quadro mudar entre as páginas, a resposta é
   `stale_cursor`, e a leitura deve recomeçar sem cursor. Páginas acima de `maxResponseBytes` encolhem. Um único
-  card acima do limite gera `response_too_large` (peça menos campos).
+  card acima do limite gera `response_too_large` (peça menos campos). Antes disso, a lista de avisos encolhe até
+  zero. Se o excesso vier dos projetos e de seus alertas, a mensagem diz isso (consulte menos projetos).
 - **Fora da resposta v1.** As listas `excluded` (status terminal) e `orphans` (vínculos sem destino) do
   `mdd board` não viram cards e não entram em `totals` nem em `total_cards`. São detalhes administrativos
   disponíveis só na CLI.

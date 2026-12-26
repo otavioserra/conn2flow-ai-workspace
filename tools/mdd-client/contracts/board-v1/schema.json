@@ -6,8 +6,8 @@
   "additionalProperties": false,
   "required": ["schema", "generated_at", "read_only", "columns", "projects", "cards", "excluded", "orphans", "totals"],
   "properties": {
-    "schema": {"const": "mdd-board/v1"},
-    "generated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "schema": {"const": "mdd-board/v1", "description": "Contract version. Additions inside v1 are optional: ignore unknown fields."},
+    "generated_at": {"type": "string", "description": "Read timestamp (UTC), not the date of any batch.", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
     "read_only": {"const": true},
     "columns": {"const": ["DISCOVERY", "READY", "APPROVED", "IN_PROGRESS", "REVIEW_HOMOLOGATION", "DONE"]},
     "projects": {"type": "array", "items": {"$ref": "#/$defs/project"}},
@@ -19,7 +19,11 @@
       "additionalProperties": false,
       "required": ["DISCOVERY", "READY", "APPROVED", "IN_PROGRESS", "REVIEW_HOMOLOGATION", "DONE", "PENDING", "excluded", "orphans", "archived_skipped"],
       "patternProperties": {"^[A-Z_a-z]+$": {"type": "integer", "minimum": 0}}
-    }
+    },
+    "read_status": {"enum": ["complete", "partial"],
+                    "description": "Optional (REQ-167). partial = at least one warning with severity failure: something under memory/ is missing from the board. Absent = written by an older client; unknown, not complete."},
+    "warnings": {"type": "array", "items": {"$ref": "#/$defs/warning"},
+                 "description": "Optional (REQ-167). Every document or folder that could not be fully read. Governance alerts stay in cards[].alerts and projects[].alerts."}
   },
   "$defs": {
     "column": {"enum": ["DISCOVERY", "READY", "APPROVED", "IN_PROGRESS", "REVIEW_HOMOLOGATION", "DONE", null]},
@@ -41,6 +45,19 @@
           "review_status_without_decision"
         ]},
         "detail": {"type": "string"}
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "severity", "code", "path", "detail"],
+      "properties": {
+        "project_id": {"type": "string"},
+        "severity": {"enum": ["failure", "warning"],
+                     "description": "failure: content missing from the board. warning: document read, but part of its frontmatter was discarded."},
+        "code": {"enum": ["unreadable_document", "unreadable_directory", "frontmatter_errors"]},
+        "path": {"type": "string", "description": "POSIX path relative to memory/ (. is memory/ itself); never absolute."},
+        "detail": {"type": "string", "maxLength": 160, "description": "encoding or io for failures; the parser messages for frontmatter_errors."}
       }
     },
     "source": {
@@ -82,7 +99,17 @@
         },
         "documents": {"type": "integer", "minimum": 0},
         "ignored": {"type": "integer", "minimum": 0},
-        "alerts": {"type": "array", "items": {"$ref": "#/$defs/alert"}}
+        "alerts": {"type": "array", "items": {"$ref": "#/$defs/alert"}},
+        "root": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path_index", "memory_dir"],
+          "description": "Optional (REQ-167). Which project root was read, without exporting its absolute path.",
+          "properties": {
+            "path_index": {"type": "integer", "minimum": 0, "description": "Zero-based position of the root among the --path arguments of this query."},
+            "memory_dir": {"const": "memory", "description": "Folder under the root that every source.path is relative to."}
+          }
+        }
       }
     },
     "card": {

@@ -96,6 +96,28 @@ Regras por tipo:
 - **Revisão de origem**: `projects[].revision` (`branch`, `commit` de 12 caracteres) e `source.sha256` (16 hex dos bytes lidos) de cada documento. `generated_at` é a data da leitura em UTC.
 - Caminhos são sempre relativos a `memory/`. Títulos e resumos têm até 160 caracteres e passam por redação de `token:`/`senha=`/`bearer`, de sequências longas e de caminhos absolutos. O corpo dos documentos nunca é exportado.
 
+## Envelope de leitura (REQ-167)
+
+Campos opcionais e aditivos dentro de `v1`, que dizem se a leitura foi completa. O `example.json` é anterior a eles.
+
+| Campo | Conteúdo |
+| --- | --- |
+| `read_status` | `complete` ou `partial`. É `partial` quando há pelo menos um aviso com `severity: failure`, ou seja, algo sob `memory/` ficou fora do quadro |
+| `warnings[]` | Uma entrada por documento ou pasta que não foi lido por inteiro (tabela abaixo). Alertas de governança continuam em `cards[].alerts` e `projects[].alerts` |
+| `projects[].root` | `path_index` (posição, a partir de 0, da raiz entre os `--path` da consulta) e `memory_dir` (`memory`, base de todo `source.path`). O caminho absoluto não é exportado |
+
+Cada item de `warnings[]` traz `project_id`, `severity`, `code`, `path` (relativo a `memory/`, sendo `.` a própria pasta) e `detail` (até 160 caracteres).
+
+| `code` | `severity` | `detail` |
+| --- | --- | --- |
+| `unreadable_document` | `failure` | `encoding` ou `io` |
+| `unreadable_directory` | `failure` | `io` |
+| `frontmatter_errors` | `warning` (documento lido, parte do frontmatter descartada) | Mensagens do leitor de frontmatter |
+
+**`unreadable_directory` aparece só em `warnings[]`.** Ele não entra em `projects[].alerts`, para não ampliar o enum de alertas que consumidores antigos validam. Os outros dois códigos aparecem nos dois lugares. Um consumidor que ignora o envelope, portanto, não fica sabendo que uma pasta inteira deixou de ser lida: verifique `read_status`.
+
+`read_status` ausente significa que a saída veio de um cliente antigo: a completude é desconhecida e não deve ser presumida.
+
 ## Alertas
 
 | Código | Significado |
