@@ -8,6 +8,8 @@ Shipped domains:
 | --- | --- | --- | --- |
 | [`generic`](generic/domain.json) | Any project (fallback when no other domain matches) | 5 personas + MDD governance skills | yes |
 | [`conn2flow`](conn2flow/domain.json) | Conn2Flow Core, sites and plugins | all 48 canonical skills | no |
+| [`conn2flow-chain`](conn2flow-chain/domain.json) | Conn2Flow Chain Rust workspaces | personas + MDD governance + 3 Rust, ledger and governance skills | yes |
+| [`conn2flow-nexus`](conn2flow-nexus/domain.json) | Conn2Flow Nexus, the Python AI gateway | personas + MDD governance + 3 Kafka, metering and mesh skills | yes |
 
 ## Using it
 
@@ -57,6 +59,8 @@ An invalid manifest is reported and skipped; it never breaks the other domains.
 - `files`: relative file paths, such as `artisan` or `next.config.js`.
 - `dirs`: relative folder paths, such as `app/Http`.
 - `markers`: `{ "file": "composer.json", "contains": "laravel/framework" }`, a case-insensitive text match inside a file.
+
+Any single hit is enough to match. Do not list a file common to a whole stack (`Cargo.toml`, `pyproject.toml`) in `files`; use a marker inside it.
 
 The domain with the most hits wins. If nothing matches, `generic` is used.
 

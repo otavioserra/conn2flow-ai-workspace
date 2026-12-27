@@ -1,0 +1,18 @@
+{
+  "id": "conn2flow-nexus",
+  "name": "Conn2Flow Nexus (Python AI gateway)",
+  "description": "Conn2Flow Nexus (FastAPI, Kafka, Redis, LiteLLM, LangGraph): MDD core plus Kafka scale, LLM metering and mesh peering skills.",
+  "priority": 65,
+  "detectors": {
+    "files": [],
+    "dirs": [],
+    "markers": [
+      { "file": "pyproject.toml", "contains": "conn2flow-nexus" },
+      { "file": "src/core/kafka_producer.py", "contains": "conn2flow nexus" },
+      { "file": "src/config/settings.py", "contains": "conn2flow-nexus" }
+    ]
+  },
+  "skills_mode": "core-mdd-only",
+  "extra_skills_dir": "skills",
+  "generate_local_project_skill": true
+}

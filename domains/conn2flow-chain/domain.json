@@ -1,0 +1,19 @@
+{
+  "id": "conn2flow-chain",
+  "name": "Conn2Flow Chain (Rust ledger)",
+  "description": "Rust workspaces of the Conn2Flow Chain (receipts, ledger, PoVF, verifier): MDD core plus Rust/FFI, crypto/Merkle ledger and tokenomics/governance skills.",
+  "priority": 65,
+  "detectors": {
+    "files": [],
+    "dirs": [],
+    "markers": [
+      { "file": "Cargo.toml", "contains": "conn2flow-chain" },
+      { "file": "Cargo.toml", "contains": "c2f-ledger" },
+      { "file": "Cargo.toml", "contains": "c2f-povf" },
+      { "file": "Cargo.toml", "contains": "c2f-chain-verifier" }
+    ]
+  },
+  "skills_mode": "core-mdd-only",
+  "extra_skills_dir": "skills",
+  "generate_local_project_skill": true
+}

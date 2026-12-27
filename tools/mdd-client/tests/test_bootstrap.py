@@ -61,6 +61,26 @@ def test_real_catalog_ships_generic_and_conn2flow():
     assert (REPO / "domains/README.md").is_file()
 
 
+@pytest.mark.parametrize(("files", "domain"), [
+    ({"Cargo.toml": '[workspace]\nmembers = ["crates/c2f-ledger"]\n'}, "conn2flow-chain"),
+    ({"Cargo.toml": '[package]\nname = "conn2flow-chain"\n'}, "conn2flow-chain"),
+    ({"src/core/kafka_producer.py": '"""\nConn2Flow Nexus AI - Kafka Producer\n"""\n'}, "conn2flow-nexus"),
+    ({"Cargo.toml": '[workspace]\nmembers = ["crates/c2f-povf"]\n'}, "conn2flow-chain"),
+    ({"pyproject.toml": '[project]\nname = "conn2flow-nexus"\n'}, "conn2flow-nexus"),
+    ({"src/config/settings.py": 'app_name: str = "conn2flow-nexus-ai"\n'}, "conn2flow-nexus"),
+    ({"Cargo.toml": '[package]\nname = "other"\n'}, "generic"),
+    ({"pyproject.toml": '[project]\nname = "other"\n', "src/core/kafka_producer.py": "producer = None\n"}, "generic"),
+])
+def test_chain_and_nexus_need_their_own_marker(tmp_path, files, domain):
+    for name, content in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(content, encoding="utf-8")
+    report = boot.bootstrap(tmp_path, "auto", matrix=REPO, dry_run=True)
+    assert report["domain"] == domain and report["errors"] == []
+    extra = {p.parent.name for p in (REPO / "domains" / domain).glob("skills/*/SKILL.md")}
+    assert len(extra) == (0 if domain == "generic" else 3) and extra <= set(report["skills"]["planned"])
+
+
 def test_list_domains_discovers_fixture_and_reports_invalid(matrix, tmp_path):
     project = tmp_path / "api"
     project.mkdir()
@@ -68,7 +88,7 @@ def test_list_domains_discovers_fixture_and_reports_invalid(matrix, tmp_path):
     result = CliRunner().invoke(app, ["bootstrap", "--list-domains", "--json", "--matrix", str(matrix), "--path", str(project)])
     assert result.exit_code == 0, result.output
     data = json.loads(result.stdout)
-    assert [d["id"] for d in data["domains"]] == ["conn2flow", "generic", "laravel"]
+    assert [d["id"] for d in data["domains"]] == ["conn2flow", "conn2flow-chain", "conn2flow-nexus", "generic", "laravel"]
     assert data["errors"][0]["domain"] == "broken"
     assert data["detected"] == {"id": "laravel", "evidence": ["file:artisan"], "fallback": False}
 
