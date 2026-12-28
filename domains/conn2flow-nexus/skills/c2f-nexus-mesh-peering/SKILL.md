@@ -22,7 +22,7 @@ user-invocable: false
 
 ## Destino de webhook (anti-SSRF)
 
-- O destino precisa estar na allowlist da instalação. A lista é assinada, versionada e muda por operação administrativa, nunca pelo pedido da tarefa. Assinatura inválida ou lista ausente bloqueia a entrega.
+- O destino precisa estar na allowlist da instalação. A lista muda por operação administrativa, nunca pelo pedido da tarefa; lista ausente bloqueia a entrega. Hoje ela é configuração do servidor, **sem assinatura nem versão**: é pendência conhecida, não a descreva como garantia.
 - Compare esquema, host e porta exatos depois de normalizar a URL. Comparação por prefixo, sufixo ou trecho é proibida, assim como credencial na URL.
 - Somente `https`. Exceção local exige configuração explícita que não funcione em produção.
 - Resolva o DNS e recuse se **qualquer** endereço for privado, loopback, link-local, metadados de nuvem, CGNAT, multicast, reservado ou não especificado, em IPv4, IPv6 e IPv4 mapeado em IPv6.
@@ -32,7 +32,8 @@ user-invocable: false
 
 ## Assinatura da entrega
 
-- HMAC-SHA256 com o segredo da instalação sobre `timestamp + "." + corpo exato enviado`. Envie timestamp, assinatura e id da entrega em cabeçalhos. Sem segredo, não envie.
+- HMAC-SHA256 com o segredo da instalação sobre `timestamp + "." + delivery-id + "." + corpo exato enviado`. Envie timestamp, assinatura e id da entrega em cabeçalhos. Sem segredo, não envie.
+- Na rotação há dois segredos ativos: envie as duas assinaturas, separadas por vírgula. Quem recebe aceita a entrega se uma delas conferir.
 - Quem recebe compara em tempo constante, recusa timestamp fora da janela e trata o id repetido como já recebido. Retry mantém o id e gera novo timestamp.
 
 ## Conn2Flow Mesh
